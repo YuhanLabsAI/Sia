@@ -14,29 +14,48 @@ import statistics
 from .errors import ValidationError, DependencyMissing, ExecutionError
 from . import numerics as _numlib
 
-try:
-    import numpy as _np
-except Exception:  # pragma: no cover
-    _np = None
-try:
-    import scipy as _scipy
-    from scipy import stats as _sstats
-except Exception:  # pragma: no cover
-    _scipy = None
-    _sstats = None
-try:
-    import sympy as _sympy
-except Exception:  # pragma: no cover
-    _sympy = None
+# Optional backends are loaded lazily, on first actual use. Importing
+# numpy/scipy/sympy eagerly cost ~0.8 s and >100 MB RSS on every CLI/MCP
+# cold start even for stdlib-only tools (measured; see PERFORMANCE_REPORT).
+_BACKEND_CACHE = {}
+
+
+def _load_backend(name):
+    """Import an optional backend once; return module or None."""
+    if name not in _BACKEND_CACHE:
+        try:
+            import importlib
+            _BACKEND_CACHE[name] = importlib.import_module(name)
+        except Exception:  # pragma: no cover - absent optional dep
+            _BACKEND_CACHE[name] = None
+    return _BACKEND_CACHE[name]
+
+
+def _numpy():
+    return _load_backend("numpy")
+
+
+def _sympy_module():
+    return _load_backend("sympy")
 
 
 def backends():
-    return {
-        "numpy": _np.__version__ if _np else None,
-        "scipy": _scipy.__version__ if _scipy else None,
-        "sympy": _sympy.__version__ if _sympy else None,
-        "stdlib": True,
-    }
+    """Installed optional-backend versions WITHOUT importing them
+    (importlib.metadata reads distribution metadata only). A version
+    here means the distribution is installed; the module is imported
+    lazily when a tool actually needs it."""
+    if "versions" in _BACKEND_CACHE:
+        return dict(_BACKEND_CACHE["versions"])
+    import importlib.metadata as _md
+    out = {}
+    for name in ("numpy", "scipy", "sympy"):
+        try:
+            out[name] = _md.version(name)
+        except Exception:
+            out[name] = None
+    out["stdlib"] = True
+    _BACKEND_CACHE["versions"] = out
+    return dict(out)
 
 
 def _finite_list(values, name, min_len=1):
@@ -64,37 +83,178 @@ _OPS = {ast.Add: lambda a, b: a + b, ast.Sub: lambda a, b: a - b,
         ast.USub: lambda a: -a, ast.UAdd: lambda a: +a}
 
 
-def compile_expr(expr, variables=("x",)):
-    """Compile a math expression string to a callable via AST whitelist."""
-    tree = ast.parse(expr, mode="eval")
+_MAX_EXPR_CHARS = 2000
+_MAX_EXPR_NODES = 500
+_IDENT_RE = None
 
-    def ev(node, env):
+
+def _check_expr_tree(expr):
+    """Parse + bound an expression string (length/nodes/depth) so a
+    hostile or accidental mega-expression cannot exhaust the parser,
+    the evaluator stack, or memory. Returns the AST."""
+    if not isinstance(expr, str) or not expr.strip():
+        raise ValidationError("expression must be a non-empty string")
+    if len(expr) > _MAX_EXPR_CHARS:
+        raise ValidationError(
+            f"expression exceeds {_MAX_EXPR_CHARS} characters")
+    try:
+        tree = ast.parse(expr, mode="eval")
+    except (SyntaxError, ValueError, MemoryError, RecursionError) as e:
+        raise ValidationError(f"cannot parse expression: {e}")
+    nodes = list(ast.walk(tree))
+    if len(nodes) > _MAX_EXPR_NODES:
+        raise ValidationError(
+            f"expression exceeds {_MAX_EXPR_NODES} AST nodes")
+    return tree
+
+
+def _validate_var_name(name):
+    global _IDENT_RE
+    if _IDENT_RE is None:
+        import re as _re
+        _IDENT_RE = _re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,63}$")
+    if not isinstance(name, str) or not _IDENT_RE.match(name) \
+            or name.startswith("__"):
+        raise ValidationError(f"invalid variable name {name!r}")
+    return name
+
+
+def compile_expr(expr, variables=("x",)):
+    """Compile a math expression string to a callable via AST whitelist.
+
+    The tree is validated node-by-node first; only then is it compiled
+    to a Python code object whose globals contain nothing but the
+    whitelisted math functions/constants and no builtins. Compiling
+    (instead of tree-walking per evaluation) is what makes numerical
+    integration over many points fast; the whitelist is the security
+    boundary, not the evaluator."""
+    variables = tuple(_validate_var_name(v) for v in variables)
+    tree = _check_expr_tree(expr)
+    allowed_names = set(variables) | set(_CONSTS) | set(_FUNCS)
+
+    def check(node):
         if isinstance(node, ast.Expression):
-            return ev(node.body, env)
-        if isinstance(node, ast.Constant):
-            if not isinstance(node.value, (int, float)):
+            check(node.body)
+        elif isinstance(node, ast.Constant):
+            if isinstance(node.value, bool) or \
+                    not isinstance(node.value, (int, float)):
                 raise ValidationError("only numeric constants allowed")
-            return float(node.value)
-        if isinstance(node, ast.Name):
-            if node.id in env:
-                return env[node.id]
-            if node.id in _CONSTS:
-                return _CONSTS[node.id]
-            raise ValidationError(f"unknown name {node.id}")
-        if isinstance(node, ast.BinOp) and type(node.op) in _OPS:
-            return _OPS[type(node.op)](ev(node.left, env), ev(node.right, env))
-        if isinstance(node, ast.UnaryOp) and type(node.op) in _OPS:
-            return _OPS[type(node.op)](ev(node.operand, env))
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) \
+            if not math.isfinite(float(node.value)):
+                raise ValidationError("constants must be finite")
+        elif isinstance(node, ast.Name):
+            if node.id not in allowed_names:
+                raise ValidationError(f"unknown name {node.id}")
+        elif isinstance(node, ast.BinOp) and type(node.op) in _OPS:
+            check(node.left); check(node.right)
+        elif isinstance(node, ast.UnaryOp) and type(node.op) in _OPS:
+            check(node.operand)
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name) \
                 and node.func.id in _FUNCS and len(node.args) == 1 \
                 and not node.keywords:
-            return _FUNCS[node.func.id](ev(node.args[0], env))
-        raise ValidationError(f"disallowed expression element: {ast.dump(node)[:80]}")
+            check(node.args[0])
+        else:
+            raise ValidationError(
+                f"disallowed expression element: {ast.dump(node)[:80]}")
+
+    check(tree)
+    # Integer literals become floats so 9**9**9 overflows as float
+    # instead of materialising an astronomically large int.
+    class _Floatify(ast.NodeTransformer):
+        def visit_Constant(self, node):
+            if isinstance(node.value, int):
+                node.value = float(node.value)
+            return node
+    tree = _Floatify().visit(tree)
+    ast.fix_missing_locations(tree)
+    code = compile(tree, "<sia-expression>", "eval")
+    globals_ = {"__builtins__": {}, **_FUNCS, **_CONSTS}
 
     def f(**env):
-        return ev(tree, env)
+        missing = [v for v in variables if v not in env]
+        if missing:
+            raise ValidationError(f"missing variable values: {missing}")
+        local = {v: float(env[v]) for v in variables}
+        return eval(code, globals_, local)  # noqa: S307 - whitelist above
     f.variables = variables
     return f
+
+
+_SYMPY_FUNCS = ("sin cos tan asin acos atan sinh cosh tanh exp log sqrt "
+                "Abs factorial gamma erf").split()
+_SYMPY_CONSTS = ("pi", "E", "oo", "I")
+
+
+def parse_sympy_expr(sympy, expr_s, variables):
+    """Parse a symbolic expression WITHOUT sympify/eval.
+
+    sympy.sympify() evaluates Python: ``__import__('os').getcwd()``
+    executed in-process before this fix (probed 2026-12-28), bypassing
+    every permission and the sandbox. This builder walks a whitelisted
+    AST and constructs SymPy objects directly; attributes, subscripts,
+    calls to anything but known math functions, string constants and
+    undeclared names are all rejected."""
+    variables = [_validate_var_name(v) for v in variables]
+    if len(set(variables)) != len(variables):
+        raise ValidationError("duplicate variable names")
+    locals_ = {v: sympy.symbols(v) for v in variables}
+    tree = _check_expr_tree(expr_s)
+
+    def build(node):
+        if isinstance(node, ast.Expression):
+            return build(node.body)
+        if isinstance(node, ast.Constant):
+            if isinstance(node.value, bool) or \
+                    not isinstance(node.value, (int, float)):
+                raise ValidationError("only numeric constants allowed")
+            if isinstance(node.value, int):
+                if abs(node.value) > 10 ** 18:
+                    raise ValidationError("integer constant too large")
+                return sympy.Integer(node.value)
+            if not math.isfinite(node.value):
+                raise ValidationError("constants must be finite")
+            return sympy.Float(node.value)
+        if isinstance(node, ast.Name):
+            if node.id in locals_:
+                return locals_[node.id]
+            if node.id in _SYMPY_CONSTS:
+                return getattr(sympy, node.id)
+            raise ValidationError(
+                f"name '{node.id}' not allowed; declare it in variables")
+        if isinstance(node, ast.BinOp):
+            left, right = build(node.left), build(node.right)
+            op = type(node.op)
+            if op is ast.Add:
+                return left + right
+            if op is ast.Sub:
+                return left - right
+            if op is ast.Mult:
+                return left * right
+            if op is ast.Div:
+                return left / right
+            if op is ast.Pow:
+                # Bound exact exponentiation: 9**9**9 must not hang/OOM.
+                if right.is_number and abs(complex(right.evalf())) > 1000:
+                    raise ValidationError("exponent magnitude exceeds 1000")
+                return left ** right
+            if op is ast.Mod:
+                return sympy.Mod(left, right)
+            raise ValidationError("operator not allowed in symbolic expression")
+        if isinstance(node, ast.UnaryOp):
+            val = build(node.operand)
+            if isinstance(node.op, ast.USub):
+                return -val
+            if isinstance(node.op, ast.UAdd):
+                return +val
+            raise ValidationError("unary operator not allowed")
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) \
+                and node.func.id in _SYMPY_FUNCS and not node.keywords \
+                and 1 <= len(node.args) <= 2:
+            fn = getattr(sympy, node.func.id)
+            return fn(*[build(a) for a in node.args])
+        raise ValidationError(
+            f"disallowed expression element: {ast.dump(node)[:80]}")
+
+    return build(tree), locals_
 
 
 # ---------- numerical ----------
@@ -102,8 +262,10 @@ def integrate(params, ctx):
     f = compile_expr(params["expression"])
     a, b = float(params["a"]), float(params["b"])
     n = int(params.get("n", 1000))
-    if n < 2:
-        raise ValidationError("n must be >= 2")
+    if n < 2 or n > 2_000_000:
+        raise ValidationError("n must be in [2, 2000000] (resource bound)")
+    if not (math.isfinite(a) and math.isfinite(b)):
+        raise ValidationError("integration bounds must be finite")
     if n % 2:
         n += 1
     h = (b - a) / n
@@ -248,6 +410,7 @@ def linear_solve(params, ctx):
     n = len(A)
     if any(len(r) != n for r in A) or len(b) != n:
         raise ValidationError("A must be square and match b")
+    _np = _numpy()
     if _np is not None:
         try:
             x = _np.linalg.solve(_np.array(A), _np.array(b))
@@ -337,17 +500,16 @@ def interpolate(params, ctx):
 
 # ---------- symbolic ----------
 def symbolic(params, ctx):
+    _sympy = _sympy_module()
     if _sympy is None:
         raise DependencyMissing(
             "sympy is not installed; symbolic computation unavailable. "
             "Install the optional extra: pip install 'sia-research[symbolic]'. "
             "No numerical substitute is presented as symbolic.")
     op = params["operation"]; expr_s = params["expression"]
-    var = _sympy.symbols(params.get("variable", "x"))
-    try:
-        expr = _sympy.sympify(expr_s)
-    except Exception as e:
-        raise ValidationError(f"cannot parse expression: {e}")
+    var_name = params.get("variable", "x")
+    expr, _locals = parse_sympy_expr(_sympy, expr_s, [var_name])
+    var = _locals[var_name]
     if op == "simplify":
         out = _sympy.simplify(expr)
     elif op == "expand":
@@ -363,9 +525,21 @@ def symbolic(params, ctx):
         return {"operation": op, "solutions": [str(s) for s in sols],
                 "backend": f"sympy {_sympy.__version__}", "exact": True}
     elif op == "limit":
-        out = _sympy.limit(expr, var, _sympy.sympify(str(params.get("point", 0))))
+        point = params.get("point", 0)
+        if isinstance(point, str) and point.strip() in ("oo", "inf", "+oo"):
+            point_v = _sympy.oo
+        elif isinstance(point, str) and point.strip() in ("-oo", "-inf"):
+            point_v = -_sympy.oo
+        elif isinstance(point, (int, float)) and not isinstance(point, bool):
+            point_v = _sympy.nsimplify(point, rational=False)
+        else:
+            raise ValidationError("point must be a number, 'oo' or '-oo'")
+        out = _sympy.limit(expr, var, point_v)
     elif op == "series":
-        out = _sympy.series(expr, var, 0, int(params.get("order", 6))).removeO()
+        order = int(params.get("order", 6))
+        if not 1 <= order <= 50:
+            raise ValidationError("order must be in [1, 50]")
+        out = _sympy.series(expr, var, 0, order).removeO()
     else:
         raise ValidationError(f"unknown operation {op}")
     return {"operation": op, "result": str(out),
@@ -593,8 +767,14 @@ def regression(params, ctx):
         t_slope = slope / se_slope
         log_p = _numlib.log_two_sided_p_from_t(t_slope, n - 2)
         p_slope = _numlib.p_from_log(log_p)
+    elif slope != 0:
+        # Perfect fit with a nonzero slope: the limiting t is infinite
+        # and p is 0 (serialised as null t / log p), not "unknown".
+        t_slope, log_p, p_slope = math.inf, -math.inf, 0.0
     else:
-        t_slope = log_p = p_slope = None
+        # Perfect fit with zero slope (constant ys): no evidence
+        # against slope = 0.
+        t_slope, log_p, p_slope = 0.0, 0.0, 1.0
     return {"slope": slope, "intercept": intercept, "r_squared": r2,
             "slope_t": t_slope, "slope_p_value": p_slope,
             "slope_log_p_value": log_p,
@@ -616,7 +796,11 @@ def bayesian_beta(params, ctx):
     var = a * b / ((a + b) ** 2 * (a + b + 1))
     out = {"posterior_alpha": a, "posterior_beta": b,
            "posterior_mean": mean, "posterior_std": math.sqrt(var),
-           "map": (a - 1) / (a + b - 2) if a > 1 and b > 1 else None,
+           "map": ((a - 1) / (a + b - 2) if a > 1 and b > 1 else
+                   0.0 if a <= 1 < b or (a < 1 and b == 1) else
+                   1.0 if b <= 1 < a or (b < 1 and a == 1) else
+                   None),  # a,b<1: U-shaped, modes at both endpoints;
+                           # a=b=1: uniform, every point is a mode
            "prior": {"alpha": a0, "beta": b0}}
     def beta_ppf(q):
         lo, hi = 0.0, 1.0
@@ -637,8 +821,8 @@ def uncertainty_mc(params, ctx):
     inputs = params["inputs"]  # {name: {dist, mean, std} or {dist, low, high}}
     f = compile_expr(params["expression"], variables=tuple(inputs))
     n = int(params.get("samples", 10000)); seed = int(params.get("seed", 42))
-    if n < 100:
-        raise ValidationError("samples must be >= 100")
+    if not 100 <= n <= 1_000_000:
+        raise ValidationError("samples must be in [100, 1000000]")
     rng = random.Random(seed)
     vals = []
     for _ in range(n):
@@ -659,6 +843,10 @@ def uncertainty_mc(params, ctx):
         raise ExecutionError("expression produced non-finite values over "
                              "the input distributions", code="domain")
     vals.sort()
+    def _q(q):  # linear-interpolation quantile (type 7)
+        pos = q * (n - 1); lo = int(math.floor(pos))
+        hi = min(lo + 1, n - 1)
+        return vals[lo] + (vals[hi] - vals[lo]) * (pos - lo)
     return {"mean": statistics.fmean(vals), "std": statistics.pstdev(vals),
             "mean_mc_se": statistics.pstdev(vals) / math.sqrt(n),
             "heavy_tail_warning": (
@@ -667,9 +855,9 @@ def uncertainty_mc(params, ctx):
                 if statistics.pstdev(vals) > 5 * max(
                     vals[int(0.75 * n)] - vals[int(0.25 * n)], 1e-300)
                 else None),
-            "median": vals[n // 2],
-            "percentile_2_5": vals[int(0.025 * n)],
-            "percentile_97_5": vals[int(0.975 * n) - 1],
+            "median": _q(0.5),
+            "percentile_2_5": _q(0.025),
+            "percentile_97_5": _q(0.975),
             "samples": n, "seed": seed, "method": "Monte Carlo propagation"}
 
 
@@ -680,15 +868,21 @@ def causal_diff_means(params, ctx):
         raise ValidationError("each group needs >= 2 observations")
     est = statistics.fmean(treated) - statistics.fmean(control)
     rng = random.Random(int(params.get("seed", 42)))
+    n_boot = int(params.get("bootstrap", 2000))
+    if not 100 <= n_boot <= 100_000:
+        raise ValidationError("bootstrap must be in [100, 100000]")
     boots = []
-    for _ in range(int(params.get("bootstrap", 2000))):
+    for _ in range(n_boot):
         bt = statistics.fmean(rng.choices(treated, k=len(treated)))
         bc = statistics.fmean(rng.choices(control, k=len(control)))
         boots.append(bt - bc)
     boots.sort()
+    def _bq(q):
+        pos = q * (len(boots) - 1); lo = int(math.floor(pos))
+        hi = min(lo + 1, len(boots) - 1)
+        return boots[lo] + (boots[hi] - boots[lo]) * (pos - lo)
     return {"estimate_difference_in_means": est,
-            "bootstrap_ci95": [boots[int(0.025 * len(boots))],
-                               boots[int(0.975 * len(boots)) - 1]],
+            "bootstrap_ci95": [_bq(0.025), _bq(0.975)],
             "n_treated": len(treated), "n_control": len(control),
             "identification_warning": (
                 "Difference-in-means is causal only under random assignment "
@@ -729,7 +923,7 @@ def _logic_vars(tree):
 
 
 def truth_table(params, ctx):
-    tree = ast.parse(params["expression"], mode="eval")
+    tree = _check_expr_tree(params["expression"])
     variables = _logic_vars(tree)
     if len(variables) > 12:
         raise ValidationError("truth table limited to 12 variables (4096 rows)")
@@ -745,7 +939,7 @@ def truth_table(params, ctx):
 
 def sat_solve(params, ctx):
     """Brute-force SAT over a propositional expression (bounded)."""
-    tree = ast.parse(params["expression"], mode="eval")
+    tree = _check_expr_tree(params["expression"])
     variables = _logic_vars(tree)
     if len(variables) > 22:
         raise ValidationError(
@@ -766,8 +960,8 @@ def sat_solve(params, ctx):
 def proof_check(params, ctx):
     """Check a propositional argument: premises |- conclusion, by enumeration.
     Returns a counterexample when invalid. This is a real (bounded) verifier."""
-    premises = [ast.parse(p, mode="eval") for p in params["premises"]]
-    conclusion = ast.parse(params["conclusion"], mode="eval")
+    premises = [_check_expr_tree(p) for p in params["premises"]]
+    conclusion = _check_expr_tree(params["conclusion"])
     variables = sorted(set().union(*[_logic_vars(t) for t in premises + [conclusion]])) \
         if premises else _logic_vars(conclusion)
     if len(variables) > 20:

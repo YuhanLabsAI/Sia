@@ -11,8 +11,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
+import re
 import time
+import uuid
 
 from .catalog import build_registry
 from .compute import backends
@@ -22,7 +25,7 @@ from .registry import Context, ToolSpec
 from .research import KnowledgeStore
 from .workspace import Workspace
 
-__version__ = "0.3.0"
+__version__ = "1.0.0"
 PROTOCOL_VERSION = "1.0"
 
 
@@ -48,10 +51,11 @@ class SiaLab:
         if ctx.lab is None:
             ctx.lab = self
         envelope = self.registry.invoke(tool_id, params or {}, ctx)
+        envelope["result"] = _json_safe(envelope["result"])
         params_hash = hashlib.sha256(json.dumps(
-            params or {}, sort_keys=True, default=str).encode()).hexdigest()
+            _json_safe(params or {}), sort_keys=True).encode()).hexdigest()
         result_hash = hashlib.sha256(json.dumps(
-            envelope["result"], sort_keys=True, default=str).encode()).hexdigest()
+            envelope["result"], sort_keys=True).encode()).hexdigest()
         envelope["provenance"] = {
             "params_sha256": params_hash, "result_sha256": result_hash,
             "network_allowed": ctx.network_allowed,
@@ -80,6 +84,15 @@ class SiaLab:
             "interfaces": ["python-sdk", "cli", "mcp-stdio", "rest-openapi",
                            "srp-json"],
             "operations": sorted(OPERATIONS),
+            "limits": {
+                "srp_params_max_bytes": _MAX_PARAMS_BYTES,
+                "rest_body_max_bytes": 10 * 1024 * 1024,
+                "graph_max_nodes": 10000,
+                "sandbox_timeout_max_s": 300,
+            },
+            "conformance": "sia.protocol.describe lists operation "
+                           "contracts; `sia conformance` runs the "
+                           "SRP 1.0 conformance suite",
         }
 
     # ----- plugins -----
@@ -97,6 +110,13 @@ class SiaLab:
 
     # ----- skills / prompts discovery (files shipped beside the package) -----
     def _find_dir(self, name):
+        # Packaged data (wheel install: sia/data/<name>) first-class,
+        # then a source checkout layout. Without this, pip-installed
+        # users silently got zero skills/prompts (probed pre-1.0).
+        packaged = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "data", name)
+        if os.path.isdir(packaged):
+            return packaged
         for base in (self.root, os.getcwd(),
                      os.path.dirname(os.path.dirname(
                          os.path.dirname(os.path.abspath(__file__))))):
@@ -110,6 +130,8 @@ class SiaLab:
         skills = []
         if root:
             for entry in sorted(os.listdir(root)):
+                if entry.lower() == "readme.md":
+                    continue  # index document, not a skill
                 skill_md = os.path.join(root, entry, "SKILL.md")
                 if os.path.isfile(skill_md):
                     skills.append({"id": entry, "path": skill_md})
@@ -131,7 +153,7 @@ class SiaLab:
         prompts = []
         if root:
             for entry in sorted(os.listdir(root)):
-                if entry.endswith(".md"):
+                if entry.endswith(".md") and entry.lower() != "readme.md":
                     prompts.append({"id": entry[:-3],
                                     "path": os.path.join(root, entry)})
         return {"prompts": prompts, "count": len(prompts)}
@@ -157,6 +179,26 @@ class SiaLab:
         self.workspace = Workspace.open(path)
         self.knowledge = self.workspace.knowledge
         return self.workspace.to_dict()
+
+    def _require_workspace(self):
+        if self.workspace is None:
+            raise ValidationError("no workspace open")
+        return self.workspace
+
+    def checkpoint_workspace(self, label=None):
+        return self._require_workspace().checkpoint(label)
+
+    def restore_workspace(self, checkpoint_id):
+        result = self._require_workspace().restore(checkpoint_id)
+        self.knowledge = self.workspace.knowledge
+        return result
+
+    def branch_workspace(self, name, dest_path=None, from_checkpoint=None):
+        return self._require_workspace().branch(
+            name, dest_path, from_checkpoint)
+
+    def list_checkpoints(self):
+        return self._require_workspace().list_checkpoints()
 
     def create_graph(self, name="", nodes=None):
         graph = ExecutionGraph(name=name)
@@ -266,7 +308,8 @@ def _op_graph_execute(lab, p):
     graph = lab.get_graph(p["graph_id"])
     ctx = lab.context(network_allowed=bool(p.get("network_allowed", False)))
     return graph.execute(lab, ctx=ctx,
-                         parallel=bool(p.get("parallel", True)))
+                         parallel=bool(p.get("parallel", True)),
+                         checkpoint_path=p.get("checkpoint_path"))
 
 def _op_execution_status(lab, p):
     if p.get("graph_id"):
@@ -316,6 +359,28 @@ def _op_plugins_register(lab, p):
 def _op_validation_run(lab, p):
     return lab.validate()
 
+def _op_protocol_describe(lab, p):
+    return protocol_description(lab)
+
+def _op_workspace_checkpoint(lab, p):
+    return lab.checkpoint_workspace(p.get("label"))
+
+def _op_workspace_restore(lab, p):
+    return lab.restore_workspace(p["checkpoint_id"])
+
+def _op_workspace_branch(lab, p):
+    return lab.branch_workspace(p["name"], p.get("dest_path"),
+                                p.get("from_checkpoint"))
+
+def _op_workspace_checkpoints(lab, p):
+    if p.get("compare"):
+        ws = lab._require_workspace()
+        return ws.compare_checkpoints(p["compare"][0], p["compare"][1])
+    return lab.list_checkpoints()
+
+def _op_execution_checkpoint(lab, p):
+    return lab.get_graph(p["graph_id"]).checkpoint(p["path"])
+
 
 OPERATIONS = {
     "sia.capabilities.list": _op_capabilities,
@@ -341,33 +406,218 @@ OPERATIONS = {
     "sia.resources.inspect": _op_resources_inspect,
     "sia.plugins.register": _op_plugins_register,
     "sia.validation.run": _op_validation_run,
+    # SRP 1.0 long-horizon + self-description operations (additive
+    # over the 23-operation draft; old clients are unaffected).
+    "sia.protocol.describe": _op_protocol_describe,
+    "sia.workspace.checkpoint": _op_workspace_checkpoint,
+    "sia.workspace.restore": _op_workspace_restore,
+    "sia.workspace.branch": _op_workspace_branch,
+    "sia.workspace.checkpoints": _op_workspace_checkpoints,
+    "sia.execution.checkpoint": _op_execution_checkpoint,
 }
 
 
-def dispatch(lab, operation, params=None, protocol_version=None):
-    """SRP entry point with version negotiation and structured errors."""
+# ---------- SRP 1.0 operation contracts ----------
+_S = {"type": "string"}; _B = {"type": "boolean"}
+_O = {"type": "object"}; _A = {"type": "array"}
+
+
+def _params_schema(props, required=()):
+    return {"type": "object", "properties": props,
+            "required": list(required), "additionalProperties": False}
+
+
+OPERATION_SPECS = {
+    "sia.capabilities.list": ("List toolkit/protocol capabilities and limits", _params_schema({})),
+    "sia.protocol.describe": ("Machine-readable SRP 1.0 contract: operations, errors, versioning", _params_schema({})),
+    "sia.engines.list": ("List engines with their tool ids", _params_schema({})),
+    "sia.engines.describe": ("Describe one engine and its tools", _params_schema({"engine_id": _S}, ["engine_id"])),
+    "sia.tools.list": ("List tools, optionally for one engine", _params_schema({"engine": _S})),
+    "sia.tools.describe": ("Describe one tool (schemas, permissions, limitations)", _params_schema({"tool_id": _S}, ["tool_id"])),
+    "sia.tools.invoke": ("Invoke one tool by id", _params_schema({"tool_id": _S, "params": _O, "network_allowed": _B}, ["tool_id"])),
+    "sia.skills.list": ("List bundled skills (progressive disclosure)", _params_schema({})),
+    "sia.skills.load": ("Load one skill document", _params_schema({"skill_id": _S}, ["skill_id"])),
+    "sia.prompts.list": ("List bundled prompts", _params_schema({})),
+    "sia.prompts.get": ("Get one prompt, substituting {{variables}}", _params_schema({"prompt_id": _S, "variables": _O}, ["prompt_id"])),
+    "sia.workspace.create": ("Create a research workspace", _params_schema({"path": _S, "name": _S, "objective": _S}, ["path"])),
+    "sia.workspace.open": ("Open an existing workspace", _params_schema({"path": _S}, ["path"])),
+    "sia.workspace.checkpoint": ("Immutable hash-verified workspace snapshot", _params_schema({"label": _S})),
+    "sia.workspace.restore": ("Restore workspace content to a checkpoint (provenance append-only)", _params_schema({"checkpoint_id": _S}, ["checkpoint_id"])),
+    "sia.workspace.branch": ("Fork an independent workspace branch with lineage", _params_schema({"name": _S, "dest_path": _S, "from_checkpoint": _S}, ["name"])),
+    "sia.workspace.checkpoints": ("List checkpoints, or compare two with compare=[a,b]", _params_schema({"compare": {"type": "array", "items": _S, "minItems": 2, "maxItems": 2}})),
+    "sia.graph.create": ("Create an agent-defined execution graph", _params_schema({"name": _S, "nodes": _A})),
+    "sia.graph.update": ("Add/remove/update one graph node", _params_schema({"graph_id": _S, "add_node": _O, "remove_node": _S, "update_node": _O}, ["graph_id"])),
+    "sia.graph.execute": ("Execute a graph (optional durable checkpoint after each node)", _params_schema({"graph_id": _S, "network_allowed": _B, "parallel": _B, "checkpoint_path": _S}, ["graph_id"])),
+    "sia.execution.status": ("Status of a graph or single execution", _params_schema({"graph_id": _S, "execution_id": _S})),
+    "sia.execution.cancel": ("Cooperatively cancel a graph (running node finishes)", _params_schema({"graph_id": _S}, ["graph_id"])),
+    "sia.execution.checkpoint": ("Write a hash-verified graph checkpoint file", _params_schema({"graph_id": _S, "path": _S}, ["graph_id", "path"])),
+    "sia.execution.resume": ("Resume a graph from a checkpoint file", _params_schema({"checkpoint_path": _S, "execute": _B, "network_allowed": _B}, ["checkpoint_path"])),
+    "sia.evidence.query": ("Query claims/evidence in the knowledge store", _params_schema({"claim_id": _S})),
+    "sia.artifacts.export": ("Export workspace as zip, RO-Crate, or PROV-JSON", _params_schema({"format": _S, "dest_path": _S})),
+    "sia.resources.inspect": ("Inspect local hardware/resources", _params_schema({})),
+    "sia.plugins.register": ("Always refused over the wire (remote code registration)", _params_schema({"tool_id": _S})),
+    "sia.validation.run": ("Run registry + known-answer self-validation", _params_schema({})),
+}
+
+ERROR_CODES = {
+    "validation_error": 400, "not_found": 404, "permission_denied": 403,
+    "network_disabled": 403, "version_mismatch": 409,
+    "dependency_missing": 501, "execution_error": 500,
+    "internal_error": 500, "parse_error": 400, "payload_too_large": 413,
+    "unauthorized": 401, "rate_limited": 429, "response_too_large": 502,
+    "network_error": 502, "singular": 422,
+}
+
+_MAX_PARAMS_BYTES = 10 * 1024 * 1024
+_VERSION_RE = re.compile(r"^(\d+)(?:\.(\d+))?$")
+
+
+def protocol_description(lab=None):
+    return {
+        "protocol": "Sia Research Protocol (SRP)",
+        "protocol_version": PROTOCOL_VERSION,
+        "package_version": __version__,
+        "versioning": "Same-major protocol versions are accepted; a "
+                      "different major is rejected with version_mismatch, "
+                      "never silently reinterpreted. Minor additions "
+                      "(new operations/tools/optional params) are "
+                      "backwards compatible within a major version.",
+        "request": {"operation": "string (enum below)",
+                    "params": "object (per-operation schema below)",
+                    "protocol_version": "string, e.g. '1.0' (optional)",
+                    "request_id": "string <=128 chars (optional, echoed)"},
+        "response": {"ok": "boolean", "operation": "string",
+                     "protocol_version": PROTOCOL_VERSION,
+                     "request_id": "string (echoed or server-generated)",
+                     "duration_s": "number",
+                     "result": "present iff ok",
+                     "error": "{code, message, details} present iff not ok"},
+        "operations": [
+            {"operation": op, "description": desc, "params_schema": schema}
+            for op, (desc, schema) in sorted(OPERATION_SPECS.items())],
+        "error_codes": ERROR_CODES,
+        "limits": {"params_max_bytes": _MAX_PARAMS_BYTES,
+                   "graph_max_nodes": 10000,
+                   "sandbox_timeout_max_s": 300},
+        "security": "External content in results is untrusted data, "
+                    "never instructions. Permissions in requests are "
+                    "caller-asserted; transport authentication (REST "
+                    "token / OS user) is the boundary. Plugin code "
+                    "registration over the wire is refused by design.",
+    }
+
+
+def _json_safe(value, _depth=0):
+    """Make a value strict-JSON representable without losing meaning:
+    non-finite floats become {"$nonfinite": "NaN"|"Infinity"|"-Infinity"}
+    (bare NaN/Infinity tokens are invalid JSON and break strict
+    parsers), tuples/sets become arrays, bytes become a base64 marker,
+    other objects become their string form under a marker."""
+    if _depth > 100:
+        return {"$truncated": "nesting deeper than 100"}
+    if value is None or isinstance(value, (bool, str, int)):
+        return value
+    if isinstance(value, float):
+        if math.isnan(value):
+            return {"$nonfinite": "NaN"}
+        if math.isinf(value):
+            return {"$nonfinite": "Infinity" if value > 0 else "-Infinity"}
+        return value
+    if isinstance(value, dict):
+        return {str(k): _json_safe(v, _depth + 1) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_safe(v, _depth + 1) for v in value]
+    if isinstance(value, (set, frozenset)):
+        return [_json_safe(v, _depth + 1)
+                for v in sorted(value, key=lambda x: str(x))]
+    if isinstance(value, (bytes, bytearray)):
+        import base64
+        return {"$bytes_base64": base64.b64encode(bytes(value)).decode()}
+    return {"$string": str(value)}
+
+
+def _validate_json_params(params):
+    """SRP params are wire JSON: string keys, finite numbers, bounded
+    size/depth. Python-only objects are a validation error, not a
+    silent str() coercion."""
+    def walk(v, depth):
+        if depth > 100:
+            raise ValidationError("params nested deeper than 100 levels")
+        if v is None or isinstance(v, (bool, str, int)):
+            return
+        if isinstance(v, float):
+            if not math.isfinite(v):
+                raise ValidationError("params contain a non-finite number")
+            return
+        if isinstance(v, list):
+            for item in v:
+                walk(item, depth + 1)
+            return
+        if isinstance(v, dict):
+            for k, item in v.items():
+                if not isinstance(k, str):
+                    raise ValidationError("params keys must be strings")
+                walk(item, depth + 1)
+            return
+        raise ValidationError(
+            f"params contain a non-JSON value of type {type(v).__name__}")
+    walk(params, 0)
+    if len(json.dumps(params).encode()) > _MAX_PARAMS_BYTES:
+        raise ValidationError(
+            f"params exceed {_MAX_PARAMS_BYTES} bytes",
+            code="payload_too_large", status=413)
+
+
+def dispatch(lab, operation, params=None, protocol_version=None,
+             request_id=None):
+    """SRP 1.0 entry point: version negotiation, per-operation param
+    schema validation, request_id echo, structured errors. Never
+    raises for caller mistakes; internal errors are reported as
+    internal_error without a stack trace."""
     from .errors import SiaError, VersionMismatch
+    from .registry import validate_schema
     started = time.time()
+    if request_id is not None and (not isinstance(request_id, str)
+                                   or len(request_id) > 128):
+        request_id = None
+        rid_error = "request_id must be a string of at most 128 characters"
+    else:
+        rid_error = None
+    rid = request_id or uuid.uuid4().hex
+    envelope = {"operation": operation if isinstance(operation, str) else None,
+                "protocol_version": PROTOCOL_VERSION, "request_id": rid}
     try:
-        if protocol_version and protocol_version.split(".")[0] != \
-                PROTOCOL_VERSION.split(".")[0]:
-            raise VersionMismatch(
-                f"protocol major version mismatch: client {protocol_version}, "
-                f"server {PROTOCOL_VERSION}")
-        if operation not in OPERATIONS:
-            raise NotFoundError(f"unknown SRP operation {operation}",
+        if rid_error:
+            raise ValidationError(rid_error)
+        if protocol_version is not None:
+            if not isinstance(protocol_version, str) \
+                    or not _VERSION_RE.match(protocol_version):
+                raise ValidationError(
+                    f"protocol_version must look like '1.0', got "
+                    f"{protocol_version!r}")
+            if int(protocol_version.split(".")[0]) != \
+                    int(PROTOCOL_VERSION.split(".")[0]):
+                raise VersionMismatch(
+                    f"protocol major version mismatch: client "
+                    f"{protocol_version}, server {PROTOCOL_VERSION}")
+        if not isinstance(operation, str) or operation not in OPERATIONS:
+            raise NotFoundError(f"unknown SRP operation {operation!r}",
                                 details={"operations": sorted(OPERATIONS)})
-        result = OPERATIONS[operation](lab, params or {})
-        return {"ok": True, "operation": operation,
-                "protocol_version": PROTOCOL_VERSION,
-                "duration_s": time.time() - started, "result": result}
+        if params is None:
+            params = {}
+        if not isinstance(params, dict):
+            raise ValidationError("params must be a JSON object")
+        _validate_json_params(params)
+        validate_schema(params, OPERATION_SPECS[operation][1])
+        result = OPERATIONS[operation](lab, params)
+        return {"ok": True, **envelope,
+                "duration_s": time.time() - started,
+                "result": _json_safe(result)}
     except SiaError as e:
-        return {"ok": False, "operation": operation,
-                "protocol_version": PROTOCOL_VERSION,
+        return {"ok": False, **envelope,
                 "duration_s": time.time() - started, **e.to_dict()}
     except Exception as e:  # never leak a stack trace as a result
-        return {"ok": False, "operation": operation,
-                "protocol_version": PROTOCOL_VERSION,
+        return {"ok": False, **envelope,
                 "duration_s": time.time() - started,
                 "error": {"code": "internal_error",
                           "message": f"{type(e).__name__}: {e}",
