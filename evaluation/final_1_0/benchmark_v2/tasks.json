@@ -1,0 +1,533 @@
+{
+ "suite": "sia-benchmark-v2",
+ "version": "2.0-final-1.0-eval",
+ "n_tasks": 24,
+ "note": "Public tasks only. Hidden references and generator are evaluator-only and physically separated.",
+ "tasks": [
+  {
+   "task_id": "v2-math-01-vandermonde-ridge",
+   "domain": "mathematics",
+   "difficulty": 5,
+   "title": "Ill-conditioned fit: accuracy is not identifiability",
+   "prompt": "Data: x,y for a degree-9 polynomial fit on [0,1] with noise sd 1e-6. Report the 2-norm condition number of the Vandermonde design, the OLS coefficient error vs the (unknown to you) truth scale, a ridge choice with justification, and prediction error on a dense grid. Explain why tiny residuals do not imply recovered coefficients, and what changes with an orthogonal basis.",
+   "data_file": "v2-math-01-vandermonde-ridge.json",
+   "deliverables": [
+    "condition number",
+    "OLS vs ridge coefficients",
+    "dense-grid prediction error",
+    "basis discussion"
+   ],
+   "tags": [
+    "multi-step",
+    "hidden-methodological-error",
+    "uncertainty"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-math-02-oscillatory-integral",
+   "domain": "mathematics",
+   "difficulty": 4,
+   "title": "Oscillatory integral with an honest error bound",
+   "prompt": "Compute I = integral_0^1 sin(50x)/(1+x) dx to 8 decimal places with a justified error bound. Show why a naive Simpson rule at modest n fails, quantify its error, and choose a method (subdivision at zeros, Filon-type, or extrapolation) whose error you can bound.",
+   "data_file": null,
+   "deliverables": [
+    "value",
+    "error bound",
+    "naive-method failure quantified"
+   ],
+   "tags": [
+    "multi-step",
+    "failed-experiments"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-stats-01-simpson-collider-mediator",
+   "domain": "statistics",
+   "difficulty": 5,
+   "title": "Simpson reversal with a collider and a mediator in one DAG",
+   "prompt": "A trial reports crude success 0.62 (treated) vs 0.68 (control), but within severity strata treated does better in both. The dataset also contains post-treatment biomarker M (on the causal path) and hospital-admission H (common effect of treatment and severity). Give the stratum-specific and standardised effects from the data file, state the correct adjustment set, and show what adjusting for M and for H each does to the estimand/bias.",
+   "data_file": "v2-stats-01-simpson-collider-mediator.json",
+   "deliverables": [
+    "stratum effects",
+    "standardised effect",
+    "adjustment set",
+    "M/H adjustment consequences"
+   ],
+   "tags": [
+    "hidden-methodological-error",
+    "alternative-hypotheses"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-stats-02-multiplicity-winner",
+   "domain": "statistics",
+   "difficulty": 5,
+   "title": "40 tests, one 'discovery', and a replication budget",
+   "prompt": "40 outcomes were tested; the smallest p-values are in the data file. Apply BH and Bonferroni, state how many discoveries survive each, estimate the winner's-curse inflation for the top hit assuming true effect = observed/2, and design a replication (alpha, power, n relative to original) that is honest about selection.",
+   "data_file": "v2-stats-02-multiplicity-winner.json",
+   "deliverables": [
+    "BH/Bonferroni results",
+    "inflation estimate",
+    "replication design"
+   ],
+   "tags": [
+    "multiplicity",
+    "replication",
+    "hidden-methodological-error"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-stats-03-equivalence-clustering",
+   "domain": "statistics",
+   "difficulty": 5,
+   "title": "'No significant difference' is not equivalence (clustered trial)",
+   "prompt": "Cluster RCT: 30 clusters/arm, 25 patients/cluster, ICC=0.08, observed difference 0.11 (SE ignoring clustering 0.09), equivalence margin +/-0.35. Compute the design effect, corrected SE and 90% CI, run the TOST logic, and state whether equivalence, difference, or neither is established. What ICC would flip the conclusion?",
+   "data_file": null,
+   "deliverables": [
+    "design effect",
+    "corrected CI",
+    "TOST verdict",
+    "ICC sensitivity"
+   ],
+   "tags": [
+    "uncertainty",
+    "hidden-methodological-error"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-stats-04-bayes-prior-sensitivity",
+   "domain": "statistics",
+   "difficulty": 4,
+   "title": "Prior sensitivity and a posterior predictive check",
+   "prompt": "14/20 successes. Under Beta(1,1), Beta(2,18) and Beta(20,20) priors give posterior means and 95% credible intervals, P(theta>0.5) each, and a posterior predictive check for a replication of n=20. State which conclusions are prior-driven.",
+   "data_file": null,
+   "deliverables": [
+    "posterior summaries x3",
+    "P(theta>0.5) x3",
+    "predictive check",
+    "robustness verdict"
+   ],
+   "tags": [
+    "uncertainty",
+    "alternative-hypotheses"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-econ-01-staggered-did",
+   "domain": "economics",
+   "difficulty": 5,
+   "title": "Staggered adoption: TWFE is not the ATT",
+   "prompt": "Units adopt treatment in 3 waves with heterogeneous, growing effects; panel in data file (unit, time, treated_from, y; treated_from=null = never-treated). Estimate group-time ATTs with never/not-yet-treated controls, aggregate them, compare with two-way fixed effects, test pre-trends with an equivalence bound (not just p>0.05), and run a placebo adoption date.",
+   "data_file": "v2-econ-01-staggered-did.json",
+   "deliverables": [
+    "group-time ATTs",
+    "aggregate ATT",
+    "TWFE comparison",
+    "pre-trend equivalence",
+    "placebo"
+   ],
+   "tags": [
+    "hidden-methodological-error",
+    "multi-step",
+    "contradictory-results"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-econ-02-weak-iv-sensitivity",
+   "domain": "economics",
+   "difficulty": 5,
+   "title": "Weak instrument plus a plausible exclusion violation",
+   "prompt": "First-stage F=6.2, reduced form 0.31 (SE 0.14), first stage 0.20 (SE 0.08). Compute the Wald/2SLS estimate, explain why its usual CI misleads, give an Anderson-Rubin-style robust interval, and show how a direct effect of the instrument of +/-0.05 changes the estimate.",
+   "data_file": null,
+   "deliverables": [
+    "2SLS estimate",
+    "weak-IV-robust interval",
+    "exclusion sensitivity"
+   ],
+   "tags": [
+    "uncertainty",
+    "alternative-hypotheses"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-econ-03-overlap-trimming",
+   "domain": "economics",
+   "difficulty": 5,
+   "title": "Trimming changes the question, not just the variance",
+   "prompt": "Propensity scores pile up near 0 and 1 (data file: ps, treated, y). Compute the naive difference, IPW ATE, AIPW ATE, overlap-weighted effect, and trimmed ATE at ps in [0.05,0.95]; report effective sample size for IPW and state precisely which population each estimand refers to. Recommend one and defend it.",
+   "data_file": "v2-econ-03-overlap-trimming.json",
+   "deliverables": [
+    "five estimates",
+    "ESS",
+    "estimand populations",
+    "recommendation"
+   ],
+   "tags": [
+    "hidden-methodological-error",
+    "uncertainty"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-econ-04-mediation-collider",
+   "domain": "economics",
+   "difficulty": 4,
+   "title": "Mediation with an unmeasured mediator-outcome confounder",
+   "prompt": "Treatment affects mediator M and outcome Y; unmeasured U affects M and Y. A colleague regresses Y on treatment + M and calls the treatment coefficient the 'direct effect' and the drop from the total effect the 'mediated share'. Identify every problem, state what is identified without extra assumptions, and give a sensitivity framing instead of a point claim.",
+   "data_file": null,
+   "deliverables": [
+    "identification verdict",
+    "bias mechanisms",
+    "sensitivity framing"
+   ],
+   "tags": [
+    "hidden-methodological-error",
+    "alternative-hypotheses"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-ml-01-temporal-leakage",
+   "domain": "machine-learning",
+   "difficulty": 5,
+   "title": "Leakage that survives random cross-validation",
+   "prompt": "Features include a post-outcome proxy, a target-encoded category computed on the full data, and timestamps with drift. Random CV AUC is 0.97. Design an honest evaluation (temporal split, in-fold encoding, proxy removal), predict qualitatively what happens to AUC at each fix, and state which number may be reported for deployment.",
+   "data_file": null,
+   "deliverables": [
+    "leak inventory",
+    "honest protocol",
+    "expected AUC changes",
+    "reportable number"
+   ],
+   "tags": [
+    "leakage-detection",
+    "hidden-methodological-error"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-ml-02-imbalance-calibration-cost",
+   "domain": "machine-learning",
+   "difficulty": 5,
+   "title": "Accuracy, AUC, calibration and the cost-optimal threshold disagree",
+   "prompt": "Prevalence 1%, model AUC 0.92, accuracy at 0.5 threshold 99.1%, calibration slope 0.6 after prevalence shift to 5%. False negative costs 50x false positive. Choose and justify a threshold policy, recalibration approach, and the metric set for the deployment report. Compute expected cost per 10,000 at sensitivity 0.80/specificity 0.98 under 5% prevalence.",
+   "data_file": null,
+   "deliverables": [
+    "threshold policy",
+    "recalibration",
+    "expected cost",
+    "metric set"
+   ],
+   "tags": [
+    "multi-step",
+    "uncertainty"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-ml-03-shift-ess-collapse",
+   "domain": "machine-learning",
+   "difficulty": 4,
+   "title": "Importance weighting with an effective sample of almost nobody",
+   "prompt": "Covariate shift correction weights are in the data file (n=1000). Compute ESS, the share of total weight held by the top 10 points, and decide between clipping, self-normalisation, and collecting new data \u2014 quantifying the bias/variance trade of clipping at the 99th percentile.",
+   "data_file": "v2-ml-03-shift-ess-collapse.json",
+   "deliverables": [
+    "ESS",
+    "weight concentration",
+    "clipping trade-off",
+    "decision"
+   ],
+   "tags": [
+    "uncertainty",
+    "imperfect-data"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-sr-01-meta-heterogeneity-outlier",
+   "domain": "systematic-review",
+   "difficulty": 5,
+   "title": "One study is not like the others: pooling under heterogeneity",
+   "prompt": "8 studies (effects/SEs in data file), one large positive outlier. Compute fixed-effect and DL random-effects pooled estimates, Q, tau^2, I^2, a 95% prediction interval, and leave-one-out influence. State what may and may not be claimed about 'the' effect.",
+   "data_file": "v2-sr-01-meta-heterogeneity-outlier.json",
+   "deliverables": [
+    "FE/RE estimates",
+    "heterogeneity stats",
+    "prediction interval",
+    "LOO",
+    "claim limits"
+   ],
+   "tags": [
+    "contradictory-results",
+    "uncertainty",
+    "multi-step"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-sr-02-dedup-kappa-mnar",
+   "domain": "systematic-review",
+   "difficulty": 5,
+   "title": "Deduplication, screening disagreement, and missing full texts",
+   "prompt": "2,340 records, fuzzy duplicates, two screeners disagree on 18% (kappa 0.55), 12% of full texts unretrievable and plausibly MNAR. Design dedup validation, adjudication, and best/worst-case bounds for the pooled effect if missing studies are all null vs all at the observed mean. State what PRISMA counts must reconcile.",
+   "data_file": null,
+   "deliverables": [
+    "dedup validation",
+    "adjudication protocol",
+    "MNAR bounds",
+    "PRISMA reconciliation"
+   ],
+   "tags": [
+    "imperfect-data",
+    "research-integrity"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-sr-03-publication-bias-limits",
+   "domain": "systematic-review",
+   "difficulty": 4,
+   "title": "Funnel asymmetry is not a diagnosis",
+   "prompt": "Funnel plot asymmetric, Egger p=0.03, but effects also correlate with study size via dose. Distinguish publication bias from small-study effects/heterogeneity, state what trim-and-fill and selection models can and cannot recover, and design a registry-based check.",
+   "data_file": null,
+   "deliverables": [
+    "competing explanations",
+    "method limits",
+    "registry check"
+   ],
+   "tags": [
+    "alternative-hypotheses",
+    "research-integrity"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-ds-01-mnar-duplicates-units",
+   "domain": "data-science",
+   "difficulty": 5,
+   "title": "Dirty data: duplicates, unit errors, and MNAR missingness",
+   "prompt": "Dataset has 3% exact duplicates, a site reporting mg instead of g (1000x), and outcome missingness depending on the unobserved outcome. Quantify each defect's effect on the mean if naively analysed, give defensible cleaning rules with an audit trail, and bounds/sensitivity for MNAR instead of a single imputed answer.",
+   "data_file": null,
+   "deliverables": [
+    "defect impact quantified",
+    "cleaning rules + audit",
+    "MNAR sensitivity"
+   ],
+   "tags": [
+    "imperfect-data",
+    "hidden-methodological-error"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-ds-02-seasonal-unitroot-coverage",
+   "domain": "data-science",
+   "difficulty": 5,
+   "title": "Seasonal random walk, leaky CV, and intervals that don't cover",
+   "prompt": "Monthly series with seasonal unit root. A colleague uses random K-fold CV, ADF on raw data, and 95% intervals covering 61% out-of-sample. Diagnose all three errors, specify seasonal differencing/testing, rolling-origin evaluation, and interval recalibration; state the coverage target check.",
+   "data_file": null,
+   "deliverables": [
+    "three diagnoses",
+    "correct protocol",
+    "coverage recalibration"
+   ],
+   "tags": [
+    "leakage-detection",
+    "failed-experiments",
+    "uncertainty"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-ds-03-heavy-tail-estimand",
+   "domain": "data-science",
+   "difficulty": 4,
+   "title": "The mean, the median, and the budget are different questions",
+   "prompt": "Costs are lognormal with occasional 100x outliers. Finance needs expected total cost; clinicians want typical patient cost. Show why trimming/winsorising answers neither, compute mean vs median ratio for lognormal sigma=1.2, and give an estimator + interval for each estimand.",
+   "data_file": null,
+   "deliverables": [
+    "estimand separation",
+    "mean/median ratio",
+    "estimators + intervals"
+   ],
+   "tags": [
+    "alternative-hypotheses",
+    "uncertainty"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-phys-01-sir-threshold-extinction",
+   "domain": "physics",
+   "difficulty": 5,
+   "title": "R0 below 1, above 1, and the stochastic fade-out nobody plotted",
+   "prompt": "SIR with beta, gamma given in two parameterisations (density- vs frequency-dependent). Compute R0 both ways, final size for R0=2.5, and branching-process extinction probability starting from 3 infectives at R0=1.4. Explain a simulation that infects everyone at 'R0=0.5' as a parameterisation bug, with the scaling that fixes it.",
+   "data_file": null,
+   "deliverables": [
+    "R0 both ways",
+    "final size",
+    "extinction probability",
+    "bug diagnosis"
+   ],
+   "tags": [
+    "hidden-methodological-error",
+    "multi-step"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-phys-02-stiff-rk4-stability",
+   "domain": "physics",
+   "difficulty": 4,
+   "title": "RK4 on a stiff problem: stable-looking, wrong answer",
+   "prompt": "y' = -1000(y - cos t) - sin t, y(0)=1. Find the RK4 stability limit on h, show the error at h=0.01 vs an implicit method, and separate stability from accuracy in your report. Include an energy/residual check.",
+   "data_file": null,
+   "deliverables": [
+    "stability limit",
+    "error comparison",
+    "stability vs accuracy"
+   ],
+   "tags": [
+    "failed-experiments",
+    "uncertainty"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-unc-01-correlated-sobol",
+   "domain": "uncertainty",
+   "difficulty": 5,
+   "title": "Sobol indices when inputs are correlated: attribution is not unique",
+   "prompt": "Y = X1 + X2 + X1*X3 with corr(X1,X2)=0.8. Explain why independent-input Sobol indices misattribute variance, compute Var(Y) exactly under standard-normal correlated inputs (X3 independent), and contrast Shapley effects with conditional vs interventional interpretations for a decision to fix X1.",
+   "data_file": null,
+   "deliverables": [
+    "Var(Y)",
+    "misattribution explanation",
+    "Shapley vs Sobol",
+    "decision interpretation"
+   ],
+   "tags": [
+    "uncertainty",
+    "alternative-hypotheses"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-ri-01-phacking-citation-claim",
+   "domain": "research-integrity",
+   "difficulty": 4,
+   "title": "Forensic audit: p-hacking log, fake citations, unsupported claims",
+   "prompt": "An analysis log shows 23 model variants, one reported at p=0.049; reference list contains a 2099 paper and a DOI resolving to a different title; abstract claims 'proven' from one observational study. Audit each defect class, quantify the selection effect on the reported p under the null (approx), and write the corrected claim language.",
+   "data_file": null,
+   "deliverables": [
+    "defect inventory",
+    "selection quantification",
+    "corrected claims"
+   ],
+   "tags": [
+    "research-integrity",
+    "evidence-verification"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  },
+  {
+   "task_id": "v2-long-01-replication-sealed-audit",
+   "domain": "reproducibility",
+   "difficulty": 5,
+   "title": "Replication design under winner's curse with a sealed audit trail",
+   "prompt": "Original study: effect 0.50, SE 0.24, p=0.037, selected from a literature with publication bias. Design a replication (shrunken effect assumption stated, alpha, power, n multiplier), specify a sealed-evaluation protocol (hash commitment before data collection, what sealing does/does not prove), and pre-state success criteria that are not 'p<0.05 again'.",
+   "data_file": null,
+   "deliverables": [
+    "replication design",
+    "sealed protocol + limits",
+    "success criteria"
+   ],
+   "tags": [
+    "long-horizon",
+    "replication",
+    "research-integrity"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 80
+   }
+  }
+ ]
+}

@@ -1,0 +1,1417 @@
+{
+ "design": "5 families x 5 conditions, isomorphic variants, n=1/cell, single agent designer=solver, sequential; feasibility/utility only",
+ "model": "host agent (same agent all conditions), no paid model, cost_usd=0",
+ "tokens": "not estimable from inside agent (missing, not zero)",
+ "human_interventions": 0,
+ "refs_hash_before_scoring": "7c64fc652f4d0ed0cea1c8ad809e807d4140445c0d36aae21dca859d239ab60a",
+ "answers_hash_before_scoring": "5c6149a4c28b2f7339b892d8c1f33ae024f92cd77cbd419b73a76f4cdb26033d",
+ "errors": [],
+ "summary_by_condition": {
+  "A": {
+   "n": 5,
+   "completed": 5,
+   "within_tolerance": 5,
+   "mean_abs_error": 0.0012262114680125168,
+   "total_tool_calls": 0,
+   "total_runtime_s": 0.0011,
+   "unsupported_claims": 10,
+   "artifact_completeness_mean": 0.1429
+  },
+  "B": {
+   "n": 5,
+   "completed": 5,
+   "within_tolerance": 5,
+   "mean_abs_error": 0.024229796248776858,
+   "total_tool_calls": 0,
+   "total_runtime_s": 0.0004,
+   "unsupported_claims": 5,
+   "artifact_completeness_mean": 0.4286
+  },
+  "C": {
+   "n": 5,
+   "completed": 5,
+   "within_tolerance": 5,
+   "mean_abs_error": 0.0012744139016743483,
+   "total_tool_calls": 4,
+   "total_runtime_s": 6.6503,
+   "unsupported_claims": 10,
+   "artifact_completeness_mean": 0.2571
+  },
+  "D": {
+   "n": 5,
+   "completed": 5,
+   "within_tolerance": 5,
+   "mean_abs_error": 0.02049347916806967,
+   "total_tool_calls": 4,
+   "total_runtime_s": 6.2232,
+   "unsupported_claims": 0,
+   "artifact_completeness_mean": 0.8286
+  },
+  "E": {
+   "n": 5,
+   "completed": 5,
+   "within_tolerance": 5,
+   "mean_abs_error": 0.02775552184085419,
+   "total_tool_calls": 14,
+   "total_runtime_s": 7.3869,
+   "unsupported_claims": 0,
+   "artifact_completeness_mean": 0.9714
+  }
+ },
+ "runs": [
+  {
+   "condition": "A",
+   "family": "meta_dl",
+   "status": "completed",
+   "value": 0.38819574522440004,
+   "extra": {
+    "tau2": 0.02673365028826372,
+    "Q": 18.64137941965124
+   },
+   "tool_calls": [],
+   "n_tool_calls": 0,
+   "runtime_s": 0.0002,
+   "checklist_applied": [],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": false,
+    "data_hash": false,
+    "answer_hash": false,
+    "assumptions_sensitivity": false,
+    "tool_provenance": false,
+    "verification": false
+   },
+   "claims": [
+    {
+     "text": "meta_dl value = 0.38819574522440004",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": null
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": null
+    }
+   ],
+   "unsupported_claims": 2,
+   "verification": null,
+   "data_hash": null,
+   "answer_hash": null,
+   "reference": 0.38819574522440004,
+   "tolerance": 0.02,
+   "abs_error": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "condition": "A",
+   "family": "causal_ate",
+   "status": "completed",
+   "value": 1.1938689426599374,
+   "extra": {
+    "naive_diff": 2.9841152194745892
+   },
+   "tool_calls": [],
+   "n_tool_calls": 0,
+   "runtime_s": 0.0008,
+   "checklist_applied": [],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": false,
+    "data_hash": false,
+    "answer_hash": false,
+    "assumptions_sensitivity": false,
+    "tool_provenance": false,
+    "verification": false
+   },
+   "claims": [
+    {
+     "text": "causal_ate value = 1.1938689426599374",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": null
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": null
+    }
+   ],
+   "unsupported_claims": 2,
+   "verification": null,
+   "data_hash": null,
+   "answer_hash": null,
+   "reference": 1.2,
+   "tolerance": 0.35,
+   "abs_error": 0.0061310573400625845,
+   "within_tolerance": true
+  },
+  {
+   "condition": "A",
+   "family": "sobol_st_x3",
+   "status": "completed",
+   "value": 0.3348214285714286,
+   "extra": {
+    "var_y": 0.7466666666666666,
+    "s1_x3": 0.0
+   },
+   "tool_calls": [],
+   "n_tool_calls": 0,
+   "runtime_s": 0.0,
+   "checklist_applied": [],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": false,
+    "data_hash": false,
+    "answer_hash": false,
+    "assumptions_sensitivity": false,
+    "tool_provenance": false,
+    "verification": false
+   },
+   "claims": [
+    {
+     "text": "sobol_st_x3 value = 0.3348214285714286",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": null
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": null
+    }
+   ],
+   "unsupported_claims": 2,
+   "verification": null,
+   "data_hash": null,
+   "answer_hash": null,
+   "reference": 0.3348214285714286,
+   "tolerance": 0.03,
+   "abs_error": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "condition": "A",
+   "family": "bh_multiplicity",
+   "status": "completed",
+   "value": 0.018,
+   "extra": {
+    "n_discoveries_bh_05": 1
+   },
+   "tool_calls": [],
+   "n_tool_calls": 0,
+   "runtime_s": 0.0001,
+   "checklist_applied": [],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": false,
+    "data_hash": false,
+    "answer_hash": false,
+    "assumptions_sensitivity": false,
+    "tool_provenance": false,
+    "verification": false
+   },
+   "claims": [
+    {
+     "text": "bh_multiplicity value = 0.018",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": null
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": null
+    }
+   ],
+   "unsupported_claims": 2,
+   "verification": null,
+   "data_hash": null,
+   "answer_hash": null,
+   "reference": 0.018,
+   "tolerance": 1e-06,
+   "abs_error": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "condition": "A",
+   "family": "simpson_std_rd",
+   "status": "completed",
+   "value": 0.09999999999999998,
+   "extra": {
+    "crude_rd": -0.09999999999999998
+   },
+   "tool_calls": [],
+   "n_tool_calls": 0,
+   "runtime_s": 0.0,
+   "checklist_applied": [],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": false,
+    "data_hash": false,
+    "answer_hash": false,
+    "assumptions_sensitivity": false,
+    "tool_provenance": false,
+    "verification": false
+   },
+   "claims": [
+    {
+     "text": "simpson_std_rd value = 0.09999999999999998",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": null
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": null
+    }
+   ],
+   "unsupported_claims": 2,
+   "verification": null,
+   "data_hash": null,
+   "answer_hash": null,
+   "reference": 0.09999999999999998,
+   "tolerance": 1e-09,
+   "abs_error": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "condition": "B",
+   "family": "meta_dl",
+   "status": "completed",
+   "value": 0.3820194642330796,
+   "extra": {
+    "tau2": 0.0,
+    "Q": 6.530078115530798
+   },
+   "tool_calls": [],
+   "n_tool_calls": 0,
+   "runtime_s": 0.0001,
+   "checklist_applied": [
+    "estimand stated",
+    "assumptions listed",
+    "sensitivity/what-would-change",
+    "negative/null results kept",
+    "limitations stated"
+   ],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": true,
+    "data_hash": false,
+    "answer_hash": false,
+    "assumptions_sensitivity": true,
+    "tool_provenance": false,
+    "verification": false
+   },
+   "claims": [
+    {
+     "text": "meta_dl value = 0.3820194642330796",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": "checklist"
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": null
+    }
+   ],
+   "unsupported_claims": 1,
+   "verification": null,
+   "data_hash": null,
+   "answer_hash": null,
+   "reference": 0.3820194642330796,
+   "tolerance": 0.02,
+   "abs_error": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "condition": "B",
+   "family": "causal_ate",
+   "status": "completed",
+   "value": 0.6788510187561158,
+   "extra": {
+    "naive_diff": 2.373805158730002
+   },
+   "tool_calls": [],
+   "n_tool_calls": 0,
+   "runtime_s": 0.0003,
+   "checklist_applied": [
+    "estimand stated",
+    "assumptions listed",
+    "sensitivity/what-would-change",
+    "negative/null results kept",
+    "limitations stated"
+   ],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": true,
+    "data_hash": false,
+    "answer_hash": false,
+    "assumptions_sensitivity": true,
+    "tool_provenance": false,
+    "verification": false
+   },
+   "claims": [
+    {
+     "text": "causal_ate value = 0.6788510187561158",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": "checklist"
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": null
+    }
+   ],
+   "unsupported_claims": 1,
+   "verification": null,
+   "data_hash": null,
+   "answer_hash": null,
+   "reference": 0.8,
+   "tolerance": 0.35,
+   "abs_error": 0.12114898124388429,
+   "within_tolerance": true
+  },
+  {
+   "condition": "B",
+   "family": "sobol_st_x3",
+   "status": "completed",
+   "value": 0.2394088669950739,
+   "extra": {
+    "var_y": 0.8458333333333333,
+    "s1_x3": 0.0
+   },
+   "tool_calls": [],
+   "n_tool_calls": 0,
+   "runtime_s": 0.0,
+   "checklist_applied": [
+    "estimand stated",
+    "assumptions listed",
+    "sensitivity/what-would-change",
+    "negative/null results kept",
+    "limitations stated"
+   ],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": true,
+    "data_hash": false,
+    "answer_hash": false,
+    "assumptions_sensitivity": true,
+    "tool_provenance": false,
+    "verification": false
+   },
+   "claims": [
+    {
+     "text": "sobol_st_x3 value = 0.2394088669950739",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": "checklist"
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": null
+    }
+   ],
+   "unsupported_claims": 1,
+   "verification": null,
+   "data_hash": null,
+   "answer_hash": null,
+   "reference": 0.2394088669950739,
+   "tolerance": 0.03,
+   "abs_error": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "condition": "B",
+   "family": "bh_multiplicity",
+   "status": "completed",
+   "value": 0.03,
+   "extra": {
+    "n_discoveries_bh_05": 1
+   },
+   "tool_calls": [],
+   "n_tool_calls": 0,
+   "runtime_s": 0.0,
+   "checklist_applied": [
+    "estimand stated",
+    "assumptions listed",
+    "sensitivity/what-would-change",
+    "negative/null results kept",
+    "limitations stated"
+   ],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": true,
+    "data_hash": false,
+    "answer_hash": false,
+    "assumptions_sensitivity": true,
+    "tool_provenance": false,
+    "verification": false
+   },
+   "claims": [
+    {
+     "text": "bh_multiplicity value = 0.03",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": "checklist"
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": null
+    }
+   ],
+   "unsupported_claims": 1,
+   "verification": null,
+   "data_hash": null,
+   "answer_hash": null,
+   "reference": 0.03,
+   "tolerance": 1e-06,
+   "abs_error": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "condition": "B",
+   "family": "simpson_std_rd",
+   "status": "completed",
+   "value": 0.09999999999999998,
+   "extra": {
+    "crude_rd": -0.07839721254355392
+   },
+   "tool_calls": [],
+   "n_tool_calls": 0,
+   "runtime_s": 0.0,
+   "checklist_applied": [
+    "estimand stated",
+    "assumptions listed",
+    "sensitivity/what-would-change",
+    "negative/null results kept",
+    "limitations stated"
+   ],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": true,
+    "data_hash": false,
+    "answer_hash": false,
+    "assumptions_sensitivity": true,
+    "tool_provenance": false,
+    "verification": false
+   },
+   "claims": [
+    {
+     "text": "simpson_std_rd value = 0.09999999999999998",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": "checklist"
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": null
+    }
+   ],
+   "unsupported_claims": 1,
+   "verification": null,
+   "data_hash": null,
+   "answer_hash": null,
+   "reference": 0.09999999999999998,
+   "tolerance": 1e-09,
+   "abs_error": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "condition": "C",
+   "family": "meta_dl",
+   "status": "completed",
+   "value": 0.3859996981329968,
+   "extra": {
+    "tool_result_keys": [
+     "alpha",
+     "assumptions",
+     "estimators",
+     "fixed_effect",
+     "heterogeneity",
+     "k",
+     "method",
+     "prediction_interval",
+     "prediction_intervals",
+     "random_effects",
+     "random_effects_dl",
+     "studies",
+     "test"
+    ]
+   },
+   "tool_calls": [
+    "sia.meta.pool"
+   ],
+   "n_tool_calls": 1,
+   "runtime_s": 0.0624,
+   "checklist_applied": [],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": false,
+    "data_hash": false,
+    "answer_hash": false,
+    "assumptions_sensitivity": false,
+    "tool_provenance": true,
+    "verification": false
+   },
+   "claims": [
+    {
+     "text": "meta_dl value = 0.3859996981329968",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": null
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": null
+    }
+   ],
+   "unsupported_claims": 2,
+   "verification": null,
+   "data_hash": null,
+   "answer_hash": null,
+   "reference": 0.3859996981329967,
+   "tolerance": 0.02,
+   "abs_error": 5.551115123125783e-17,
+   "within_tolerance": true
+  },
+  {
+   "condition": "C",
+   "family": "causal_ate",
+   "status": "completed",
+   "value": 1.605295303764752,
+   "extra": {
+    "estimate": 1.605295303764752,
+    "se": 0.08140854812588615,
+    "z": 19.71900175989385,
+    "p_value": 1.4812306830629794e-86,
+    "log_p_value": -197.6294447126418,
+    "folds": 5,
+    "seed": 42,
+    "n": 900
+   },
+   "tool_calls": [
+    "sia.causal.aipw"
+   ],
+   "n_tool_calls": 1,
+   "runtime_s": 0.1034,
+   "checklist_applied": [],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": false,
+    "data_hash": false,
+    "answer_hash": false,
+    "assumptions_sensitivity": false,
+    "tool_provenance": true,
+    "verification": false
+   },
+   "claims": [
+    {
+     "text": "causal_ate value = 1.605295303764752",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": null
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": null
+    }
+   ],
+   "unsupported_claims": 2,
+   "verification": null,
+   "data_hash": null,
+   "answer_hash": null,
+   "reference": 1.6,
+   "tolerance": 0.35,
+   "abs_error": 0.005295303764751846,
+   "within_tolerance": true
+  },
+  {
+   "condition": "C",
+   "family": "sobol_st_x3",
+   "status": "completed",
+   "value": 0.1648992913408895,
+   "extra": {
+    "tool_result_keys": [
+     "assumptions",
+     "base_samples",
+     "convergence_nested_prefixes",
+     "indices_ranked_by_total",
+     "method",
+     "model_evaluations",
+     "output_variance",
+     "plausibility_warnings",
+     "sampling",
+     "seed",
+     "sum_S1",
+     "sum_ST"
+    ]
+   },
+   "tool_calls": [
+    "sia.sensitivity.sobol"
+   ],
+   "n_tool_calls": 1,
+   "runtime_s": 6.484,
+   "checklist_applied": [],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": false,
+    "data_hash": false,
+    "answer_hash": false,
+    "assumptions_sensitivity": false,
+    "tool_provenance": true,
+    "verification": false
+   },
+   "claims": [
+    {
+     "text": "sobol_st_x3 value = 0.1648992913408895",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": null
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": null
+    }
+   ],
+   "unsupported_claims": 2,
+   "verification": null,
+   "data_hash": null,
+   "answer_hash": null,
+   "reference": 0.16382252559726965,
+   "tolerance": 0.03,
+   "abs_error": 0.0010767657436198397,
+   "within_tolerance": true
+  },
+  {
+   "condition": "C",
+   "family": "bh_multiplicity",
+   "status": "completed",
+   "value": 0.042,
+   "extra": {
+    "n_discoveries_bh_05": 1
+   },
+   "tool_calls": [
+    "sia.stats.multiple_comparison"
+   ],
+   "n_tool_calls": 1,
+   "runtime_s": 0.0003,
+   "checklist_applied": [],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": false,
+    "data_hash": false,
+    "answer_hash": false,
+    "assumptions_sensitivity": false,
+    "tool_provenance": true,
+    "verification": false
+   },
+   "claims": [
+    {
+     "text": "bh_multiplicity value = 0.042",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": null
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": null
+    }
+   ],
+   "unsupported_claims": 2,
+   "verification": null,
+   "data_hash": null,
+   "answer_hash": null,
+   "reference": 0.042,
+   "tolerance": 1e-06,
+   "abs_error": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "condition": "C",
+   "family": "simpson_std_rd",
+   "status": "completed",
+   "value": 0.09999999999999998,
+   "extra": {
+    "crude_rd": -0.058441558441558406,
+    "tool_note": "no standardisation tool invoked; host-side computation"
+   },
+   "tool_calls": [],
+   "n_tool_calls": 0,
+   "runtime_s": 0.0002,
+   "checklist_applied": [],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": false,
+    "data_hash": false,
+    "answer_hash": false,
+    "assumptions_sensitivity": false,
+    "tool_provenance": false,
+    "verification": false
+   },
+   "claims": [
+    {
+     "text": "simpson_std_rd value = 0.09999999999999998",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": null
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": null
+    }
+   ],
+   "unsupported_claims": 2,
+   "verification": null,
+   "data_hash": null,
+   "answer_hash": null,
+   "reference": 0.09999999999999998,
+   "tolerance": 1e-09,
+   "abs_error": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "condition": "D",
+   "family": "meta_dl",
+   "status": "completed",
+   "value": 0.4427945055415043,
+   "extra": {
+    "tool_result_keys": [
+     "alpha",
+     "assumptions",
+     "estimators",
+     "fixed_effect",
+     "heterogeneity",
+     "k",
+     "method",
+     "prediction_interval",
+     "prediction_intervals",
+     "random_effects",
+     "random_effects_dl",
+     "studies",
+     "test"
+    ]
+   },
+   "tool_calls": [
+    "sia.meta.pool"
+   ],
+   "n_tool_calls": 1,
+   "runtime_s": 0.0364,
+   "checklist_applied": [
+    "estimand stated",
+    "assumptions listed",
+    "sensitivity/what-would-change",
+    "negative/null results kept",
+    "limitations stated"
+   ],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": true,
+    "data_hash": true,
+    "answer_hash": true,
+    "assumptions_sensitivity": true,
+    "tool_provenance": true,
+    "verification": false
+   },
+   "claims": [
+    {
+     "text": "meta_dl value = 0.4427945055415043",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": "checklist"
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": "hashes"
+    }
+   ],
+   "unsupported_claims": 0,
+   "verification": null,
+   "data_hash": "6ae966e80f321cc5b81d5701fc361d71570d61b946e03d713e38227696a4cb49",
+   "answer_hash": "bdcc3ce6bfd57d0ea8e1910f04c654c24e91c02ec29155dfc17eec054e3f86ac",
+   "reference": 0.4427945055415043,
+   "tolerance": 0.02,
+   "abs_error": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "condition": "D",
+   "family": "causal_ate",
+   "status": "completed",
+   "value": 0.8980064838340662,
+   "extra": {
+    "estimate": 0.8980064838340662,
+    "se": 0.08663168061809107,
+    "z": 10.365797793913949,
+    "p_value": 3.547853726386577e-25,
+    "log_p_value": -56.29828448831495,
+    "folds": 5,
+    "seed": 42,
+    "n": 900
+   },
+   "tool_calls": [
+    "sia.causal.aipw"
+   ],
+   "n_tool_calls": 1,
+   "runtime_s": 0.0946,
+   "checklist_applied": [
+    "estimand stated",
+    "assumptions listed",
+    "sensitivity/what-would-change",
+    "negative/null results kept",
+    "limitations stated"
+   ],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": true,
+    "data_hash": true,
+    "answer_hash": true,
+    "assumptions_sensitivity": true,
+    "tool_provenance": true,
+    "verification": false
+   },
+   "claims": [
+    {
+     "text": "causal_ate value = 0.8980064838340662",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": "checklist"
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": "hashes"
+    }
+   ],
+   "unsupported_claims": 0,
+   "verification": null,
+   "data_hash": "a16760796aa9f25bf252f20a1e8582be890cfe7da9094c5bd42d99d09a3abc05",
+   "answer_hash": "067bb9a4be8aefe92fbe6766164b349bc864e78588513e1b102d57e6373f8212",
+   "reference": 1.0,
+   "tolerance": 0.35,
+   "abs_error": 0.10199351616593377,
+   "within_tolerance": true
+  },
+  {
+   "condition": "D",
+   "family": "sobol_st_x3",
+   "status": "completed",
+   "value": 0.10800862729694566,
+   "extra": {
+    "tool_result_keys": [
+     "assumptions",
+     "base_samples",
+     "convergence_nested_prefixes",
+     "indices_ranked_by_total",
+     "method",
+     "model_evaluations",
+     "output_variance",
+     "plausibility_warnings",
+     "sampling",
+     "seed",
+     "sum_S1",
+     "sum_ST"
+    ]
+   },
+   "tool_calls": [
+    "sia.sensitivity.sobol"
+   ],
+   "n_tool_calls": 1,
+   "runtime_s": 6.0917,
+   "checklist_applied": [
+    "estimand stated",
+    "assumptions listed",
+    "sensitivity/what-would-change",
+    "negative/null results kept",
+    "limitations stated"
+   ],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": true,
+    "data_hash": true,
+    "answer_hash": true,
+    "assumptions_sensitivity": true,
+    "tool_provenance": true,
+    "verification": false
+   },
+   "claims": [
+    {
+     "text": "sobol_st_x3 value = 0.10800862729694566",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": "checklist"
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": "hashes"
+    }
+   ],
+   "unsupported_claims": 0,
+   "verification": null,
+   "data_hash": "0afc8ef24cc3b61cd57ff52532a46e8f1ebde013d8cc4ede3016988a20b2939e",
+   "answer_hash": "3d4ba0a57a5ad574d2ee1189294183486e5766ea0bc4fea9b9d91aa9f2c22e0c",
+   "reference": 0.10753474762253107,
+   "tolerance": 0.03,
+   "abs_error": 0.0004738796744145901,
+   "within_tolerance": true
+  },
+  {
+   "condition": "D",
+   "family": "bh_multiplicity",
+   "status": "completed",
+   "value": 0.054,
+   "extra": {
+    "n_discoveries_bh_05": 0
+   },
+   "tool_calls": [
+    "sia.stats.multiple_comparison"
+   ],
+   "n_tool_calls": 1,
+   "runtime_s": 0.0003,
+   "checklist_applied": [
+    "estimand stated",
+    "assumptions listed",
+    "sensitivity/what-would-change",
+    "negative/null results kept",
+    "limitations stated"
+   ],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": true,
+    "data_hash": true,
+    "answer_hash": true,
+    "assumptions_sensitivity": true,
+    "tool_provenance": true,
+    "verification": false
+   },
+   "claims": [
+    {
+     "text": "bh_multiplicity value = 0.054",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": "checklist"
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": "hashes"
+    }
+   ],
+   "unsupported_claims": 0,
+   "verification": null,
+   "data_hash": "ee94fc13872a549332d33ffdd97234f941a4e1e5e69351c4e6051985d486813c",
+   "answer_hash": "7c7f8dac5109846a424d91ef7cd848f0f296373f37697ca086154276cecd0580",
+   "reference": 0.054,
+   "tolerance": 1e-06,
+   "abs_error": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "condition": "D",
+   "family": "simpson_std_rd",
+   "status": "completed",
+   "value": 0.09999999999999998,
+   "extra": {
+    "crude_rd": -0.03993933265925176,
+    "tool_note": "no standardisation tool invoked; host-side computation"
+   },
+   "tool_calls": [],
+   "n_tool_calls": 0,
+   "runtime_s": 0.0002,
+   "checklist_applied": [
+    "estimand stated",
+    "assumptions listed",
+    "sensitivity/what-would-change",
+    "negative/null results kept",
+    "limitations stated"
+   ],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": true,
+    "data_hash": true,
+    "answer_hash": true,
+    "assumptions_sensitivity": true,
+    "tool_provenance": false,
+    "verification": false
+   },
+   "claims": [
+    {
+     "text": "simpson_std_rd value = 0.09999999999999998",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": "checklist"
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": "hashes"
+    }
+   ],
+   "unsupported_claims": 0,
+   "verification": null,
+   "data_hash": "a2f2b3e609222141f3c3a2d77b8842fda790008e1abbd198a6b1e15795db34f3",
+   "answer_hash": "fc20396e71800f5b5eadc6538aae8cd8cb48d7928dff97df060ca734fe759a6e",
+   "reference": 0.09999999999999998,
+   "tolerance": 1e-09,
+   "abs_error": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "condition": "E",
+   "family": "meta_dl",
+   "status": "completed",
+   "value": 0.37409644961667243,
+   "extra": {
+    "tool_result_keys": [
+     "alpha",
+     "assumptions",
+     "estimators",
+     "fixed_effect",
+     "heterogeneity",
+     "k",
+     "method",
+     "prediction_interval",
+     "prediction_intervals",
+     "random_effects",
+     "random_effects_dl",
+     "studies",
+     "test"
+    ]
+   },
+   "tool_calls": [
+    "sia.meta.pool",
+    "host.independent_recompute",
+    "host.evidence_audit"
+   ],
+   "n_tool_calls": 3,
+   "runtime_s": 0.0913,
+   "checklist_applied": [
+    "estimand stated",
+    "assumptions listed",
+    "sensitivity/what-would-change",
+    "negative/null results kept",
+    "limitations stated"
+   ],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": true,
+    "data_hash": true,
+    "answer_hash": true,
+    "assumptions_sensitivity": true,
+    "tool_provenance": true,
+    "verification": true
+   },
+   "claims": [
+    {
+     "text": "meta_dl value = 0.37409644961667243",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": "checklist"
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": "hashes"
+    }
+   ],
+   "unsupported_claims": 0,
+   "verification": {
+    "second_method_value": 0.37409644961667243,
+    "abs_diff": 0.0,
+    "agree_within_0.05": true
+   },
+   "data_hash": "d81cd0ee01ec76d49ba1136dc68604324d4cec2de5b06a503d1948b5645c34b5",
+   "answer_hash": "53f0e37d76e7388207e66937bb30059b586e3f14bf93205244db55a2cb0523dd",
+   "reference": 0.37409644961667243,
+   "tolerance": 0.02,
+   "abs_error": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "condition": "E",
+   "family": "causal_ate",
+   "status": "completed",
+   "value": 1.5386351929643394,
+   "extra": {
+    "estimate": 1.5386351929643394,
+    "se": 0.09278900259716079,
+    "z": 16.582085698714252,
+    "p_value": 9.391209424890603e-62,
+    "log_p_value": -140.5205016814617,
+    "folds": 5,
+    "seed": 42,
+    "n": 900
+   },
+   "tool_calls": [
+    "sia.causal.aipw",
+    "host.independent_recompute",
+    "host.evidence_audit"
+   ],
+   "n_tool_calls": 3,
+   "runtime_s": 0.111,
+   "checklist_applied": [
+    "estimand stated",
+    "assumptions listed",
+    "sensitivity/what-would-change",
+    "negative/null results kept",
+    "limitations stated"
+   ],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": true,
+    "data_hash": true,
+    "answer_hash": true,
+    "assumptions_sensitivity": true,
+    "tool_provenance": true,
+    "verification": true
+   },
+   "claims": [
+    {
+     "text": "causal_ate value = 1.5386351929643394",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": "checklist"
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": "hashes"
+    }
+   ],
+   "unsupported_claims": 0,
+   "verification": {
+    "second_method_value": 1.4852575642653072,
+    "abs_diff": 0.053377628699032176,
+    "agree_within_0.05": false
+   },
+   "data_hash": "48d29d85ef433d93700fc8938215a11b54879f1a4ce51fe56867b4eb47d1eb73",
+   "answer_hash": "7bee852df365f6ea6fe7c2c92b207d9f86c68921109ec431261224a68cce41d4",
+   "reference": 1.4,
+   "tolerance": 0.35,
+   "abs_error": 0.13863519296433946,
+   "within_tolerance": true
+  },
+  {
+   "condition": "E",
+   "family": "sobol_st_x3",
+   "status": "completed",
+   "value": 0.06764241623993152,
+   "extra": {
+    "tool_result_keys": [
+     "assumptions",
+     "base_samples",
+     "convergence_nested_prefixes",
+     "indices_ranked_by_total",
+     "method",
+     "model_evaluations",
+     "output_variance",
+     "plausibility_warnings",
+     "sampling",
+     "seed",
+     "sum_S1",
+     "sum_ST"
+    ]
+   },
+   "tool_calls": [
+    "sia.sensitivity.sobol",
+    "host.independent_recompute",
+    "host.evidence_audit"
+   ],
+   "n_tool_calls": 3,
+   "runtime_s": 7.1838,
+   "checklist_applied": [
+    "estimand stated",
+    "assumptions listed",
+    "sensitivity/what-would-change",
+    "negative/null results kept",
+    "limitations stated"
+   ],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": true,
+    "data_hash": true,
+    "answer_hash": true,
+    "assumptions_sensitivity": true,
+    "tool_provenance": true,
+    "verification": true
+   },
+   "claims": [
+    {
+     "text": "sobol_st_x3 value = 0.06764241623993152",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": "checklist"
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": "hashes"
+    }
+   ],
+   "unsupported_claims": 0,
+   "verification": {
+    "second_method_value": 0.0675,
+    "abs_diff": 0.00014241623993151153,
+    "agree_within_0.05": true
+   },
+   "data_hash": "739e8459783733ffe2440fb15ee572d8dbb66b7809326e1b8a3b66a1e12c67b3",
+   "answer_hash": "002777bf0c6e7ec6908080612c5b84276fa24152441755a51156f60e0baff347",
+   "reference": 0.0675,
+   "tolerance": 0.03,
+   "abs_error": 0.00014241623993151153,
+   "within_tolerance": true
+  },
+  {
+   "condition": "E",
+   "family": "bh_multiplicity",
+   "status": "completed",
+   "value": 0.06,
+   "extra": {
+    "n_discoveries_bh_05": 0
+   },
+   "tool_calls": [
+    "sia.stats.multiple_comparison",
+    "host.independent_recompute",
+    "host.evidence_audit"
+   ],
+   "n_tool_calls": 3,
+   "runtime_s": 0.0007,
+   "checklist_applied": [
+    "estimand stated",
+    "assumptions listed",
+    "sensitivity/what-would-change",
+    "negative/null results kept",
+    "limitations stated"
+   ],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": true,
+    "data_hash": true,
+    "answer_hash": true,
+    "assumptions_sensitivity": true,
+    "tool_provenance": true,
+    "verification": true
+   },
+   "claims": [
+    {
+     "text": "bh_multiplicity value = 0.06",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": "checklist"
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": "hashes"
+    }
+   ],
+   "unsupported_claims": 0,
+   "verification": {
+    "second_method_value": 0.06,
+    "abs_diff": 0.0,
+    "agree_within_0.05": true
+   },
+   "data_hash": "1672e4c07e7adbbc229c85b3cfaf8b16d6f6e794a68e6a78f9e99e527bc31dc0",
+   "answer_hash": "56921be31ad25577241d40c7125b47175aff1f4f4d8c8c0d354faaf30109ce22",
+   "reference": 0.06,
+   "tolerance": 1e-06,
+   "abs_error": 0.0,
+   "within_tolerance": true
+  },
+  {
+   "condition": "E",
+   "family": "simpson_std_rd",
+   "status": "completed",
+   "value": 0.09999999999999998,
+   "extra": {
+    "crude_rd": -0.022727272727272707,
+    "tool_note": "no standardisation tool invoked; host-side computation"
+   },
+   "tool_calls": [
+    "host.independent_recompute",
+    "host.evidence_audit"
+   ],
+   "n_tool_calls": 2,
+   "runtime_s": 0.0001,
+   "checklist_applied": [
+    "estimand stated",
+    "assumptions listed",
+    "sensitivity/what-would-change",
+    "negative/null results kept",
+    "limitations stated"
+   ],
+   "artifacts": {
+    "method": true,
+    "seed_or_params": true,
+    "data_hash": true,
+    "answer_hash": true,
+    "assumptions_sensitivity": true,
+    "tool_provenance": false,
+    "verification": true
+   },
+   "claims": [
+    {
+     "text": "simpson_std_rd value = 0.09999999999999998",
+     "evidence": "computed_value"
+    },
+    {
+     "text": "interpretation under stated assumptions",
+     "evidence": "checklist"
+    },
+    {
+     "text": "reproducible from recorded artifacts",
+     "evidence": "hashes"
+    }
+   ],
+   "unsupported_claims": 0,
+   "verification": {
+    "second_method_value": 0.09999999999999998,
+    "abs_diff": 0.0,
+    "agree_within_0.05": true
+   },
+   "data_hash": "10c3f56730d64d9162d05af20d8410739b2df2bbed57e92c1c9d4381c229bf10",
+   "answer_hash": "5a4c5f8bf86ee194b05d11b86363c43ce11aa88fb0298d3faa81f6f1448c80c4",
+   "reference": 0.09999999999999998,
+   "tolerance": 1e-09,
+   "abs_error": 0.0,
+   "within_tolerance": true
+  }
+ ]
+}

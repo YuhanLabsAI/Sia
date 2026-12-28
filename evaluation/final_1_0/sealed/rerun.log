@@ -1,0 +1,16 @@
+OK clean final evaluation
+OK tamper final dataset target
+OK tamper manifest (raise final-eval cap)
+OK forge manifest signature with wrong key
+OK tamper evaluator code
+OK edit audit log entry
+OK delete middle audit entry
+OK truncate audit tail
+OK dev role reads final / evaluates
+OK dev/final split overlap at seal time
+OK repeated final evaluation (peeking)
+OK dev-phase final access in audit log
+OK planted leakage in dev notes
+OK signing secret in parent env
+OK same-OS-user direct file read (known non-goal)
+15 / 15 scenarios as expected

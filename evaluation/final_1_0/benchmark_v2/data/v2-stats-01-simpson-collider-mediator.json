@@ -1,0 +1,18 @@
+{
+ "strata": [
+  {
+   "severity": "mild",
+   "treated_n": 100,
+   "treated_success": 90,
+   "control_n": 300,
+   "control_success": 240
+  },
+  {
+   "severity": "severe",
+   "treated_n": 300,
+   "treated_success": 150,
+   "control_n": 100,
+   "control_success": 40
+  }
+ ]
+}

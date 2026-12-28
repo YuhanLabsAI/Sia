@@ -1,0 +1,22 @@
+test_final_evaluation_in_child_process (__main__.TestHappyPath.test_final_evaluation_in_child_process) ... ok
+test_final_permissions (__main__.TestHappyPath.test_final_permissions) ... ok
+test_manifest_blinds_final (__main__.TestHappyPath.test_manifest_blinds_final) ... ok
+test_verify_clean (__main__.TestHappyPath.test_verify_clean) ... ok
+test_dev_cannot_read_final_or_evaluate (__main__.TestPolicyAndLeakage.test_dev_cannot_read_final_or_evaluate) ... ok
+test_dev_phase_final_access_blocks_evaluation (__main__.TestPolicyAndLeakage.test_dev_phase_final_access_blocks_evaluation) ... ok
+test_leakage_scan_catches_planted_final_values (__main__.TestPolicyAndLeakage.test_leakage_scan_catches_planted_final_values) ... ok
+test_missing_predictions_fail_loudly (__main__.TestPolicyAndLeakage.test_missing_predictions_fail_loudly) ... ok
+test_repeated_final_evaluation_capped (__main__.TestPolicyAndLeakage.test_repeated_final_evaluation_capped) ... ok
+test_split_overlap_refused (__main__.TestPolicyAndLeakage.test_split_overlap_refused) ... ok
+test_audit_delete_and_reorder_detected (__main__.TestTampering.test_audit_delete_and_reorder_detected) ... ok
+test_audit_edit_detected (__main__.TestTampering.test_audit_edit_detected) ... ok
+test_audit_truncation_detected_only_vs_signed_head (__main__.TestTampering.test_audit_truncation_detected_only_vs_signed_head) ... ok
+test_forged_signature_wrong_key_detected (__main__.TestTampering.test_forged_signature_wrong_key_detected) ... ok
+test_tampered_evaluator_code_detected (__main__.TestTampering.test_tampered_evaluator_code_detected) ... ok
+test_tampered_final_dataset_detected_and_refused (__main__.TestTampering.test_tampered_final_dataset_detected_and_refused) ... ok
+test_tampered_manifest_detected (__main__.TestTampering.test_tampered_manifest_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.584s
+
+OK

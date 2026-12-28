@@ -1,0 +1,196 @@
+{
+  "scenarios": 15,
+  "as_expected": 15,
+  "results": [
+    {
+      "scenario": "clean final evaluation",
+      "expected": "succeeds, score 0, child process",
+      "as_expected": true,
+      "detail": {
+        "seal_id": "exp",
+        "metric": "mse",
+        "score": 0.0,
+        "n": 4,
+        "manifest_sha256": "0e04243ed21f51d64ad7b998148790dde21485450916cd1b43d53afdc8fa94e5",
+        "final_dataset_sha256": "6bee44eb15fb3d132ee6f1ac5be5654ef69f51cf279347a64b6c7e4c7885fc39",
+        "evaluator_code_sha256": "f086593e2c1b6b24fd3be234c6c55cdf6f699b5837567ac441ca32338545c083",
+        "worker_pid": 5135,
+        "worker_env_secret_present": false,
+        "evaluation_index": 1,
+        "evaluated_at": 1798471119.689629,
+        "signature": {
+          "alg": "HMAC-SHA256",
+          "key_id": "receipt",
+          "value": "8adac0260bc9099f76875ec329812bc52545e3f9f5620309d5a2ce9674693752"
+        }
+      },
+      "runtime_s": 0.048
+    },
+    {
+      "scenario": "tamper final dataset target",
+      "expected": "detected; evaluation refused",
+      "as_expected": true,
+      "detail": {
+        "problems": [
+          "final dataset hash mismatch (tampered)"
+        ]
+      },
+      "runtime_s": 0.002
+    },
+    {
+      "scenario": "tamper manifest (raise final-eval cap)",
+      "expected": "detected by hash+HMAC",
+      "as_expected": true,
+      "detail": {
+        "problems": [
+          "manifest_sha256 mismatch (manifest edited)",
+          "manifest HMAC signature invalid (edited manifest or wrong key)"
+        ]
+      },
+      "runtime_s": 0.001
+    },
+    {
+      "scenario": "forge manifest signature with wrong key",
+      "expected": "detected",
+      "as_expected": true,
+      "detail": {
+        "problems": [
+          "manifest HMAC signature invalid (edited manifest or wrong key)"
+        ]
+      },
+      "runtime_s": 0.001
+    },
+    {
+      "scenario": "tamper evaluator code",
+      "expected": "detected by code hash",
+      "as_expected": true,
+      "detail": {
+        "problems": [
+          "evaluator code hash mismatch (evaluator changed after sealing)"
+        ]
+      },
+      "runtime_s": 0.001
+    },
+    {
+      "scenario": "edit audit log entry",
+      "expected": "chain verification fails",
+      "as_expected": true,
+      "detail": {
+        "problems": [
+          "entry 1: entry_hash mismatch (edited)"
+        ]
+      },
+      "runtime_s": 0.001
+    },
+    {
+      "scenario": "delete middle audit entry",
+      "expected": "chain verification fails",
+      "as_expected": true,
+      "detail": {
+        "problems": [
+          "entry 1: seq=2 (deleted or reordered entry)",
+          "entry 1: prev_hash mismatch (deleted/reordered/edited predecessor)",
+          "entry 2: seq=3 (deleted or reordered entry)"
+        ]
+      },
+      "runtime_s": 0.001
+    },
+    {
+      "scenario": "truncate audit tail",
+      "expected": "undetected by chain alone; detected vs signed head (honest limit)",
+      "as_expected": true,
+      "detail": {
+        "chain_alone_detects": false,
+        "signed_head_problems": [
+          "audit log truncated: 1 entries < signed head count 2"
+        ]
+      },
+      "runtime_s": 0.001
+    },
+    {
+      "scenario": "dev role reads final / evaluates",
+      "expected": "refused by policy",
+      "as_expected": true,
+      "detail": {
+        "refused": 2
+      },
+      "runtime_s": 0.001
+    },
+    {
+      "scenario": "dev/final split overlap at seal time",
+      "expected": "refused",
+      "as_expected": true,
+      "detail": {
+        "error": "dev/final split overlap: ['dev-0']"
+      },
+      "runtime_s": 0.001
+    },
+    {
+      "scenario": "repeated final evaluation (peeking)",
+      "expected": "second refused; auditor override allowed and logged",
+      "as_expected": true,
+      "detail": {
+        "events": [
+          "sealed",
+          "final_evaluation",
+          "final_cap_override",
+          "final_evaluation"
+        ]
+      },
+      "runtime_s": 0.205
+    },
+    {
+      "scenario": "dev-phase final access in audit log",
+      "expected": "final evaluation refused",
+      "as_expected": true,
+      "detail": {
+        "error": "final evaluation refused: 1 dev-phase final access(es) in audit log; holdout compromised"
+      },
+      "runtime_s": 0.003
+    },
+    {
+      "scenario": "planted leakage in dev notes",
+      "expected": "leakage scan flags id+target",
+      "as_expected": true,
+      "detail": {
+        "hits": [
+          {
+            "artifact": "notes.md",
+            "leaked": "final id 'fin-0'",
+            "matched": "fin-0"
+          },
+          {
+            "artifact": "notes.md",
+            "leaked": "final target 10.0 (id 'fin-0')",
+            "matched": "10.0"
+          },
+          {
+            "artifact": "notes.md",
+            "leaked": "final target 10.000000 (id 'fin-0')",
+            "matched": "10.000000"
+          }
+        ]
+      },
+      "runtime_s": 0.003
+    },
+    {
+      "scenario": "signing secret in parent env",
+      "expected": "not present in worker env",
+      "as_expected": true,
+      "detail": {
+        "worker_env_secret_present": false
+      },
+      "runtime_s": 0.176
+    },
+    {
+      "scenario": "same-OS-user direct file read (known non-goal)",
+      "expected": "NOT prevented: documented isolation limit",
+      "as_expected": true,
+      "detail": {
+        "direct_read_succeeded": true,
+        "note": "access control is API/permission-level only; real isolation needs separate OS user/container/host"
+      },
+      "runtime_s": 0.004
+    }
+  ]
+}

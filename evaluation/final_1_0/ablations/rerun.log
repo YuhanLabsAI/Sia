@@ -1,0 +1,14 @@
+[phase3-ablation] n01 sia.ablation.plan ok — ablation plan (removal mode)
+[phase3-ablation] n02 sia.ablation.analyze ok — A1: score = -|bias| vs true ATE 1.76, 10 seeds
+[phase3-ablation] A1 full mean score -0.049; variants no_adjustment_tools_naive -1.331, no_dag_tool_mediator_adjustment -0.383
+[ablation-provenance-probe] n01 sia.stats.describe ok — probe invocation 0
+[ablation-provenance-probe] n02 sia.stats.describe ok — probe invocation 1
+[ablation-provenance-probe] n03 sia.stats.describe ok — probe invocation 2
+[ablation-provenance-probe] n04 sia.stats.describe ok — probe invocation 3
+[ablation-provenance-probe] n05 sia.stats.describe ok — probe invocation 4
+[phase3-ablation] n03 sia.evidence.graph_audit ok — A3: audit planted defective graph
+[phase3-ablation] n04 sia.sealed.seal ok — A4: seal probe dataset
+[phase3-ablation] n05 sia.sealed.verify ok — A4: verify tampered copy (must detect)
+[phase3-ablation] n06 sia.sealed.verify ok — A4: verify intact copy (must pass)
+[phase3-ablation] n07 sia.ablation.factorial_analyze ok — A7: 2x2 factorial tools x evidence-audit
+ABLATION done: A1 full=-0.049 A3 detected=3/3 A4 tamper=True
