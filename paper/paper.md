@@ -4,8 +4,6 @@
 
 *Yuhan Labs*
 
-*Building AI that remembers your world and moves your work forward.*
-
 28 December 2026 · Sia version 0.3.0 · Sia Research Protocol (SRP) 1.0
 
 Repository: https://github.com/YuhanLabsAI/Sia · Licence: Apache-2.0

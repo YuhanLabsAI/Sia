@@ -163,7 +163,7 @@ def to_tex(md):
         r"\date{28 December 2026 \\ Sia version 0.3.0"
         r" \textperiodcentered{} Sia Research Protocol (SRP) 1.0}",
         r"\begin{document}", r"\maketitle",
-        r"\begin{center}\emph{Building AI that remembers your world and moves your work forward.}\\[2pt]",
+        r"\begin{center}",
         r"Repository: \url{https://github.com/YuhanLabsAI/Sia} \textperiodcentered{} Licence: Apache-2.0\end{center}",
     ]
     skip_title = True
