@@ -77,8 +77,13 @@ with NumPy/SciPy/SymPy as optional accelerators when already available.
   search and live multi-source retraction checking, plus claim-graph
   audit and PROV-JSON/RO-Crate export/verification (210 tools total).
   Live on 2026-12-28: PubMed, Europe PMC, Crossref and arXiv answered;
-  OpenAlex and Semantic Scholar returned HTTP 429 on shared keyless
-  budgets; Unpaywall live behaviour is unproven (it requires a caller
+  OpenAlex returned HTTP 429 keyless (key approval pending an
+  operator action) and Semantic Scholar returned HTTP 429 both
+  keyless and in a live test with an approved operator key
+  (1 request/second, `x-api-key` from
+  `$SIA_SEMANTIC_SCHOLAR_API_KEY`, retry/backoff; DOI lookup 404),
+  so live success is claimed for neither; Unpaywall live behaviour
+  is unproven (it requires a caller
   contact email, and none is configured or invented). A numerical
   audit fixed 14 defect classes with regression tests
   (`AUDIT_1_0_M1_M3.md`). The final behavioural pilot reached ceiling

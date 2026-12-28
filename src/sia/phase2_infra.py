@@ -138,7 +138,10 @@ def search_semantic_scholar(params, ctx):
            + urllib.parse.quote(query) + f"&limit={limit}&fields={fields}")
     # Keyless traffic shares one global pool and 429s under load (observed
     # live 2026-12-28); a free key ($SIA_SEMANTIC_SCHOLAR_API_KEY, sent as
-    # x-api-key header, never logged) gets its own limit.
+    # x-api-key header, never logged; approved limit 1 request/second).
+    # Live test with an approved key still returned HTTP 429
+    # (2026-12-28), so no live-success claim is made; retry/backoff
+    # and structured rate_limited errors apply either way.
     from .research import cache_dir_from
     api_key = params.get("api_key") or os.environ.get(
         "SIA_SEMANTIC_SCHOLAR_API_KEY")

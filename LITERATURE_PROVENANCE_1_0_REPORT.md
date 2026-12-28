@@ -128,3 +128,7 @@ key paths are mock-tested. No retry hammering was done.
   judge evidence soundness, authorship, or truth.
 - README/CHANGELOG version narrative left to 1.0 integration; counts
   updated where they describe the current catalogue.
+
+## Key status update (2026-12-28)
+
+Semantic Scholar key status (2026-12-28): an operator API key was approved (approved limit 1 request/second). The adapter sends it only as the `x-api-key` header from `$SIA_SEMANTIC_SCHOLAR_API_KEY` (never in URLs, provenance, cache keys, or logs) with 429/5xx retry and Retry-After/backoff. A live test with the key still returned HTTP 429 on search/paper endpoints and HTTP 404 on a DOI lookup, so **live Semantic Scholar success is not claimed**. OpenAlex key approval is still pending an operator action; its live success is likewise unproven (HTTP 429 keyless).
