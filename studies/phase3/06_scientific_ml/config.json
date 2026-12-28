@@ -1,0 +1,20 @@
+{
+  "dev_n": 300,
+  "g": 9.81,
+  "n": 400,
+  "noise_sd": 0.02,
+  "seeds": {
+    "cv": 7,
+    "data": 20261228,
+    "sealed_bootstrap": 42
+  },
+  "tools_chosen_by_agent": [
+    "sia.stats.cross_validation",
+    "sia.sealed.seal",
+    "sia.sealed.verify",
+    "sia.sealed.final_evaluate",
+    "sia.stats.calibration",
+    "sia.ablation.analyze",
+    "sia.evidence.graph_audit"
+  ]
+}

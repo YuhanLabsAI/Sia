@@ -1,0 +1,16 @@
+{
+  "commit_sha": "COMMIT_SHA_PLACEHOLDER: this checkout has no local .git directory; replace with the real commit SHA when the study is committed. Do not treat this placeholder as a verified revision.",
+  "data_provenance": "SYNTHETIC samples from stated ground-truth laws, generated in run_study.py with fixed seeds. Kepler arm mimics T^2 proportional to a^3 (y=x^1.5) with 1% multiplicative noise.",
+  "domain": "mathematical / symbolic discovery",
+  "limitations": [
+    "Genetic-programming search is stochastic; a different seed may find a different (possibly worse) expression.",
+    "Fit is not proof and not novelty: an expression that fits samples can still be wrong between/ beyond them.",
+    "Grammar limits (operators/constants) bound what can be discovered; the sin arm demonstrates this."
+  ],
+  "question": "Does symbolic regression recover known laws from samples (exact, noisy, out-of-grammar), and does exact symbolic verification confirm the recovered form?",
+  "sia_version": "0.2.0",
+  "study_date": "2026-12-28",
+  "study_dir": "04_symbolic_discovery",
+  "study_id": "phase3-04-symbolic-discovery",
+  "title": "Symbolic discovery of known laws: quadratic, Kepler power law, and an out-of-grammar negative arm"
+}

@@ -1,0 +1,179 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.1"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "datePublished": "2026-12-28",
+      "description": "Which optimizer wins on Rosenbrock vs Ackley at stated budgets, where does each fail, and what scaling exponents do measured sort timings imply?",
+      "hasPart": [
+        {
+          "@id": "REPORT.md"
+        },
+        {
+          "@id": "config.json"
+        },
+        {
+          "@id": "data/benchmark_functions.json"
+        },
+        {
+          "@id": "environment.json"
+        },
+        {
+          "@id": "evidence.json"
+        },
+        {
+          "@id": "execution_graph.json"
+        },
+        {
+          "@id": "figures/optimizers.svg"
+        },
+        {
+          "@id": "figures/scaling.svg"
+        },
+        {
+          "@id": "reproducibility/package.json"
+        },
+        {
+          "@id": "results.json"
+        },
+        {
+          "@id": "run.log"
+        },
+        {
+          "@id": "run_study.py"
+        },
+        {
+          "@id": "study_meta.json"
+        },
+        {
+          "@id": "tables/runs.csv"
+        }
+      ],
+      "license": "Apache-2.0",
+      "name": "Algorithm optimization: Rosenbrock/Ackley bake-off and measured sorting scaling exponents"
+    },
+    {
+      "@id": "REPORT.md",
+      "@type": "File",
+      "contentSize": "4279",
+      "encodingFormat": "text/markdown",
+      "name": "REPORT.md",
+      "sha256": "9dad06f7529d3a8b00b220797cabc73e35f3c76fef21723363742f838504cde8"
+    },
+    {
+      "@id": "config.json",
+      "@type": "File",
+      "contentSize": "503",
+      "encodingFormat": "application/json",
+      "name": "config.json",
+      "sha256": "e8eaeed78368fa027f3b54105c2ae68b7b57d73e0156ecac1fff450e4eb7c82f"
+    },
+    {
+      "@id": "data/benchmark_functions.json",
+      "@type": "File",
+      "contentSize": "188",
+      "encodingFormat": "application/json",
+      "name": "benchmark_functions.json",
+      "sha256": "b94991829fb9b820926a0dea2eae11c4d6558b61526a0754d55ec266445dd1cb"
+    },
+    {
+      "@id": "environment.json",
+      "@type": "File",
+      "contentSize": "755",
+      "encodingFormat": "application/json",
+      "name": "environment.json",
+      "sha256": "e3d3003a5f09b74c70f2ba7cc499ff363f758659bbf692338de8cc386804406f"
+    },
+    {
+      "@id": "evidence.json",
+      "@type": "File",
+      "contentSize": "832",
+      "encodingFormat": "application/json",
+      "name": "evidence.json",
+      "sha256": "6a0bace26cd1818d2a7634bd5370b8867d241659c5031972bdaeb5ae5cde2634"
+    },
+    {
+      "@id": "execution_graph.json",
+      "@type": "File",
+      "contentSize": "5010",
+      "encodingFormat": "application/json",
+      "name": "execution_graph.json",
+      "sha256": "428e5434cb6f65f49115996b2a80c5e6f05c337d9d897b647ac712056de53940"
+    },
+    {
+      "@id": "figures/optimizers.svg",
+      "@type": "File",
+      "contentSize": "2529",
+      "encodingFormat": "image/svg+xml",
+      "name": "optimizers.svg",
+      "sha256": "461c88059596a27af2f8fd45ab9be10124f50731e727d850e380e290b24ab9c4"
+    },
+    {
+      "@id": "figures/scaling.svg",
+      "@type": "File",
+      "contentSize": "1596",
+      "encodingFormat": "image/svg+xml",
+      "name": "scaling.svg",
+      "sha256": "5671ec506594bb0df410261b7ed8d2c5e4a5747bf7f91d84810a7b224af0c8cd"
+    },
+    {
+      "@id": "reproducibility/package.json",
+      "@type": "File",
+      "contentSize": "1410",
+      "encodingFormat": "application/json",
+      "name": "package.json",
+      "sha256": "76989daa7061b3cbd9945dfdb90464b1992e720ce4638abba9f7ebb02d27f6b9"
+    },
+    {
+      "@id": "results.json",
+      "@type": "File",
+      "contentSize": "5889",
+      "encodingFormat": "application/json",
+      "name": "results.json",
+      "sha256": "ffa6473f2b6e9018fa0086dc3e8f881786c68d2c5886636f6c2b3ff4c9273987"
+    },
+    {
+      "@id": "run.log",
+      "@type": "File",
+      "contentSize": "1650",
+      "encodingFormat": "text/plain",
+      "name": "run.log",
+      "sha256": "a29f6f12c43b70de7d8b0dc02bdfcb78bf0a594df86a2e3353f1a1518e200a67"
+    },
+    {
+      "@id": "run_study.py",
+      "@type": "File",
+      "contentSize": "12686",
+      "encodingFormat": "text/plain",
+      "name": "run_study.py",
+      "sha256": "2b529e2bafd80ed22ce7e59d2b6d0cbc7c338ff48ec8436fb1984bf52ffce35c"
+    },
+    {
+      "@id": "study_meta.json",
+      "@type": "File",
+      "contentSize": "1171",
+      "encodingFormat": "application/json",
+      "name": "study_meta.json",
+      "sha256": "6148711b6b668c6a036d3fe45cf7bc5186c22ef022af2bbf433cd85d744e69c3"
+    },
+    {
+      "@id": "tables/runs.csv",
+      "@type": "File",
+      "contentSize": "525",
+      "encodingFormat": "text/csv",
+      "name": "runs.csv",
+      "sha256": "7e17bdbd6eed07949a1dc39804aada8375811ffc574dc58b2a392ff171b372f8"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+features,cv_rmse,cv_r2
+mean_only,0.53916,-0.00604
+raw_L_mass,0.06937,0.98335
+raw_L_only,0.06926,0.98340
+physics_sqrtL,0.03566,0.99560
+physics_sqrtL_mass,0.03570,0.99559

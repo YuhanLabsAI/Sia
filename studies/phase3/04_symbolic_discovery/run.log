@@ -1,0 +1,9 @@
+n01 sia.algorithm_discovery.symbolic_regression ok — symbolic regression: quadratic_noiseless (truth 2*x**2 + 3*x + 1)
+quadratic_noiseless: ((x + (x * ((x + 2.0) + x))) + 1.0) mse=3.12e-31 R2=1.000000
+n02 sia.algorithm_discovery.symbolic_regression ok — symbolic regression: kepler_noisy (truth x**1.5)
+kepler_noisy: (x * sqrtabs(x)) mse=0.00265 R2=0.999628
+n03 sia.algorithm_discovery.symbolic_regression ok — symbolic regression: sin_out_of_grammar (truth sin(x) + x/2)
+sin_out_of_grammar: (((x / (sqrtabs(x) - sin(3.0))) / sqrtabs((x / x))) / cos(0.5)) mse=0.058 R2=0.975024
+n04 sia.symbolic.compute ok — exact check: discovered minus truth simplifies to 0?
+n05 sia.symbolic.compute ok — exact derivative of the truth (sanity of symbolic engine)
+n06 sia.evidence.graph_audit ok — structural audit of claim-evidence graph

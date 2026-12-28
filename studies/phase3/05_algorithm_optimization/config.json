@@ -1,0 +1,17 @@
+{
+  "ackley": "-20*exp(-0.2*sqrt(0.5*(x**2+y**2))) - exp(0.5*(cos(2*pi*x)+cos(2*pi*y))) + e + 20, optimum 0 at (0,0)",
+  "rosenbrock": "(1-x)**2 + 100*(y-x**2)**2, optimum 0 at (1,1)",
+  "seeds": {
+    "evolutionary": 5,
+    "sort_inputs": 99
+  },
+  "tools_chosen_by_agent": [
+    "sia.optimize.evolutionary",
+    "sia.optimize.nelder_mead",
+    "sia.optimize.grid_search",
+    "sia.benchmark.run",
+    "sia.algorithm.complexity_fit",
+    "sia.design_space.pareto",
+    "sia.evidence.graph_audit"
+  ]
+}

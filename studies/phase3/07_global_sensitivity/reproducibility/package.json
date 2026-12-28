@@ -1,0 +1,28 @@
+{
+  "commit_sha": "COMMIT_SHA_PLACEHOLDER: this checkout has no local .git directory; replace with the real commit SHA when the study is committed. Do not treat this placeholder as a verified revision.",
+  "config_file": "../config.json",
+  "dataset_sha256": {
+    "data/ishigami_definition.json": "5f42ccfae92cb1ebbe7549103ef9250f3324079d605d4f17d30f5927eccfab84"
+  },
+  "environment_file": "../environment.json",
+  "evaluation_script": "../run_study.py",
+  "evidence": "../evidence.json",
+  "execution_graph": "../execution_graph.json",
+  "limitations": [
+    "One test function; recovery here does not certify Sobol estimates on discontinuous/high-dimensional models.",
+    "Bootstrap CIs from the tool assume the Saltelli sampling design; correlated inputs would invalidate standard Sobol interpretation.",
+    "OAT comparison is at one base point; OAT conclusions are base-point dependent by construction."
+  ],
+  "negative_results": "embedded in ../results.json and REPORT.md",
+  "raw_results": "../results.json",
+  "report": "../REPORT.md",
+  "rerun_command": "cd <repo-root> && PYTHONPATH=src python3 studies/phase3/07_global_sensitivity/run_study.py",
+  "ro_crate": "ro-crate-metadata.json",
+  "seeds": {
+    "sobol": 7
+  },
+  "sha256_manifest": "manifest.sha256",
+  "study_id": "phase3-07-global-sensitivity",
+  "verify_command": "cd <repo-root> && PYTHONPATH=src python3 studies/phase3/reproducibility/validate_packages.py",
+  "w3c_prov": "prov.json"
+}

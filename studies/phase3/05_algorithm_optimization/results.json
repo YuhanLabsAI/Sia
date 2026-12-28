@@ -1,0 +1,195 @@
+{
+  "benchmark_sanity": {
+    "note": "Measured on this machine at call time; compare only under equivalent conditions.",
+    "repeats": 5,
+    "results": [
+      {
+        "checksum": 338350.0,
+        "median_s": 0.00018063100014842348,
+        "min_s": 0.00017530299987811304,
+        "peak_memory_bytes": 88,
+        "size": 100
+      },
+      {
+        "checksum": 333833500.0,
+        "median_s": 0.002935283000169875,
+        "min_s": 0.002791837999893687,
+        "peak_memory_bytes": 128,
+        "size": 1000
+      },
+      {
+        "checksum": 333383335000.0,
+        "median_s": 0.03272965499991187,
+        "min_s": 0.03134411600012754,
+        "peak_memory_bytes": 128,
+        "size": 10000
+      }
+    ]
+  },
+  "dataset_sha256": {
+    "data/benchmark_functions.json": "b94991829fb9b820926a0dea2eae11c4d6558b61526a0754d55ec266445dd1cb"
+  },
+  "evidence_graph_audit": {
+    "claim_count": 2,
+    "claims_with_contradictory_evidence": [],
+    "evidence_count": 2,
+    "healthy": true,
+    "note": "Structural audit of the supplied graph; it does not judge whether evidence is actually sound. Complements sia.evidence.claim_report / sia.contradiction.scan.",
+    "only_contradicted_claims": [],
+    "orphan_evidence": [],
+    "retracted_claims_still_supported": [],
+    "support_cycles": [],
+    "unsupported_claims": []
+  },
+  "negative_results": [
+    {
+      "description": "Nelder-Mead on Ackley from (2,2) stopped at value 6.5596 (global optimum 0).",
+      "interpretation": "Local search on a multimodal function: expected failure, kept. Evolutionary search is the appropriate instrument here; neither result is cherry-picked away.",
+      "kind": "nelder_mead_local_minimum_ackley"
+    },
+    {
+      "description": "40x40 grid best Rosenbrock value 0.0249; grid cannot resolve the narrow valley floor.",
+      "interpretation": "Resolution/budget trade-off quantified; grid is a baseline, not a contender in continuous valleys.",
+      "kind": "grid_search_resolution_limit"
+    },
+    {
+      "description": "Bubble-sort timing exponent 2.20 vs exact comparison-count exponent 2.00; built-in timing exponent 1.25.",
+      "interpretation": "Small sizes + shared-CPU timing noise inflate exponents; counts are the exact claim, timings are indicative only.",
+      "kind": "timing_exponent_noise"
+    }
+  ],
+  "pareto_rosenbrock": {
+    "dominated": [
+      {
+        "index": 0,
+        "objectives": [
+          0.00010857509944773604,
+          9600
+        ]
+      }
+    ],
+    "note": "All objectives assumed minimized.",
+    "pareto_front": [
+      {
+        "index": 1,
+        "objectives": [
+          2.863163727055803e-10,
+          2000
+        ]
+      },
+      {
+        "index": 2,
+        "objectives": [
+          0.024908783063842803,
+          1600
+        ]
+      }
+    ]
+  },
+  "runs": {
+    "ackley_evolutionary": {
+      "generations": 120,
+      "method": "elitist evolutionary search (uniform crossover, gaussian mutation)",
+      "note": "Stochastic heuristic; no global-optimality guarantee.",
+      "population": 80,
+      "seed": 5,
+      "value": 0.0006507912568949337,
+      "x": {
+        "x": 2.408258397636247e-05,
+        "y": 0.00022832665261662843
+      }
+    },
+    "ackley_grid": {
+      "evaluations": 1600,
+      "method": "grid search",
+      "value": 1.2254290296391765,
+      "x": {
+        "x": -0.12820512820512864,
+        "y": -0.12820512820512864
+      }
+    },
+    "ackley_nelder_mead": {
+      "iterations": 47,
+      "method": "Nelder-Mead",
+      "note": "Local optimum; global optimality is not guaranteed.",
+      "value": 6.559645375704839,
+      "x": {
+        "x": 1.974452130004762,
+        "y": 1.974453707133799
+      }
+    },
+    "rosenbrock_evolutionary": {
+      "generations": 120,
+      "method": "elitist evolutionary search (uniform crossover, gaussian mutation)",
+      "note": "Stochastic heuristic; no global-optimality guarantee.",
+      "population": 80,
+      "seed": 5,
+      "value": 0.00010857509944773604,
+      "x": {
+        "x": 1.0101953215877708,
+        "y": 1.0202794013927854
+      }
+    },
+    "rosenbrock_grid": {
+      "evaluations": 1600,
+      "method": "grid search",
+      "value": 0.024908783063842803,
+      "x": {
+        "x": 0.8717948717948718,
+        "y": 0.7692307692307692
+      }
+    },
+    "rosenbrock_nelder_mead": {
+      "iterations": 94,
+      "method": "Nelder-Mead",
+      "note": "Local optimum; global optimality is not guaranteed.",
+      "value": 2.863163727055803e-10,
+      "x": {
+        "x": 1.0000064107420794,
+        "y": 1.0000143874714837
+      }
+    }
+  },
+  "scaling": {
+    "bubble_comparisons": [
+      19900,
+      79800,
+      319600,
+      1279200
+    ],
+    "bubble_times_s": [
+      0.0018889039999976376,
+      0.007784636999986105,
+      0.03427310899996883,
+      0.18663780499991844
+    ],
+    "builtin_times_s": [
+      7.4399100003574856e-06,
+      1.594582000052469e-05,
+      3.674252000109846e-05,
+      0.00010042142000202148
+    ],
+    "fit_bubble_counts": {
+      "estimated_exponent": 2.002079556551568,
+      "interpretation": "runtime grows approximately as n^2.00 over measured range",
+      "note": "Empirical fit over measured sizes only; not an asymptotic proof."
+    },
+    "fit_bubble_timings": {
+      "estimated_exponent": 2.2018019557069177,
+      "interpretation": "runtime grows approximately as n^2.20 over measured range",
+      "note": "Empirical fit over measured sizes only; not an asymptotic proof."
+    },
+    "fit_builtin_timings": {
+      "estimated_exponent": 1.2468186441867861,
+      "interpretation": "runtime grows approximately as n^1.25 over measured range",
+      "note": "Empirical fit over measured sizes only; not an asymptotic proof."
+    },
+    "sizes": [
+      200,
+      400,
+      800,
+      1600
+    ],
+    "timings_note": "machine-dependent; exponents claimed within tolerance"
+  }
+}

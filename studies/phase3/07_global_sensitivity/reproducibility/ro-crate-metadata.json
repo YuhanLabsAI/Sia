@@ -1,0 +1,179 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.1"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "datePublished": "2026-12-28",
+      "description": "Does Sia's Sobol implementation recover analytic Ishigami indices, at what sample size, and does OAT miss the x3 interaction?",
+      "hasPart": [
+        {
+          "@id": "REPORT.md"
+        },
+        {
+          "@id": "config.json"
+        },
+        {
+          "@id": "data/ishigami_definition.json"
+        },
+        {
+          "@id": "environment.json"
+        },
+        {
+          "@id": "evidence.json"
+        },
+        {
+          "@id": "execution_graph.json"
+        },
+        {
+          "@id": "figures/convergence.svg"
+        },
+        {
+          "@id": "figures/sobol_indices.svg"
+        },
+        {
+          "@id": "reproducibility/package.json"
+        },
+        {
+          "@id": "results.json"
+        },
+        {
+          "@id": "run.log"
+        },
+        {
+          "@id": "run_study.py"
+        },
+        {
+          "@id": "study_meta.json"
+        },
+        {
+          "@id": "tables/sobol_by_n.csv"
+        }
+      ],
+      "license": "Apache-2.0",
+      "name": "Global sensitivity analysis of the Ishigami function: Sobol recovery, convergence, and the OAT interaction trap"
+    },
+    {
+      "@id": "REPORT.md",
+      "@type": "File",
+      "contentSize": "4311",
+      "encodingFormat": "text/markdown",
+      "name": "REPORT.md",
+      "sha256": "06586e841d3cc37f1abd0d1ef2ef8cb768726f449becf1f9cb1cd81c5c9f6a37"
+    },
+    {
+      "@id": "config.json",
+      "@type": "File",
+      "contentSize": "796",
+      "encodingFormat": "application/json",
+      "name": "config.json",
+      "sha256": "05e04a5b34c2296a4a2db014b6adbc5164ee6c0bf7f5868616fe67524aa7a76b"
+    },
+    {
+      "@id": "data/ishigami_definition.json",
+      "@type": "File",
+      "contentSize": "481",
+      "encodingFormat": "application/json",
+      "name": "ishigami_definition.json",
+      "sha256": "5f42ccfae92cb1ebbe7549103ef9250f3324079d605d4f17d30f5927eccfab84"
+    },
+    {
+      "@id": "environment.json",
+      "@type": "File",
+      "contentSize": "755",
+      "encodingFormat": "application/json",
+      "name": "environment.json",
+      "sha256": "e3d3003a5f09b74c70f2ba7cc499ff363f758659bbf692338de8cc386804406f"
+    },
+    {
+      "@id": "evidence.json",
+      "@type": "File",
+      "contentSize": "687",
+      "encodingFormat": "application/json",
+      "name": "evidence.json",
+      "sha256": "694e01489c7160f55e75d999f8b0fbc9bbc26c833c9a275b2120ae88f6d3ae4c"
+    },
+    {
+      "@id": "execution_graph.json",
+      "@type": "File",
+      "contentSize": "2955",
+      "encodingFormat": "application/json",
+      "name": "execution_graph.json",
+      "sha256": "3a8a85acf635ae9c4277c8795a427b2738cfdaf7c7d0a13acc0bc696559c1d9e"
+    },
+    {
+      "@id": "figures/convergence.svg",
+      "@type": "File",
+      "contentSize": "1425",
+      "encodingFormat": "image/svg+xml",
+      "name": "convergence.svg",
+      "sha256": "d754d98953de396f817d00b793eabf5c579328db363a9cfc649ebd696afd8ad8"
+    },
+    {
+      "@id": "figures/sobol_indices.svg",
+      "@type": "File",
+      "contentSize": "2440",
+      "encodingFormat": "image/svg+xml",
+      "name": "sobol_indices.svg",
+      "sha256": "ad31226602f7b1873d514670046b01e264152a8d1b02c841b28117779526800c"
+    },
+    {
+      "@id": "reproducibility/package.json",
+      "@type": "File",
+      "contentSize": "1464",
+      "encodingFormat": "application/json",
+      "name": "package.json",
+      "sha256": "01bddf16784528ba351101249702bb1408eba3e71be47bdeaa5263316e939203"
+    },
+    {
+      "@id": "results.json",
+      "@type": "File",
+      "contentSize": "15518",
+      "encodingFormat": "application/json",
+      "name": "results.json",
+      "sha256": "ac18280eb47800855bd741d8cca972d95761cde0d541341203ab804960eefc98"
+    },
+    {
+      "@id": "run.log",
+      "@type": "File",
+      "contentSize": "735",
+      "encodingFormat": "text/plain",
+      "name": "run.log",
+      "sha256": "d5f79c1d141a3e443fd38bc2004f9ebb6937f7eebe2a9c1a8dec67736c535840"
+    },
+    {
+      "@id": "run_study.py",
+      "@type": "File",
+      "contentSize": "9842",
+      "encodingFormat": "text/plain",
+      "name": "run_study.py",
+      "sha256": "733c73e0dcf82d617e6e1aa0bbe77a44996b73bd4971de5cbe3a196c19669ceb"
+    },
+    {
+      "@id": "study_meta.json",
+      "@type": "File",
+      "contentSize": "1279",
+      "encodingFormat": "application/json",
+      "name": "study_meta.json",
+      "sha256": "98595964b85fbd23c4ab9d5e63b7ec6d02987e53d08c96b9027877ce625ed9d3"
+    },
+    {
+      "@id": "tables/sobol_by_n.csv",
+      "@type": "File",
+      "contentSize": "365",
+      "encodingFormat": "text/csv",
+      "name": "sobol_by_n.csv",
+      "sha256": "b9bf2396040cd5e1f4c9bac66987b2ad1307835f93bddec8bf11195f3630ff20"
+    }
+  ]
+}

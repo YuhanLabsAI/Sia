@@ -1,0 +1,157 @@
+{
+  "activity": {
+    "sia:n01": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "b41e711c403d3dd38616a795735c3970965174efde20e87926ba50329112ef49",
+      "sia:purpose": "Sobol indices, base_samples=256",
+      "sia:status": "ok",
+      "sia:tool": "sia.sensitivity.sobol"
+    },
+    "sia:n02": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "371cbec1ce6d69ccb8cf389956431d6bf8b8bd236047b25d68db03ae40c7614d",
+      "sia:purpose": "Sobol indices, base_samples=1024",
+      "sia:status": "ok",
+      "sia:tool": "sia.sensitivity.sobol"
+    },
+    "sia:n03": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "09b2d24025b7af685a532e4592f534a176f4fb4009041c5b68e05ebc414d7fa2",
+      "sia:purpose": "Sobol indices, base_samples=4096",
+      "sia:status": "ok",
+      "sia:tool": "sia.sensitivity.sobol"
+    },
+    "sia:n04": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "fcef7db1ed18ee029ba20e295ab00a8fba9d4098b98a4a9062d8a9ad67ff2a88",
+      "sia:purpose": "OAT local sensitivities at base (0.5,0.5,0.5)",
+      "sia:status": "ok",
+      "sia:tool": "sia.sensitivity.one_at_a_time"
+    },
+    "sia:n05": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "7fe1ae00136ff76df769c601ac87f8dafe292b37b9d765b1e6fe5b7b189c8ddc",
+      "sia:purpose": "convergence of max ST error vs 1/N",
+      "sia:status": "ok",
+      "sia:tool": "sia.sensitivity.convergence"
+    },
+    "sia:n06": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "d892a6c2adeffd07bdeb75b05be74826c520932c6b3895b4cf665156bce52951",
+      "sia:purpose": "Monte Carlo output distribution (context)",
+      "sia:status": "ok",
+      "sia:tool": "sia.uncertainty.monte_carlo"
+    },
+    "sia:n07": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "419f68f5e747ca475057f7955b0650b6312833cfe59deaa0fd1053fc87b050f9",
+      "sia:purpose": "structural audit of claim-evidence graph",
+      "sia:status": "ok",
+      "sia:tool": "sia.evidence.graph_audit"
+    }
+  },
+  "agent": {
+    "sia:host-agent": {
+      "prov:type": "prov:Agent",
+      "sia:role": "scientist (host agent); Sia is the laboratory"
+    },
+    "sia:laboratory": {
+      "prov:type": "prov:SoftwareAgent",
+      "sia:role": "Sia Research Lab instruments",
+      "sia:version": "0.2.0"
+    }
+  },
+  "entity": {
+    "sia:REPORT.md": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "06586e841d3cc37f1abd0d1ef2ef8cb768726f449becf1f9cb1cd81c5c9f6a37"
+    },
+    "sia:config.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "05e04a5b34c2296a4a2db014b6adbc5164ee6c0bf7f5868616fe67524aa7a76b"
+    },
+    "sia:data/ishigami_definition.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "5f42ccfae92cb1ebbe7549103ef9250f3324079d605d4f17d30f5927eccfab84"
+    },
+    "sia:environment.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "e3d3003a5f09b74c70f2ba7cc499ff363f758659bbf692338de8cc386804406f"
+    },
+    "sia:evidence.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "694e01489c7160f55e75d999f8b0fbc9bbc26c833c9a275b2120ae88f6d3ae4c"
+    },
+    "sia:execution_graph.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "3a8a85acf635ae9c4277c8795a427b2738cfdaf7c7d0a13acc0bc696559c1d9e"
+    },
+    "sia:figures/convergence.svg": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "d754d98953de396f817d00b793eabf5c579328db363a9cfc649ebd696afd8ad8"
+    },
+    "sia:figures/sobol_indices.svg": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "ad31226602f7b1873d514670046b01e264152a8d1b02c841b28117779526800c"
+    },
+    "sia:reproducibility/package.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "01bddf16784528ba351101249702bb1408eba3e71be47bdeaa5263316e939203"
+    },
+    "sia:results.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "ac18280eb47800855bd741d8cca972d95761cde0d541341203ab804960eefc98"
+    },
+    "sia:run.log": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "d5f79c1d141a3e443fd38bc2004f9ebb6937f7eebe2a9c1a8dec67736c535840"
+    },
+    "sia:run_study.py": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "733c73e0dcf82d617e6e1aa0bbe77a44996b73bd4971de5cbe3a196c19669ceb"
+    },
+    "sia:study_meta.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "98595964b85fbd23c4ab9d5e63b7ec6d02987e53d08c96b9027877ce625ed9d3"
+    },
+    "sia:tables/sobol_by_n.csv": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "b9bf2396040cd5e1f4c9bac66987b2ad1307835f93bddec8bf11195f3630ff20"
+    }
+  },
+  "note": "PROV export of the executed study package. Activities are the tool invocations actually performed, including failures; entities are package files with SHA-256.",
+  "prefix": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "sia": "https://yuhanlabs.com/sia/phase3/"
+  },
+  "wasAssociatedWith": {
+    "_:assoc0": {
+      "prov:activity": "sia:n01",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc1": {
+      "prov:activity": "sia:n02",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc2": {
+      "prov:activity": "sia:n03",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc3": {
+      "prov:activity": "sia:n04",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc4": {
+      "prov:activity": "sia:n05",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc5": {
+      "prov:activity": "sia:n06",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc6": {
+      "prov:activity": "sia:n07",
+      "prov:agent": "sia:host-agent"
+    }
+  }
+}

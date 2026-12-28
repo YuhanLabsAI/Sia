@@ -1,0 +1,18 @@
+n01 sia.optimize.evolutionary ok — evolutionary search on rosenbrock
+n02 sia.optimize.nelder_mead ok — Nelder-Mead on rosenbrock from a stated start
+n03 sia.optimize.grid_search ok — 40x40 grid on rosenbrock (1600 evaluations; optimum deliberately off-grid)
+n04 sia.optimize.evolutionary ok — evolutionary search on ackley
+n05 sia.optimize.nelder_mead ok — Nelder-Mead on ackley from a stated start
+n06 sia.optimize.grid_search ok — 40x40 grid on ackley (1600 evaluations; optimum deliberately off-grid)
+rosenbrock_evolutionary: value=0.00010857509944773604 at {'x': 1.0101953215877708, 'y': 1.0202794013927854}
+rosenbrock_nelder_mead: value=2.863163727055803e-10 at {'x': 1.0000064107420794, 'y': 1.0000143874714837}
+rosenbrock_grid: value=0.024908783063842803 at {'x': 0.8717948717948718, 'y': 0.7692307692307692}
+ackley_evolutionary: value=0.0006507912568949337 at {'x': 2.408258397636247e-05, 'y': 0.00022832665261662843}
+ackley_nelder_mead: value=6.559645375704839 at {'x': 1.974452130004762, 'y': 1.974453707133799}
+ackley_grid: value=1.2254290296391765 at {'x': -0.12820512820512864, 'y': -0.12820512820512864}
+n07 sia.benchmark.run ok — Sia benchmark instrument sanity (n*n expression)
+n08 sia.algorithm.complexity_fit ok — fit exponent: bubble sort timings
+n09 sia.algorithm.complexity_fit ok — fit exponent: built-in sort timings
+n10 sia.algorithm.complexity_fit ok — fit exponent: bubble comparison counts (exact)
+n11 sia.design_space.pareto ok — Pareto front: Rosenbrock value vs evaluation budget (order: evolutionary, nelder_mead, grid)
+n12 sia.evidence.graph_audit ok — structural audit of claim-evidence graph

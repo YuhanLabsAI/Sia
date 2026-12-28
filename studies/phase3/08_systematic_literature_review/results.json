@@ -1,0 +1,216 @@
+{
+  "blocked": [
+    "BLOCKED (definitive SLR): general web search is not a bibliographic database (no PubMed/Scopus/Web of Science coverage, no controlled vocabulary, ranking opaque).",
+    "BLOCKED (full-text stage): no full texts retrieved; screening/synthesis rest on titles + search snippets only."
+  ],
+  "chronology": {
+    "by_decade": {
+      "2010": 1,
+      "2020": 1
+    },
+    "ordered": [
+      {
+        "doi": "10.1002/sim.7140",
+        "query": "q2_hartung_knapp",
+        "title": "Random effects meta-analysis: Coverage performance of 95% confidence and prediction intervals following REML estimation",
+        "type": "peer_reviewed_methodological",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5157768/",
+        "year": 2017
+      },
+      {
+        "doi": "10.1017/rsm.2025.10055",
+        "merged_from": [
+          {
+            "doi": "10.1017/rsm.2025.10055",
+            "id": null,
+            "reason": "same DOI",
+            "source": null
+          }
+        ],
+        "query": "q3_prediction_interval",
+        "title": "Assessing the properties of the prediction interval in random-effects meta-analysis",
+        "type": "peer_reviewed_methodological",
+        "url": "https://core-varnish-new.prod.aop.cambridge.org/core/journals/research-synthesis-methods/article/assessing-the-properties-of-the-prediction-interval-in-randomeffects-metaanalysis/2AB38E25F6E8A97FBD6CD13971AAC70E",
+        "year": 2026
+      }
+    ],
+    "undated_count": 0
+  },
+  "dataset_sha256": {
+    "data/search_corpus.json": "a22d97d6da44c15998ea0adc960ce16a89012c907f634aab544f47e1f48f1ca6"
+  },
+  "dedup": {
+    "duplicates": [
+      {
+        "duplicate_of": "assessing the properties of the prediction interval in randomeffects metaanalysis",
+        "reason": "same DOI",
+        "source": {
+          "doi": "10.1017/rsm.2025.10055",
+          "query": "q3_prediction_interval",
+          "title": "Assessing the properties of the prediction interval in random-effects meta-analysis",
+          "type": "peer_reviewed_methodological",
+          "url": "https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/2AB38E25F6E8A97FBD6CD13971AAC70E/S1759287925100550a.pdf/assessing_the_properties_of_the_prediction_interval_in_randomeffects_metaanalysis.pdf",
+          "year": 2026
+        }
+      }
+    ],
+    "input": 13,
+    "kept": 12
+  },
+  "evidence_graph_audit": {
+    "claim_count": 5,
+    "claims_with_contradictory_evidence": [],
+    "evidence_count": 5,
+    "healthy": true,
+    "note": "Structural audit of the supplied graph; it does not judge whether evidence is actually sound. Complements sia.evidence.claim_report / sia.contradiction.scan.",
+    "only_contradicted_claims": [],
+    "orphan_evidence": [],
+    "retracted_claims_still_supported": [],
+    "support_cycles": [],
+    "unsupported_claims": []
+  },
+  "excluded": [
+    {
+      "exclusion_reason": "not eligible type: blog_guide",
+      "query": "q1_dl_vs_reml",
+      "title": "REML vs DerSimonian-Laird Tau2: Pick the Right Estimator",
+      "type": "blog_guide",
+      "url": "https://researchgold.org/blog/reml-vs-dersimonian-laird-tau-squared-estimator"
+    },
+    {
+      "exclusion_reason": "not eligible type: blog_guide",
+      "query": "q1_dl_vs_reml",
+      "title": "Fixed-effect or random-effects meta-analysis?",
+      "type": "blog_guide",
+      "url": "https://catobio.com/guides/fixed-effect-or-random-effects-meta-analysis"
+    },
+    {
+      "exclusion_reason": "not eligible type: article_fragment_table",
+      "query": "q1_dl_vs_reml",
+      "title": "Table 5. Sensitivity, subgroup, robustness summary (Brain Sciences)",
+      "type": "article_fragment_table",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13604133/table/brainsci-16-00972-t005/"
+    },
+    {
+      "doi": "10.3389/fphar.2026.1906920",
+      "exclusion_reason": "not eligible type: clinical_application",
+      "query": "q1_dl_vs_reml",
+      "title": "Machine learning models for adverse drug reaction prediction. A systematic review and three-level multilevel meta-analysis",
+      "type": "clinical_application",
+      "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2026.1906920/pdf",
+      "year": 2026
+    },
+    {
+      "exclusion_reason": "not eligible type: blog_guide",
+      "query": "q1_dl_vs_reml",
+      "title": "Heterogeneity: Q, I-squared, and tau-squared",
+      "type": "blog_guide",
+      "url": "https://econometrics.com/learn/meta-analysis-power/04-heterogeneity"
+    },
+    {
+      "exclusion_reason": "not eligible type: blog_guide",
+      "query": "q2_hartung_knapp",
+      "title": "Hartung-Knapp Adjustment in Random-Effects Meta-Analysis",
+      "type": "blog_guide",
+      "url": "https://metricgate.com/docs/hartung-knapp-adjustment/"
+    },
+    {
+      "exclusion_reason": "not eligible type: blog_guide",
+      "query": "q3_prediction_interval",
+      "title": "Interpreting I2 Heterogeneity: Q, tau2, Prediction Intervals",
+      "type": "blog_guide",
+      "url": "https://srlengine.com/en/guides/i2-heterogeneity-interpretation"
+    },
+    {
+      "exclusion_reason": "not eligible type: blog_guide",
+      "query": "q3_prediction_interval",
+      "title": "The Confidence Interval Answers the Wrong Question: Why Every Meta-Analysis Needs a Prediction Interval",
+      "type": "blog_guide",
+      "url": "https://www.mh-analytics.eu/blog/2026-05-28-prediction-interval-meta-analysis"
+    }
+  ],
+  "included": [
+    {
+      "doi": "10.1002/sim.7140",
+      "query": "q2_hartung_knapp",
+      "title": "Random effects meta-analysis: Coverage performance of 95% confidence and prediction intervals following REML estimation",
+      "type": "peer_reviewed_methodological",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5157768/",
+      "year": 2017
+    },
+    {
+      "query": "q2_hartung_knapp",
+      "title": "Hartung-Knapp-Sidik-Jonkman approach and its modification for random-effects meta-analysis with few studies",
+      "type": "peer_reviewed_methodological",
+      "url": "https://pdfs.assets.alphaxiv.org/1508.01227v3.pdf"
+    },
+    {
+      "doi": "10.1186/s13643-025-02831-1",
+      "query": "q2_hartung_knapp",
+      "title": "How to quantify between-study heterogeneity in single-arm evidence synthesis? It depends!",
+      "type": "peer_reviewed_methodological",
+      "url": "https://link.springer.com/article/10.1186/s13643-025-02831-1"
+    },
+    {
+      "doi": "10.1017/rsm.2025.10055",
+      "merged_from": [
+        {
+          "doi": "10.1017/rsm.2025.10055",
+          "id": null,
+          "reason": "same DOI",
+          "source": null
+        }
+      ],
+      "query": "q3_prediction_interval",
+      "title": "Assessing the properties of the prediction interval in random-effects meta-analysis",
+      "type": "peer_reviewed_methodological",
+      "url": "https://core-varnish-new.prod.aop.cambridge.org/core/journals/research-synthesis-methods/article/assessing-the-properties-of-the-prediction-interval-in-randomeffects-metaanalysis/2AB38E25F6E8A97FBD6CD13971AAC70E",
+      "year": 2026
+    }
+  ],
+  "negative_results": [
+    {
+      "description": "8 of 12 deduplicated records were blogs/guides/applications/fragments, including future-dated SEO content.",
+      "interpretation": "A general web search engine is a poor systematic-review database. Kept as a finding; a definitive review needs bibliographic databases + dual screening (BLOCKED here).",
+      "kind": "search_route_quality"
+    }
+  ],
+  "prisma": {
+    "duplicates_removed": 1,
+    "excluded_full_text": 0,
+    "excluded_title_abstract": 8,
+    "full_text_assessed": 4,
+    "identified": 13,
+    "included": 4,
+    "screened": 12,
+    "standard": "PRISMA 2020 flow counts"
+  },
+  "synthesis": [
+    {
+      "basis": "abstract snippet in search result",
+      "claim": "Hartung-Knapp performs well for CI coverage across scenarios, outperforming alternatives when heterogeneity is large / study sizes similar; coverage slightly low when I2<30% and sizes vary.",
+      "source_doi": "10.1002/sim.7140"
+    },
+    {
+      "basis": "abstract snippet in search result",
+      "claim": "Conventional prediction intervals are only valid when heterogeneity is large (I2>30%) and study sizes similar; otherwise coverage is far too low — caution advised.",
+      "source_doi": "10.1002/sim.7140"
+    },
+    {
+      "basis": "abstract snippet in search result",
+      "claim": "HKSJ works well with comparable precisions but exceeds nominal error when SEs vary considerably; modified Knapp-Hartung is more conservative and recommended with few studies of varying precision.",
+      "source_doi": null,
+      "source_title": "Hartung-Knapp-Sidik-Jonkman approach and its modification (Rover, Knapp & Friede)"
+    },
+    {
+      "basis": "abstract/highlights snippet in search result",
+      "claim": "Higgins-Thompson-Spiegelhalter prediction interval cannot keep nominal mean coverage with few studies; parametric bootstrap can; single-PI interpretation as covering 95% of true effects is not valid.",
+      "source_doi": "10.1017/rsm.2025.10055"
+    },
+    {
+      "basis": "abstract snippet in search result; direction of recommendation NOT extracted (snippet truncated) — labelled incomplete, not guessed",
+      "claim": "Heterogeneity-variance estimator choice in single-arm synthesis depends on setting (simulation comparison of seven estimators).",
+      "source_doi": "10.1186/s13643-025-02831-1"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "claim_id": "c1-physics-wins",
+      "description": "CV RMSE physics 0.0357 vs raw 0.0694; sealed final score 0.000445 vs baseline 0.005599",
+      "id": "ev01",
+      "limitations": [],
+      "locator": "results.json:cv/final",
+      "recorded": "2026-12-28",
+      "source_id": "sia.stats.cross_validation + sealed.final_evaluate",
+      "stance": "supports"
+    },
+    {
+      "claim_id": "c2-mass-ignored",
+      "description": "mass coefficient 0.00000 (theory 0); sqrtL coefficient 2.0049 (theory 2.0061)",
+      "id": "ev02",
+      "limitations": [],
+      "locator": "results.json:coefficients",
+      "recorded": "2026-12-28",
+      "source_id": "host OLS on dev",
+      "stance": "supports"
+    }
+  ],
+  "study_id": "phase3-06-scientific-ml"
+}

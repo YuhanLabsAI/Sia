@@ -1,0 +1,140 @@
+{
+  "failed_count": 1,
+  "nodes": [
+    {
+      "depends_on": [],
+      "id": "n01",
+      "params_sha256": "97614ef3f824cd1bd6e5f097624cae578a12e8e3023f233454f19dcedc5776cb",
+      "purpose": "seal final evaluator+dataset before scoring",
+      "result_sha256": "f446677194026b1b16e32b358c9aa6685a75bb9b3aec2690ac1e448d577c2909",
+      "status": "ok",
+      "tool": "sia.sealed.seal"
+    },
+    {
+      "depends_on": [
+        "n01"
+      ],
+      "id": "n02",
+      "params_sha256": "88bc8c4c34df049554716e653672cb55c4d9b1c019198e7d42e1b67caa8910aa",
+      "purpose": "CV baseline: mean only",
+      "result_sha256": "1f636bf511535773a1730aef2c761a50b253696d5bf0735cd499d12989eec371",
+      "status": "ok",
+      "tool": "sia.stats.cross_validation"
+    },
+    {
+      "depends_on": [
+        "n02"
+      ],
+      "id": "n03",
+      "params_sha256": "b69307cb51f42b09875330e0d57f3a907f910f7c4ef372965e47f070d3f13bf8",
+      "purpose": "5-fold CV (ridge): raw_L_mass",
+      "result_sha256": "6860c205c08d5c4431d31ccc7d9caa516680f9f56665f9216a6cc70de67c27d5",
+      "status": "ok",
+      "tool": "sia.stats.cross_validation"
+    },
+    {
+      "depends_on": [
+        "n03"
+      ],
+      "id": "n04",
+      "params_sha256": "f50f14190fb4658cef42f9dba423bfce9db119d1d18866f088752ab735920d55",
+      "purpose": "5-fold CV (ridge): raw_L_only",
+      "result_sha256": "00b4412f15435b0f630a6d3de0b8290a88a975a81681503454e6cf487a52b94c",
+      "status": "ok",
+      "tool": "sia.stats.cross_validation"
+    },
+    {
+      "depends_on": [
+        "n04"
+      ],
+      "id": "n05",
+      "params_sha256": "d029cf4e441718e650e5d2c702c1ca46f087d4b26b40764ac2793e7ee727d7a3",
+      "purpose": "5-fold CV (ridge): physics_sqrtL",
+      "result_sha256": "a816fe6cf3eb7d7163c8c36a71472a517d48a2007f80f4025a3086d8c55fc095",
+      "status": "ok",
+      "tool": "sia.stats.cross_validation"
+    },
+    {
+      "depends_on": [
+        "n05"
+      ],
+      "id": "n06",
+      "params_sha256": "824c4e4330d65b3061064ce0e9784ce6455a954528baa18805af7a7fd4986943",
+      "purpose": "5-fold CV (ridge): physics_sqrtL_mass",
+      "result_sha256": "f7f4ded5bf2908d332ab307a1b05f33d932f071404766c350e50757fdeccc60a",
+      "status": "ok",
+      "tool": "sia.stats.cross_validation"
+    },
+    {
+      "depends_on": [
+        "n06"
+      ],
+      "error": "model must be mean|linear|ridge",
+      "error_type": "ValidationError",
+      "expected_failure_probe": true,
+      "id": "n07",
+      "params_sha256": "92476e3b0ee38bbe726c0c6a95d2629a08bba7d87376b3dc33747c9cbce25a56",
+      "purpose": "probe: random_forest (known unsupported)",
+      "status": "failed",
+      "tool": "sia.stats.cross_validation"
+    },
+    {
+      "depends_on": [
+        "n07"
+      ],
+      "id": "n08",
+      "params_sha256": "2b770a379c5735c47840178ec5d9a65a2027ea635b950f611b0a15d9bbcf4963",
+      "purpose": "verify seal intact before final evaluation",
+      "result_sha256": "cbdfaa84fe52441aa4436ec073c608643a673e41fa2dc53021f0fcec8962e162",
+      "status": "ok",
+      "tool": "sia.sealed.verify"
+    },
+    {
+      "depends_on": [
+        "n08"
+      ],
+      "id": "n09",
+      "params_sha256": "1173ecb90533b980a8904e2850b41bff517587b51569fd3b544a6806439eb989",
+      "purpose": "sealed final: physics vs raw baseline",
+      "result_sha256": "8ba9d55d49156aa2db8dc8a3874b519ba390ba61c93200b959b53b0eb299757c",
+      "status": "ok",
+      "tool": "sia.sealed.final_evaluate"
+    },
+    {
+      "depends_on": [
+        "n09"
+      ],
+      "id": "n10",
+      "params_sha256": "16b8a1650095f9296fc666a6ea507289fa182908fcdae8da0a053a9a0f689962",
+      "purpose": "calibration of threshold classifier on final",
+      "result_sha256": "e4b78b26d357da8191af78315d3abc99cc78c94ed3c428f10b4ebe7f0f14747a",
+      "status": "ok",
+      "tool": "sia.stats.calibration"
+    },
+    {
+      "depends_on": [
+        "n10"
+      ],
+      "id": "n11",
+      "params_sha256": "df230d15b0a48d3992ca11e81677c82cc42109d81c209bbfc1e5ef748daf2f66",
+      "purpose": "ablation: mass vs physics feature contribution (CV RMSE)",
+      "result_sha256": "770654b023d9865a8914909ccd48b1fe1eaf946bfe6425e01958ebcc02688b33",
+      "status": "ok",
+      "tool": "sia.ablation.analyze"
+    },
+    {
+      "depends_on": [
+        "n11"
+      ],
+      "id": "n12",
+      "params_sha256": "d34880201914d36834165e09d6e4f75fb62843d0decd8aaadae2bcb4b0938b0e",
+      "purpose": "structural audit of claim-evidence graph",
+      "result_sha256": "6e88af5c08b93b2429088e739f640ad1f0d4e48e37d03f0043d765fde9746061",
+      "status": "ok",
+      "tool": "sia.evidence.graph_audit"
+    }
+  ],
+  "note": "Tools were chosen freely by the host agent (the scientist); Sia supplied the instruments. This graph records what was actually executed, in order, including failures. It is not a mandatory pipeline.",
+  "study_id": "phase3-06-scientific-ml",
+  "tool_count": 12
+}

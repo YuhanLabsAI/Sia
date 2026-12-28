@@ -1,0 +1,50 @@
+{
+  "failed_count": 0,
+  "nodes": [
+    {
+      "depends_on": [],
+      "id": "n01",
+      "params_sha256": "cb05ecc4f7b40daf2c4f43c30e8029b5f1e957d837048dac29811fabfe7ac950",
+      "purpose": "deduplicate frozen corpus (Cambridge PI paper appears twice, same DOI)",
+      "result_sha256": "3cd51abaee42b3d82d2cf769aed05bc886f2fd9c754a512fd7da57c392e08262",
+      "status": "ok",
+      "tool": "sia.literature.dedup"
+    },
+    {
+      "depends_on": [
+        "n01"
+      ],
+      "id": "n02",
+      "params_sha256": "3c2e6f35a43630f39c6898fe7a69cbec1b84cd221be41f9241742113806802d9",
+      "purpose": "PRISMA 2020 flow counts (full-text stage BLOCKED, counted 0 with the block stated, not hidden)",
+      "result_sha256": "4d783659ffd1e30103b67565c6ebb77698b31381b34e461ef90c4a61b9635d10",
+      "status": "ok",
+      "tool": "sia.literature.prisma"
+    },
+    {
+      "depends_on": [
+        "n02"
+      ],
+      "id": "n03",
+      "params_sha256": "d2ada9b578ece13087b2c589e39ede61c0700c1e7ba9a8a87917990129a9fd45",
+      "purpose": "chronology of included works with known year",
+      "result_sha256": "d95d7df64e78f446d6ce0b52628a4da05cf405c7e7a1fb30681b33ff760c91aa",
+      "status": "ok",
+      "tool": "sia.literature.chronology"
+    },
+    {
+      "depends_on": [
+        "n03"
+      ],
+      "id": "n04",
+      "params_sha256": "0ea2e1420a9d6515e0602c655cde2c6720b1925ee67816081dbb6984ed6d52ef",
+      "purpose": "structural audit of claim-evidence graph",
+      "result_sha256": "343dfd1af2f5d33135f423a67952c2b1f633844f8ca857787f030d7a16de6bd6",
+      "status": "ok",
+      "tool": "sia.evidence.graph_audit"
+    }
+  ],
+  "note": "Tools were chosen freely by the host agent (the scientist); Sia supplied the instruments. This graph records what was actually executed, in order, including failures. It is not a mandatory pipeline.",
+  "study_id": "phase3-08-systematic-literature-review",
+  "tool_count": 4
+}

@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "claim_id": "c1-sobol-recovers",
+      "description": "at N=4096 max |index error| vs analytic = 0.0216",
+      "id": "ev01",
+      "limitations": [],
+      "locator": "results.json:errors",
+      "recorded": "2026-12-28",
+      "source_id": "sia.sensitivity.sobol",
+      "stance": "supports"
+    },
+    {
+      "claim_id": "c2-x3-interaction",
+      "description": "x3 S1=0.001 ST=0.245 (analytic 0 / 0.2437)",
+      "id": "ev02",
+      "limitations": [],
+      "locator": "results.json:sobol",
+      "recorded": "2026-12-28",
+      "source_id": "sia.sensitivity.sobol",
+      "stance": "supports"
+    }
+  ],
+  "study_id": "phase3-07-global-sensitivity"
+}

@@ -1,0 +1,16 @@
+{
+  "commit_sha": "COMMIT_SHA_PLACEHOLDER: this checkout has no local .git directory; replace with the real commit SHA when the study is committed. Do not treat this placeholder as a verified revision.",
+  "data_provenance": "SYNTHETIC from T=2*pi*sqrt(L/9.81) + N(0,0.02), L~U(0.2,2.0) m, mass~U(0.1,5) kg (irrelevant), n=400, seed 20261228. Dev 300 / final 100.",
+  "domain": "scientific machine learning",
+  "limitations": [
+    "Sia CV instrument: mean|linear|ridge only; no tree/kernel/NN models — scientific-ML conclusions are bounded by that.",
+    "Synthetic noise is homoscedastic Gaussian; real timing error is not.",
+    "Sealing detects tampering; it cannot stop reading data the agent already holds (tool's own documented limit)."
+  ],
+  "question": "Does sqrt(L) physics feature beat raw features for pendulum period prediction, is irrelevant mass ignored, and does the winner hold sealed?",
+  "sia_version": "0.2.0",
+  "study_date": "2026-12-28",
+  "study_dir": "06_scientific_ml",
+  "study_id": "phase3-06-scientific-ml",
+  "title": "Scientific ML: physics-informed features for pendulum period, with sealed final evaluation"
+}

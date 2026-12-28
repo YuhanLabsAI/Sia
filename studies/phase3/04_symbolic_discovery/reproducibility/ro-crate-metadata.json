@@ -1,0 +1,190 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.1"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "datePublished": "2026-12-28",
+      "description": "Does symbolic regression recover known laws from samples (exact, noisy, out-of-grammar), and does exact symbolic verification confirm the recovered form?",
+      "hasPart": [
+        {
+          "@id": "REPORT.md"
+        },
+        {
+          "@id": "config.json"
+        },
+        {
+          "@id": "data/kepler_noisy.csv"
+        },
+        {
+          "@id": "data/quadratic_noiseless.csv"
+        },
+        {
+          "@id": "data/sin_out_of_grammar.csv"
+        },
+        {
+          "@id": "environment.json"
+        },
+        {
+          "@id": "evidence.json"
+        },
+        {
+          "@id": "execution_graph.json"
+        },
+        {
+          "@id": "figures/quadratic_samples.svg"
+        },
+        {
+          "@id": "reproducibility/package.json"
+        },
+        {
+          "@id": "results.json"
+        },
+        {
+          "@id": "run.log"
+        },
+        {
+          "@id": "run_study.py"
+        },
+        {
+          "@id": "study_meta.json"
+        },
+        {
+          "@id": "tables/arms.csv"
+        }
+      ],
+      "license": "Apache-2.0",
+      "name": "Symbolic discovery of known laws: quadratic, Kepler power law, and an out-of-grammar negative arm"
+    },
+    {
+      "@id": "REPORT.md",
+      "@type": "File",
+      "contentSize": "3713",
+      "encodingFormat": "text/markdown",
+      "name": "REPORT.md",
+      "sha256": "6528ce89601ad371a39843fd579b77864e0284087a5bfd8d1f2f0a282a1a1394"
+    },
+    {
+      "@id": "config.json",
+      "@type": "File",
+      "contentSize": "274",
+      "encodingFormat": "application/json",
+      "name": "config.json",
+      "sha256": "38e745d5a27fac4e1d2793dfe89ec9617e7d67cb9294d9dc1694b5bde9e30e85"
+    },
+    {
+      "@id": "data/kepler_noisy.csv",
+      "@type": "File",
+      "contentSize": "804",
+      "encodingFormat": "text/csv",
+      "name": "kepler_noisy.csv",
+      "sha256": "525665db247e58af63f5434c212e30776f005971ae6c9034f902de4218748aab"
+    },
+    {
+      "@id": "data/quadratic_noiseless.csv",
+      "@type": "File",
+      "contentSize": "854",
+      "encodingFormat": "text/csv",
+      "name": "quadratic_noiseless.csv",
+      "sha256": "3c83b3ae92ea8bab941475b4af52b6120230b7c94775dde4697695c7fe52d799"
+    },
+    {
+      "@id": "data/sin_out_of_grammar.csv",
+      "@type": "File",
+      "contentSize": "654",
+      "encodingFormat": "text/csv",
+      "name": "sin_out_of_grammar.csv",
+      "sha256": "eb5b2802d86ee2dc3572e68d14eca24397ba953156d71236d5b79f2785f325a6"
+    },
+    {
+      "@id": "environment.json",
+      "@type": "File",
+      "contentSize": "755",
+      "encodingFormat": "application/json",
+      "name": "environment.json",
+      "sha256": "e3d3003a5f09b74c70f2ba7cc499ff363f758659bbf692338de8cc386804406f"
+    },
+    {
+      "@id": "evidence.json",
+      "@type": "File",
+      "contentSize": "789",
+      "encodingFormat": "application/json",
+      "name": "evidence.json",
+      "sha256": "014942586cf2b185d1c8535abc57b47d91bcfc18b922b1c735616cd70bb016aa"
+    },
+    {
+      "@id": "execution_graph.json",
+      "@type": "File",
+      "contentSize": "2726",
+      "encodingFormat": "application/json",
+      "name": "execution_graph.json",
+      "sha256": "728aba6ab5772b84678a5955848472dabbbe03edfb97aa709149a31a09ba4203"
+    },
+    {
+      "@id": "figures/quadratic_samples.svg",
+      "@type": "File",
+      "contentSize": "1822",
+      "encodingFormat": "image/svg+xml",
+      "name": "quadratic_samples.svg",
+      "sha256": "c879d31d2c75f239a721f3879940dcf6a659dc362cdd9c5cb14321993ea7c248"
+    },
+    {
+      "@id": "reproducibility/package.json",
+      "@type": "File",
+      "contentSize": "1695",
+      "encodingFormat": "application/json",
+      "name": "package.json",
+      "sha256": "ffa1c228f0976b85ab291fcd37a0c03aac276b2432a24f9dd180b50bf7b42a32"
+    },
+    {
+      "@id": "results.json",
+      "@type": "File",
+      "contentSize": "3922",
+      "encodingFormat": "application/json",
+      "name": "results.json",
+      "sha256": "79471694651a640294f3b1dd8a3d84727667163434b637720cd19734bf88e5bb"
+    },
+    {
+      "@id": "run.log",
+      "@type": "File",
+      "contentSize": "836",
+      "encodingFormat": "text/plain",
+      "name": "run.log",
+      "sha256": "c413848c05ab6c8098df12302f933701d503a6af28ba4358101b4cfa4459f6e3"
+    },
+    {
+      "@id": "run_study.py",
+      "@type": "File",
+      "contentSize": "10183",
+      "encodingFormat": "text/plain",
+      "name": "run_study.py",
+      "sha256": "ffb8710060d7e6d873caaea45df70a95b3bd56013ba645f31154044f48c4868e"
+    },
+    {
+      "@id": "study_meta.json",
+      "@type": "File",
+      "contentSize": "1236",
+      "encodingFormat": "application/json",
+      "name": "study_meta.json",
+      "sha256": "58a9869e3da7ed240a69b8c373071c4689a973b8358a488795b0f49a5e1514fc"
+    },
+    {
+      "@id": "tables/arms.csv",
+      "@type": "File",
+      "contentSize": "353",
+      "encodingFormat": "text/csv",
+      "name": "arms.csv",
+      "sha256": "ad204b5657c30fae4fd5a92cfd6dcebc3dbd336d14795a4e529e8e8ff665ba5a"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "eligibility": {
+    "exclude": "blogs/guides, clinical applications, article fragments/tables, duplicates",
+    "include": "peer-reviewed methodological article on tau2 estimation / HK intervals / prediction intervals in random-effects meta-analysis"
+  },
+  "queries": {
+    "q1_dl_vs_reml": "DerSimonian Laird vs REML tau squared estimator meta-analysis comparison study",
+    "q2_hartung_knapp": "Hartung Knapp adjustment random effects meta-analysis confidence interval coverage simulation",
+    "q3_prediction_interval": "prediction interval random effects meta-analysis heterogeneity interpretation Higgins"
+  },
+  "search_date": "2026-12-28",
+  "seeds": {},
+  "tools_chosen_by_agent": [
+    "sia.literature.dedup",
+    "sia.literature.prisma",
+    "sia.literature.chronology",
+    "sia.evidence.graph_audit"
+  ]
+}

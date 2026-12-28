@@ -1,0 +1,83 @@
+{
+  "failed_count": 0,
+  "nodes": [
+    {
+      "depends_on": [],
+      "id": "n01",
+      "params_sha256": "b41e711c403d3dd38616a795735c3970965174efde20e87926ba50329112ef49",
+      "purpose": "Sobol indices, base_samples=256",
+      "result_sha256": "f8f4d384ea6af7f5108ce97f5b4eb7a723a4dd065974f3601b04cb7aff0b86de",
+      "status": "ok",
+      "tool": "sia.sensitivity.sobol"
+    },
+    {
+      "depends_on": [
+        "n01"
+      ],
+      "id": "n02",
+      "params_sha256": "371cbec1ce6d69ccb8cf389956431d6bf8b8bd236047b25d68db03ae40c7614d",
+      "purpose": "Sobol indices, base_samples=1024",
+      "result_sha256": "9f4667362df364842326508cff6d4ea9886437160361610c3d5fbeb1d7f64df6",
+      "status": "ok",
+      "tool": "sia.sensitivity.sobol"
+    },
+    {
+      "depends_on": [
+        "n02"
+      ],
+      "id": "n03",
+      "params_sha256": "09b2d24025b7af685a532e4592f534a176f4fb4009041c5b68e05ebc414d7fa2",
+      "purpose": "Sobol indices, base_samples=4096",
+      "result_sha256": "a90cc21470184debff20c08cc6d963b3d2632255430ebfc76d3bf6a89cf7c5a2",
+      "status": "ok",
+      "tool": "sia.sensitivity.sobol"
+    },
+    {
+      "depends_on": [
+        "n03"
+      ],
+      "id": "n04",
+      "params_sha256": "fcef7db1ed18ee029ba20e295ab00a8fba9d4098b98a4a9062d8a9ad67ff2a88",
+      "purpose": "OAT local sensitivities at base (0.5,0.5,0.5)",
+      "result_sha256": "ebccf6b329105f196e4c7edbeae72421b507eda8f1158e66105a18863ff201cb",
+      "status": "ok",
+      "tool": "sia.sensitivity.one_at_a_time"
+    },
+    {
+      "depends_on": [
+        "n04"
+      ],
+      "id": "n05",
+      "params_sha256": "7fe1ae00136ff76df769c601ac87f8dafe292b37b9d765b1e6fe5b7b189c8ddc",
+      "purpose": "convergence of max ST error vs 1/N",
+      "result_sha256": "8ceb42c7984a792a5449b8de8afb97737e208a98c3933916aedc99595fa98c46",
+      "status": "ok",
+      "tool": "sia.sensitivity.convergence"
+    },
+    {
+      "depends_on": [
+        "n05"
+      ],
+      "id": "n06",
+      "params_sha256": "d892a6c2adeffd07bdeb75b05be74826c520932c6b3895b4cf665156bce52951",
+      "purpose": "Monte Carlo output distribution (context)",
+      "result_sha256": "25d514beee55b4596f811162cb2c720cecc5795dd3111482cf20136540eaf3e2",
+      "status": "ok",
+      "tool": "sia.uncertainty.monte_carlo"
+    },
+    {
+      "depends_on": [
+        "n06"
+      ],
+      "id": "n07",
+      "params_sha256": "419f68f5e747ca475057f7955b0650b6312833cfe59deaa0fd1053fc87b050f9",
+      "purpose": "structural audit of claim-evidence graph",
+      "result_sha256": "6e88af5c08b93b2429088e739f640ad1f0d4e48e37d03f0043d765fde9746061",
+      "status": "ok",
+      "tool": "sia.evidence.graph_audit"
+    }
+  ],
+  "note": "Tools were chosen freely by the host agent (the scientist); Sia supplied the instruments. This graph records what was actually executed, in order, including failures. It is not a mandatory pipeline.",
+  "study_id": "phase3-07-global-sensitivity",
+  "tool_count": 7
+}
