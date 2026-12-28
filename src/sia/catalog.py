@@ -1,4 +1,4 @@
-"""The Sia catalog: 50 engines and 202 tools (0.2.0) with real,
+"""The Sia catalog: 50 engines and 202 tools (0.3.0) with real,
 discoverable, executable tools. Overlapping implementations are consolidated;
 every capability below is implemented, none is a renamed prompt."""
 from __future__ import annotations

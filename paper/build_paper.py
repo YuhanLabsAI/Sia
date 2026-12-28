@@ -160,7 +160,7 @@ def to_tex(md):
         r"\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}",
         r"\title{" + inline_tex(TITLE) + "}",
         r"\author{Yuhan Labs}",
-        r"\date{28 December 2026 \\ Sia version 0.2.0 with Phase III unreleased changes"
+        r"\date{28 December 2026 \\ Sia version 0.3.0"
         r" \textperiodcentered{} Sia Research Protocol (SRP) 1.0}",
         r"\begin{document}", r"\maketitle",
         r"\begin{center}\emph{Building AI that remembers your world and moves your work forward.}\\[2pt]",

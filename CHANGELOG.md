@@ -1,27 +1,99 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-12-28 (Phase III; Apache-2.0, github.com/YuhanLabsAI/Sia/releases/tag/v0.3.0)
 
-- SIR parameterisation fix (2026-12-28, local; not yet released):
+Phase III is a validation and hardening release. It did not primarily
+add surface area: the inventory remains **50 engines / 202 tools /
+23 SRP operations**, and the SRP wire protocol stays at
+**protocol_version 1.0**, so 0.1.0/0.2.0 workspaces and execution
+graphs remain compatible. Not published to PyPI. Upgrade:
+`git pull && python3 -m pip install -e . --upgrade`.
+
+- Capability validation matrix: every one of the 202 tools classified
+  in `CAPABILITY_VALIDATION_MATRIX.csv` (3 independently validated,
+  16 numerically verified, 176 implemented, 1 partially implemented,
+  1 experimental, 4 adapter-only, 1 not yet tested), backed by an
+  independent validation harness (149 assertions: 148 pass, 0 fail,
+  1 blocked). Most tools are implemented and unit-tested rather than
+  independently validated, and are labelled as such.
+- Numerical fixes found by that validation: extreme p-values no
+  longer collapse to exactly 0.0 through cancellation and underflow
+  (computed in log space; maximum error 4.8e-13 against SciPy);
+  silent NaN propagation and a Halton sampling collapse fixed, with
+  regression tests. SIR parameterisation corrected:
   `sia.simulation.sir` beta/gamma are now textbook rates per unit
-  time with standard mass action dS/dt=-beta*S*I/N and R0=beta/gamma
-  (one step = one time unit; rates may exceed 1; do not pre-scale
-  beta by 1/N). Previously beta was an unnormalised per-contact
-  probability, so R0=0.5 inputs infected ~the whole population
-  (Phase III phys-02 finding). Breaking for anyone who pre-scaled
-  beta by 1/N: un-scale it. Regression test vs the final-size
-  equation (R0=3 attack rate ~94.05%; R0=0.5 dies out) in
-  `tests/test_sia.py`; schema snapshot regenerated from the live
-  registry (also syncing previously stale OpenAlex/dedup/meta
-  entries). No version bump, no tool id or SRP change.
-- Professional-cleanliness audit (2026-12-28, local; not yet released):
-  engine/tool spec versions unified at 0.2.0 in the registry and
-  `schemas/tool-registry.json`; stale counts and not-yet-implemented
-  markers corrected (power/randomization/blocking are implemented);
-  `SECURITY.md` private-repository remnant removed; `CITATION.cff` and
-  `.zenodo.json` added; social-preview version updated to v0.2.0.
-  No SRP operation, tool id, or behaviour change except the OpenAlex
-  tool schema now declaring its existing `mailto` parameter.
+  time with standard mass action dS/dt=-beta*S*I/N and
+  R0=beta/gamma (one step = one time unit; rates may exceed 1; do
+  not pre-scale beta by 1/N). Previously beta was an unnormalised
+  per-contact probability, so R0=0.5 inputs infected ~the whole
+  population. **Breaking** for anyone who pre-scaled beta by 1/N:
+  un-scale it; old SIR inputs and results are not comparable.
+  Verified against the final-size equation (R0=3 attack rate ~94.05%;
+  R0=0.5 dies out).
+- Meta-analysis completion: REML, ML, Paule-Mandel and
+  DerSimonian-Laird estimators, Hartung-Knapp adjustment, prediction
+  intervals, meta-regression, influence diagnostics,
+  publication-bias tests and multilevel models, validated against
+  published metafor values for the BCG vaccine data (REML log risk
+  ratio -0.7145, tau^2 0.3132, I^2 92.22%). The log-odds-ratio
+  analysis retains a prediction interval crossing zero
+  ([-2.088, 0.598]); that negative result is kept in full. Sobol
+  indices gained confidence intervals and convergence diagnostics,
+  checked against the analytic Ishigami indices.
+- Scientific benchmark: 41 tasks specified and preregistered before
+  agent runs (`BENCHMARK_SPECIFICATION.md`,
+  `BENCHMARK_PREREGISTRATION.md`), with hidden ground truth and fixed
+  scoring; 25 tasks were tool-solvable, 15 judgement-core, and 1
+  check failed on the since-fixed SIR defect. A four-condition
+  multi-agent behavioural evaluation (24 trials) was inconclusive
+  under its preregistered interpretation rule because of a ceiling
+  effect (19 of 24 answers at the maximum score): it establishes
+  neither benefit, harm, nor equivalence, and no behavioural
+  improvement is claimed.
+- Provenance and sealed evaluation: a format-neutral provenance
+  benchmark (audit completeness 10/10 for Sia, 5/10 for a competent
+  plain-file bundle, 9/10 for plain files plus SHA-256 sums;
+  tampering detected with cause identified in 8/8 scenarios for both
+  Sia and plain files plus hashes — the active ingredient is hashing
+  discipline, not the Sia format). Sealed final evaluation hardened
+  with signed manifests, an append-only hash-chained audit log,
+  role policy, blinding commitments, leakage scanning, an
+  evaluation-count cap and an isolated final-evaluation process;
+  15/15 tamper experiments detected. The sandbox remains
+  process-level isolation, not a container or VM boundary.
+- Eight cross-domain end-to-end studies under `studies/phase3/`
+  (meta-analysis, causal inference, time-series forecasting,
+  symbolic discovery, algorithm optimization, scientific ML, global
+  sensitivity, systematic literature review pilot), each shipped as
+  a reproducibility package with config, seeds, environment
+  manifest, hashed data, results including negative results,
+  evidence records, execution graph, figures/tables, and RO-Crate
+  and W3C PROV exports. The packages were generated pre-release and
+  correspond to this v0.3.0 release, which is the revision to cite.
+  Failed probes (no seasonal forecaster, no tree/kernel/neural model
+  class) and pilot bounds are recorded, not edited out.
+- Paper rewritten from Phase III evidence only (`paper/paper.md`,
+  `paper/paper.tex`, `paper/paper.pdf`), with AI use disclosed and
+  inconclusive and negative results reported as results.
+- Release integration: version unified at 0.3.0 (package, SDK,
+  README badge and citation, engine/tool spec versions in the
+  registry and `schemas/tool-registry.json`, OpenAPI);
+  `CITATION.cff` and `.zenodo.json` added; social-preview version
+  updated to v0.3.0; stale counts and not-yet-implemented markers
+  corrected (power/randomization/blocking are implemented);
+  `SECURITY.md` private-repository remnant removed. No SRP
+  operation or tool id changed; the OpenAlex tool schema now
+  declares its existing `mailto` parameter.
+- Honest limits carried into 0.3.0: behavioural benefit unproven
+  (above); live literature adapters answered through Crossref and
+  arXiv, while OpenAlex and Semantic Scholar returned HTTP 429 on
+  shared keyless budgets, so their live success in this environment
+  remains unproven; no GPU backend is validated; no container,
+  HPC-scheduler, multi-node or non-POSIX execution is validated;
+  symbolic regression is a small standard-library implementation
+  with grammar bounds and partial recovery; review tools are
+  checklists, not peer review. See `KNOWN_LIMITATIONS.md` and
+  `FINAL_SCIENTIFIC_AUDIT.md` before relying on any capability.
 
 ## 0.2.0 — 2026-12-28 (Phase II; Apache-2.0, github.com/YuhanLabsAI/Sia)
 

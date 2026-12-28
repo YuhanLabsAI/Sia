@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sia-research"
-version = "0.2.0"
+version = "0.3.0"
 description = "Sia Research Lab: an agent-operated scientific laboratory toolkit (SRP protocol, 50 engines, 202 real executable tools). The host agent is the scientist; Sia provides the instruments."
 readme = "README.md"
 requires-python = ">=3.10"

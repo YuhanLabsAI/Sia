@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Sia Research Lab API",
-    "version": "0.2.0",
-    "description": "Agent-operated scientific laboratory. Repository: https://github.com/YuhanLabsAI/Sia. SRP wire protocol_version 1.0 (unchanged in package 0.2.0); new Phase II capabilities are tools, not new SRP operations.",
+    "version": "0.3.0",
+    "description": "Agent-operated scientific laboratory. Repository: https://github.com/YuhanLabsAI/Sia. SRP wire protocol_version 1.0 (unchanged in package 0.3.0); new Phase II capabilities are tools, not new SRP operations.",
     "x-sia-counts": {
       "engines": 50,
       "tools": 202,

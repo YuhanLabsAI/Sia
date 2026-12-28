@@ -103,7 +103,7 @@ class TestCountsConsistent(unittest.TestCase):
 
 class TestVersionConsistency(unittest.TestCase):
     def test_package_version_everywhere(self):
-        self.assertEqual(__version__, "0.2.0")
+        self.assertEqual(__version__, "0.3.0")
         with open(os.path.join(ROOT, "pyproject.toml")) as fh:
             pyproject = fh.read()
         m = re.search(r'^version = "([^"]+)"', pyproject, re.M)
@@ -114,7 +114,7 @@ class TestVersionConsistency(unittest.TestCase):
         self.assertEqual(_load("schemas", "openapi.json")["info"]["version"],
                          __version__)
         with open(os.path.join(ROOT, "README.md")) as fh:
-            self.assertIn("version-0.2.0", fh.read())
+            self.assertIn("version-0.3.0", fh.read())
 
     def test_no_stale_repo_url_in_owned_sources(self):
         for rel in ("src/sia/lab.py", "src/sia/cli.py", "src/sia/protocol.py",
