@@ -1,8 +1,49 @@
 # Known Limitations
 
-Read before relying on Sia. Updated 2026-12-28, release **0.2.0**
-(Phase II; public, Apache-2.0, github.com/YuhanLabsAI/Sia; not on PyPI).
-SRP wire protocol_version remains 1.0 (23 operations).
+Read before relying on Sia. Updated 2026-12-28, release **1.0.0**
+(Apache-2.0, github.com/YuhanLabsAI/Sia; not on PyPI).
+Inventory: 50 engines / 210 tools / 29 SRP operations
+(protocol_version 1.0) / 37 skills / 29 prompts.
+
+## 1.0.0 limits (current)
+
+- **Validation depth:** 3 tools independently validated, 16
+  numerically verified, 180 implemented, 9 adapter-only,
+  1 partially implemented (propensity matching: greedy,
+  order-dependent; paired SE ignores propensity estimation), 1
+  experimental (symbolic regression). Most tools are unit-tested,
+  not independently validated. Matrix evidence is generic for most
+  rows; per-tool evidence links remain future work.
+- **Behavioural benefit unproven:** the 1.0 A-E pilot reached
+  ceiling in every condition (25/25, n=1 per cell, designer=solver,
+  no blinding). No improvement, harm, or equivalence claim is made.
+  Confirmatory evaluation needs independent agents, replication,
+  blinded judging and an authorised budget.
+- **Live adapters:** OpenAlex and Semantic Scholar returned HTTP
+  429 on shared keyless budgets on 2026-12-28; live success with an
+  operator free key is unproven for both. Unpaywall live behaviour
+  is unproven (requires a caller contact email; none configured or
+  invented). PubMed, Europe PMC, Crossref and arXiv answered live.
+  Metadata/abstracts only; no full-text retrieval. A retraction
+  check finding no signal is not proof of no retraction.
+- **Provenance verification is structural:** claim-graph,
+  PROV-JSON and RO-Crate checks verify structure, reference
+  resolution and hash agreement, not evidence soundness, authorship
+  or truth. Sealing proves references were fixed before a run;
+  isolation from an evaluated agent is the evaluator's job. Hidden
+  benchmark references are withheld from the public tree.
+- **No GPU validation:** the build host has no GPU; no CUDA/ROCm/
+  Metal compatibility is claimed. No container/HPC/multi-node/
+  non-POSIX validation. Sandbox confinement (bubblewrap) depends on
+  OS support, downgrades honestly, and is not a VM boundary;
+  plugins are trusted code.
+- **Method gaps kept from earlier releases:** no seasonal
+  forecaster; no tree/kernel/neural CV model class; review tools
+  are deterministic checklists, not expert peer review; formal
+  methods are size-capped with optional external solvers.
+
+Historical sections below are the record as written for their
+release; where they conflict with this section, this section wins.
 
 ## Phase II state (0.2.0)
 

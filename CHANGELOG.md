@@ -1,5 +1,77 @@
 # Changelog
 
+## 1.0.0 — 2026-12-28 (SRP 1.0 final)
+
+- SRP 1.0 contract frozen and self-describing: 29 operations (six
+  additive over the 23-operation draft: protocol.describe, workspace
+  checkpoint/restore/branch/checkpoints, execution.checkpoint),
+  per-operation params schemas, strict unknown-param and non-finite
+  rejection, request_id echo, stable error-code map, generated
+  schemas (request/response/operations/OpenAPI/tool-registry) with
+  drift tests, and a runnable conformance suite (`sia conformance`,
+  18 checks).
+- Interface equivalence proven by test: identical result/provenance
+  hashes across SDK, CLI subprocess, MCP tools/call, MCP
+  sia.srp.dispatch, REST /invoke and REST /srp; MCP gains
+  resources/prompts and malformed-input robustness; CLI errors are
+  structured JSON with defined exit codes; REST gains status
+  mapping, bounded threads, socket timeout and a non-loopback
+  token requirement.
+- Long-horizon workspaces: immutable hash-manifest checkpoints,
+  verified restore (provenance append-only), branching with
+  lineage, checkpoint comparison/pruning, atomic+fsynced saves with
+  advisory locking; graph checkpoints are hash-verified and
+  execution can checkpoint durably after every node.
+- Security: fixed in-process code execution via sympify in symbolic
+  tools (AST-whitelist parser everywhere); bubblewrap namespace
+  confinement for sandboxed code with honest downgrade reporting
+  and confinement="required"; SSRF host allowlist with redirect
+  re-validation; archive/workspace tamper hardening. Threat model
+  and probes: SECURITY_THREAT_MODEL.md,
+  evaluation/srp1/SECURITY_PROBE_RESULTS.json (18/19, one documented
+  residual: plugins are trusted code).
+- Performance (measured, evaluation/srp1/PERFORMANCE_RESULTS.json):
+  lazy numpy/scipy/sympy imports cut cold import+registry from
+  ~0.86 s/112 MB to ~0.19 s/29 MB; compiled expression evaluation;
+  cached tool catalogue; REST keep-alive 24 -> ~2,989 req/s
+  (TCP_NODELAY).
+- Packaging: wheel ships skills/prompts/schemas/domain-packs under
+  sia/data/ (pip-installed discovery previously returned zero
+  skills/prompts); clean-venv wheel install + conformance verified;
+  sdist built. Zero mandatory dependencies unchanged.
+
+- Literature and provenance (+8 tools, 202 -> 210): PubMed, Europe
+  PMC, Unpaywall, federated search, live multi-source retraction
+  checking, claim-graph audit, PROV-JSON/RO-Crate export and
+  verification. Live 2026-12-28: PubMed/Europe PMC/Crossref/arXiv
+  answered; OpenAlex and Semantic Scholar HTTP 429 on shared keyless
+  budgets; Unpaywall live unproven (requires caller contact email).
+  SSRF allowlist extended to the new hosts. Evidence:
+  LITERATURE_PROVENANCE_1_0_REPORT.md,
+  evaluation/literature_1_0/LIVE_RESULTS.json.
+- Numerical audit (AUDIT_1_0_M1_M3.md): 14 defect classes fixed with
+  regression tests (tests/test_audit_regressions.py), including
+  QR-based OLS, common-sample AR AIC, signed one-sided power,
+  propensity balance SMD, Rosenbaum overflow, change-point
+  cancellation at large offsets, and DiD cluster df (G-1).
+  Capability matrix regenerated for 210 tools (3 independently
+  validated, 16 numerically verified, 180 implemented, 9
+  adapter-only, 1 partially implemented, 1 experimental).
+- Final evaluation (evaluation/final_1_0/): benchmark v2 (24 harder
+  tasks; hidden references and generator withheld from the public
+  tree), preregistered A-E pilot reaching ceiling in all conditions
+  (25/25; first attempt 22/25 kept) so no behavioural claim is made,
+  provenance/sealed/case-study/ablation reruns with negative results
+  kept. Confirmatory agent efficacy remains blocked on independent
+  agents, replication, blinded judging and an authorised budget.
+- Documentation and paper: related-work, onboarding/agent-install
+  and interoperability guides in docs/; independent final paper
+  (paper/paper.md, paper/paper.tex); 0.3.0 paper archived unchanged
+  under paper/archive/0.3.0/ with SHA-256 manifest.
+- Authorship/metadata unified at 1.0.0: Yusuf Hany (Yuhan Labs) in
+  pyproject.toml, CITATION.cff and .zenodo.json; counts unified at
+  50 engines / 210 tools / 29 SRP operations / 37 skills / 29 prompts.
+
 ## 0.3.0 — 2026-12-28 (Phase III; Apache-2.0, github.com/YuhanLabsAI/Sia/releases/tag/v0.3.0)
 
 Phase III is a validation and hardening release. It did not primarily

@@ -13,7 +13,7 @@ Implementation status per engine: `REQUIREMENTS_TRACEABILITY.json`
 
 ### E01 Research Discovery Engine
 
-Multi-source scholarly search via replaceable adapters. Implemented adapters: OpenAlex, Crossref, Semantic Scholar, arXiv (network only with explicit permission; OpenAlex live success is unproven — persistent HTTP 429 in live validation, see `KNOWN_LIMITATIONS.md`). PubMed/Europe PMC/Zenodo/OpenAIRE are candidate adapters, not implemented tools. Deduplication and metadata normalization are local tools.
+Multi-source scholarly search via replaceable adapters. Implemented adapters: OpenAlex, Crossref, Semantic Scholar, arXiv, PubMed, Europe PMC, Unpaywall, federated search and live multi-source retraction checking (network only with explicit permission; OpenAlex/Semantic Scholar live success is unproven — HTTP 429 on shared keyless budgets in live validation, and Unpaywall live behaviour is unproven pending a caller contact email; see `KNOWN_LIMITATIONS.md` and `LITERATURE_PROVENANCE_1_0_REPORT.md`). Zenodo/OpenAIRE remain candidate adapters, not implemented tools. Deduplication and metadata normalization are local tools.
 
 ### E02 Literature Review Engine
 

@@ -2,12 +2,11 @@
 
 Mission: universal scientific research, discovery, experimentation,
 computing, and innovation infrastructure for AI agents. Sia is the
-laboratory; the agent is the scientist. The full 32-section master
-directive (2026-12-28) is the binding specification; this file maps each
+laboratory; the agent is the scientist. This file maps each specification
 section to its delivery surface. Requirement-level status lives in
 `REQUIREMENTS_TRACEABILITY.json`; nothing here upgrades a status by itself.
 
-| § | Directive section | Delivery surface |
+| § | Specification section | Delivery surface |
 |---|---|---|
 | 1 | Project identity | README.md; distribution `sia-research`, package `sia`, SRP |
 | 2 | Philosophy / non-negotiables | AGENTS.md, SKILL.md, ADR-0001/0002 |
@@ -34,9 +33,9 @@ section to its delivery surface. Requirement-level status lives in
 | 23 | Reproducibility | DATA_ARCHITECTURE.md; manifests, hashing, PROV/RO-Crate export |
 | 24 | Security/ethics/integrity | SECURITY.md, SECURITY_ARCHITECTURE.md |
 | 25 | Quality assurance | QUALITY_AND_BENCHMARKS.md |
-| 26 | Testing & benchmarking | QUALITY_AND_BENCHMARKS.md (20 directive tasks + 10 Phase II tasks = 30 defined; baselines A/B/C, measured subsets stated there) |
+| 26 | Testing & benchmarking | QUALITY_AND_BENCHMARKS.md (30 defined tasks; baselines A/B/C, measured subsets stated there) |
 | 27 | Repository architecture | ENGINEERING_ARCHITECTURE.md layout |
-| 28 | Mandatory deliverables | This documentation set + registries; the project specification present verbatim; BENCHMARK_RESULTS.json measured |
+| 28 | Mandatory deliverables | This documentation set + registries; BENCHMARK_RESULTS.json measured |
 | 29 | Roadmap phases 00-11 | IMPLEMENTATION_BACKLOG.json |
 | 30 | Implementation integrity | Traceability statuses; KNOWN_LIMITATIONS.md |
 | 31 | Release acceptance | QUALITY_AND_BENCHMARKS.md acceptance checklist |
@@ -59,3 +58,20 @@ Evidence: full unittest suite, `LIVE_NETWORK_VALIDATION.json`,
 successful live OpenAlex call (persistent HTTP 429; polite-pool +
 Retry-After/backoff now implemented and unit-tested with a mocked
 opener).
+
+## 1.0.0 (2026-12-28)
+
+Delivery: **50 engines / 210 tools / 29 SRP operations / 37 skills /
+29 prompts**. SRP 1.0 final (additive long-horizon and
+self-description operations), literature adapters (PubMed, Europe
+PMC, Unpaywall, federated search, live retraction checking),
+claim-graph/PROV/RO-Crate provenance tools, numerical audit fixes
+with regression tests, security hardening (expression AST whitelist,
+bubblewrap confinement, SSRF allowlist), generated schemas with
+drift tests, final evaluation with hidden references withheld from
+the public tree, and an independent final paper with the 0.3.0 paper
+archived unchanged. Evidence: `AUDIT_1_0_M1_M3.md`,
+`LITERATURE_PROVENANCE_1_0_REPORT.md`,
+`evaluation/final_1_0/FINAL_EVALUATION_REPORT.md`,
+`RELEASE_NOTES_1.0.0.md`, `KNOWN_LIMITATIONS.md`. No behavioural
+improvement is claimed (ceiling pilot); no GPU claim is made.

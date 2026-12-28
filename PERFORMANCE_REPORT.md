@@ -82,3 +82,36 @@ not benchmark-grade isolation. Python 3.12.3, stdlib core.
 - No sustained-load or soak test; long-running means single graphs
   with sandbox timeouts up to the 300 s cap.
 - Numbers will differ on an uncontended machine; rerun the script.
+
+## SRP 1.0 measurements (2026-12-28)
+
+Runner: `evaluation/srp1/run_performance.py`; raw data:
+`evaluation/srp1/PERFORMANCE_RESULTS.json`. Shared VM, load ~0.7,
+Python 3.12.3, medians of repeats.
+
+| Measurement | 0.3.0 (Phase III) | 1.0.0 |
+|---|---|---|
+| Cold import + registry (202 tools) | 0.86 s | 0.186 s |
+| RSS after import | 112 MB | 28.8 MB |
+| CLI capabilities (cold subprocess) | ~1.19 s (invoke) | 0.199 s |
+| Invoke overhead (trivial tool) | 0.09 ms | 0.068 ms |
+| Integrate n=1k / 10k / 100k | 7.4 / 72 / 719 ms | 1.5 / 13 / 126 ms |
+| list_tools (202) | 4.6 ms | ~0 ms cached (1.27 ms as JSON, 184 KB) |
+| Dispatch capabilities | — | 0.034 ms |
+| Workspace checkpoint 50×4 KB artifacts | — | 7.9 ms |
+| Workspace restore | — | 10.0 ms |
+| Graph checkpoint/resume (20 nodes) | 0.92 / 0.24 ms | 1.00 / 0.52 ms (hash-verified) |
+| Sandbox trivial run, confined vs process-only | — | 68.0 ms vs 67.7 ms |
+| REST /srp capabilities keep-alive | — | 2,989 req/s |
+
+Fixes behind the numbers: numpy/scipy/sympy are imported lazily on
+first use (versions reported from distribution metadata, cached);
+numeric expressions are whitelist-validated then compiled instead of
+tree-walked per point; the tool catalogue is cached (shared
+read-only snapshot, invalidated on plugin registration); REST
+sockets use TCP_NODELAY (keep-alive throughput was 24 req/s before,
+a Nagle/delayed-ACK stall). Sandbox confinement overhead is within
+noise because interpreter startup dominates.
+
+Not claimed: multi-machine/HPC behaviour, GPU anything, sustained
+soak/load, or numbers on an uncontended machine. Rerun the script.

@@ -102,3 +102,15 @@ with a key is likewise unproven here (no key configured).
 - No full-text retrieval; metadata/abstracts only, per source terms.
 - Search reproducibility is bounded by upstream index drift; the cache
   is the reproducibility mechanism, and hits say so.
+
+## 1.0.0 update (2026-12-28)
+
+Five tools added (210 total): PubMed, Europe PMC, Unpaywall,
+federated search, live multi-source retraction checking; existing
+adapters hardened (cache body-hash integrity, identity parameters
+stripped from cache keys, unified 429/5xx Retry-After handling,
+richer records, PMID/PMCID dedup). Live evidence and limits:
+`LITERATURE_PROVENANCE_1_0_REPORT.md` and
+`evaluation/literature_1_0/LIVE_RESULTS.json`. OpenAlex and Semantic
+Scholar returned HTTP 429 keyless; Unpaywall live behaviour is
+unproven (caller contact email required, none invented).
