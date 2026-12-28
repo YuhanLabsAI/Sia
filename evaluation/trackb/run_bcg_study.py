@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Track B real-agent end-to-end study: BCG vaccine meta-analysis.
 
-Host agent = free Muse agent (scientist). Sia = laboratory (instruments only).
+Host agent = host agent (scientist). Sia = laboratory (instruments only).
 Zero spend: no paid model/API/service. Data are real published trial counts.
 
 Source (accessed 2026-12-28): Colditz et al. (1994) JAMA 271:698-702,
@@ -232,7 +232,7 @@ def main():
 
     results = {
         "study": "BCG vaccine efficacy meta-analysis (real published data)",
-        "host_agent": "free Muse agent (scientist); Sia 0.2.0 laboratory",
+        "host_agent": "host agent (scientist); Sia 0.2.0 laboratory",
         "cost_usd": 0, "paid_services_used": False, "network_used_in_analysis": False,
         "data_source": {
             "primary": "Colditz et al. (1994) JAMA 271:698-702",

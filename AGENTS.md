@@ -53,8 +53,8 @@ done — and document the gap in the backlog rather than simulating success.
 
 ## Phase II capabilities (current state)
 
-Sia currently exposes 50 logical engines and 202 executable tools, plus the
-23 SRP protocol operations, 37 skills, 29 prompts, and 16 domain packs.
+Sia currently exposes 50 logical engines and 210 executable tools, plus the
+29 SRP protocol operations, 37 skills, 29 prompts, and 16 domain packs.
 Discover the exact inventory at runtime (`sia.capabilities.list`,
 `sia.engines.list`, `sia.tools.list`, `sia.skills.list`, `sia.prompts.list`);
 counts in documents can drift, runtime discovery cannot be assumed stale.

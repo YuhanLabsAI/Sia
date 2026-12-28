@@ -6,6 +6,8 @@ selects conclusions, or overrides scientific judgment.
 """
 from __future__ import annotations
 
+import copy
+import hashlib
 import json
 import os
 import threading
@@ -28,9 +30,21 @@ class ExecutionGraph:
 
     def add_node(self, node_id, tool, params=None, depends_on=None,
                  condition=None, repeat=1):
+        if not isinstance(node_id, str) or not node_id or node_id.startswith("_"):
+            raise ValidationError("node id must be a non-empty string not starting with '_'")
+        if not isinstance(tool, str) or not tool:
+            raise ValidationError("tool must be a non-empty string")
+        if params is not None and not isinstance(params, dict):
+            raise ValidationError("node params must be an object")
+        if depends_on is not None and (not isinstance(depends_on, list)
+                or not all(isinstance(d, str) for d in depends_on)):
+            raise ValidationError("depends_on must be an array of node ids")
+        if condition is not None and not isinstance(condition, dict):
+            raise ValidationError("condition must be an object")
         if node_id in self.nodes:
             raise ValidationError(f"duplicate node {node_id}")
-        if repeat < 1 or repeat > 1000:
+        if isinstance(repeat, bool) or not isinstance(repeat, int) \
+                or repeat < 1 or repeat > 1000:
             raise ValidationError("repeat must be in [1, 1000] (bounded iteration)")
         self.nodes[node_id] = {
             "id": node_id, "tool": tool, "params": params or {},
@@ -51,9 +65,28 @@ class ExecutionGraph:
             raise NotFoundError(f"node {node_id} not found")
         if self.status == "running":
             raise ValidationError("cannot modify a running graph; cancel first")
+        node = dict(self.nodes[node_id])
         for k in ("tool", "params", "depends_on", "condition", "repeat"):
             if k in changes:
-                self.nodes[node_id][k] = changes[k]
+                node[k] = changes[k]
+        # Re-validate through add_node rules on a scratch graph shape.
+        probe = ExecutionGraph()
+        probe.add_node(node_id, node["tool"], node.get("params"),
+                       node.get("depends_on"), node.get("condition"),
+                       node.get("repeat", 1))
+        self.nodes[node_id] = probe.nodes[node_id]
+        # Editing a node invalidates its (and dependents') stale results.
+        stale = {node_id}
+        changed = True
+        while changed:
+            changed = False
+            for nid, n in self.nodes.items():
+                if nid not in stale and any(d in stale for d in n["depends_on"]):
+                    stale.add(nid); changed = True
+        for nid in stale:
+            self.results.pop(nid, None)
+        if self.status in ("completed", "failed", "cancelled"):
+            self.status = "paused"
         return self.nodes[node_id]
 
     def _validate(self):
@@ -106,15 +139,20 @@ class ExecutionGraph:
                 if not src:
                     raise ValidationError(f"missing result from {params['$from']}")
                 value = src
-                for part in params.get("path", "result").split("."):
+                for part in str(params.get("path", "result")).split("."):
+                    if not isinstance(value, dict) or part not in value:
+                        raise ValidationError(
+                            f"$from path {params.get('path')!r} not present "
+                            f"in result of {params['$from']}")
                     value = value[part]
-                return value
+                return copy.deepcopy(value)
             return {k: self._resolve_params(v) for k, v in params.items()}
         if isinstance(params, list):
             return [self._resolve_params(v) for v in params]
         return params
 
-    def execute(self, lab, ctx=None, parallel=True, max_workers=4):
+    def execute(self, lab, ctx=None, parallel=True, max_workers=4,
+                checkpoint_path=None):
         if not 1 <= int(max_workers) <= 32:
             raise ValidationError("max_workers must be in [1, 32] "
                                   "(resource budget bound)")
@@ -147,15 +185,30 @@ class ExecutionGraph:
                         "runs": runs, "repeat": len(runs),
                         "result": runs[-1]["result"]}
                 if parallel and len(ready) > 1:
+                    from concurrent.futures import as_completed
+                    errors = []
                     with ThreadPoolExecutor(max_workers=max_workers) as pool:
-                        for nid, res in pool.map(run, ready):
-                            self.results[nid] = res
-                            pending.discard(nid)
+                        futures = {pool.submit(run, nid): nid for nid in ready}
+                        for fut in as_completed(futures):
+                            try:
+                                nid, res = fut.result()
+                                self.results[nid] = res
+                                pending.discard(nid)
+                            except Exception as e:  # keep sibling successes
+                                errors.append(e)
+                    if checkpoint_path:
+                        self.checkpoint(checkpoint_path)
+                    if errors:
+                        raise errors[0]
                 else:
                     for nid in ready:
                         _, res = run(nid)
                         self.results[nid] = res
                         pending.discard(nid)
+                        if checkpoint_path:
+                            # Long-horizon: durable after every node, so a
+                            # crash resumes instead of restarting.
+                            self.checkpoint(checkpoint_path)
             self.results.pop("_error", None)
             self.status = "completed"
         except Exception as e:
@@ -172,15 +225,24 @@ class ExecutionGraph:
         return {"graph_id": self.id, "status": self.status}
 
     def checkpoint(self, path):
-        data = {"id": self.id, "name": self.name, "nodes": self.nodes,
+        data = {"format": "sia-execution-checkpoint/1.0",
+                "id": self.id, "name": self.name, "nodes": self.nodes,
                 "results": self.results, "status": self.status,
                 "created_at": self.created_at, "checkpoint_at": time.time()}
-        tmp = str(path) + ".tmp"
+        data["sha256"] = hashlib.sha256(json.dumps(
+            {k: data[k] for k in ("id", "nodes", "results")},
+            sort_keys=True, default=str).encode()).hexdigest()
+        tmp = str(path) + ".tmp-" + uuid.uuid4().hex[:8]
+        parent = os.path.dirname(os.path.abspath(path))
+        os.makedirs(parent, exist_ok=True)
         with open(tmp, "w") as fh:
             json.dump(data, fh, indent=2, default=str)
+            fh.flush(); os.fsync(fh.fileno())
         os.replace(tmp, path)  # atomic: crash-safe checkpoint
         return {"path": os.path.abspath(path), "nodes": len(self.nodes),
-                "completed_nodes": len(self.results)}
+                "completed_nodes": len(
+                    [n for n in self.results if not n.startswith("_")]),
+                "sha256": data["sha256"]}
 
     @classmethod
     def resume(cls, path):
@@ -188,12 +250,49 @@ class ExecutionGraph:
             data = json.load(fh)
         if not isinstance(data, dict) or not isinstance(
                 data.get("nodes"), dict) or not isinstance(
-                data.get("results", {}), dict):
+                data.get("results", {}), dict) or "id" not in data:
             raise ValidationError("checkpoint file is malformed")
+        if data.get("sha256"):
+            digest = hashlib.sha256(json.dumps(
+                {k: data.get(k) for k in ("id", "nodes", "results")},
+                sort_keys=True, default=str).encode()).hexdigest()
+            if digest != data["sha256"]:
+                raise ValidationError(
+                    "checkpoint hash mismatch: checkpoint was modified")
         g = cls(data["id"], data.get("name", ""))
-        g.nodes = data["nodes"]; g.results = data["results"]
+        # Rebuild through add_node so a tampered/legacy checkpoint gets
+        # the same structural validation as a fresh graph.
+        for nid, node in data["nodes"].items():
+            if not isinstance(node, dict) or "tool" not in node:
+                raise ValidationError(f"checkpoint node {nid} is malformed")
+            g.add_node(nid, node["tool"], node.get("params"),
+                       node.get("depends_on"), node.get("condition"),
+                       node.get("repeat", 1))
+        g.results = data.get("results", {})
+        unknown = [n for n in g.results
+                   if not n.startswith("_") and n not in g.nodes]
+        if unknown:
+            raise ValidationError(
+                f"checkpoint results for unknown nodes: {unknown}")
+        g._validate()
         g.status = "paused"; g.created_at = data.get("created_at", time.time())
         return g
+
+    def branch(self, name=None, keep_results=True):
+        """Fork this graph: new id, deep-copied nodes; results kept
+        (resume-from-here divergence) or dropped (clean rerun)."""
+        fork = ExecutionGraph(name=name or (self.name + " (branch)"))
+        for nid, node in self.nodes.items():
+            fork.add_node(nid, node["tool"], copy.deepcopy(node.get("params")),
+                          list(node.get("depends_on") or []),
+                          copy.deepcopy(node.get("condition")),
+                          node.get("repeat", 1))
+        if keep_results:
+            fork.results = copy.deepcopy(
+                {k: v for k, v in self.results.items()
+                 if not k.startswith("_")})
+            fork.status = "paused"
+        return fork
 
     def report(self):
         return {"graph_id": self.id, "name": self.name, "status": self.status,

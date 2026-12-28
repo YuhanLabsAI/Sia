@@ -1,5 +1,5 @@
 {
-  "agent": "free Muse agent, single agent, n=1 trial per task per baseline, sequential A->B->C, isomorphic parameter variants, designer==solver (not blinded; solver had previously seen evaluation/tasks.json and harness.py)",
+  "agent": "host agent, single agent, n=1 trial per task per baseline, sequential A->B->C, isomorphic parameter variants, designer==solver (not blinded; solver had previously seen evaluation/tasks.json and harness.py)",
   "baselines": {
     "A_no_sia_native_only": {
       "agent_batch_wall_clock_s_incl_code_writing": 10,

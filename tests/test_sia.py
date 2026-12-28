@@ -505,8 +505,8 @@ class TestSandboxWorkspaceGraph(SiaTestCase):
 
 
 class TestProtocolInterfaces(SiaTestCase):
-    def test_all_23_srp_operations(self):
-        self.assertEqual(len(OPERATIONS), 23)
+    def test_all_29_srp_operations(self):
+        self.assertEqual(len(OPERATIONS), 29)
         for op in ("sia.capabilities.list", "sia.engines.list",
                    "sia.tools.list", "sia.skills.list", "sia.prompts.list",
                    "sia.resources.inspect", "sia.validation.run",

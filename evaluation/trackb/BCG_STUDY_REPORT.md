@@ -1,6 +1,6 @@
 # Real-Agent End-to-End Study — BCG Vaccine Meta-Analysis (Track B)
 
-**Host agent:** free Muse agent (the scientist). **Laboratory:** Sia Research
+**Host agent:** host agent (the scientist). **Laboratory:** Sia Research
 Lab 0.2.0 (50 engines / 202 tools / SRP 1.0, 23 operations).
 **Cost: USD 0.** No paid model, API, or service was used anywhere in this
 study. **Date:** 2026-12-28. **Interfaces used:** Python SDK (primary),

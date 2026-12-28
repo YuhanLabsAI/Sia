@@ -1,0 +1,4 @@
+sia rubric 10 / 10 detected 8 / 8 cause 8 audit_s 0.0009 clean_problems 0
+conventional rubric 5 / 10 detected 6 / 8 cause 4 audit_s 0.0005 clean_problems 0
+conventional_hashes rubric 9 / 10 detected 8 / 8 cause 8 audit_s 0.0007 clean_problems 0
+wrote /home/hatch/workspace/sia-1.0/work-eval/evaluation/phase3/provenance/results.json

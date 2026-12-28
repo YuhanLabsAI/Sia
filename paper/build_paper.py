@@ -17,8 +17,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 MD = (HERE / "paper.md").read_text(encoding="utf-8")
 
-TITLE = ("Sia Research Lab: Agent-Native Scientific Infrastructure for "
-         "Verifiable Research, Reproducibility, and Evidence-Grounded Discovery")
+TITLE = ("Sia Research Lab 1.0: An Agent-Operated Scientific Laboratory "
+         "with a Frozen Protocol, Audited Instruments, and Honest "
+         "Evaluation Limits")
 
 UNICODE_TEX = {
     "—": "---", "–": "--", "·": r"$\cdot$", "−": "-", "×": r"$\times$",
@@ -148,7 +149,7 @@ def list_items(b, kind):
     return items
 
 
-SKIP_PREFIXES = ("**Yusuf Hany**", "*Yuhan Labs*", "*Building AI", "28 December", "Repository:")
+SKIP_PREFIXES = ("**Yusuf Hany**", "*Yuhan Labs*", "28 December", "Repository:")
 
 
 def to_tex(md):
@@ -160,7 +161,7 @@ def to_tex(md):
         r"\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}",
         r"\title{" + inline_tex(TITLE) + "}",
         r"\author{Yusuf Hany \\ \small Yuhan Labs}",
-        r"\date{28 December 2026 \\ Sia version 0.3.0"
+        r"\date{28 December 2026 \\ Sia version 1.0.0"
         r" \textperiodcentered{} Sia Research Protocol (SRP) 1.0}",
         r"\begin{document}", r"\maketitle",
         r"\begin{center}",
@@ -284,8 +285,6 @@ def to_html(md):
             out.append("<p class='author'>Yusuf Hany</p><p class='meta'>Yuhan Labs</p>"); continue
         if head.startswith("*Yuhan Labs*"):
             continue
-        if head.startswith("*Building AI"):
-            out.append(f"<p class='tagline'>{inline_html(head.strip('*'))}</p>"); continue
         if head.startswith("28 December") or head.startswith("Repository:"):
             out.append(f"<p class='meta'>{inline_html(' '.join(b))}</p>"); continue
         if head.startswith("```"):

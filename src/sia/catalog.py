@@ -1,4 +1,4 @@
-"""The Sia catalog: 50 engines and 202 tools (0.3.0) with real,
+"""The Sia catalog: 50 engines and 210 tools (1.0.0) with real,
 discoverable, executable tools. Overlapping implementations are consolidated;
 every capability below is implemented, none is a renamed prompt."""
 from __future__ import annotations
@@ -55,7 +55,7 @@ ENGINES = [
 ]
 
 _PURPOSES = {
-    "research_discovery": "Search legitimate scholarly sources via replaceable adapters (OpenAlex, Crossref, arXiv).",
+    "research_discovery": "Search legitimate scholarly sources via replaceable adapters (OpenAlex, Crossref, arXiv, Semantic Scholar, PubMed, Europe PMC, Unpaywall).",
     "literature_review": "Deduplicate, screen (PRISMA) and chronologically organize literature.",
     "citation_intelligence": "Traverse citation graphs and compute citation metrics.",
     "semantic_search": "Rank local documents by relevance (TF-IDF lexical baseline; no mandatory embedding model).",
@@ -167,7 +167,8 @@ def build_registry():
       limitations=["Requires explicit network permission"])
     T("sia.discovery.search_arxiv", "research_discovery",
       "Search arXiv preprints", R.search_arxiv,
-      {"query": S, "limit": I, "cache_dir": S, "cache_ttl_s": N},
+      {"query": S, "limit": I, "cache_dir": S, "cache_ttl_s": N,
+       "max_retries": I},
       ["query"], net, network=True,
       limitations=["Preprints are not necessarily peer reviewed"])
     T("sia.literature.dedup", "literature_review",
@@ -338,10 +339,17 @@ def build_registry():
     T("sia.experiment.sandbox_execute", "experiment_execution",
       "Execute Python in a resource-limited subprocess sandbox",
       sandbox_tool,
-      {"code": S, "timeout_s": N, "memory_mb": I, "allow_network": B},
+      {"code": S, "timeout_s": N, "memory_mb": I, "allow_network": B,
+       "confinement": {"type": "string",
+                       "enum": ["auto", "required", "none"]},
+       "read_paths": A, "write_paths": A},
       ["code"], perms=("compute", "sandbox"),
-      limitations=["Process isolation only, not a container/VM boundary",
-                   "Network blocked unless explicitly allowed"])
+      limitations=["Bubblewrap namespace confinement when available "
+                   "(confinement=auto); the result always states the "
+                   "confinement actually achieved -- process-only "
+                   "fallback is reported, never silent",
+                   "Network blocked unless explicitly allowed",
+                   "Granted read/write paths are fully visible to the code"])
     T("sia.simulation.ode_rk4", "simulation",
       "ODE integration by classic RK4", C.ode_rk4,
       {"expression": S, "y0": N, "x0": N, "x_end": N, "steps": I},
@@ -482,7 +490,7 @@ def build_registry():
     # are skipped so partial installs degrade gracefully.
     import importlib
     for _mod_name in ("phase2_stats", "phase2_discovery", "phase2_publishing",
-                      "phase2_infra"):
+                      "phase2_infra", "literature", "provenance"):
         try:
             _mod = importlib.import_module(f".{_mod_name}", __package__)
         except ImportError:

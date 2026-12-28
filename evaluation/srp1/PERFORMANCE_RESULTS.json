@@ -1,0 +1,32 @@
+{
+  "generated_at_iso": "2026-12-28T15:26:55Z",
+  "python": "3.12.3",
+  "load_average": [
+    0.65234375,
+    0.88232421875,
+    0.705078125
+  ],
+  "measurements": {
+    "cold_import_plus_registry_ms": 185.6,
+    "cli_capabilities_cold_ms": 199.0,
+    "rss_after_import_mb": 28.8,
+    "capabilities_ms": 0.004,
+    "list_tools_cached_ms": 0.0,
+    "list_tools_json_ms": 1.266,
+    "list_tools_json_kb": 184.1,
+    "dispatch_capabilities_ms": 0.034,
+    "protocol_describe_ms": 0.134,
+    "integrate_n1000_ms": 1.533,
+    "integrate_n10000_ms": 13.057,
+    "integrate_n100000_ms": 126.062,
+    "invoke_trivial_ms": 0.068,
+    "workspace_checkpoint_50x4kb_ms": 7.876,
+    "workspace_restore_ms": 9.988,
+    "graph_checkpoint_20_nodes_ms": 1.003,
+    "graph_resume_20_nodes_ms": 0.522,
+    "sandbox_confinement": "bubblewrap-namespaces",
+    "sandbox_confined_ms": 68.001,
+    "sandbox_process_only_ms": 67.734,
+    "rest_srp_capabilities_req_per_s": 2988.7
+  }
+}

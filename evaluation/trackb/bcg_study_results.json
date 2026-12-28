@@ -105,7 +105,7 @@
     "se_re_dl": 0.19226284897113896,
     "tau2_dl": 0.3663434067255993
   },
-  "host_agent": "free Muse agent (scientist); Sia 0.2.0 laboratory",
+  "host_agent": "host agent (scientist); Sia 0.2.0 laboratory",
   "interface_crosschecks": {
     "cli": {
       "fe_estimate_cli": -0.43613907613641006,

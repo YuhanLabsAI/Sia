@@ -194,4 +194,38 @@ metadata tables and AI declaration would also be required.
    `FINAL_VALIDATION_REPORT.md` (handled separately; absent at this
    consolidation) before a final-validation claim.
 8. Venue decisions: arXiv endorsement + category; JOSS public-history
-   and AI-disclosure eligibility; SoftwareX APC/waiver.
+   and venue policy eligibility; SoftwareX APC/waiver.
+
+## 7. Sia 1.0.0 integration evidence (2026-12-28)
+
+Integrated tree: 50 engines / 210 tools / 29 SRP operations /
+37 skills / 29 prompts, runtime-verified and consistent across
+`schemas/tool-registry.json`, OpenAPI, and
+`CAPABILITY_VALIDATION_MATRIX.csv` (210 rows: 3 independently
+validated, 16 numerically verified, 180 implemented, 9 adapter-only,
+1 partially implemented, 1 experimental).
+
+- Full test suite: `python3 -m unittest discover -s tests` —
+  **233 tests, OK, 1 skipped** (live network, opt-in).
+- SRP conformance: `sia conformance` — **18/18 passed**.
+- Clean install smoke: wheel and sdist built from the integrated
+  tree; wheel installed into a fresh virtual environment;
+  `sia capabilities` reported version 1.0.0, 50 engines, 210 tools;
+  conformance 18/18; packaged discovery returned 37 skills and
+  29 prompts. Not published to PyPI; no DOI claimed.
+- Paper: final independent paper at `paper/paper.md` with generated
+  `paper/paper.tex`/`paper/paper.html` and `paper/paper.pdf`
+  compiled locally from HTML via LibreOffice headless (no TeX
+  distribution on the build host). The 0.3.0 paper is archived
+  unchanged under `paper/archive/0.3.0/`; its `MANIFEST.sha256`
+  verifies.
+- Hidden evaluation answers are excluded from the public tree
+  (`evaluation/final_1_0/benchmark_v2/hidden/`, the task generator,
+  `evaluation/final_1_0/pilot/hidden_refs.json` withheld).
+- Remaining blockers, stated plainly: behavioural benefit unproven
+  (ceiling pilot); OpenAlex/Semantic Scholar live success unproven
+  (HTTP 429 keyless); Unpaywall live behaviour unproven (caller
+  contact email required); no GPU validation (no GPU host);
+  confirmatory evaluation blocked on independent agents, replication,
+  blinded judging, and an authorised budget. This report does not
+  authorise a merge, tag, or release.

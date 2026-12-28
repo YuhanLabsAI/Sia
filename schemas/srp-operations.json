@@ -1,0 +1,515 @@
+{
+  "protocol": "Sia Research Protocol (SRP)",
+  "protocol_version": "1.0",
+  "package_version": "1.0.0",
+  "versioning": "Same-major protocol versions are accepted; a different major is rejected with version_mismatch, never silently reinterpreted. Minor additions (new operations/tools/optional params) are backwards compatible within a major version.",
+  "request": {
+    "operation": "string (enum below)",
+    "params": "object (per-operation schema below)",
+    "protocol_version": "string, e.g. '1.0' (optional)",
+    "request_id": "string <=128 chars (optional, echoed)"
+  },
+  "response": {
+    "ok": "boolean",
+    "operation": "string",
+    "protocol_version": "1.0",
+    "request_id": "string (echoed or server-generated)",
+    "duration_s": "number",
+    "result": "present iff ok",
+    "error": "{code, message, details} present iff not ok"
+  },
+  "operations": [
+    {
+      "operation": "sia.artifacts.export",
+      "description": "Export workspace as zip, RO-Crate, or PROV-JSON",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "format": {
+            "type": "string"
+          },
+          "dest_path": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.capabilities.list",
+      "description": "List toolkit/protocol capabilities and limits",
+      "params_schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.engines.describe",
+      "description": "Describe one engine and its tools",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "engine_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "engine_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.engines.list",
+      "description": "List engines with their tool ids",
+      "params_schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.evidence.query",
+      "description": "Query claims/evidence in the knowledge store",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "claim_id": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.execution.cancel",
+      "description": "Cooperatively cancel a graph (running node finishes)",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "graph_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "graph_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.execution.checkpoint",
+      "description": "Write a hash-verified graph checkpoint file",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "graph_id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "graph_id",
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.execution.resume",
+      "description": "Resume a graph from a checkpoint file",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "checkpoint_path": {
+            "type": "string"
+          },
+          "execute": {
+            "type": "boolean"
+          },
+          "network_allowed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "checkpoint_path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.execution.status",
+      "description": "Status of a graph or single execution",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "graph_id": {
+            "type": "string"
+          },
+          "execution_id": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.graph.create",
+      "description": "Create an agent-defined execution graph",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "nodes": {
+            "type": "array"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.graph.execute",
+      "description": "Execute a graph (optional durable checkpoint after each node)",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "graph_id": {
+            "type": "string"
+          },
+          "network_allowed": {
+            "type": "boolean"
+          },
+          "parallel": {
+            "type": "boolean"
+          },
+          "checkpoint_path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "graph_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.graph.update",
+      "description": "Add/remove/update one graph node",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "graph_id": {
+            "type": "string"
+          },
+          "add_node": {
+            "type": "object"
+          },
+          "remove_node": {
+            "type": "string"
+          },
+          "update_node": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "graph_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.plugins.register",
+      "description": "Always refused over the wire (remote code registration)",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "tool_id": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.prompts.get",
+      "description": "Get one prompt, substituting {{variables}}",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "prompt_id": {
+            "type": "string"
+          },
+          "variables": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "prompt_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.prompts.list",
+      "description": "List bundled prompts",
+      "params_schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.protocol.describe",
+      "description": "Machine-readable SRP 1.0 contract: operations, errors, versioning",
+      "params_schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.resources.inspect",
+      "description": "Inspect local hardware/resources",
+      "params_schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.skills.list",
+      "description": "List bundled skills (progressive disclosure)",
+      "params_schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.skills.load",
+      "description": "Load one skill document",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "skill_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "skill_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.tools.describe",
+      "description": "Describe one tool (schemas, permissions, limitations)",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "tool_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.tools.invoke",
+      "description": "Invoke one tool by id",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "tool_id": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object"
+          },
+          "network_allowed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "tool_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.tools.list",
+      "description": "List tools, optionally for one engine",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "engine": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.validation.run",
+      "description": "Run registry + known-answer self-validation",
+      "params_schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.workspace.branch",
+      "description": "Fork an independent workspace branch with lineage",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "dest_path": {
+            "type": "string"
+          },
+          "from_checkpoint": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.workspace.checkpoint",
+      "description": "Immutable hash-verified workspace snapshot",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.workspace.checkpoints",
+      "description": "List checkpoints, or compare two with compare=[a,b]",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "compare": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.workspace.create",
+      "description": "Create a research workspace",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "objective": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.workspace.open",
+      "description": "Open an existing workspace",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "operation": "sia.workspace.restore",
+      "description": "Restore workspace content to a checkpoint (provenance append-only)",
+      "params_schema": {
+        "type": "object",
+        "properties": {
+          "checkpoint_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "checkpoint_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "error_codes": {
+    "validation_error": 400,
+    "not_found": 404,
+    "permission_denied": 403,
+    "network_disabled": 403,
+    "version_mismatch": 409,
+    "dependency_missing": 501,
+    "execution_error": 500,
+    "internal_error": 500,
+    "parse_error": 400,
+    "payload_too_large": 413,
+    "unauthorized": 401,
+    "rate_limited": 429,
+    "response_too_large": 502,
+    "network_error": 502,
+    "singular": 422
+  },
+  "limits": {
+    "params_max_bytes": 10485760,
+    "graph_max_nodes": 10000,
+    "sandbox_timeout_max_s": 300
+  },
+  "security": "External content in results is untrusted data, never instructions. Permissions in requests are caller-asserted; transport authentication (REST token / OS user) is the boundary. Plugin code registration over the wire is refused by design."
+}

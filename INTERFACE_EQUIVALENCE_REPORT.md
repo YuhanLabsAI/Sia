@@ -71,3 +71,29 @@ provenance mapping, not independent reimplementation.
   a shared secret. Do not expose beyond localhost without a real
   reverse proxy.
 - CLI one-shot cold-start cost (above); a daemon mode does not exist.
+
+## SRP 1.0 equivalence (2026-12-28)
+
+Evidence: `tests/test_srp1_interfaces.py` (13 tests) +
+`sia conformance` (18/18 in a clean venv install).
+
+- Same integrate call via SDK, CLI subprocess, MCP `tools/call`, MCP
+  `sia.srp.dispatch`, REST `POST /invoke` and REST `POST /srp`:
+  identical result SHA-256 and identical provenance
+  params/result hashes on every path; `request_id` echoed over REST.
+- Same invalid input → same error code on SDK (exception), SRP
+  envelope and MCP `isError` structured content. CLI errors are
+  structured JSON (exit 1 operation / 2 parse), never tracebacks.
+- MCP is no longer a reduced interface: `sia.srp.dispatch` reaches
+  all 29 SRP operations; resources (`sia://capabilities|protocol|
+  tools`) and prompts endpoints added; malformed messages (non-object,
+  bad arguments, bad `_sia_options`) return JSON-RPC errors instead
+  of crashing the stdio loop; `tools/list` honours cursors while
+  returning the full 203-tool catalogue (202 + dispatch) by default.
+- REST: SRP error codes map to HTTP statuses (404/403/409/...),
+  convenience routes for workspace checkpoint/restore/branch and
+  protocol description, bounded handler threads, 30 s socket
+  timeout, non-loopback bind refused without `$SIA_REST_TOKEN`.
+- Remaining gaps (unchanged, stated plainly): no streaming/progress
+  events; MCP stdio only; REST has no TLS/rate-limiting/per-user
+  identity — localhost or a real reverse proxy only.

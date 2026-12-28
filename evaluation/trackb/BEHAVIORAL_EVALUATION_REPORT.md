@@ -3,7 +3,7 @@
 **This replaces the previous BLOCKED status with a real, zero-cost run —
 and its headline result is a ceiling effect, not an improvement claim.**
 
-- **Agent:** the free Muse host agent itself. **No paid model was used;
+- **Agent:** the host agent itself. **No paid model was used;
   cost USD 0.** These are free-agent results and must never be cited as
   paid-model (e.g. GPT/Claude API) behavioral results.
 - **Date:** 2026-12-28. Sia 0.2.0.

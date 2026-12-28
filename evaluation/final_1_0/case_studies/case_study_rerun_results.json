@@ -1,0 +1,177 @@
+{
+ "n_cases": 10,
+ "passed_exit0": 10,
+ "hash_identical": 7,
+ "total_runtime_s": 43.21,
+ "cases": [
+  {
+   "case": "01_meta_analysis",
+   "script": "studies/phase3/01_meta_analysis/run_study.py",
+   "exit_code": 0,
+   "runtime_s": 5.03,
+   "results_path": "studies/phase3/01_meta_analysis/results.json",
+   "sha256_before": "bf8c58607cfcd0e24914b9e965d9cb075a7c23376adef2b662758141bc84cbf9",
+   "sha256_after": "bf8c58607cfcd0e24914b9e965d9cb075a7c23376adef2b662758141bc84cbf9",
+   "hash_identical": true,
+   "headline": {
+    "I2_pct": 92.64547774458556,
+    "ci95": [
+     -1.1242206092806333,
+     -0.3705640901836412
+    ],
+    "hartung_knapp_ci95": [
+     -1.155344417179382,
+     -0.33944028228489265
+    ],
+    "latitude_slope_p": 5.04307240167725e-07,
+    "latitude_slope_per_degree": -0.03153380350813455,
+    "log_or_random_effects": -0.7473923497321373,
+    "meta_regression_R2_analog_pct": 85.06890257583233,
+    "or_random_effects": 0.47359992691415015,
+    "prediction_interval": [
+     -2.088280904858685,
+     0.5979253638865913
+    ],
+    "tau2_dl": 0.3663434067255993
+   },
+   "stderr_tail": ""
+  },
+  {
+   "case": "02_causal_inference",
+   "script": "studies/phase3/02_causal_inference/run_study.py",
+   "exit_code": 0,
+   "runtime_s": 3.5,
+   "results_path": "studies/phase3/02_causal_inference/results.json",
+   "sha256_before": "c7c38666254d2de2c64807d88f0fa6e173d910169babac8bff402fcf364c96a5",
+   "sha256_after": "c7c38666254d2de2c64807d88f0fa6e173d910169babac8bff402fcf364c96a5",
+   "hash_identical": true,
+   "headline": {
+    "AIPW +mediator (wrong)": 1.4373903405301571,
+    "AIPW ATE": 1.8090240092147367,
+    "IPW ATE": 1.8826301898666344,
+    "matching ATT": 1.8259586095014337,
+    "naive": 3.23608751707854
+   },
+   "stderr_tail": ""
+  },
+  {
+   "case": "03_time_series_forecasting",
+   "script": "studies/phase3/03_time_series_forecasting/run_study.py",
+   "exit_code": 0,
+   "runtime_s": 2.44,
+   "results_path": "studies/phase3/03_time_series_forecasting/results.json",
+   "sha256_before": "fe6de4a80637eb3c840326fa435d02fd62b286de9d1a0288c9e9529c3094e734",
+   "sha256_after": "fe6de4a80637eb3c840326fa435d02fd62b286de9d1a0288c9e9529c3094e734",
+   "hash_identical": true,
+   "headline": {
+    "best_cv": "drift",
+    "best_holdout": "drift"
+   },
+   "stderr_tail": ""
+  },
+  {
+   "case": "04_symbolic_discovery",
+   "script": "studies/phase3/04_symbolic_discovery/run_study.py",
+   "exit_code": 0,
+   "runtime_s": 13.85,
+   "results_path": "studies/phase3/04_symbolic_discovery/results.json",
+   "sha256_before": "79471694651a640294f3b1dd8a3d84727667163434b637720cd19734bf88e5bb",
+   "sha256_after": "79471694651a640294f3b1dd8a3d84727667163434b637720cd19734bf88e5bb",
+   "hash_identical": true,
+   "headline": {
+    "kepler_noisy": {
+     "expression": "(x * sqrtabs(x))",
+     "mse": 0.002646302952586063,
+     "r_squared": 0.9996276001791451
+    },
+    "quadratic_noiseless": {
+     "expression": "((x + (x * ((x + 2.0) + x))) + 1.0)",
+     "mse": 3.1205701967203134e-31,
+     "r_squared": 1.0
+    },
+    "sin_out_of_grammar": {
+     "expression": "(((x / (sqrtabs(x) - sin(3.0))) / sqrtabs((x / x))) / cos(0.5))",
+     "mse": 0.05796667217879175,
+     "r_squared": 0.9750244702277575
+    }
+   },
+   "stderr_tail": ""
+  },
+  {
+   "case": "05_algorithm_optimization",
+   "script": "studies/phase3/05_algorithm_optimization/run_study.py",
+   "exit_code": 0,
+   "runtime_s": 3.7,
+   "results_path": "studies/phase3/05_algorithm_optimization/results.json",
+   "sha256_before": "ffa6473f2b6e9018fa0086dc3e8f881786c68d2c5886636f6c2b3ff4c9273987",
+   "sha256_after": "2d54acd3a42f9ff31a9e1b70662d62622342e555563ba9fe28880e826fc03773",
+   "hash_identical": false,
+   "headline": "{'benchmark_sanity': {'note': 'Measured on this machine at call time; compare only under equivalent conditions.', 'repeats': 5, 'results': [{'checksum': 338350.0, 'median_s': 0.00017452200017942232, 'min_s': 0.00017173700007333537, 'peak_memory_bytes': 88, 'size': 100}, {'checksum': 333833500.0, 'me",
+   "stderr_tail": ""
+  },
+  {
+   "case": "06_scientific_ml",
+   "script": "studies/phase3/06_scientific_ml/run_study.py",
+   "exit_code": 0,
+   "runtime_s": 1.67,
+   "results_path": "studies/phase3/06_scientific_ml/results.json",
+   "sha256_before": "ca276e9b620ad1a41151cad0ecdbb32319e44766312f5ccb025e5a26780831dd",
+   "sha256_after": "ca276e9b620ad1a41151cad0ecdbb32319e44766312f5ccb025e5a26780831dd",
+   "hash_identical": true,
+   "headline": "{'ablation': {'full': {'ci_high': None, 'ci_low': None, 'mean': -0.03570458633918122, 'method': 'normal approximation (needs n>=2)', 'n': 1}, 'largest_drop': 'mean_only', 'method': \"effect = variant mean - full mean; Welch normal-approx CI and Cohen's d when replicates exist (single scores give poin",
+   "stderr_tail": ""
+  },
+  {
+   "case": "07_global_sensitivity",
+   "script": "studies/phase3/07_global_sensitivity/run_study.py",
+   "exit_code": 0,
+   "runtime_s": 5.32,
+   "results_path": "studies/phase3/07_global_sensitivity/results.json",
+   "sha256_before": "ac18280eb47800855bd741d8cca972d95761cde0d541341203ab804960eefc98",
+   "sha256_after": "ac18280eb47800855bd741d8cca972d95761cde0d541341203ab804960eefc98",
+   "hash_identical": true,
+   "headline": {
+    "max_err_N4096": 0.021568628555413583,
+    "x3_S1": 0.0010128307771047175,
+    "x3_ST": 0.24504324755535542
+   },
+   "stderr_tail": ""
+  },
+  {
+   "case": "08_systematic_literature_review",
+   "script": "studies/phase3/08_systematic_literature_review/run_study.py",
+   "exit_code": 0,
+   "runtime_s": 1.57,
+   "results_path": "studies/phase3/08_systematic_literature_review/results.json",
+   "sha256_before": "91d3b95463bbfb46b0b554f94198aec5996aa41375dd4b67982a03f732cde4da",
+   "sha256_after": "91d3b95463bbfb46b0b554f94198aec5996aa41375dd4b67982a03f732cde4da",
+   "hash_identical": true,
+   "headline": "{'blocked': ['BLOCKED (definitive SLR): general web search is not a bibliographic database (no PubMed/Scopus/Web of Science coverage, no controlled vocabulary, ranking opaque).', 'BLOCKED (full-text stage): no full texts retrieved; screening/synthesis rest on titles + search snippets only.'], 'chron",
+   "stderr_tail": ""
+  },
+  {
+   "case": "demo5_sealed",
+   "script": "demonstrations/demo5_controlled_comparison_sealed.py",
+   "exit_code": 0,
+   "runtime_s": 1.31,
+   "results_path": "demonstrations/artifacts/demo5_controlled_comparison_sealed/results.json",
+   "sha256_before": "515dd6932cdde2735c51a87a82cc32bfa99cc7c56db13c07b22723327450c432",
+   "sha256_after": "5bd66eacc73c3a31feb6525a66e89d426ed32d984f7fc67fa6b213e11db40730",
+   "hash_identical": false,
+   "headline": "{'lifecycle': ['discover: 50 engines, 202 tools via SRP', 'workspace.create ok=True', 'hypothesis.register ok=True testable=True', 'graph.execute status=completed power=0.8015', 'sealed.seal manifest_hash=aefd636459db92cd...', 'sealed.final_evaluate score=0.2146 baseline=2.0800 holdout_clean=True', ",
+   "stderr_tail": ""
+  },
+  {
+   "case": "bcg_trackb",
+   "script": "evaluation/trackb/run_bcg_study.py",
+   "exit_code": 0,
+   "runtime_s": 4.82,
+   "results_path": "evaluation/trackb/bcg_study_results.json",
+   "sha256_before": "c9df94ae2460a230a4d2eceebf9bb656fd3648a5e0ab7e1bc7308167bce598f0",
+   "sha256_after": "5b51a25111b9f1bafccee77aaa7d825a2aba15a8b3dd2bafdda8975b1ea84a23",
+   "hash_identical": false,
+   "headline": "{'ablat': [44, 55, 42, 52, 13, 44, 19, 13, 27, 42, 18, 33, 33], 'accuracy_vs_reference': {'I2_sia_minus_published_pp': -0.004522255414443066, 'Q_sia_minus_published': 1.5180799749714424e-05, 'fe_estimate_sia_minus_published_EE': -3.907613641007668e-05, 'fe_se_sia_minus_published': -3.454300700396484",
+   "stderr_tail": ""
+  }
+ ]
+}

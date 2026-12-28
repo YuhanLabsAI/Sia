@@ -49,3 +49,18 @@ Retry-After/backoff and attach provenance; the OpenAlex adapter
 supports the polite pool (`mailto`) and never invents an identity.
 Residual limit unchanged: process isolation is defense-in-depth, not a
 container/VM boundary against hostile code.
+
+## 1.0 hardening (2026-12-28)
+
+Full threat model: `SECURITY_THREAT_MODEL.md`; probes:
+`evaluation/srp1/SECURITY_PROBE_RESULTS.json` (18/19 pass, one
+documented residual). Headlines: symbolic-expression code execution
+via `sympify` fixed with an AST-whitelist parser; sandboxed code is
+bubblewrap-namespace confined (filesystem/network) where available
+with honest downgrade reporting and a `confinement="required"` mode;
+literature adapters enforce an HTTPS host allowlist including
+redirects (SSRF); workspace/checkpoint/graph tampering is detected
+by SHA-256 manifests and refused; REST refuses non-loopback binds
+without a token. Residuals kept explicit: plugins are trusted
+in-process code, namespaces are not a VM, hashes detect tampering
+but do not authenticate origin.

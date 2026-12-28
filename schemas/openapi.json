@@ -2,12 +2,12 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Sia Research Lab API",
-    "version": "0.3.0",
-    "description": "Agent-operated scientific laboratory. Repository: https://github.com/YuhanLabsAI/Sia. SRP wire protocol_version 1.0 (unchanged in package 0.3.0); new Phase II capabilities are tools, not new SRP operations.",
+    "version": "1.0.0",
+    "description": "Agent-operated scientific laboratory. Repository: https://github.com/YuhanLabsAI/Sia. SRP wire protocol_version 1.0; POST /srp reaches every operation, convenience routes mirror a subset. Local-first: binds 127.0.0.1 by default; set $SIA_REST_TOKEN before any non-loopback bind (enforced).",
     "x-sia-counts": {
       "engines": 50,
-      "tools": 202,
-      "srp_operations": 23
+      "tools": 210,
+      "srp_operations": 29
     }
   },
   "servers": [
@@ -171,6 +171,126 @@
           }
         }
       }
+    },
+    "/workspace/checkpoint": {
+      "post": {
+        "operationId": "sia_workspace_checkpoint",
+        "summary": "Convenience route for SRP sia.workspace.checkpoint (params object as body)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SRP envelope"
+          },
+          "400": {
+            "description": "structured error"
+          }
+        }
+      }
+    },
+    "/workspace/restore": {
+      "post": {
+        "operationId": "sia_workspace_restore",
+        "summary": "Convenience route for SRP sia.workspace.restore (params object as body)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SRP envelope"
+          },
+          "400": {
+            "description": "structured error"
+          }
+        }
+      }
+    },
+    "/workspace/branch": {
+      "post": {
+        "operationId": "sia_workspace_branch",
+        "summary": "Convenience route for SRP sia.workspace.branch (params object as body)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SRP envelope"
+          },
+          "400": {
+            "description": "structured error"
+          }
+        }
+      }
+    },
+    "/workspace/checkpoints": {
+      "post": {
+        "operationId": "sia_workspace_checkpoints",
+        "summary": "Convenience route for SRP sia.workspace.checkpoints (params object as body)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SRP envelope"
+          },
+          "400": {
+            "description": "structured error"
+          }
+        }
+      }
+    },
+    "/protocol": {
+      "post": {
+        "operationId": "sia_protocol_describe",
+        "summary": "Convenience route for SRP sia.protocol.describe (params object as body)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SRP envelope"
+          },
+          "400": {
+            "description": "structured error"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -224,12 +344,16 @@
               "sia.discovery.negative_results",
               "sia.discovery.novelty_check",
               "sia.discovery.research_memory",
+              "sia.discovery.search_all",
               "sia.discovery.search_arxiv",
               "sia.discovery.search_crossref",
+              "sia.discovery.search_europepmc",
               "sia.discovery.search_history",
               "sia.discovery.search_openalex",
+              "sia.discovery.search_pubmed",
               "sia.discovery.search_semantic_scholar",
               "sia.discovery.ucb_rank",
+              "sia.discovery.unpaywall_lookup",
               "sia.documentation.generate",
               "sia.evaluator.baseline_compare",
               "sia.evaluator.evaluate",
@@ -237,6 +361,7 @@
               "sia.evaluator.validate",
               "sia.evidence.add",
               "sia.evidence.citation_validate",
+              "sia.evidence.claim_graph",
               "sia.evidence.claim_report",
               "sia.evidence.claim_version",
               "sia.evidence.graph_audit",
@@ -307,6 +432,8 @@
               "sia.posthoc.residuals",
               "sia.posthoc.robustness",
               "sia.posthoc.subgroup",
+              "sia.provenance.export",
+              "sia.provenance.verify",
               "sia.publishing.bibliography_manage",
               "sia.publishing.bibtex_generate",
               "sia.publishing.bibtex_parse",
@@ -328,6 +455,7 @@
               "sia.retrieval.provenance_record",
               "sia.retrieval.rate_limit_policy",
               "sia.retrieval.retraction_check",
+              "sia.retrieval.retraction_check_doi",
               "sia.review.experimental_validity",
               "sia.review.limitation_assessment",
               "sia.review.methodological",
@@ -402,6 +530,7 @@
         "required": [
           "operation"
         ],
+        "additionalProperties": false,
         "properties": {
           "operation": {
             "type": "string",
@@ -412,6 +541,7 @@
               "sia.engines.list",
               "sia.evidence.query",
               "sia.execution.cancel",
+              "sia.execution.checkpoint",
               "sia.execution.resume",
               "sia.execution.status",
               "sia.graph.create",
@@ -420,6 +550,7 @@
               "sia.plugins.register",
               "sia.prompts.get",
               "sia.prompts.list",
+              "sia.protocol.describe",
               "sia.resources.inspect",
               "sia.skills.list",
               "sia.skills.load",
@@ -427,35 +558,86 @@
               "sia.tools.invoke",
               "sia.tools.list",
               "sia.validation.run",
+              "sia.workspace.branch",
+              "sia.workspace.checkpoint",
+              "sia.workspace.checkpoints",
               "sia.workspace.create",
-              "sia.workspace.open"
+              "sia.workspace.open",
+              "sia.workspace.restore"
             ]
           },
           "params": {
             "type": "object"
           },
           "protocol_version": {
-            "type": "string"
+            "type": "string",
+            "pattern": "^[0-9]+(\\.[0-9]+)?$"
+          },
+          "request_id": {
+            "type": "string",
+            "maxLength": 128
           }
         }
       },
       "SrpEnvelope": {
         "type": "object",
+        "required": [
+          "ok",
+          "operation",
+          "protocol_version",
+          "request_id",
+          "duration_s"
+        ],
         "properties": {
           "ok": {
             "type": "boolean"
           },
           "operation": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "protocol_version": {
             "type": "string"
           },
-          "result": {
-            "type": "object"
+          "request_id": {
+            "type": "string"
           },
+          "duration_s": {
+            "type": "number"
+          },
+          "result": {},
           "error": {
-            "type": "object"
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "dependency_missing",
+                  "execution_error",
+                  "internal_error",
+                  "network_disabled",
+                  "network_error",
+                  "not_found",
+                  "parse_error",
+                  "payload_too_large",
+                  "permission_denied",
+                  "rate_limited",
+                  "response_too_large",
+                  "singular",
+                  "unauthorized",
+                  "validation_error",
+                  "version_mismatch"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object"
+              }
+            }
           }
         }
       }

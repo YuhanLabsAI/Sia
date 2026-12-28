@@ -1,0 +1,94 @@
+{
+  "snapshot_before_rerun_2026-12-28": [
+    {
+      "path": "demonstrations/artifacts/demo1_algorithm_discovery/results.json",
+      "sha256": "1b462b583c1d690953bb93139203bc6720cc71f88490a18542062d6298c645c5",
+      "bytes": 1986
+    },
+    {
+      "path": "demonstrations/artifacts/demo2_optimization/results.json",
+      "sha256": "a0983f6386dd389f0c1774ef61edb4eb03c441c4b514ada439b705129d5ba50e",
+      "bytes": 7368
+    },
+    {
+      "path": "demonstrations/artifacts/demo3_statistical_uncertainty/results.json",
+      "sha256": "a53ba4917bd8692633016e00588417aecf551cde3c72f6310ed74897382fe0c6",
+      "bytes": 5371
+    },
+    {
+      "path": "demonstrations/artifacts/demo4_evidence_synthesis/results.json",
+      "sha256": "6de3993092e2db5f400d01d9edabf7e9b17fb1bc03860a0603c6af818b46873e",
+      "bytes": 17231
+    },
+    {
+      "path": "demonstrations/artifacts/demo5_controlled_comparison_sealed/results.json",
+      "sha256": "515dd6932cdde2735c51a87a82cc32bfa99cc7c56db13c07b22723327450c432",
+      "bytes": 12648
+    },
+    {
+      "path": "demonstrations/artifacts/demo6_manuscript_generation/results.json",
+      "sha256": "78f02934aa72bf8c076ebf9311982c3ff86916e92aa9a132984c2f369bce6010",
+      "bytes": 1505
+    },
+    {
+      "path": "evaluation/phase3/provenance/results.json",
+      "sha256": "9a5b4307ce96f8daa8b7f11bdd3591043592c0e9daf84c4e20cab17988e44e19",
+      "bytes": 8121
+    },
+    {
+      "path": "evaluation/phase3/sealed/tamper_results.json",
+      "sha256": "8aa4ea4ddc01402a04807c6c3393f8145d5a344391d37850b4ecad2328445a8f",
+      "bytes": 5583
+    },
+    {
+      "path": "evaluation/trackb/bcg_study_results.json",
+      "sha256": "c9df94ae2460a230a4d2eceebf9bb656fd3648a5e0ab7e1bc7308167bce598f0",
+      "bytes": 30192
+    },
+    {
+      "path": "studies/phase3/01_meta_analysis/results.json",
+      "sha256": "bf8c58607cfcd0e24914b9e965d9cb075a7c23376adef2b662758141bc84cbf9",
+      "bytes": 135758
+    },
+    {
+      "path": "studies/phase3/02_causal_inference/results.json",
+      "sha256": "c7c38666254d2de2c64807d88f0fa6e173d910169babac8bff402fcf364c96a5",
+      "bytes": 12210
+    },
+    {
+      "path": "studies/phase3/03_time_series_forecasting/results.json",
+      "sha256": "fe6de4a80637eb3c840326fa435d02fd62b286de9d1a0288c9e9529c3094e734",
+      "bytes": 15983
+    },
+    {
+      "path": "studies/phase3/04_symbolic_discovery/results.json",
+      "sha256": "79471694651a640294f3b1dd8a3d84727667163434b637720cd19734bf88e5bb",
+      "bytes": 3922
+    },
+    {
+      "path": "studies/phase3/05_algorithm_optimization/results.json",
+      "sha256": "ffa6473f2b6e9018fa0086dc3e8f881786c68d2c5886636f6c2b3ff4c9273987",
+      "bytes": 5889
+    },
+    {
+      "path": "studies/phase3/06_scientific_ml/results.json",
+      "sha256": "ca276e9b620ad1a41151cad0ecdbb32319e44766312f5ccb025e5a26780831dd",
+      "bytes": 12350
+    },
+    {
+      "path": "studies/phase3/07_global_sensitivity/results.json",
+      "sha256": "ac18280eb47800855bd741d8cca972d95761cde0d541341203ab804960eefc98",
+      "bytes": 15518
+    },
+    {
+      "path": "studies/phase3/08_systematic_literature_review/results.json",
+      "sha256": "91d3b95463bbfb46b0b554f94198aec5996aa41375dd4b67982a03f732cde4da",
+      "bytes": 9501
+    },
+    {
+      "path": "studies/phase3/skills_evaluation/ablation_results.json",
+      "sha256": "43cd4f28ac87e7a8ce718333db9c8d5961fd1520b82caa19746fe922a8eec851",
+      "bytes": 10168
+    }
+  ]
+}

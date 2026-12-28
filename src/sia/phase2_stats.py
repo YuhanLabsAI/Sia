@@ -23,10 +23,20 @@ from . import meta_analysis as _meta
 from .errors import ValidationError, ExecutionError
 from .registry import EngineSpec
 
-try:  # optional, strictly-more-exact backend for noncentral t
-    from scipy import stats as _sstats
-except Exception:  # pragma: no cover
-    _sstats = None
+_SSTATS = "unloaded"
+
+
+def _scipy_stats():
+    """Lazy optional backend: importing scipy.stats eagerly cost
+    ~0.3 s on every cold start (measured). Loaded on first use only."""
+    global _SSTATS
+    if _SSTATS == "unloaded":
+        try:
+            from scipy import stats
+            _SSTATS = stats
+        except Exception:  # pragma: no cover
+            _SSTATS = None
+    return _SSTATS
 
 _NORM = statistics.NormalDist()
 _MAX_N = 200_000
@@ -259,6 +269,7 @@ def _nct_cdf(t, df, ncp):
     """Noncentral-t CDF. scipy when available; otherwise numerical integration
     of E[Phi(t*sqrt(V/df)-ncp)] over V~chi2(df) by adaptive Simpson — the same
     definition, evaluated to ~1e-9, not a normal approximation."""
+    _sstats = _scipy_stats()
     if _sstats is not None:
         import warnings
         with warnings.catch_warnings():
@@ -330,20 +341,82 @@ def _inverse(M):
 
 
 def _ols(X, y, intercept=True, weights=None, ridge=0.0):
-    """OLS/WLS via normal equations. Returns dict with beta/se/t/p/residuals."""
+    """OLS/WLS/ridge via Householder QR on the (weighted, column-scaled)
+    design. Returns dict with beta/se/t/p/residuals.
+
+    QR replaces the normal equations: forming X'X squares the condition
+    number, so a covariate with a large mean offset (x ~ 1e9 + i) or a
+    tiny scale (x ~ 1e-9 * i) was reported singular although the design
+    is perfectly identified. Column scaling makes the singularity test
+    scale-free; ridge enters as augmented rows sqrt(ridge_j) * e_j,
+    which is exactly the old (X'WX + diag(ridge_j)) system.
+    """
+    if ridge < 0:
+        raise ValidationError("ridge must be >= 0")
     n = len(y)
     D = [[1.0] + list(r) if intercept else list(r) for r in X]
     p = len(D[0])
     if n <= p:
         raise ValidationError(f"need n > p observations (n={n}, p={p})")
     w = weights or [1.0] * n
-    XtW = [[D[i][j] * w[i] for i in range(n)] for j in range(p)]
-    XtWX = _matmul(XtW, D)
+    if any(wi < 0 for wi in w):
+        raise ValidationError("weights must be >= 0")
+    ridge_j = [ridge * 1e-9 if (intercept and j == 0) else ridge
+               for j in range(p)]
+    A = [[math.sqrt(w[i]) * D[i][j] for j in range(p)] for i in range(n)]
+    b = [math.sqrt(w[i]) * y[i] for i in range(n)]
     for j in range(p):
-        XtWX[j][j] += ridge if j > 0 or not intercept else ridge * 1e-9
-    XtWy = _matvec(XtW, y)
-    inv = _inverse(XtWX)
-    beta = _matvec(inv, XtWy)
+        if ridge_j[j] > 0:
+            A.append([math.sqrt(ridge_j[j]) if k == j else 0.0
+                      for k in range(p)])
+            b.append(0.0)
+    m = len(A)
+    scale = [math.sqrt(sum(A[i][j] ** 2 for i in range(m)))
+             for j in range(p)]
+    if any(sc == 0 for sc in scale):
+        raise ExecutionError("singular design matrix (collinearity?)",
+                             code="singular")
+    A = [[A[i][j] / scale[j] for j in range(p)] for i in range(m)]
+    # Householder QR: A -> R (upper trapezoid), b -> Q^T b in place.
+    for j in range(p):
+        normx = math.sqrt(sum(A[i][j] ** 2 for i in range(j, m)))
+        if normx <= 1e-12:
+            raise ExecutionError("singular design matrix (collinearity?)",
+                                 code="singular")
+        alpha = -math.copysign(normx, A[j][j]) if A[j][j] else -normx
+        v = [0.0] * j + [A[j][j] - alpha] + [A[i][j] for i in range(j + 1, m)]
+        vnorm = math.sqrt(sum(t * t for t in v))
+        if vnorm == 0:
+            continue
+        v = [t / vnorm for t in v]
+        for k in range(j, p):
+            dot = sum(v[i] * A[i][k] for i in range(j, m))
+            for i in range(j, m):
+                A[i][k] -= 2 * v[i] * dot
+        dot = sum(v[i] * b[i] for i in range(j, m))
+        for i in range(j, m):
+            b[i] -= 2 * v[i] * dot
+        A[j][j] = alpha
+        for i in range(j + 1, m):
+            A[i][j] = 0.0
+    R = [row[:] for row in A[:p]]
+    if any(abs(R[j][j]) <= 1e-12 for j in range(p)):
+        raise ExecutionError("singular design matrix (collinearity?)",
+                             code="singular")
+    # Back-substitution for beta (scaled), and R^-1 for (X'WX)^-1.
+    beta_s = [0.0] * p
+    for j in range(p - 1, -1, -1):
+        beta_s[j] = (b[j] - sum(R[j][k] * beta_s[k]
+                                for k in range(j + 1, p))) / R[j][j]
+    beta = [beta_s[j] / scale[j] for j in range(p)]
+    Rinv = [[0.0] * p for _ in range(p)]
+    for col in range(p):
+        for j in range(col, -1, -1):
+            rhs = (1.0 if j == col else 0.0) - sum(
+                R[j][k] * Rinv[k][col] for k in range(j + 1, p))
+            Rinv[j][col] = rhs / R[j][j]
+    inv = [[sum(Rinv[i][k] * Rinv[j][k] for k in range(p))
+            / (scale[i] * scale[j]) for j in range(p)] for i in range(p)]
     fitted = _matvec(D, beta)
     resid = [y[i] - fitted[i] for i in range(n)]
     dof = n - p
@@ -387,17 +460,18 @@ def _robust_cov(fit, clusters=None):
     return [[scale * cov[i][j] for j in range(p)] for i in range(p)]
 
 
-def _coef_table(fit, names, cov=None, alpha=0.05, use_t=True):
+def _coef_table(fit, names, cov=None, alpha=0.05, use_t=True, df=None):
     cov = cov or fit["cov"]
-    crit = _t_ppf(1 - alpha / 2, fit["dof"]) if use_t else _z_ppf(1 - alpha / 2)
+    df = fit["dof"] if df is None else df
+    crit = _t_ppf(1 - alpha / 2, df) if use_t else _z_ppf(1 - alpha / 2)
     rows = []
     for j, name in enumerate(names):
         se = math.sqrt(max(cov[j][j], 0.0))
         if se > 0:
             stat = fit["beta"][j] / se
-            p = _numlib.two_sided_p_from_t(stat, fit["dof"]) if use_t \
+            p = _numlib.two_sided_p_from_t(stat, df) if use_t \
                 else _two_sided_p_from_z(stat)
-            log_p = _log_two_sided_p_from_t(stat, fit["dof"]) if use_t \
+            log_p = _log_two_sided_p_from_t(stat, df) if use_t \
                 else _log_two_sided_p_from_z(stat)
         else:  # perfect fit: nonzero estimate is infinitely significant
             stat = math.inf if fit["beta"][j] != 0 else 0.0
@@ -491,7 +565,9 @@ def _power_t(d, n1, n2, alpha, alternative, design):
         power_norm = (1 - _NORM.cdf(zcrit - abs(ncp))
                       + _NORM.cdf(-zcrit - abs(ncp)))
     else:
-        power_norm = 1 - _NORM.cdf(zcrit - abs(ncp))
+        # signed: an effect opposite the alternative has power < alpha,
+        # not the mirrored high power abs(ncp) would report
+        power_norm = 1 - _NORM.cdf(zcrit - sgn * ncp)
     return power, power_norm, df, ncp, crit
 
 
@@ -520,7 +596,7 @@ def power_analysis(params, ctx):
     power, power_norm, df, ncp, crit = _power_t(d, n1, n2, alpha, alt, design)
     return _clean({
         "power": power, "power_normal_approx": power_norm,
-        "method": "noncentral-t (scipy)" if _sstats else
+        "method": "noncentral-t (scipy)" if _scipy_stats() else
                   "noncentral-t by numerical integration of its definition",
         "effect_size_d": d, "design": design, "n1": n1,
         "n2": n2 if design == "two_sample" else None,
@@ -529,7 +605,7 @@ def power_analysis(params, ctx):
         "assumptions": ["normally distributed outcome (or large n)",
                         "equal variances (Student t); Welch df not used",
                         "independent observations"],
-        "backend": "scipy" if _sstats else "stdlib"})
+        "backend": "scipy" if _scipy_stats() else "stdlib"})
 
 
 def sample_size(params, ctx):
@@ -599,6 +675,13 @@ def effect_sizes(params, ctx):
         (a, b), (c, dd) = [[_num(v, "table cell") for v in r] for r in t]
         if min(a, b, c, dd) < 0:
             raise ValidationError("table cells must be >= 0")
+        if any(v != int(v) for v in (a, b, c, dd)):
+            raise ValidationError("table cells must be integer counts")
+        if a + b == 0 or c + dd == 0:
+            raise ValidationError(
+                "each table row (arm) must contain at least one "
+                "observation; risks are undefined for an empty arm "
+                "(the 0.5 zero-cell correction must not invent one)")
         corrected = min(a, b, c, dd) == 0
         if corrected:
             a, b, c, dd = a + .5, b + .5, c + .5, dd + .5
@@ -883,6 +966,8 @@ def cross_validation(params, ctx):
     model = params.get("model", "linear")
     mode = params.get("mode", "kfold")
     ridge = _num(params.get("ridge_lambda", 1.0), "ridge_lambda")
+    if ridge < 0:
+        raise ValidationError("ridge_lambda must be >= 0")
     n = len(y)
     idx = list(range(n))
     if params.get("shuffle", True):
@@ -1591,8 +1676,11 @@ def _smd(X, t, weights=None):
                 m, var = _mean(col), _var(col) if len(col) > 1 else 0.0
             vals.append((m, var))
         pooled_sd = math.sqrt((vals[0][1] + vals[1][1]) / 2)
-        out.append(abs(vals[0][0] - vals[1][0]) / pooled_sd
-                   if pooled_sd > 0 else 0.0)
+        diff = abs(vals[0][0] - vals[1][0])
+        # Zero within-arm variance with different means is maximal
+        # imbalance (SMD infinite), never perfect balance (0).
+        out.append(diff / pooled_sd if pooled_sd > 0
+                   else (0.0 if diff == 0 else math.inf))
     return out
 
 
@@ -1613,8 +1701,10 @@ def causal_propensity(params, ctx):
     logit = [math.log(v / (1 - v)) for v in ps]
     treated = [i for i in range(len(t)) if t[i] == 1]
     control = [i for i in range(len(t)) if t[i] == 0]
-    caliper = _num(params.get("caliper_sd", 0.2), "caliper_sd") \
-        * math.sqrt(_var(logit))
+    caliper_sd = _num(params.get("caliper_sd", 0.2), "caliper_sd")
+    if caliper_sd < 0:
+        raise ValidationError("caliper_sd must be >= 0")
+    caliper = caliper_sd * math.sqrt(_var(logit))
     # greedy 1:1 nearest-neighbour matching on logit PS, no replacement
     available = set(control)
     pairs = []
@@ -1649,6 +1739,10 @@ def causal_propensity(params, ctx):
         srt = sorted(ps)
         lo_q, hi_q = _quantile(srt, trim), _quantile(srt, 1 - trim)
         keep = [i for i in keep if lo_q <= ps[i] <= hi_q]
+    if not any(t[i] == 1 for i in keep) or not any(t[i] == 0 for i in keep):
+        raise ValidationError(
+            "trim_quantile removed an entire treatment arm; IPW is "
+            "undefined on the trimmed population")
     w = {i: (1 / ps[i] if t[i] == 1 else 1 / (1 - ps[i])) for i in keep}
     mu1 = sum(w[i] * y[i] for i in keep if t[i] == 1) \
         / sum(w[i] for i in keep if t[i] == 1)
@@ -1704,6 +1798,12 @@ def causal_propensity(params, ctx):
         "balance_smd": [{"covariate": names[j], "before": smd_before[j],
                          "after_ipw": smd_after[j]}
                         for j in range(len(names))],
+        "balance_warning": (
+            "an SMD is infinite (reported as null): a covariate is "
+            "constant within each arm but differs between arms, i.e. "
+            "maximal imbalance / no overlap on that covariate"
+            if any(not math.isfinite(v)
+                   for v in smd_before + smd_after) else None),
         "assumptions": _CAUSAL_ASSUMPTIONS})
 
 
@@ -1779,13 +1879,20 @@ def causal_iv(params, ctx):
         if params.get("covariates") is not None else [[] for _ in range(n)]
     names = params.get("covariate_names") or \
         [f"x{j+1}" for j in range(len(X[0]))]
+    if len(names) != len(X[0]):
+        raise ValidationError("covariate_names length mismatch")
     alpha = _alpha(params)
     # first stage: d ~ z + X ; reduced form y ~ z + X
     ZX = [[z_inst[i]] + X[i] for i in range(n)]
     first = _ols(ZX, d)
     reduced = _ols(ZX, y)
     pi, se_pi = first["beta"][1], first["se"][1]
-    first_F = (pi / se_pi) ** 2 if se_pi else None
+    if se_pi:
+        first_F = (pi / se_pi) ** 2
+    elif pi:
+        first_F = math.inf  # perfect first stage (serialised as null)
+    else:
+        first_F = 0.0  # instrument does not move treatment at all
     # 2SLS: X_hat = [d_hat, X], regress y on it; correct SEs use original d
     d_hat = first["fitted"]
     Dhat = [[d_hat[i]] + X[i] for i in range(n)]
@@ -1824,8 +1931,10 @@ def causal_iv(params, ctx):
         "first_stage": {"coefficient": pi, "se": se_pi, "F": first_F,
                         "partial_r2_note": "F<10: weak instrument; 2SLS "
                                            "biased toward OLS, CIs unreliable"
-                        if first_F is not None and first_F < 10 else
-                        "F>=10 by the conventional rule of thumb"},
+                        if first_F < 10 else
+                        "F>=10 by the conventional rule of thumb"
+                        + (" (perfect first stage: F infinite, reported "
+                           "as null)" if math.isinf(first_F) else "")},
         "reduced_form_coefficient": reduced["beta"][1],
         "wald": wald, "n": n,
         "assumptions": ["relevance: instrument shifts treatment (first "
@@ -1852,6 +1961,9 @@ def causal_did(params, ctx):
             except (KeyError, TypeError):
                 raise ValidationError("each record needs outcome/group/period")
             units.append(str(r.get("unit", "")))
+        if any(units) and not all(units):
+            raise ValidationError(
+                "unit must be given for every record or none")
         clusters = units if any(units) else None
     else:
         y = _arr(params.get("outcome"), "outcome", 8)
@@ -1861,6 +1973,8 @@ def causal_did(params, ctx):
             if params.get("unit") is not None else None
         if not (len(y) == len(treat) == len(post)):
             raise ValidationError("outcome/group/period length mismatch")
+        if clusters is not None and len(clusters) != len(y):
+            raise ValidationError("unit length must match outcome length")
     if any(v not in (0.0, 1.0) for v in treat + post):
         raise ValidationError("group and period must be binary 0/1")
     cells = {}
@@ -1876,14 +1990,25 @@ def causal_did(params, ctx):
     X = [[treat[i], post[i], treat[i] * post[i]] for i in range(len(y))]
     fit = _ols(X, y)
     cov = _robust_cov(fit, clusters)
+    # Cluster-robust inference uses G-1 df (G clusters), not n-p:
+    # with few clusters n-p critical values are far too small.
+    cluster_df = None
+    if clusters:
+        g = len(set(clusters))
+        if g < 2:
+            raise ValidationError(
+                "cluster-robust SEs need at least 2 clusters (units)")
+        cluster_df = g - 1
     table = _coef_table(fit, ["intercept", "group", "post", "did_ATT"],
-                        cov=cov, alpha=alpha)
+                        cov=cov, alpha=alpha, df=cluster_df)
     return _clean({
         "estimand": "ATT under parallel trends",
         "estimate": fit["beta"][3], "estimate_2x2_means": did_2x2,
         "se": table[3]["se"], "ci": table[3]["ci"],
         "p_value": table[3]["p_value"],
         "se_type": "cluster-robust by unit" if clusters else "HC1 robust",
+        "inference_df": cluster_df if clusters else fit["dof"],
+        "n_clusters": len(set(clusters)) if clusters else None,
         "cells": {f"group{int(g)}_period{int(p)}": v
                   for (g, p), v in cells.items()},
         "coefficients": table, "n": len(y),
@@ -1906,7 +2031,11 @@ def causal_sensitivity(params, ctx):
     rr = params.get("risk_ratio")
     if rr is None and params.get("odds_ratio") is not None:
         or_ = _num(params["odds_ratio"], "odds_ratio")
+        if or_ <= 0:
+            raise ValidationError("odds_ratio must be > 0")
         p0 = _num(params.get("baseline_risk", 0.0), "baseline_risk")
+        if not 0 <= p0 < 1:
+            raise ValidationError("baseline_risk must lie in [0, 1)")
         rr = or_ / (1 - p0 + p0 * or_) if p0 else math.sqrt(or_)
         out["rr_approx_from_or"] = rr
         out["rr_note"] = ("converted with baseline risk" if p0 else
@@ -1920,6 +2049,8 @@ def causal_sensitivity(params, ctx):
         out["risk_ratio"] = rr
         if params.get("ci_limit") is not None:
             lim = _num(params["ci_limit"], "ci_limit")
+            if lim <= 0:
+                raise ValidationError("ci_limit must be > 0")
             # CI limit closest to the null
             rl = lim if rr >= 1 else 1 / lim
             out["e_value_ci_limit"] = (rl + math.sqrt(rl * (rl - 1))
@@ -1939,10 +2070,11 @@ def causal_sensitivity(params, ctx):
             if gamma < 1:
                 raise ValidationError("gamma must be >= 1")
             p_plus = gamma / (1 + gamma)
-            # P(Bin(n, p_plus) >= k)
+            # P(Bin(n, p_plus) >= k) = I_{p_plus}(k, n-k+1); the direct
+            # comb() sum overflows to OverflowError for n in the
+            # thousands, the incomplete-beta form does not.
             n = len(diffs)
-            p_upper = sum(math.comb(n, j) * p_plus ** j
-                          * (1 - p_plus) ** (n - j) for j in range(k, n + 1))
+            p_upper = _betainc(k, n - k + 1, p_plus) if k > 0 else 1.0
             rows.append({"gamma": gamma, "p_value_upper_bound": p_upper})
         out["rosenbaum_sign_score"] = {
             "pairs": len(diffs), "pairs_in_effect_direction": k,
@@ -2160,6 +2292,8 @@ def ts_stationarity(params, ctx):
         if lags is None:
             lags = int(4 * (n / 100) ** 0.25)
         lags = int(lags)
+        if lags < 0 or lags >= n:
+            raise ValidationError("KPSS lags must satisfy 0 <= lags < n")
         # Bartlett long-run variance
         gamma0 = sum(r ** 2 for r in resid) / n
         lrv = gamma0
@@ -2268,31 +2402,54 @@ def _forecast_core(y, method, horizon, params):
                 "level": level, "trend": trend}
     elif method == "ar":
         max_p = int(params.get("max_order", 5))
+        if max_p < 0:
+            raise ValidationError("max_order must be >= 0")
         order = params.get("order")
         candidates = [int(order)] if order is not None \
             else list(range(0, max_p + 1))
-        best = None
-        for p_ in candidates:
-            if p_ < 0 or n - p_ <= p_ + 2:
-                continue
-            if p_ == 0:
-                resid = [v - _mean(y) for v in y]
-                aic = n * math.log(_mean([r ** 2 for r in resid])) + 2
-                cand = (aic, 0, [_mean(y)], math.sqrt(_var(y)))
-            else:
-                X = [[y[t - j - 1] for j in range(p_)]
-                     for t in range(p_, n)]
-                target = y[p_:]
-                fit = _ols(X, target)
-                m = len(target)
-                aic = m * math.log(fit["sigma2"] * fit["dof"] / m) \
-                    + 2 * (p_ + 1)
-                cand = (aic, p_, fit["beta"], math.sqrt(fit["sigma2"]))
-            if best is None or cand[0] < best[0]:
-                best = cand
-        if best is None:
+        valid = [p_ for p_ in candidates
+                 if p_ >= 0 and n - p_ > p_ + 2]
+        if not valid:
             raise ValidationError("series too short for requested AR order")
-        _, p_, beta, sigma = best
+        # AIC values are only comparable on a COMMON estimation sample:
+        # fitting order p on n-p points and order 0 on n points (the old
+        # behaviour) compares likelihoods over different data. Select on
+        # t >= max(valid), then refit the winner on its full sample.
+        start = max(valid) if order is None else valid[0]
+        target_c = y[start:]
+        m_c = len(target_c)
+
+        def _ar_fit(p_, start_):
+            if p_ == 0:
+                mu = _mean(y[start_:])
+                rss = sum((v - mu) ** 2 for v in y[start_:])
+                return [mu], rss
+            X = [[y[t - j - 1] for j in range(p_)]
+                 for t in range(start_, n)]
+            fit = _ols(X, y[start_:])
+            return fit["beta"], fit["sigma2"] * fit["dof"]
+
+        best = None
+        for p_ in valid:
+            try:
+                _, rss = _ar_fit(p_, start)
+            except ExecutionError:
+                if order is not None:
+                    raise
+                # Singular candidate order (e.g. the series obeys an
+                # exact lower-order recurrence): exclude it from
+                # selection instead of failing the whole forecast.
+                continue
+            if rss <= 0:
+                aic = -math.inf  # perfect fit on the common sample
+            else:
+                aic = m_c * math.log(rss / m_c) + 2 * (p_ + 1)
+            if best is None or aic < best[0]:
+                best = (aic, p_)
+        aic_best, p_ = best
+        beta, rss_full = _ar_fit(p_, p_)
+        m_full = n - p_
+        sigma = math.sqrt(rss_full / max(m_full - p_ - 1, 1))
         history = list(y)
         point = []
         for h in range(horizon):
@@ -2313,7 +2470,11 @@ def _forecast_core(y, method, horizon, params):
         for h in range(horizon):
             cum += psi[h] ** 2
             half.append(z * sigma * math.sqrt(cum))
-        info = {"order": p_, "coefficients": beta, "aic": best[0]}
+        info = {"order": p_, "coefficients": beta, "aic": aic_best,
+                "aic_common_sample_n": m_c,
+                "aic_note": "orders compared by AIC on a common "
+                            "estimation sample; winner refit on its "
+                            "full sample"}
     else:
         raise ValidationError("method must be naive|mean|drift|ses|holt|ar")
     return point, half, sigma, info
@@ -2352,11 +2513,18 @@ def ts_change_points(params, ctx):
     mad = statistics.median([abs(d - statistics.median(diffs)) for d in diffs])
     sigma = 1.4826 * mad / math.sqrt(2) if mad > 0 else \
         math.sqrt(_var(diffs) / 2)
-    penalty = _num(params.get("penalty_factor", 2.0), "penalty_factor") \
-        * math.log(n) * sigma ** 2
+    penalty_factor = _num(params.get("penalty_factor", 2.0),
+                          "penalty_factor")
+    if penalty_factor < 0:
+        raise ValidationError("penalty_factor must be >= 0")
+    penalty = penalty_factor * math.log(n) * sigma ** 2
+    # Centre before prefix sums: segment SSE is shift-invariant, but
+    # sum(y^2) - sum(y)^2/m catastrophically cancels for a large mean
+    # offset (e.g. y ~ 1e9 with unit shifts: the shift vanished).
+    centre = statistics.median(y)
     prefix = [0.0]
     prefix2 = [0.0]
-    for v in y:
+    for v in (v - centre for v in y):
         prefix.append(prefix[-1] + v)
         prefix2.append(prefix2[-1] + v * v)
 

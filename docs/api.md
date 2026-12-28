@@ -1,6 +1,6 @@
 # Sia API Reference (minimal)
 
-Version: package **0.2.0**; SRP wire protocol **1.0** (23 operations).
+Version: package **1.0.0**; SRP wire protocol **1.0** (29 operations).
 Sia is the laboratory; the host agent is the scientist. There is no
 internal LLM and no mandatory pipeline. The authoritative contracts are
 `../PROTOCOL_SPECIFICATION.md`, `../schemas/openapi.json`,
@@ -55,7 +55,7 @@ sia prompts
 ## MCP and REST
 
 - MCP: `sia mcp` serves JSON-RPC over stdio; `tools/list` returns the
-  same 202-tool catalogue as the registry, each with its input schema.
+  same 210-tool catalogue as the registry, each with its input schema.
 - REST: `sia serve` exposes the OpenAPI contract in
   `../schemas/openapi.json`, including `GET /tools`, `POST /invoke` and
   `POST /srp`. Interface equivalence across SDK/CLI/MCP/REST (identical

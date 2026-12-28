@@ -78,61 +78,25 @@ def rate_limit_policy(params, ctx):
                       "backoff with cap; never retry other 4xx."}
 
 
-def _fetch_json(url, timeout=20, max_retries=2, sleep=time.sleep,
+def _fetch_json(url, timeout=20, max_retries=2, sleep=None,
                 extra_headers=None, cache_dir=None, cache_ttl_s=86400):
-    """GET JSON with rate-limit handling. Returns (data, meta).
-    Response size is capped and an opt-in disk cache (shared with
-    research.py adapters) can replay stored responses."""
-    from .research import _cache_read, _cache_write, _read_capped
-    cached = _cache_read(cache_dir, url, cache_ttl_s)
-    if cached is not None:
-        return json.loads(cached["body"]), {
-            "attempts": [], "status": cached.get("http_status"),
-            "cache_hit": True, "cache_age_s": cached["cache_age_s"],
-            "latency_s": 0.0}
-    attempts = []
-    for attempt in range(max_retries + 1):
-        started = time.time()
-        req = urllib.request.Request(
-            url, headers={**_UA, **(extra_headers or {})})
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                body = _read_capped(r).decode("utf-8", "replace")
-                attempts.append({"attempt": attempt, "status": r.status,
-                                 "latency_s": time.time() - started})
-                _cache_write(cache_dir, url, body, r.status)
-                return json.loads(body), {"attempts": attempts,
-                                          "status": r.status,
-                                          "cache_hit": False,
-                                          "latency_s": attempts[-1]["latency_s"]}
-        except urllib.error.HTTPError as e:
-            retry_after = e.headers.get("Retry-After") if e.headers else None
-            attempts.append({"attempt": attempt, "status": e.code,
-                             "retry_after": retry_after,
-                             "latency_s": time.time() - started})
-            d = backoff_decision(e.code, attempt, retry_after)
-            if not d["retry"] or attempt >= max_retries:
-                code = "rate_limited" if e.code == 429 else "network_error"
-                raise ExecutionError(
-                    f"request failed with HTTP {e.code} after "
-                    f"{attempt + 1} attempt(s)", code=code,
-                    details={"status": e.code, "retry_after": retry_after,
-                             "attempts": attempts, "url_host":
-                             urllib.parse.urlparse(url).netloc})
-            # Respect the server, but do not block a tool call for minutes:
-            # a long Retry-After is surfaced as a structured error instead.
-            if d["wait_s"] > 10:
-                raise ExecutionError(
-                    f"rate limited; server asked to wait {d['wait_s']}s",
-                    code="rate_limited",
-                    details={"status": e.code, "retry_after": retry_after,
-                             "attempts": attempts})
-            sleep(d["wait_s"])
-        except Exception as e:
-            raise ExecutionError(f"request failed: {e}", code="network_error",
-                                 details={"attempts": attempts,
-                                          "error_type": type(e).__name__})
-    raise ExecutionError("request failed", code="network_error")
+    """GET JSON via research.py's shared machinery (cache with body-
+    hash integrity, 429/5xx retry honouring Retry-After, size cap,
+    rate headers). Returns (data, meta) with the legacy meta keys."""
+    from .research import _get_json_meta
+    data, meta = _get_json_meta(
+        url, timeout=timeout, max_retries=max_retries, sleep=sleep,
+        extra_headers=extra_headers, cache_dir=cache_dir,
+        cache_ttl_s=cache_ttl_s)
+    attempts = meta.get("attempts") or []
+    return data, {"attempts": attempts,
+                  "status": meta.get("http_status"),
+                  "cache_hit": bool(meta.get("cache_hit")),
+                  "cache_age_s": meta.get("cache_age_s"),
+                  "rate_headers": meta.get("rate_headers") or {},
+                  "retrieved_at_iso": meta.get("retrieved_at_iso"),
+                  "latency_s": attempts[-1]["latency_s"]
+                  if attempts else 0.0}
 
 
 def _provenance(source, query, url, meta=None):
@@ -174,7 +138,10 @@ def search_semantic_scholar(params, ctx):
            + urllib.parse.quote(query) + f"&limit={limit}&fields={fields}")
     # Keyless traffic shares one global pool and 429s under load (observed
     # live 2026-12-28); a free key ($SIA_SEMANTIC_SCHOLAR_API_KEY, sent as
-    # x-api-key header, never logged) gets its own limit.
+    # x-api-key header, never logged; approved limit 1 request/second).
+    # Live test with an approved key still returned HTTP 429
+    # (2026-12-28), so no live-success claim is made; retry/backoff
+    # and structured rate_limited errors apply either way.
     from .research import cache_dir_from
     api_key = params.get("api_key") or os.environ.get(
         "SIA_SEMANTIC_SCHOLAR_API_KEY")
@@ -188,7 +155,8 @@ def search_semantic_scholar(params, ctx):
         ext = w.get("externalIds") or {}
         works.append({
             "id": w.get("paperId"), "doi": ext.get("DOI"),
-            "arxiv_id": ext.get("ArXiv"), "title": w.get("title"),
+            "arxiv_id": ext.get("ArXiv"), "pmid": ext.get("PubMed"),
+            "pmcid": ext.get("PubMedCentral"), "title": w.get("title"),
             "year": w.get("year"), "venue": w.get("venue"),
             "cited_by_count": w.get("citationCount"),
             "authors": [a.get("name") for a in w.get("authors") or []],
@@ -381,13 +349,43 @@ def retraction_check(params, ctx):
                         status = "expression_of_concern"
         if r.get("is_retracted") is False:
             signals.append("is_retracted=false (as reported by source)")
+        explicit = str(r.get("retraction_status") or "").lower()
+        if explicit in ("retracted", "corrected",
+                        "expression_of_concern"):
+            signals.append(f"retraction_status={explicit}")
+            rank = {"corrected": 1, "expression_of_concern": 2,
+                    "retracted": 3}
+            current = {"no_signal_found": 0, **rank}.get(status, 0)
+            if rank[explicit] > current:
+                status = explicit
+        for t in r.get("publication_types") or []:
+            low = str(t).lower()
+            if low == "retracted publication":
+                status = "retracted"
+                signals.append(f"publication type: {t}")
+            elif low == "retraction of publication":
+                signals.append(f"publication type: {t} (this record "
+                               "is the retraction notice itself)")
+            elif "expression of concern" in low:
+                if status == "no_signal_found":
+                    status = "expression_of_concern"
+                signals.append(f"publication type: {t}")
+        for c in r.get("comments_corrections") or []:
+            if isinstance(c, dict) and str(
+                    c.get("ref_type") or "").lower() in (
+                    "retractionin", "retractionof"):
+                status = "retracted"
+                signals.append(
+                    f"PubMed comments/corrections: {c.get('ref_type')}"
+                    + (f" (PMID {c['pmid']})" if c.get("pmid") else ""))
         out.append({"id": r.get("id"), "doi": r.get("doi") or r.get("DOI"),
                     "title": r.get("title"), "status": status,
                     "signals": signals,
                     "source": r.get("source")})
     counts = Counter(o["status"] for o in out)
     return {"records": out, "counts": dict(counts),
-            "note": "Absence of a signal in supplied metadata is NOT proof "
+            "note": "Signals: Crossref update-to, OpenAlex/PubMed/Europe PMC "
+                    "retraction fields. Absence of a signal in supplied metadata is NOT proof "
                     "a work is unretracted; check Crossref/OpenAlex live "
                     "(network tools) for current status."}
 
@@ -432,23 +430,27 @@ def solver_availability(params, ctx):
                     "particular problem was solved or proved."}
 
 
-_SYMPY_FUNCS = {"sin", "cos", "tan", "asin", "acos", "atan", "sinh", "cosh",
-                "tanh", "exp", "log", "sqrt", "Abs", "factorial", "gamma",
-                "pi", "E", "oo", "I"}
-
-
 def _safe_sympify(sympy, expr_s, variables):
-    import ast as _ast
-    tree = _ast.parse(str(expr_s), mode="eval")
-    allowed = set(variables) | _SYMPY_FUNCS
-    for node in _ast.walk(tree):
-        if isinstance(node, _ast.Name) and node.id not in allowed:
-            raise ValidationError(
-                f"name '{node.id}' not allowed; declare it in variables")
-        if isinstance(node, (_ast.Attribute, _ast.Subscript, _ast.Lambda)):
-            raise ValidationError("attribute/subscript/lambda not allowed")
-    locals_ = {v: sympy.symbols(v) for v in variables}
-    return sympy.sympify(str(expr_s), locals=locals_), locals_
+    """Whitelisted-AST symbolic parse (see compute.parse_sympy_expr).
+    The previous implementation name-checked then called sympify(),
+    which evaluates Python; the bounds below were not checked at all."""
+    from .compute import parse_sympy_expr
+    return parse_sympy_expr(sympy, expr_s, list(variables))
+
+
+def _safe_bound(sympy, value):
+    if isinstance(value, str) and value.strip() in ("oo", "inf", "+oo"):
+        return sympy.oo
+    if isinstance(value, str) and value.strip() in ("-oo", "-inf"):
+        return -sympy.oo
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return sympy.nsimplify(value, rational=False)
+    # allow exact rational strings like "1/3" or "pi" via the safe parser
+    from .compute import parse_sympy_expr
+    expr, _ = parse_sympy_expr(sympy, str(value), [])
+    if expr.free_symbols:
+        raise ValidationError("integration bound must be a constant")
+    return expr
 
 
 def sympy_exact_ext(params, ctx):
@@ -478,8 +480,8 @@ def sympy_exact_ext(params, ctx):
         if op == "definite_integrate":
             expr, loc = _safe_sympify(sympy, params["expression"], variables)
             var = loc[variables[0]]
-            lo = sympy.sympify(str(params["lower"]))
-            hi = sympy.sympify(str(params["upper"]))
+            lo = _safe_bound(sympy, params["lower"])
+            hi = _safe_bound(sympy, params["upper"])
             out = sympy.integrate(expr, (var, lo, hi))
             return {**base, "result": str(out),
                     "numeric_approx": float(out.evalf())
@@ -495,8 +497,10 @@ def sympy_exact_ext(params, ctx):
                             "a disproof."}
         if op == "differentiate":
             expr, loc = _safe_sympify(sympy, params["expression"], variables)
-            out = sympy.diff(expr, loc[variables[0]],
-                             int(params.get("order", 1)))
+            order = int(params.get("order", 1))
+            if not 1 <= order <= 50:
+                raise ValidationError("order must be in [1, 50]")
+            out = sympy.diff(expr, loc[variables[0]], order)
             return {**base, "result": str(out)}
         if op == "integrate":
             expr, loc = _safe_sympify(sympy, params["expression"], variables)
@@ -1025,7 +1029,7 @@ def sandbox_audit(params, ctx):
     env_keys = env_r["result"] or []
     checks[-1]["passed"] = set(env_keys) <= {"PATH", "HOME", "TMPDIR",
                                              "PYTHONDONTWRITEBYTECODE",
-                                             "LANG", "LC_ALL", "LC_CTYPE"}
+                                             "LANG", "LC_ALL", "LC_CTYPE", "PWD"}
     checks[-1]["observed_env_keys"] = env_keys
     probe("network_blocked",
           "import socket; socket.create_connection(('127.0.0.1', 9), 2)",

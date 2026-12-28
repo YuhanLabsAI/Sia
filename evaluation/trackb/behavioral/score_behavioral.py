@@ -31,7 +31,7 @@ def main():
     assert sha_file(ref_path) == REF_HASH_AT_GENERATION, "references changed!"
     references = json.load(open(ref_path))
     out = {"kind": "free_host_agent_behavioral_evaluation_NOT_paid_model",
-           "agent": "free Muse agent, single agent, n=1 trial per task per "
+           "agent": "host agent, single agent, n=1 trial per task per "
                     "baseline, sequential A->B->C, isomorphic parameter "
                     "variants, designer==solver (not blinded; solver had "
                     "previously seen evaluation/tasks.json and harness.py)",

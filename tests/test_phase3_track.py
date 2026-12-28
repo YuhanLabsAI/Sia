@@ -58,7 +58,7 @@ class TestLiteratureAdapters(unittest.TestCase):
 
         with mock.patch.dict(os.environ,
                              {"SIA_OPENALEX_API_KEY": "test-key-123"}), \
-                mock.patch.object(research.urllib.request, "urlopen", fake):
+                mock.patch.object(research, "_urlopen", fake):
             out = self.lab.invoke("sia.discovery.search_openalex",
                                   {"query": "x"})["result"]
         self.assertEqual(seen["auth"], "Bearer test-key-123")
@@ -81,7 +81,7 @@ class TestLiteratureAdapters(unittest.TestCase):
             return FakeResponse(payload)
 
         params = {"query": "x", "cache_dir": self.tmp}
-        with mock.patch.object(research.urllib.request, "urlopen", fake):
+        with mock.patch.object(research, "_urlopen", fake):
             first = self.lab.invoke("sia.discovery.search_crossref",
                                     params)["result"]
             second = self.lab.invoke("sia.discovery.search_crossref",
@@ -94,7 +94,7 @@ class TestLiteratureAdapters(unittest.TestCase):
 
     def test_response_too_large_refused(self):
         big = FakeResponse(b"x" * (research._MAX_RESPONSE_BYTES + 1))
-        with mock.patch.object(research.urllib.request, "urlopen",
+        with mock.patch.object(research, "_urlopen",
                                lambda req, timeout=None: big):
             with self.assertRaises(ExecutionError) as cm:
                 self.lab.invoke("sia.discovery.search_crossref",
@@ -105,7 +105,7 @@ class TestLiteratureAdapters(unittest.TestCase):
         def not_found(req, timeout=None):
             raise urllib.error.HTTPError(req.full_url, 404, "nf", {}, None)
 
-        with mock.patch.object(research.urllib.request, "urlopen",
+        with mock.patch.object(research, "_urlopen",
                                not_found):
             out = self.lab.invoke(
                 "sia.fact.verify_doi",
@@ -121,7 +121,7 @@ class TestLiteratureAdapters(unittest.TestCase):
             "container-title": ["JAMA"],
             "update-to": [{"type": "correction", "DOI": "10.1/c"}]}}
         with mock.patch.object(
-                research.urllib.request, "urlopen",
+                research, "_urlopen",
                 lambda req, timeout=None: FakeResponse(payload)):
             out = self.lab.invoke(
                 "sia.fact.verify_doi",

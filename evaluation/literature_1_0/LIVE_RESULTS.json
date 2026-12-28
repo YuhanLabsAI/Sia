@@ -1,0 +1,177 @@
+{
+  "date_utc": "2026-12-28T15:19:40Z",
+  "results": {
+    "pubmed": {
+      "status": "ok",
+      "latency_s": 1.686,
+      "count": 2,
+      "total_reported": 11699,
+      "first_title": "[BCG vaccine against tuberculosis: its protective effect and vaccination policies].",
+      "first_doi": "10.1590/s0034-89102007000800009",
+      "cache_hit": false,
+      "per_source": {},
+      "retraction_status": null,
+      "found": null,
+      "is_oa": null
+    },
+    "europepmc": {
+      "status": "ok",
+      "latency_s": 3.287,
+      "count": 2,
+      "total_reported": 38904,
+      "first_title": "Divergence between lesion reduction and M. bovis clearance in goats vaccinated with recombinant BCG derivatives.",
+      "first_doi": "10.1038/s41541-026-01624-4",
+      "cache_hit": false,
+      "per_source": {},
+      "retraction_status": null,
+      "found": null,
+      "is_oa": null
+    },
+    "crossref": {
+      "status": "ok",
+      "latency_s": 6.478,
+      "count": 2,
+      "total_reported": 1420138,
+      "first_title": "Is Attention All You Need?",
+      "first_doi": "10.1007/978-3-031-84300-6_13",
+      "cache_hit": false,
+      "per_source": {},
+      "retraction_status": null,
+      "found": null,
+      "is_oa": null
+    },
+    "crossref_cache_replay": {
+      "status": "ok",
+      "latency_s": 0.0,
+      "count": 2,
+      "total_reported": 1420138,
+      "first_title": "Is Attention All You Need?",
+      "first_doi": "10.1007/978-3-031-84300-6_13",
+      "cache_hit": true,
+      "per_source": {},
+      "retraction_status": null,
+      "found": null,
+      "is_oa": null
+    },
+    "arxiv": {
+      "status": "ok",
+      "latency_s": 3.987,
+      "count": 2,
+      "total_reported": 739113,
+      "first_title": "Do You Even Need Attention? A Stack of Feed-Forward Layers Does Surprisingly Well on ImageNet",
+      "first_doi": null,
+      "cache_hit": false,
+      "per_source": {},
+      "retraction_status": null,
+      "found": null,
+      "is_oa": null
+    },
+    "openalex_keyless": {
+      "status": "error",
+      "error_code": "rate_limited",
+      "message": "request failed with HTTP 429 after 1 attempt(s)",
+      "details": {
+        "status": 429,
+        "retry_after": 37407.0,
+        "attempts": [
+          {
+            "attempt": 0,
+            "status": 429,
+            "retry_after": 37407.0,
+            "latency_s": 0.38429832458496094
+          }
+        ],
+        "rate_headers": {
+          "Retry-After": "37407",
+          "X-RateLimit-Limit": "1000",
+          "X-RateLimit-Remaining": "0",
+          "X-RateLimit-Reset": "37407"
+        },
+        "url_host": "api.openalex.org"
+      },
+      "latency_s": 0.385
+    },
+    "semantic_scholar_keyless": {
+      "status": "error",
+      "error_code": "rate_limited",
+      "message": "request failed with HTTP 429 after 1 attempt(s)",
+      "details": {
+        "status": 429,
+        "retry_after": null,
+        "attempts": [
+          {
+            "attempt": 0,
+            "status": 429,
+            "retry_after": null,
+            "latency_s": 0.799461841583252
+          }
+        ],
+        "rate_headers": {},
+        "url_host": "api.semanticscholar.org"
+      },
+      "latency_s": 0.8
+    },
+    "unpaywall": {
+      "status": "not_run",
+      "reason": "Unpaywall requires a caller contact email; none configured ($SIA_CONTACT_EMAIL) and none invented."
+    },
+    "retraction_doi_wakefield": {
+      "status": "ok",
+      "latency_s": 1.694,
+      "count": null,
+      "total_reported": null,
+      "first_title": null,
+      "first_doi": null,
+      "cache_hit": null,
+      "per_source": {
+        "Crossref": {
+          "status": "no_signal_found",
+          "error_code": null,
+          "count": null
+        },
+        "Europe PMC": {
+          "status": "retracted",
+          "error_code": null,
+          "count": null
+        }
+      },
+      "retraction_status": "retracted",
+      "found": null,
+      "is_oa": null
+    },
+    "search_all_default": {
+      "status": "ok",
+      "latency_s": 5.464,
+      "count": 8,
+      "total_reported": null,
+      "first_title": "BCG-vaccine",
+      "first_doi": "10.1007/s40278-023-37929-y",
+      "cache_hit": null,
+      "per_source": {
+        "crossref": {
+          "status": "ok",
+          "error_code": null,
+          "count": 2
+        },
+        "europepmc": {
+          "status": "ok",
+          "error_code": null,
+          "count": 2
+        },
+        "pubmed": {
+          "status": "ok",
+          "error_code": null,
+          "count": 2
+        },
+        "arxiv": {
+          "status": "ok",
+          "error_code": null,
+          "count": 2
+        }
+      },
+      "retraction_status": null,
+      "found": null,
+      "is_oa": null
+    }
+  }
+}

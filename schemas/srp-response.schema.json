@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SRP 1.0 response envelope",
+  "type": "object",
+  "required": [
+    "ok",
+    "operation",
+    "protocol_version",
+    "request_id",
+    "duration_s"
+  ],
+  "properties": {
+    "ok": {
+      "type": "boolean"
+    },
+    "operation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "duration_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "result": {
+      "description": "Present iff ok. Strict JSON: non-finite numbers are encoded as {\"$nonfinite\": ...}"
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "code",
+        "message",
+        "details"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "dependency_missing",
+            "execution_error",
+            "internal_error",
+            "network_disabled",
+            "network_error",
+            "not_found",
+            "parse_error",
+            "payload_too_large",
+            "permission_denied",
+            "rate_limited",
+            "response_too_large",
+            "singular",
+            "unauthorized",
+            "validation_error",
+            "version_mismatch"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "description": "Exactly one of result/error is present."
+}

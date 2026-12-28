@@ -1,6 +1,6 @@
 ---
 name: sia-research-lab
-description: Operate Sia Research Lab, an agent-operated scientific laboratory. The host agent is the scientist; Sia provides 50 logical engines, 202 executable tools, the SRP protocol (23 operations), 37 skills, 29 prompts, 16 domain packs, workspaces, evidence/provenance infrastructure, and CLI/SDK/MCP/REST interfaces. Use for scientific discovery, literature review, evidence verification, mathematics, statistics (power, meta-analysis, causal inference, time series, Sobol sensitivity), research-task/evaluator/sealed-evaluation design, ablation studies, campaigns, experiments, simulation, optimization, algorithm discovery, scientific publishing/review, and reproducible research.
+description: Operate Sia Research Lab, an agent-operated scientific laboratory. The host agent is the scientist; Sia provides 50 logical engines, 210 executable tools, the SRP protocol (29 operations), 37 skills, 29 prompts, 16 domain packs, workspaces, evidence/provenance infrastructure, and CLI/SDK/MCP/REST interfaces. Use for scientific discovery, literature review, evidence verification, mathematics, statistics (power, meta-analysis, causal inference, time series, Sobol sensitivity), research-task/evaluator/sealed-evaluation design, ablation studies, campaigns, experiments, simulation, optimization, algorithm discovery, scientific publishing/review, and reproducible research.
 ---
 
 # Sia Research Lab
