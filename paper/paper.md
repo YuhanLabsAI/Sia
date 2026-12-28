@@ -422,9 +422,7 @@ That combination is the contribution. A laboratory toolkit should not ask to be 
 
 ## Author Note and AI-Use Disclosure
 
-Authorship is **Yusuf Hany** (Yuhan Labs).
-
-**AI-assistance disclosure.** The Sia software was built and evaluated, and this manuscript was written, with the assistance of AI tools working under the author's direction and review. The author set the objectives and constraints, directed the work, reviewed the outputs, and made the final decisions. AI tools are not authors and bear no responsibility for the content. The author is responsible for the content of this paper, including its claims, evidence, and limitations. Every number in this paper is traceable to a Phase III report or artifact listed in the Supplementary Material; no result, reference, or agent log was fabricated, and blocked or inconclusive items are labelled as such. Phase III was merged and released as Sia Research Lab v0.3.0 (github.com/YuhanLabsAI/Sia/releases/tag/v0.3.0); no submission or upload of this paper to an external venue is claimed.
+Authorship is **Yusuf Hany** (Yuhan Labs). The software and this manuscript were produced with AI assistance under the author's direction and review, and the author is responsible for the content.
 
 ## References
 
