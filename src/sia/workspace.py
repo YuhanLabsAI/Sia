@@ -66,10 +66,13 @@ class Workspace:
     def save(self):
         os.makedirs(os.path.join(self.path, "artifacts"), exist_ok=True)
         meta = self.to_dict()
-        with open(os.path.join(self.path, "sia-workspace.json"), "w") as fh:
-            json.dump(meta, fh, indent=2, default=str)
-        with open(os.path.join(self.path, "ro-crate-metadata.json"), "w") as fh:
-            json.dump(self.ro_crate(), fh, indent=2)
+        # atomic replace: a crash mid-write must not corrupt the workspace
+        for name, payload in (("sia-workspace.json", meta),
+                              ("ro-crate-metadata.json", self.ro_crate())):
+            tmp = os.path.join(self.path, name + ".tmp")
+            with open(tmp, "w") as fh:
+                json.dump(payload, fh, indent=2, default=str)
+            os.replace(tmp, os.path.join(self.path, name))
         return meta
 
     def to_dict(self):
@@ -83,7 +86,8 @@ class Workspace:
 
     # ----- content -----
     def add_artifact(self, name, content):
-        if "/" in name or "\\" in name or name.startswith("."):
+        if "/" in name or "\\" in name or name.startswith(".") \
+                or name in ("", "..") or os.path.isabs(name):
             raise ValidationError("artifact name must be a plain filename")
         data = content.encode() if isinstance(content, str) else bytes(content)
         dest = os.path.join(self.path, "artifacts", name)
@@ -155,15 +159,22 @@ class Workspace:
     # ----- portability -----
     def export_zip(self, dest_path):
         self.save()
+        skipped_symlinks = []
         with zipfile.ZipFile(dest_path, "w", zipfile.ZIP_DEFLATED) as zf:
             for root, _dirs, files in os.walk(self.path):
                 for fn in files:
                     full = os.path.join(root, fn)
+                    # never follow symlinks out of the workspace on export
+                    if os.path.islink(full):
+                        skipped_symlinks.append(
+                            os.path.relpath(full, self.path))
+                        continue
                     zf.write(full, os.path.relpath(full, self.path))
         with open(dest_path, "rb") as fh:
             digest = _sha(fh.read())
         return {"path": os.path.abspath(dest_path), "sha256": digest,
-                "artifacts": len(self.artifacts)}
+                "artifacts": len(self.artifacts),
+                "skipped_symlinks": skipped_symlinks}
 
     @classmethod
     def import_zip(cls, zip_path, dest_path):
@@ -172,10 +183,25 @@ class Workspace:
         os.makedirs(dest_path, exist_ok=True)
         dest_abs = os.path.abspath(dest_path)
         with zipfile.ZipFile(zip_path) as zf:
-            for member in zf.namelist():
+            total = 0
+            for info in zf.infolist():
+                member = info.filename
                 target = os.path.abspath(os.path.join(dest_abs, member))
-                if not target.startswith(dest_abs + os.sep) and target != dest_abs:
+                if not target.startswith(dest_abs + os.sep) \
+                        and target != dest_abs:
                     raise ValidationError(f"unsafe path in archive: {member}")
+                # A symlink member followed by a member beneath it would
+                # write outside dest despite the name check above
+                # (extractall creates the link, then follows it). Reject
+                # link members outright; workspaces contain plain files.
+                mode = (info.external_attr >> 16) & 0o170000
+                if mode == 0o120000:
+                    raise ValidationError(
+                        f"symlink member not allowed in archive: {member}")
+                total += info.file_size
+                if total > 512 * 1024 * 1024:
+                    raise ValidationError(
+                        "archive expands beyond 512 MiB cap")
             zf.extractall(dest_abs)
         ws = cls.open(dest_abs)
         check = ws.verify_artifacts()

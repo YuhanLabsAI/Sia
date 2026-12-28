@@ -1,0 +1,28 @@
+{
+  "commit_sha": "COMMIT_SHA_PLACEHOLDER: this checkout has no local .git directory; replace with the real commit SHA when the study is committed. Do not treat this placeholder as a verified revision.",
+  "config_file": "../config.json",
+  "dataset_sha256": {
+    "data/synthetic_series.csv": "b210cd74fd8e50184d7b9995d3983ad96bb96edeb321380026be143d38ec026f"
+  },
+  "environment_file": "../environment.json",
+  "evaluation_script": "../run_study.py",
+  "evidence": "../evidence.json",
+  "execution_graph": "../execution_graph.json",
+  "limitations": [
+    "No seasonal forecaster in Sia (no Holt-Winters/SARIMA); on seasonal data every available method is misspecified — this study quantifies that gap instead of hiding it.",
+    "Single synthetic DGP; rankings do not transfer automatically to real series.",
+    "ADF stationarity test has low power; conclusion is 'cannot reject', never 'proven non-stationary'."
+  ],
+  "negative_results": "embedded in ../results.json and REPORT.md",
+  "raw_results": "../results.json",
+  "report": "../REPORT.md",
+  "rerun_command": "cd <repo-root> && PYTHONPATH=src python3 studies/phase3/03_time_series_forecasting/run_study.py",
+  "ro_crate": "ro-crate-metadata.json",
+  "seeds": {
+    "series": 20261228
+  },
+  "sha256_manifest": "manifest.sha256",
+  "study_id": "phase3-03-time-series-forecasting",
+  "verify_command": "cd <repo-root> && PYTHONPATH=src python3 studies/phase3/reproducibility/validate_packages.py",
+  "w3c_prov": "prov.json"
+}

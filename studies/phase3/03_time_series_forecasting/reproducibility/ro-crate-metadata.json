@@ -1,0 +1,179 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.1"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "datePublished": "2026-12-28",
+      "description": "Which Sia forecaster wins rolling-origin evaluation on trend+seasonality+noise, do intervals cover, and how badly do all methods fail across a structural break?",
+      "hasPart": [
+        {
+          "@id": "REPORT.md"
+        },
+        {
+          "@id": "config.json"
+        },
+        {
+          "@id": "data/synthetic_series.csv"
+        },
+        {
+          "@id": "environment.json"
+        },
+        {
+          "@id": "evidence.json"
+        },
+        {
+          "@id": "execution_graph.json"
+        },
+        {
+          "@id": "figures/cv_rmse.svg"
+        },
+        {
+          "@id": "figures/series_forecast.svg"
+        },
+        {
+          "@id": "reproducibility/package.json"
+        },
+        {
+          "@id": "results.json"
+        },
+        {
+          "@id": "run.log"
+        },
+        {
+          "@id": "run_study.py"
+        },
+        {
+          "@id": "study_meta.json"
+        },
+        {
+          "@id": "tables/methods.csv"
+        }
+      ],
+      "license": "Apache-2.0",
+      "name": "Time-series forecasting bake-off on a seasonal synthetic series, with structural-break negative-result arm"
+    },
+    {
+      "@id": "REPORT.md",
+      "@type": "File",
+      "contentSize": "5928",
+      "encodingFormat": "text/markdown",
+      "name": "REPORT.md",
+      "sha256": "f494cec6b1c5648fee82478775bebdaf8cb15e6e321a5f8b529c0b9e94067bc0"
+    },
+    {
+      "@id": "config.json",
+      "@type": "File",
+      "contentSize": "463",
+      "encodingFormat": "application/json",
+      "name": "config.json",
+      "sha256": "e97b2c09ec9006971329323c80a06396953c9d19c62ead04fe173b928cbe9d93"
+    },
+    {
+      "@id": "data/synthetic_series.csv",
+      "@type": "File",
+      "contentSize": "1574",
+      "encodingFormat": "text/csv",
+      "name": "synthetic_series.csv",
+      "sha256": "b210cd74fd8e50184d7b9995d3983ad96bb96edeb321380026be143d38ec026f"
+    },
+    {
+      "@id": "environment.json",
+      "@type": "File",
+      "contentSize": "755",
+      "encodingFormat": "application/json",
+      "name": "environment.json",
+      "sha256": "e3d3003a5f09b74c70f2ba7cc499ff363f758659bbf692338de8cc386804406f"
+    },
+    {
+      "@id": "evidence.json",
+      "@type": "File",
+      "contentSize": "790",
+      "encodingFormat": "application/json",
+      "name": "evidence.json",
+      "sha256": "5b8c2961183305dd6999e192e8bb2197374847658b429fc6d89262549384acd5"
+    },
+    {
+      "@id": "execution_graph.json",
+      "@type": "File",
+      "contentSize": "7157",
+      "encodingFormat": "application/json",
+      "name": "execution_graph.json",
+      "sha256": "e72fa14ef7a543ded585c5f1b4bcb168f6635f6e466ac5608ae97c2054246be0"
+    },
+    {
+      "@id": "figures/cv_rmse.svg",
+      "@type": "File",
+      "contentSize": "2189",
+      "encodingFormat": "image/svg+xml",
+      "name": "cv_rmse.svg",
+      "sha256": "5cb205702ec802e386ce79375b748eb61beeefc3b859c627199ab0f7ffd02a66"
+    },
+    {
+      "@id": "figures/series_forecast.svg",
+      "@type": "File",
+      "contentSize": "3027",
+      "encodingFormat": "image/svg+xml",
+      "name": "series_forecast.svg",
+      "sha256": "421d08953bd4d06148407053be715e9fb7c4c3ac5b1444cac600da1a250d7063"
+    },
+    {
+      "@id": "reproducibility/package.json",
+      "@type": "File",
+      "contentSize": "1489",
+      "encodingFormat": "application/json",
+      "name": "package.json",
+      "sha256": "cb1dbbf08398ec1921dad8ef563781b16c7e670d100ead3e0f0a6b65afd7e5a5"
+    },
+    {
+      "@id": "results.json",
+      "@type": "File",
+      "contentSize": "15983",
+      "encodingFormat": "application/json",
+      "name": "results.json",
+      "sha256": "fe6de4a80637eb3c840326fa435d02fd62b286de9d1a0288c9e9529c3094e734"
+    },
+    {
+      "@id": "run.log",
+      "@type": "File",
+      "contentSize": "1391",
+      "encodingFormat": "text/plain",
+      "name": "run.log",
+      "sha256": "b5b1f9aa2834fe33f91b64444e65eeeb2ef65471cb68e999e31b38b83a4f1fe9"
+    },
+    {
+      "@id": "run_study.py",
+      "@type": "File",
+      "contentSize": "13137",
+      "encodingFormat": "text/plain",
+      "name": "run_study.py",
+      "sha256": "dc70e02151e9dda43edcce4a0b322a0f8c0ffede1ee8beadd63273c7f8464873"
+    },
+    {
+      "@id": "study_meta.json",
+      "@type": "File",
+      "contentSize": "1330",
+      "encodingFormat": "application/json",
+      "name": "study_meta.json",
+      "sha256": "5efcbd5db60115b6ebee9ec1f96bd58f6a74e5bf89b512fddc53cbb1da49a91c"
+    },
+    {
+      "@id": "tables/methods.csv",
+      "@type": "File",
+      "contentSize": "254",
+      "encodingFormat": "text/csv",
+      "name": "methods.csv",
+      "sha256": "0d770af26c07307587e3f6ad39c1dfc102d2a0ce785ac4ba6fc36ea05f0fa720"
+    }
+  ]
+}

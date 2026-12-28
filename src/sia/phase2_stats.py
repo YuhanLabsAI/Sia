@@ -18,6 +18,8 @@ import statistics
 from collections import defaultdict, deque
 
 from .compute import compile_expr
+from . import numerics as _numlib
+from . import meta_analysis as _meta
 from .errors import ValidationError, ExecutionError
 from .registry import EngineSpec
 
@@ -163,7 +165,15 @@ def _t_cdf(t, df):
 
 
 def _t_sf(t, df):
-    return _t_cdf(-t, df)
+    return _numlib.t_sf(t, df)
+
+
+def _log_t_sf(t, df):
+    return _numlib.log_t_sf(t, df)
+
+
+def _log_two_sided_p_from_t(t, df):
+    return _numlib.log_two_sided_p_from_t(t, df)
 
 
 def _t_ppf(p, df):
@@ -222,7 +232,13 @@ def _gammainc_reg(a, x):
 def _chi2_sf(x, df):
     if x <= 0:
         return 1.0
-    return 1.0 - _gammainc_reg(df / 2, x / 2)
+    return _numlib.chi2_sf(x, df)
+
+
+def _log_chi2_sf(x, df):
+    if x <= 0:
+        return 0.0
+    return _numlib.log_chi2_sf(x, df)
 
 
 def _z_ppf(p):
@@ -230,7 +246,13 @@ def _z_ppf(p):
 
 
 def _two_sided_p_from_z(z):
-    return 2 * (1 - _NORM.cdf(abs(z)))
+    # Survival function in log space; 2*(1-cdf(|z|)) cancels to 0.0 for
+    # |z| >~ 8.3 (see sia.numerics / NUMERICAL_STABILITY_REPORT.md).
+    return _numlib.two_sided_p_from_z(z)
+
+
+def _log_two_sided_p_from_z(z):
+    return _numlib.log_two_sided_p_from_z(z)
 
 
 def _nct_cdf(t, df, ncp):
@@ -329,11 +351,12 @@ def _ols(X, y, intercept=True, weights=None, ridge=0.0):
     cov = [[sigma2 * inv[i][j] for j in range(p)] for i in range(p)]
     se = [math.sqrt(max(cov[j][j], 0.0)) for j in range(p)]
     tvals = [beta[j] / se[j] if se[j] > 0 else 0.0 for j in range(p)]
-    pvals = [2 * _t_sf(abs(t), dof) for t in tvals]
+    pvals = [_numlib.two_sided_p_from_t(t, dof) for t in tvals]
+    log_pvals = [_log_two_sided_p_from_t(t, dof) for t in tvals]
     ybar = sum(w[i] * y[i] for i in range(n)) / sum(w)
     ss_tot = sum(w[i] * (y[i] - ybar) ** 2 for i in range(n))
     ss_res = sum(w[i] * resid[i] ** 2 for i in range(n))
-    return {"beta": beta, "se": se, "t": tvals, "p": pvals, "cov": cov,
+    return {"beta": beta, "se": se, "t": tvals, "p": pvals, "log_p": log_pvals, "cov": cov,
             "xtx_inv": inv, "fitted": fitted, "residuals": resid,
             "sigma2": sigma2, "dof": dof, "n": n, "p_dim": p,
             "r2": 1 - ss_res / ss_tot if ss_tot > 0 else None,
@@ -372,13 +395,18 @@ def _coef_table(fit, names, cov=None, alpha=0.05, use_t=True):
         se = math.sqrt(max(cov[j][j], 0.0))
         if se > 0:
             stat = fit["beta"][j] / se
-            p = 2 * _t_sf(abs(stat), fit["dof"]) if use_t \
+            p = _numlib.two_sided_p_from_t(stat, fit["dof"]) if use_t \
                 else _two_sided_p_from_z(stat)
+            log_p = _log_two_sided_p_from_t(stat, fit["dof"]) if use_t \
+                else _log_two_sided_p_from_z(stat)
         else:  # perfect fit: nonzero estimate is infinitely significant
             stat = math.inf if fit["beta"][j] != 0 else 0.0
             p = 0.0 if fit["beta"][j] != 0 else 1.0
+            # Degenerate perfect fit: the limiting p is 0 / log p -inf,
+            # labelled as such rather than a measured tail probability.
+            log_p = -math.inf if fit["beta"][j] != 0 else 0.0
         rows.append({"term": name, "estimate": fit["beta"][j], "se": se,
-                     "statistic": stat, "p_value": p,
+                     "statistic": stat, "p_value": p, "log_p_value": log_p,
                      "ci": [fit["beta"][j] - crit * se,
                             fit["beta"][j] + crit * se]})
     return rows
@@ -612,6 +640,11 @@ def effect_sizes(params, ctx):
             raise ValidationError("sds > 0 and ns >= 2 required")
     df = n1 + n2 - 2
     sp = math.sqrt(((n1 - 1) * s1 ** 2 + (n2 - 1) * s2 ** 2) / df)
+    if sp == 0:
+        raise ExecutionError(
+            "pooled SD is zero (both groups constant); Cohen d/Hedges g "
+            "are undefined (infinite if means differ), not zero",
+            code="zero_variance")
     d = (m1 - m2) / sp
     J = 1 - 3 / (4 * df - 1)  # Hedges small-sample correction (approx)
     g = J * d
@@ -822,7 +855,7 @@ def calibration(params, ctx):
             intercept = fit["beta_std"][0] - slope * fit["means"][0]
         except ExecutionError:
             pass
-    return _clean({"n": n, "brier_score": brier, "log_loss": logloss,
+    return _clean({"n": n, "brier_score": brier, "log_loss": logloss + 0.0,
                    "ece": ece, "mce": mce, "reliability_bins": bins,
                    "auc": auc, "calibration_intercept": intercept,
                    "calibration_slope": slope,
@@ -958,54 +991,77 @@ def _meta_inputs(params, min_k=2):
     return yi, vi, [str(x) for x in labels]
 
 
-def _pool(yi, vi, alpha=0.05):
-    k = len(yi)
-    w = [1 / v for v in vi]
-    sw = sum(w)
-    mu_fe = sum(wi * y for wi, y in zip(w, yi)) / sw
-    se_fe = math.sqrt(1 / sw)
-    Q = sum(wi * (y - mu_fe) ** 2 for wi, y in zip(w, yi))
-    df = k - 1
-    C = sw - sum(wi ** 2 for wi in w) / sw
-    tau2 = max(0.0, (Q - df) / C) if C > 0 else 0.0
-    wr = [1 / (v + tau2) for v in vi]
-    swr = sum(wr)
-    mu_re = sum(wi * y for wi, y in zip(wr, yi)) / swr
-    se_re = math.sqrt(1 / swr)
-    # Hartung-Knapp variance
-    q_hk = sum(wi * (y - mu_re) ** 2 for wi, y in zip(wr, yi)) / max(df, 1)
-    se_hk = math.sqrt(q_hk / swr) if df >= 1 else se_re
-    z = _z_ppf(1 - alpha / 2)
-    i2 = max(0.0, (Q - df) / Q) * 100 if Q > 0 else 0.0
-    pred = None
-    if k >= 3:
-        tcrit = _t_ppf(1 - alpha / 2, k - 2)
-        half = tcrit * math.sqrt(tau2 + se_re ** 2)
-        pred = [mu_re - half, mu_re + half]
+
+def _meta_method(params):
+    m = str(params.get("method", params.get("tau2_estimator", "REML"))).upper()
+    if m not in _meta.METHODS:
+        raise ValidationError(f"method must be one of {_meta.METHODS}")
+    return m
+
+
+def _estimator_block(yi, vi, method, alpha, test="z"):
+    f = _meta.fit(yi, vi, method=method)
+    row = _meta.coef_rows(f, ["pooled"], alpha=alpha, test=test)[0]
+    hk = _meta.coef_rows(f, ["pooled"], alpha=alpha, test="knha")[0] \
+        if f["k"] > f["p"] else None
+    sw = sum(f["weights"])
     return {
-        "k": k,
-        "fixed_effect": {"estimate": mu_fe, "se": se_fe,
-                         "ci": [mu_fe - z * se_fe, mu_fe + z * se_fe],
-                         "z": mu_fe / se_fe,
-                         "p_value": _two_sided_p_from_z(mu_fe / se_fe),
-                         "weights_pct": [100 * wi / sw for wi in w]},
-        "random_effects_dl": {
-            "estimate": mu_re, "se": se_re,
-            "ci": [mu_re - z * se_re, mu_re + z * se_re],
-            "z": mu_re / se_re, "p_value": _two_sided_p_from_z(mu_re / se_re),
-            "weights_pct": [100 * wi / swr for wi in wr],
-            "hartung_knapp": {
-                "se": se_hk,
-                "ci": [mu_re - _t_ppf(1 - alpha / 2, df) * se_hk,
-                       mu_re + _t_ppf(1 - alpha / 2, df) * se_hk]
-                if df >= 1 else None,
-                "p_value": 2 * _t_sf(abs(mu_re / se_hk), df)
-                if se_hk > 0 and df >= 1 else None}},
-        "heterogeneity": {"Q": Q, "df": df, "Q_p_value": _chi2_sf(Q, df),
-                          "I2_pct": i2,
-                          "H2": Q / df if df else None,
-                          "tau2_dl": tau2, "tau": math.sqrt(tau2)},
+        "method": method, "estimate": f["beta"][0], "se": f["se"][0],
+        "ci": _meta.coef_rows(f, ["pooled"], alpha=alpha)[0]["ci"],
+        "z": f["beta"][0] / f["se"][0] if f["se"][0] else None,
+        "p_value": _two_sided_p_from_z(f["beta"][0] / f["se"][0]),
+        "log_p_value": _log_two_sided_p_from_z(f["beta"][0] / f["se"][0]),
+        "tau2": f["tau2"], "tau": f["tau"], "tau2_se": f["tau2_se"],
+        "I2_pct": f["I2_pct"], "H2": f["H2"],
+        "weights_pct": [100 * wi / sw for wi in f["weights"]],
+        "hartung_knapp": ({"se": hk["se"], "ci": hk["ci"],
+                           "ci_adhoc": hk["ci_adhoc"], "q": f["hk_q"],
+                           "df": hk["df"], "p_value": hk["p_value"],
+                           "log_p_value": hk["log_p_value"]}
+                          if hk else None),
+        "selected_test_row": row,
+        "prediction_interval": _meta.prediction_interval(f, alpha),
+        "loglik_ml": f["loglik_ml"], "loglik_reml": f["loglik_reml"]}
+
+
+def _pool(yi, vi, alpha=0.05, method="REML", test="z"):
+    """Pool with every tau2 estimator reported side by side.
+
+    Backwards-compatible keys (fixed_effect, random_effects_dl,
+    heterogeneity.tau2_dl/I2_pct, prediction_interval) are preserved;
+    `random_effects` is the selected estimator (default REML, the
+    metafor default; previously DL-only)."""
+    k = len(yi)
+    blocks = {m: _estimator_block(yi, vi, m, alpha, test)
+              for m in _meta.METHODS}
+    fe, dl, sel = blocks["FE"], blocks["DL"], blocks[method]
+    f_dl = _meta.fit(yi, vi, method="DL")
+    Q, df = f_dl["Q"], k - 1
+    i2_q = max(0.0, (Q - df) / Q) * 100 if Q > 0 else 0.0
+    pred = sel["prediction_interval"].get(
+        "pi_higgins_thompson_spiegelhalter_t_k_minus_2")
+    return {
+        "k": k, "method": method, "test": test,
+        "fixed_effect": {**{kk: fe[kk] for kk in
+                            ("estimate", "se", "ci", "z", "p_value",
+                             "log_p_value", "weights_pct")}},
+        "random_effects": sel,
+        "random_effects_dl": dl,
+        "estimators": blocks,
+        "heterogeneity": {
+            "Q": Q, "df": df, "Q_p_value": _chi2_sf(Q, df),
+            "Q_log_p_value": _log_chi2_sf(Q, df),
+            "I2_pct": i2_q,
+            "I2_pct_selected_estimator": sel["I2_pct"],
+            "H2": Q / df if df else None,
+            "H2_selected_estimator": sel["H2"],
+            "tau2": sel["tau2"], "tau": sel["tau"],
+            "tau2_dl": dl["tau2"],
+            "tau2_by_estimator": {m: blocks[m]["tau2"] for m in blocks},
+            "typical_sampling_variance":
+                _meta.fit(yi, vi, method=method)["typical_sampling_variance"]},
         "prediction_interval": pred,
+        "prediction_intervals": sel["prediction_interval"],
         "alpha": alpha}
 
 
@@ -1013,14 +1069,26 @@ _META_ASSUMPTIONS = [
     "study effects independent, sampling variances treated as known",
     "fixed-effect: one common true effect; random-effects: true effects "
     "normally distributed around the pooled mean",
-    "DerSimonian-Laird tau2 is a moment estimator, biased down with few "
-    "studies; Hartung-Knapp interval reported alongside",
+    "tau2 estimator choice matters with few studies; FE/DL/PM/ML/REML "
+    "are all reported, REML is the default (metafor default), and "
+    "Hartung-Knapp intervals are reported alongside Wald intervals",
     "pooling does not fix publication bias or within-study bias"]
 
 
 def meta_pool(params, ctx):
     yi, vi, labels = _meta_inputs(params)
-    out = _pool(yi, vi, _alpha(params))
+    test = str(params.get("test", "z")).lower()
+    if test not in ("z", "knha"):
+        raise ValidationError("test must be 'z' or 'knha'")
+    out = _pool(yi, vi, _alpha(params), _meta_method(params), test)
+    if params.get("clusters") is not None:
+        clusters = params["clusters"]
+        if not isinstance(clusters, list) or len(clusters) != len(yi):
+            raise ValidationError("clusters must match effects length")
+        mm = _meta_method(params)
+        out["multilevel_three_level"] = _meta.multilevel(
+            yi, vi, clusters,
+            method=mm if mm in ("REML", "ML") else "REML")
     out["studies"] = [{"label": labels[i], "effect": yi[i],
                        "se": math.sqrt(vi[i])} for i in range(len(yi))]
     out["assumptions"] = _META_ASSUMPTIONS
@@ -1104,7 +1172,8 @@ def meta_funnel_plot(params, ctx):
     prec = [[1 / s] for s in ses]
     fit = _ols(prec, snd)
     egger = {"intercept": fit["beta"][0], "se": fit["se"][0],
-             "t": fit["t"][0], "p_value": fit["p"][0], "df": fit["dof"],
+             "t": fit["t"][0], "p_value": fit["p"][0],
+             "log_p_value": fit["log_p"][0], "df": fit["dof"],
              "slope": fit["beta"][1]}
     W, H, left, top, plot_w, plot_h = 640, 480, 70, 40, 500, 380
     se_max = max(ses) * 1.15
@@ -1136,6 +1205,8 @@ def meta_funnel_plot(params, ctx):
                  f'font-size="11" transform="rotate(-90 16 {top+plot_h/2})" '
                  f'text-anchor="middle">standard error</text></svg>')
     return _clean({"svg": "".join(parts), "egger_test": egger,
+                   "publication_bias": _meta.publication_bias(
+                       yi, vi, _meta_method(params)),
                    "pooled_fixed_effect": mu, "k": len(yi),
                    "assumptions": ["Egger test has low power with <10 studies "
                                    "and inflated type-I error with large "
@@ -1170,6 +1241,7 @@ def meta_subgroup(params, ctx):
     return _clean({"subgroups": sub, "overall": overall,
                    "Q_between": q_between, "df_between": df_b,
                    "Q_between_p_value": _chi2_sf(max(q_between, 0), df_b),
+                   "Q_between_log_p_value": _log_chi2_sf(max(q_between, 0), df_b),
                    "Q_within": q_within,
                    "assumptions": _META_ASSUMPTIONS + [
                        "subgroup test is observational across studies; "
@@ -1195,72 +1267,86 @@ def meta_regression(params, ctx):
     if len(names) != len(X[0]):
         raise ValidationError("moderator_names length mismatch")
     alpha = _alpha(params)
-    tau2 = _pool(yi, vi, alpha)["heterogeneity"]["tau2_dl"]
-    fit = None
-    for _ in range(50):  # DL-type moment estimator for residual tau2
-        w = [1 / (v + tau2) for v in vi]
-        fit = _ols(X, yi, weights=w)
-        # Q_res with fixed-effect weights for the moment equation
-        wf = [1 / v for v in vi]
-        fit_fe = _ols(X, yi, weights=wf)
-        q_res = sum(wf[i] * fit_fe["residuals"][i] ** 2 for i in range(len(yi)))
-        D = fit_fe["design"]
-        p_dim = fit_fe["p_dim"]
-        W2X = [[wf[i] ** 2 * D[i][j] for j in range(p_dim)]
-               for i in range(len(yi))]
-        trace = sum(_matmul(fit_fe["xtx_inv"], _transpose(W2X))[j][j]
-                    for j in range(p_dim))
-        C = sum(wf) - trace
-        new_tau2 = max(0.0, (q_res - (len(yi) - p_dim)) / C) if C > 0 else 0.0
-        if abs(new_tau2 - tau2) < 1e-12:
-            tau2 = new_tau2
-            break
-        tau2 = new_tau2
-    w = [1 / (v + tau2) for v in vi]
-    fit = _ols(X, yi, weights=w)
-    # model-based covariance is (X'WX)^-1 for known weights, not sigma2-scaled
-    cov = fit["xtx_inv"]
-    table = _coef_table({**fit, "cov": cov}, ["intercept"] + list(names),
-                        cov=cov, alpha=alpha, use_t=False)
-    tau2_null = _pool(yi, vi, alpha)["heterogeneity"]["tau2_dl"]
-    wf = [1 / v for v in vi]
-    q_res = sum(wf[i] * _ols(X, yi, weights=wf)["residuals"][i] ** 2
-                for i in range(len(yi)))
-    df_res = len(yi) - fit["p_dim"]
-    return _clean({
-        "coefficients": table, "tau2_residual": tau2, "tau2_null": tau2_null,
-        "R2_analog_pct": 100 * max(0.0, 1 - tau2 / tau2_null)
-        if tau2_null > 0 else None,
-        "Q_residual": q_res, "df_residual": df_res,
-        "Q_residual_p_value": _chi2_sf(q_res, df_res),
-        "I2_residual_pct": max(0.0, (q_res - df_res) / q_res) * 100
-        if q_res > 0 else 0.0,
+    method = _meta_method(params)
+    test = str(params.get("test", "z")).lower()
+    if test not in ("z", "knha"):
+        raise ValidationError("test must be 'z' or 'knha'")
+    D = [[1.0] + list(r) for r in X]
+    f = _meta.fit(yi, vi, D, method)
+    table = _meta.coef_rows(f, ["intercept"] + list(names), alpha, test)
+    null = _meta.fit(yi, vi, method=method)
+    # QM: omnibus test of moderators (Wald, model covariance; F under knha)
+    p_dim = f["p"]
+    if p_dim > 1:
+        b = f["beta"][1:]
+        cov_sub = [[f["cov"][a][b_] for b_ in range(1, p_dim)]
+                   for a in range(1, p_dim)]
+        inv_sub = _inverse(cov_sub)
+        qm = sum(b[a] * inv_sub[a][b_] * b[b_]
+                 for a in range(p_dim - 1) for b_ in range(p_dim - 1))
+        if test == "knha":
+            f_stat = qm / ((p_dim - 1) * f["hk_q"]) if f["hk_q"] > 0 else None
+            qm_out = {"QM": qm, "df": p_dim - 1, "F": f_stat,
+                      "df_residual": len(yi) - p_dim,
+                      "p_value": _numlib.f_sf(f_stat, p_dim - 1,
+                                              len(yi) - p_dim)
+                      if f_stat is not None else None,
+                      "log_p_value": _numlib.log_f_sf(
+                          f_stat, p_dim - 1, len(yi) - p_dim)
+                      if f_stat is not None else None}
+        else:
+            qm_out = {"QM": qm, "df": p_dim - 1,
+                      "p_value": _chi2_sf(qm, p_dim - 1),
+                      "log_p_value": _log_chi2_sf(qm, p_dim - 1)}
+    else:
+        qm_out = None
+    out = {
+        "coefficients": table, "method": method, "test": test,
+        "tau2_residual": f["tau2"], "tau2_se": f["tau2_se"],
+        "tau2_null": null["tau2"],
+        "R2_analog_pct": 100 * max(0.0, 1 - f["tau2"] / null["tau2"])
+        if null["tau2"] > 0 else None,
+        "Q_residual": f["Q"], "df_residual": f["Q_df"],
+        "Q_residual_p_value": _chi2_sf(f["Q"], f["Q_df"]),
+        "Q_residual_log_p_value": _log_chi2_sf(f["Q"], f["Q_df"]),
+        "I2_residual_pct": f["I2_pct"], "H2_residual": f["H2"],
+        "QM_test_of_moderators": qm_out,
         "k": len(yi),
         "assumptions": _META_ASSUMPTIONS + [
             "moderator measured without error; ecological (across-study) "
             "association need not reflect within-study effects",
-            "rule of thumb: >=10 studies per moderator"]})
+            "rule of thumb: >=10 studies per moderator"]}
+    if params.get("predict_at") is not None:
+        pa = _arr(params["predict_at"], "predict_at")
+        if len(pa) != len(names):
+            raise ValidationError("predict_at must match moderator count")
+        out["prediction_at"] = _meta.prediction_interval(
+            f, alpha, x_new=[1.0] + pa)
+    return _clean(out)
 
 
 def meta_leave_one_out(params, ctx):
     yi, vi, labels = _meta_inputs(params, min_k=3)
     alpha = _alpha(params)
-    full = _pool(yi, vi, alpha)
+    method = _meta_method(params)
+    full = _pool(yi, vi, alpha, method)
     rows = []
     for i in range(len(yi)):
         idx = [j for j in range(len(yi)) if j != i]
-        r = _pool([yi[j] for j in idx], [vi[j] for j in idx], alpha)
+        r = _pool([yi[j] for j in idx], [vi[j] for j in idx], alpha, method)
         rows.append({
             "omitted": labels[i],
-            "random_effects_estimate": r["random_effects_dl"]["estimate"],
-            "random_effects_ci": r["random_effects_dl"]["ci"],
-            "tau2": r["heterogeneity"]["tau2_dl"],
-            "I2_pct": r["heterogeneity"]["I2_pct"],
-            "delta_vs_full": r["random_effects_dl"]["estimate"]
-            - full["random_effects_dl"]["estimate"]})
+            "random_effects_estimate": r["random_effects"]["estimate"],
+            "random_effects_ci": r["random_effects"]["ci"],
+            "tau2": r["random_effects"]["tau2"],
+            "I2_pct": r["random_effects"]["I2_pct"],
+            "delta_vs_full": r["random_effects"]["estimate"]
+            - full["random_effects"]["estimate"]})
     most = max(rows, key=lambda r: abs(r["delta_vs_full"]))
-    return _clean({"full": full, "leave_one_out": rows,
+    return _clean({"full": full, "leave_one_out": rows, "method": method,
                    "most_influential": most["omitted"],
+                   "influence_diagnostics": _meta.influence(
+                       yi, vi, labels, method=method),
                    "assumptions": _META_ASSUMPTIONS})
 
 
@@ -1599,7 +1685,15 @@ def causal_propensity(params, ctx):
                              "ps_range_control": [min(ps[i] for i in control),
                                                   max(ps[i] for i in control)],
                              "extreme_ps_count":
-                                 sum(1 for v in ps if v < 0.01 or v > 0.99)},
+                                 sum(1 for v in ps if v < 0.01 or v > 0.99),
+                             "separation_warning": (
+                                 "propensity model shows (quasi-)complete "
+                                 "separation / positivity violation: "
+                                 "extreme scores or huge coefficients; "
+                                 "IPW/matching estimates are unreliable"
+                                 if (max(abs(b) for b in model["beta_std"]) > 10
+                                     or any(v < 1e-4 or v > 1 - 1e-4
+                                            for v in ps)) else None)},
         "matching": matching,
         "ipw": {"estimand": "ATE" if trim == 0 else
                 "ATE on trimmed population (estimand changed)",
@@ -1660,6 +1754,7 @@ def causal_aipw(params, ctx):
         "ci": [ate - z * se, ate + z * se],
         "z": ate / se if se else None,
         "p_value": _two_sided_p_from_z(ate / se) if se else None,
+        "log_p_value": _log_two_sided_p_from_z(ate / se) if se else None,
         "component_estimates": {"ipw_only": ipw,
                                 "outcome_regression_only": oreg,
                                 "aipw_doubly_robust": ate},
@@ -1986,7 +2081,8 @@ def ts_autocorrelation(params, ctx):
         "significant_pacf_lags": [k for k in range(1, max_lag + 1)
                                   if abs(pacf[k]) > band],
         "ljung_box": {"Q": Q, "df": max_lag,
-                      "p_value": _chi2_sf(Q, max_lag)},
+                      "p_value": _chi2_sf(Q, max_lag),
+                          "log_p_value": _log_chi2_sf(Q, max_lag)},
         "assumptions": ["ACF uses the biased (divide-by-n) estimator, "
                         "standard for correlograms",
                         "white-noise band is pointwise, not simultaneous",
@@ -2004,6 +2100,10 @@ _KPSS_CRIT = {
 
 def ts_stationarity(params, ctx):
     y = _series(params, 20)
+    if _var(y) == 0:
+        raise ValidationError(
+            "series is constant; unit-root/stationarity tests are "
+            "undefined (zero variance), not evidence of stationarity")
     test = params.get("test", "adf")
     n = len(y)
     if test == "adf":
@@ -2446,12 +2546,37 @@ def sensitivity_sobol(params, ctx):
     f = compile_expr(params["expression"], variables=tuple(variables))
     rng = random.Random(_seed(params))
     k = len(variables)
+    sampling = str(params.get("sampling", "random")).lower()
+    if sampling not in ("random", "halton"):
+        raise ValidationError("sampling must be 'random' or 'halton'")
 
-    def sample():
+    def sample(offset=0):
+        if sampling == "halton":
+            # A and B must be independent: disjoint prime bases plus a
+            # seeded Cranley-Patterson rotation per dimension.  (A plain
+            # index offset makes B a near-copy of A in base 2 -- caught
+            # by the Ishigami validation, S1(x1) collapsed to 0.)
+            primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43,
+                      47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103,
+                      107, 109, 113]
+
+            def halton(index, base):
+                result, denom = 0.0, 1.0
+                while index > 0:
+                    denom *= base
+                    result += (index % base) / denom
+                    index //= base
+                return result
+            base_idx = 0 if offset == 0 else k
+            shifts = [rng.random() for _ in range(k)]
+            return [[lo + ((halton(i + 1, primes[base_idx + j])
+                            + shifts[j]) % 1.0) * (hi - lo)
+                     for j, (lo, hi) in enumerate(lo_hi)]
+                    for i in range(N)]
         return [[lo + rng.random() * (hi - lo) for lo, hi in lo_hi]
                 for _ in range(N)]
 
-    A, B = sample(), sample()
+    A, B = sample(0), sample(N)
 
     def evaluate(rows):
         out = []
@@ -2468,6 +2593,14 @@ def sensitivity_sobol(params, ctx):
     for j in range(k):
         rows = [A[i][:j] + [B[i][j]] + A[i][j + 1:] for i in range(N)]
         YAB.append(evaluate(rows))
+    second_order = bool(params.get("calc_second_order", False))
+    YBA = []
+    if second_order:
+        if k < 2:
+            raise ValidationError("second-order indices need >= 2 variables")
+        for j in range(k):
+            rows = [B[i][:j] + [A[i][j]] + B[i][j + 1:] for i in range(N)]
+            YBA.append(evaluate(rows))
     var_y = _var(YA + YB)
     if var_y == 0:
         raise ExecutionError("output variance is zero over the bounds",
@@ -2489,7 +2622,7 @@ def sensitivity_sobol(params, ctx):
 
     s1, st = indices(list(range(N)))
     boot = int(params.get("bootstrap", 200))
-    ci_s1, ci_st = None, None
+    ci_s1, ci_st, se_s1, se_st = None, None, None, None
     if boot > 0:
         if boot > 2000:
             raise ValidationError("bootstrap must be <= 2000")
@@ -2505,24 +2638,67 @@ def sensitivity_sobol(params, ctx):
                   _quantile(sorted(bs1[j]), 0.975)] for j in range(k)]
         ci_st = [[_quantile(sorted(bst[j]), 0.025),
                   _quantile(sorted(bst[j]), 0.975)] for j in range(k)]
+        se_s1 = [math.sqrt(_var(bs1[j])) if boot > 1 else 0.0
+                 for j in range(k)]
+        se_st = [math.sqrt(_var(bst[j])) if boot > 1 else 0.0
+                 for j in range(k)]
     rows = [{"variable": variables[j], "S1": s1[j], "ST": st[j],
              "S1_ci_95": ci_s1[j] if ci_s1 else None,
              "ST_ci_95": ci_st[j] if ci_st else None,
+             "S1_sampling_se": se_s1[j] if se_s1 else None,
+             "ST_sampling_se": se_st[j] if se_st else None,
+             "raw_unclipped": True,
+             "negative_S1_is_sampling_noise": bool(s1[j] < 0),
              "interaction_share": st[j] - s1[j]} for j in range(k)]
     rows.sort(key=lambda r: -r["ST"])
-    return _clean({
+    # convergence: nested prefixes of the same sample (no extra evals)
+    convergence = []
+    for frac in (0.25, 0.5, 1.0):
+        m = max(16, int(N * frac))
+        c1, ct = indices(list(range(m)))
+        convergence.append({
+            "base_samples": m,
+            "S1": {variables[j]: c1[j] for j in range(k)},
+            "ST": {variables[j]: ct[j] for j in range(k)},
+            "max_abs_change_vs_full": max(
+                [abs(c1[j] - s1[j]) for j in range(k)]
+                + [abs(ct[j] - st[j]) for j in range(k)]) if frac < 1 else 0.0})
+    out = {
         "indices_ranked_by_total": rows,
-        "sum_S1": sum(s1), "output_variance": var_y,
-        "base_samples": N, "model_evaluations": N * (k + 2),
-        "seed": _seed(params),
+        "sum_S1": sum(s1), "sum_ST": sum(st),
+        "output_variance": var_y,
+        "base_samples": N,
+        "model_evaluations": N * (k + 2) + (N * k if second_order else 0),
+        "seed": _seed(params), "sampling": sampling,
+        "convergence_nested_prefixes": convergence,
+        "plausibility_warnings": (
+            ["some raw indices lie outside [0,1]: sampling error is "
+             "large relative to the index; increase base_samples or use "
+             "sampling='halton' before interpreting"]
+            if any(not 0 <= v <= 1 for v in s1 + st) else []),
         "method": "Saltelli sampling; S1 Saltelli-2010 estimator, "
-                  "ST Jansen estimator; bootstrap CIs over sample rows",
+                  "ST Jansen estimator; bootstrap CIs/SEs over sample rows; "
+                  "indices reported raw and unclipped",
         "assumptions": ["inputs independent and uniform over bounds; "
                         "correlated inputs need a different decomposition",
                         "small negative S1 values are Monte Carlo noise "
                         "around zero, reported unclipped",
                         "increase base_samples until CIs are narrow enough "
-                        "for the decision at hand"]})
+                        "for the decision at hand",
+                        "Halton sampling is deterministic quasi-random; "
+                        "bootstrap SEs then describe row-resampling "
+                        "variability, not QMC error"]}
+    if second_order:
+        # Saltelli et al. (2010): Sij = [mean(YBA_i * YAB_j) - f0^2]/V - S1_i - S1_j
+        f0_sq = _mean(YA) * _mean(YB)
+        s2 = {}
+        for i in range(k):
+            for j in range(i + 1, k):
+                vij = _mean([YBA[i][t] * YAB[j][t] for t in range(N)])
+                s2[f"{variables[i]}:{variables[j]}"] = \
+                    (vij - f0_sq) / var_y - s1[i] - s1[j]
+        out["S2_second_order_raw_unclipped"] = s2
+    return _clean(out)
 
 
 def sensitivity_convergence(params, ctx):
@@ -3056,20 +3232,23 @@ def register(reg, T, types):
       basis="Gelman et al., Bayesian Data Analysis, ch. 6")
     # meta-analysis
     meta_props = {"effects": A, "variances": A, "standard_errors": A,
-                  "labels": A, "alpha": N}
+                  "labels": A, "alpha": N, "method": S, "test": S,
+                  "clusters": A}
     T("sia.meta.pool", "meta_analysis",
-      "Fixed-effect and DerSimonian-Laird random-effects pooling with Q, "
-      "I2, tau2, Hartung-Knapp and prediction interval", meta_pool,
+      "Fixed/random-effects pooling: FE/DL/Paule-Mandel/ML/REML tau2 side "
+      "by side, Q, I2, Hartung-Knapp, prediction intervals, optional "
+      "three-level multilevel model via clusters", meta_pool,
       meta_props, ["effects"],
-      basis="DerSimonian & Laird (1986); Higgins & Thompson I2; "
-            "Hartung-Knapp adjustment")
+      basis="DerSimonian & Laird (1986); Paule & Mandel (1982); "
+            "Viechtbauer (2005) REML/ML; Hartung-Knapp (2001); "
+            "Higgins-Thompson-Spiegelhalter prediction interval")
     T("sia.meta.forest_plot", "meta_analysis",
       "Forest plot SVG with per-study CIs, weights and pooled diamond",
       meta_forest_plot, {**meta_props, "model": S, "title": S}, ["effects"],
       basis="Inverse-variance meta-analysis display")
     T("sia.meta.funnel_plot", "meta_analysis",
-      "Funnel plot SVG with pseudo-confidence limits and Egger regression "
-      "test for asymmetry", meta_funnel_plot,
+      "Funnel plot SVG plus publication-bias suite: Egger, Begg rank, "
+      "trim-and-fill (L0), Rosenthal fail-safe N, PET-PEESE", meta_funnel_plot,
       {**meta_props, "title": S}, ["effects"],
       limitations=["Egger test unreliable with <10 studies or high "
                    "heterogeneity"],
@@ -3079,14 +3258,14 @@ def register(reg, T, types):
       meta_subgroup, {**meta_props, "groups": A}, ["effects", "groups"],
       basis="Cochran Q decomposition")
     T("sia.meta.meta_regression", "meta_analysis",
-      "Random-effects meta-regression (WLS, DL-type residual tau2) with "
-      "R2 analog and residual heterogeneity", meta_regression,
+      "Mixed-effects meta-regression (FE/DL/PM/ML/REML residual tau2, "
+      "optional Hartung-Knapp) with QM/QE, R2 analog, prediction", meta_regression,
       {**meta_props, "moderator": A, "moderators": A,
-       "moderator_name": S, "moderator_names": A}, ["effects"],
+       "moderator_name": S, "moderator_names": A, "predict_at": A}, ["effects"],
       basis="Mixed-effects meta-regression (Raudenbush)")
     T("sia.meta.leave_one_out", "meta_analysis",
-      "Leave-one-out influence analysis for pooled estimate and "
-      "heterogeneity", meta_leave_one_out, meta_props, ["effects"],
+      "Leave-one-out plus influence diagnostics: externally studentised "
+      "residuals, hat, Cook distance, DFFITS, covratio, Baujat", meta_leave_one_out, meta_props, ["effects"],
       basis="Influence diagnostics for meta-analysis")
     # causal
     T("sia.causal.dag_d_separation", "causal_inference",
@@ -3184,11 +3363,12 @@ def register(reg, T, types):
     # sensitivity (Monte Carlo propagation already exists as
     # sia.uncertainty.monte_carlo and is deliberately not duplicated)
     T("sia.sensitivity.sobol", "sensitivity_analysis",
-      "Sobol global sensitivity indices (Saltelli sampling, S1 + total "
-      "order, bootstrap CIs) for a math expression over uniform bounds",
+      "Sobol global sensitivity indices (Saltelli sampling, raw unclipped "
+      "S1/ST, optional S2, bootstrap CIs/SEs, convergence prefixes, "
+      "random or Halton sampling) over uniform bounds",
       sensitivity_sobol,
       {"expression": S, "bounds": O, "base_samples": I, "seed": I,
-       "bootstrap": I}, ["expression", "bounds"],
+       "bootstrap": I, "sampling": S, "calc_second_order": B}, ["expression", "bounds"],
       basis="Sobol (2001); Saltelli et al. estimators; Jansen total order")
     T("sia.sensitivity.convergence", "sensitivity_analysis",
       "Grid-refinement convergence study: observed order, Richardson "

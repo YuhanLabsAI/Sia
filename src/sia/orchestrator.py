@@ -115,6 +115,11 @@ class ExecutionGraph:
         return params
 
     def execute(self, lab, ctx=None, parallel=True, max_workers=4):
+        if not 1 <= int(max_workers) <= 32:
+            raise ValidationError("max_workers must be in [1, 32] "
+                                  "(resource budget bound)")
+        if len(self.nodes) > 10000:
+            raise ValidationError("graph exceeds 10000-node bound")
         self._validate()
         self.status = "running"
         self._cancel.clear()
@@ -151,6 +156,7 @@ class ExecutionGraph:
                         _, res = run(nid)
                         self.results[nid] = res
                         pending.discard(nid)
+            self.results.pop("_error", None)
             self.status = "completed"
         except Exception as e:
             self.status = "failed"
@@ -169,8 +175,10 @@ class ExecutionGraph:
         data = {"id": self.id, "name": self.name, "nodes": self.nodes,
                 "results": self.results, "status": self.status,
                 "created_at": self.created_at, "checkpoint_at": time.time()}
-        with open(path, "w") as fh:
+        tmp = str(path) + ".tmp"
+        with open(tmp, "w") as fh:
             json.dump(data, fh, indent=2, default=str)
+        os.replace(tmp, path)  # atomic: crash-safe checkpoint
         return {"path": os.path.abspath(path), "nodes": len(self.nodes),
                 "completed_nodes": len(self.results)}
 
@@ -178,6 +186,10 @@ class ExecutionGraph:
     def resume(cls, path):
         with open(path) as fh:
             data = json.load(fh)
+        if not isinstance(data, dict) or not isinstance(
+                data.get("nodes"), dict) or not isinstance(
+                data.get("results", {}), dict):
+            raise ValidationError("checkpoint file is malformed")
         g = cls(data["id"], data.get("name", ""))
         g.nodes = data["nodes"]; g.results = data["results"]
         g.status = "paused"; g.created_at = data.get("created_at", time.time())

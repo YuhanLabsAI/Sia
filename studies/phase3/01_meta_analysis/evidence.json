@@ -1,0 +1,37 @@
+{
+  "records": [
+    {
+      "claim_id": "c1-pooled-effect",
+      "description": "DL random-effects log OR -0.7474 (OR 0.474), 95% CI [-1.124, -0.371], Hartung-Knapp CI [-1.155, -0.339]",
+      "id": "ev01",
+      "limitations": [],
+      "locator": "results.json:pooled",
+      "recorded": "2026-12-28",
+      "source_id": "sia.meta.pool on Colditz 1994 counts",
+      "stance": "supports"
+    },
+    {
+      "claim_id": "c2-heterogeneity",
+      "description": "Q=163.2 on 12 df (p=1.2e-28), I2=92.6%, tau2_DL=0.3663; prediction interval [-2.088, 0.598] crosses 0",
+      "id": "ev02",
+      "limitations": [],
+      "locator": "results.json:pooled.heterogeneity",
+      "recorded": "2026-12-28",
+      "source_id": "sia.meta.pool",
+      "stance": "supports"
+    },
+    {
+      "claim_id": "c3-latitude",
+      "description": "latitude slope -0.0315 log-OR/degree (p=5e-07), R2 analog 85.1%, residual tau2 0.0504",
+      "id": "ev03",
+      "limitations": [
+        "ecological moderator; not causal proof"
+      ],
+      "locator": "results.json:meta_regression",
+      "recorded": "2026-12-28",
+      "source_id": "sia.meta.meta_regression",
+      "stance": "supports"
+    }
+  ],
+  "study_id": "phase3-01-meta-analysis"
+}

@@ -1,0 +1,206 @@
+{
+  "failed_count": 1,
+  "nodes": [
+    {
+      "depends_on": [],
+      "id": "n01",
+      "params_sha256": "bcd859a9e090d5ea41babcb47013bae2a2beec7c0b89ed6b3fcaa7b38190937d",
+      "purpose": "ADF test on raw (trending, seasonal) series",
+      "result_sha256": "2af2162149f5790b8a463a79075ecbbee35de8886675546a1251c4da3aea72ac",
+      "status": "ok",
+      "tool": "sia.timeseries.stationarity"
+    },
+    {
+      "depends_on": [
+        "n01"
+      ],
+      "id": "n02",
+      "params_sha256": "f6bf556a7a3ac43dbca55aa625e79bf5046f53c625257205aa6c650e1e01eb30",
+      "purpose": "classical decomposition, period 12",
+      "result_sha256": "f6d51bd44865471564bee7b6310215b7bf834d266043cf9b5df5b53df1cbee7c",
+      "status": "ok",
+      "tool": "sia.timeseries.decompose"
+    },
+    {
+      "depends_on": [
+        "n02"
+      ],
+      "id": "n03",
+      "params_sha256": "45736726551f7268d731e3ddfb0a35abcb0914f84be3c1b3278aa01188ef6b6f",
+      "purpose": "autocorrelation up to lag 24",
+      "result_sha256": "30f347406143e1915f4d30206551e2567746ea0924071fa51f07f92b2d5241d1",
+      "status": "ok",
+      "tool": "sia.timeseries.autocorrelation"
+    },
+    {
+      "depends_on": [
+        "n03"
+      ],
+      "id": "n04",
+      "params_sha256": "e09051453b327e7399f7090d6aa2b7f70102ca78b5e0c66dc048e9adc432295f",
+      "purpose": "leakage probe: contemporaneous feature must be flagged",
+      "result_sha256": "db70f18593ef2325063151c1786e85cfe936d900beb1eee019342825fadc0a39",
+      "status": "ok",
+      "tool": "sia.timeseries.leakage_check"
+    },
+    {
+      "depends_on": [
+        "n04"
+      ],
+      "id": "n05",
+      "params_sha256": "26cb0ea94b4402fcf2efec8c679716478702a711d6b176d7bb2247ae0cca6ed3",
+      "purpose": "rolling-origin CV: naive",
+      "result_sha256": "698ea60663a879c61f89a53e27624056e7403829ab6ae2fa17f6b4289ce80f77",
+      "status": "ok",
+      "tool": "sia.timeseries.cross_validation"
+    },
+    {
+      "depends_on": [
+        "n05"
+      ],
+      "id": "n06",
+      "params_sha256": "24a7412db3ab9bbf18dc219aac193003e182a082c587e759ca1b4fee20800412",
+      "purpose": "12-step holdout forecast: naive",
+      "result_sha256": "32ea210a71a68188c2775987aad5fb1880f83ce5017d554867450fc17f16a011",
+      "status": "ok",
+      "tool": "sia.timeseries.forecast"
+    },
+    {
+      "depends_on": [
+        "n06"
+      ],
+      "id": "n07",
+      "params_sha256": "81729d201096fbbded8dddd5949d523c41e38e556c4cae2ca47d7d18cd8cbad7",
+      "purpose": "rolling-origin CV: drift",
+      "result_sha256": "34fd7ce04255bf53d611e15a0cde25b07bf93877daaa7f40f69b30b0ba77bcdf",
+      "status": "ok",
+      "tool": "sia.timeseries.cross_validation"
+    },
+    {
+      "depends_on": [
+        "n07"
+      ],
+      "id": "n08",
+      "params_sha256": "baaef24a583af004c6f1ee085764f26fc91af8b317866ff69297aa524bd0fd59",
+      "purpose": "12-step holdout forecast: drift",
+      "result_sha256": "20371773742cad34c817b1fff8f5b27a6fb36bff331d35923ee52ce3e5814e99",
+      "status": "ok",
+      "tool": "sia.timeseries.forecast"
+    },
+    {
+      "depends_on": [
+        "n08"
+      ],
+      "id": "n09",
+      "params_sha256": "42398b202a651eb8b1a67998e5d28360afe3e1c625ae71dd470b3633bec9660e",
+      "purpose": "rolling-origin CV: ses",
+      "result_sha256": "858d4b2e84aa324dd8bd771785b80f6d8dc83c38dcf323b2d5f5dd8f668813d1",
+      "status": "ok",
+      "tool": "sia.timeseries.cross_validation"
+    },
+    {
+      "depends_on": [
+        "n09"
+      ],
+      "id": "n10",
+      "params_sha256": "b7476a97894f0d31b30efa2a0ccffc20ac2c768f549c5b64bc49b7ce1b2bb953",
+      "purpose": "12-step holdout forecast: ses",
+      "result_sha256": "a662f16d20ee4cda5d8ce30f3f7040eed77a07c6857f9b8b24460d0c239c3f1f",
+      "status": "ok",
+      "tool": "sia.timeseries.forecast"
+    },
+    {
+      "depends_on": [
+        "n10"
+      ],
+      "id": "n11",
+      "params_sha256": "0039842f282d1184051eddf6891740b9b94dd0ef4f601459dcadc80446c96731",
+      "purpose": "rolling-origin CV: holt",
+      "result_sha256": "95c7ec696cfaab948b2d57c1fe59c2a0b727b54444cea52def358528e1aef7e7",
+      "status": "ok",
+      "tool": "sia.timeseries.cross_validation"
+    },
+    {
+      "depends_on": [
+        "n11"
+      ],
+      "id": "n12",
+      "params_sha256": "34666cb79d53a5c28e2a05af625438eba3090e5cd0135d9159f29cbdb03d0d7b",
+      "purpose": "12-step holdout forecast: holt",
+      "result_sha256": "1a6ec5029ce2c63af9be0709c593d23de09c5d117c60c2f8d4f39ec997495fff",
+      "status": "ok",
+      "tool": "sia.timeseries.forecast"
+    },
+    {
+      "depends_on": [
+        "n12"
+      ],
+      "id": "n13",
+      "params_sha256": "c8d475683cdd03a71bdf051467456402e7684eb5a58b53f4cf0646c465ca0ce7",
+      "purpose": "rolling-origin CV: ar",
+      "result_sha256": "bbf331ee35d402f6ced8e5a9a55417f7cfea8f0d2e315808d5f910bf2bd033eb",
+      "status": "ok",
+      "tool": "sia.timeseries.cross_validation"
+    },
+    {
+      "depends_on": [
+        "n13"
+      ],
+      "id": "n14",
+      "params_sha256": "495c937625d5636dba4235c888e11ae0436024b26cad1373f439c3f79908f2ea",
+      "purpose": "12-step holdout forecast: ar",
+      "result_sha256": "eae41bea1c6b858dbbf134a4fb5f4e2385debd9acba852ff2bd4545fa533edb2",
+      "status": "ok",
+      "tool": "sia.timeseries.forecast"
+    },
+    {
+      "depends_on": [
+        "n14"
+      ],
+      "error": "method must be naive|mean|drift|ses|holt|ar",
+      "error_type": "ValidationError",
+      "expected_failure_probe": true,
+      "id": "n15",
+      "params_sha256": "a87fb1ca58eb77647ae26f1ec71b5ba90d4a879a8c8ea5a14bd817fed7da84f4",
+      "purpose": "probe: seasonal Holt-Winters (known absent)",
+      "status": "failed",
+      "tool": "sia.timeseries.forecast"
+    },
+    {
+      "depends_on": [
+        "n15"
+      ],
+      "id": "n16",
+      "params_sha256": "90fec76104eb52636cf95001f7ffe226ad43bd252c9868e2c72f68ab2ce6fcc6",
+      "purpose": "detect the planted +8 break at t=84",
+      "result_sha256": "1a4b4da766a6f0d0bc6529a13db5d049caa4130ebf06bb9c87a11404af24ab83",
+      "status": "ok",
+      "tool": "sia.timeseries.change_points"
+    },
+    {
+      "depends_on": [
+        "n16"
+      ],
+      "id": "n17",
+      "params_sha256": "fff4cc629dded639e96746d23d4fc9418e35591c5b89f743ffc9d01815f892d3",
+      "purpose": "forecast across the break (must fail badly)",
+      "result_sha256": "663600ce9c2dc17b7f130c2ae00bea6110a268b8955d7b8947b481153594816c",
+      "status": "ok",
+      "tool": "sia.timeseries.forecast"
+    },
+    {
+      "depends_on": [
+        "n17"
+      ],
+      "id": "n18",
+      "params_sha256": "cd04d05cf8f717d1342ac52dcfdbe48b85b50043193a2d2d0cb07ffa3910fd5d",
+      "purpose": "structural audit of claim-evidence graph",
+      "result_sha256": "6e88af5c08b93b2429088e739f640ad1f0d4e48e37d03f0043d765fde9746061",
+      "status": "ok",
+      "tool": "sia.evidence.graph_audit"
+    }
+  ],
+  "note": "Tools were chosen freely by the host agent (the scientist); Sia supplied the instruments. This graph records what was actually executed, in order, including failures. It is not a mandatory pipeline.",
+  "study_id": "phase3-03-time-series-forecasting",
+  "tool_count": 18
+}

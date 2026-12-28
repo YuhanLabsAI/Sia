@@ -1,0 +1,15 @@
+{
+  "generations": 40,
+  "population": 300,
+  "seeds": {
+    "kepler": 5,
+    "noise": 42,
+    "quadratic": 3,
+    "sin": 9
+  },
+  "tools_chosen_by_agent": [
+    "sia.algorithm_discovery.symbolic_regression",
+    "sia.symbolic.compute",
+    "sia.evidence.graph_audit"
+  ]
+}

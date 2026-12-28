@@ -679,6 +679,15 @@
           },
           "mailto": {
             "type": "string"
+          },
+          "cache_dir": {
+            "type": "string"
+          },
+          "cache_ttl_s": {
+            "type": "number"
+          },
+          "max_retries": {
+            "type": "integer"
           }
         },
         "required": [
@@ -702,8 +711,8 @@
       },
       "limitations": [
         "Requires explicit network permission",
-        "Optional polite-pool contact via mailto parameter or SIA_OPENALEX_MAILTO; no default identity is shipped",
-        "Live success unproven: persistent HTTP 429 in 2026-12-28 live validation (see LIVE_NETWORK_VALIDATION.json)",
+        "Keyless use shares a small daily budget per network (HTTP 429 until UTC midnight observed live 2026-12-28); free API key via $SIA_OPENALEX_API_KEY gets its own budget; mailto polite pool deprecated by OpenAlex Feb 2026",
+        "Live success unproven in this environment: keyless budget exhausted (see LIVE_NETWORK_VALIDATION.json)",
         "Metadata as reported by source"
       ],
       "validation": [
@@ -728,6 +737,18 @@
             "type": "string"
           },
           "limit": {
+            "type": "integer"
+          },
+          "mailto": {
+            "type": "string"
+          },
+          "cache_dir": {
+            "type": "string"
+          },
+          "cache_ttl_s": {
+            "type": "number"
+          },
+          "max_retries": {
             "type": "integer"
           }
         },
@@ -776,6 +797,12 @@
           },
           "limit": {
             "type": "integer"
+          },
+          "cache_dir": {
+            "type": "string"
+          },
+          "cache_ttl_s": {
+            "type": "number"
           }
         },
         "required": [
@@ -814,12 +841,15 @@
     {
       "id": "sia.literature.dedup",
       "engine": "literature_review",
-      "purpose": "Deduplicate sources by DOI / normalized title",
+      "purpose": "Deduplicate sources by DOI / arXiv id / exact+fuzzy title",
       "input_schema": {
         "type": "object",
         "properties": {
           "sources": {
             "type": "array"
+          },
+          "fuzzy_threshold": {
+            "type": "number"
           }
         },
         "required": [
@@ -1449,6 +1479,24 @@
           },
           "resolve": {
             "type": "boolean"
+          },
+          "expected_title": {
+            "type": "string"
+          },
+          "expected_year": {
+            "type": "integer"
+          },
+          "mailto": {
+            "type": "string"
+          },
+          "cache_dir": {
+            "type": "string"
+          },
+          "cache_ttl_s": {
+            "type": "number"
+          },
+          "max_retries": {
+            "type": "integer"
           }
         },
         "required": [
@@ -2957,27 +3005,35 @@
     {
       "id": "sia.simulation.sir",
       "engine": "simulation",
-      "purpose": "Stochastic agent-based SIR simulation",
+      "purpose": "Stochastic SIR simulation, standard mass action dS/dt=-beta*S*I/N, dI/dt=beta*S*I/N-gamma*I, dR/dt=gamma*I; beta/gamma are rates per unit time (one step = one time unit), R0=beta/gamma -- do NOT pre-scale beta by 1/N",
       "input_schema": {
         "type": "object",
         "properties": {
           "beta": {
-            "type": "number"
+            "type": "number",
+            "minimum": 0,
+            "description": "Transmission rate per unit time in incidence beta*S*I/N (frequency-dependent mass action); R0=beta/gamma. Not a probability, may exceed 1, and must not be pre-scaled by 1/N."
           },
           "gamma": {
-            "type": "number"
+            "type": "number",
+            "minimum": 0,
+            "description": "Recovery rate per unit time; mean infectious period 1/gamma. Not a probability, may exceed 1."
           },
           "population": {
-            "type": "integer"
+            "type": "integer",
+            "minimum": 1
           },
           "steps": {
-            "type": "integer"
+            "type": "integer",
+            "minimum": 0,
+            "description": "Horizon in time units (series holds state at each integer time 0..steps, stopping early once I=0)."
           },
           "seed": {
             "type": "integer"
           },
           "initial_infected": {
-            "type": "integer"
+            "type": "integer",
+            "minimum": 0
           }
         },
         "required": [
@@ -3000,7 +3056,10 @@
         "paid_service": false
       },
       "limitations": [
-        "Complete-graph mixing assumption"
+        "Complete-graph (homogeneous) mixing assumption; network structure changes dynamics",
+        "beta/gamma are rates per unit time, not per-step probabilities; pre-2026-12-28 beta was an unnormalised per-contact probability, so old inputs/results (incl. beta pre-scaled by 1/N) are not comparable",
+        "Stochastic: small populations can go extinct even when R0 > 1; attack rate is ever_infected_fraction only once I reaches 0",
+        "steps * substeps capped at 5,000,000 substeps (substeps chosen so max(beta,gamma)*h <= 0.05)"
       ],
       "validation": [
         "schema validation",
@@ -3011,7 +3070,7 @@
         "invalid input (structured validation_error)",
         "domain errors reported explicitly"
       ],
-      "scientific_basis": ""
+      "scientific_basis": "Kermack-McKendrick SIR, frequency-dependent mass action; final-size equation z=1-exp(-R0*z) for negligible initial infected fraction"
     },
     {
       "id": "sia.sensitivity.one_at_a_time",
@@ -4636,7 +4695,7 @@
     {
       "id": "sia.meta.pool",
       "engine": "meta_analysis",
-      "purpose": "Fixed-effect and DerSimonian-Laird random-effects pooling with Q, I2, tau2, Hartung-Knapp and prediction interval",
+      "purpose": "Fixed/random-effects pooling: FE/DL/Paule-Mandel/ML/REML tau2 side by side, Q, I2, Hartung-Knapp, prediction intervals, optional three-level multilevel model via clusters",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -4654,6 +4713,15 @@
           },
           "alpha": {
             "type": "number"
+          },
+          "method": {
+            "type": "string"
+          },
+          "test": {
+            "type": "string"
+          },
+          "clusters": {
+            "type": "array"
           }
         },
         "required": [
@@ -4684,7 +4752,7 @@
         "invalid input (structured validation_error)",
         "domain errors reported explicitly"
       ],
-      "scientific_basis": "DerSimonian & Laird (1986); Higgins & Thompson I2; Hartung-Knapp adjustment"
+      "scientific_basis": "DerSimonian & Laird (1986); Paule & Mandel (1982); Viechtbauer (2005) REML/ML; Hartung-Knapp (2001); Higgins-Thompson-Spiegelhalter prediction interval"
     },
     {
       "id": "sia.meta.forest_plot",
@@ -4707,6 +4775,15 @@
           },
           "alpha": {
             "type": "number"
+          },
+          "method": {
+            "type": "string"
+          },
+          "test": {
+            "type": "string"
+          },
+          "clusters": {
+            "type": "array"
           },
           "model": {
             "type": "string"
@@ -4748,7 +4825,7 @@
     {
       "id": "sia.meta.funnel_plot",
       "engine": "meta_analysis",
-      "purpose": "Funnel plot SVG with pseudo-confidence limits and Egger regression test for asymmetry",
+      "purpose": "Funnel plot SVG plus publication-bias suite: Egger, Begg rank, trim-and-fill (L0), Rosenthal fail-safe N, PET-PEESE",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -4766,6 +4843,15 @@
           },
           "alpha": {
             "type": "number"
+          },
+          "method": {
+            "type": "string"
+          },
+          "test": {
+            "type": "string"
+          },
+          "clusters": {
+            "type": "array"
           },
           "title": {
             "type": "string"
@@ -4825,6 +4911,15 @@
           "alpha": {
             "type": "number"
           },
+          "method": {
+            "type": "string"
+          },
+          "test": {
+            "type": "string"
+          },
+          "clusters": {
+            "type": "array"
+          },
           "groups": {
             "type": "array"
           }
@@ -4863,7 +4958,7 @@
     {
       "id": "sia.meta.meta_regression",
       "engine": "meta_analysis",
-      "purpose": "Random-effects meta-regression (WLS, DL-type residual tau2) with R2 analog and residual heterogeneity",
+      "purpose": "Mixed-effects meta-regression (FE/DL/PM/ML/REML residual tau2, optional Hartung-Knapp) with QM/QE, R2 analog, prediction",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -4882,6 +4977,15 @@
           "alpha": {
             "type": "number"
           },
+          "method": {
+            "type": "string"
+          },
+          "test": {
+            "type": "string"
+          },
+          "clusters": {
+            "type": "array"
+          },
           "moderator": {
             "type": "array"
           },
@@ -4892,6 +4996,9 @@
             "type": "string"
           },
           "moderator_names": {
+            "type": "array"
+          },
+          "predict_at": {
             "type": "array"
           }
         },
@@ -4928,7 +5035,7 @@
     {
       "id": "sia.meta.leave_one_out",
       "engine": "meta_analysis",
-      "purpose": "Leave-one-out influence analysis for pooled estimate and heterogeneity",
+      "purpose": "Leave-one-out plus influence diagnostics: externally studentised residuals, hat, Cook distance, DFFITS, covratio, Baujat",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -4946,6 +5053,15 @@
           },
           "alpha": {
             "type": "number"
+          },
+          "method": {
+            "type": "string"
+          },
+          "test": {
+            "type": "string"
+          },
+          "clusters": {
+            "type": "array"
           }
         },
         "required": [
@@ -5766,7 +5882,7 @@
     {
       "id": "sia.sensitivity.sobol",
       "engine": "sensitivity_analysis",
-      "purpose": "Sobol global sensitivity indices (Saltelli sampling, S1 + total order, bootstrap CIs) for a math expression over uniform bounds",
+      "purpose": "Sobol global sensitivity indices (Saltelli sampling, raw unclipped S1/ST, optional S2, bootstrap CIs/SEs, convergence prefixes, random or Halton sampling) over uniform bounds",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -5784,6 +5900,12 @@
           },
           "bootstrap": {
             "type": "integer"
+          },
+          "sampling": {
+            "type": "string"
+          },
+          "calc_second_order": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -6239,7 +6361,7 @@
         "invalid input (structured validation_error)",
         "domain errors reported explicitly"
       ],
-      "scientific_basis": "Sia discovery-instrument task drafting as an agent-controlled contract"
+      "scientific_basis": "prior-autonomous-system-style task drafting as an agent-controlled contract"
     },
     {
       "id": "sia.task.register",
@@ -9960,6 +10082,12 @@
           },
           "max_retries": {
             "type": "integer"
+          },
+          "cache_dir": {
+            "type": "string"
+          },
+          "cache_ttl_s": {
+            "type": "number"
           }
         },
         "required": [
@@ -10016,6 +10144,12 @@
             "type": "number"
           },
           "top_k": {
+            "type": "integer"
+          },
+          "local_semantic": {
+            "type": "string"
+          },
+          "dimensions": {
             "type": "integer"
           }
         },

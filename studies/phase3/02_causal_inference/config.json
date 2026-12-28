@@ -1,0 +1,21 @@
+{
+  "n_main": 1200,
+  "seeds": {
+    "aipw": 3,
+    "did": 11,
+    "iv": 7,
+    "main": 20261228
+  },
+  "tools_chosen_by_agent": [
+    "sia.causal.adjustment_set",
+    "sia.causal.dag_d_separation",
+    "sia.causal.difference_in_means",
+    "sia.causal.propensity",
+    "sia.causal.aipw",
+    "sia.causal.instrumental_variable",
+    "sia.causal.difference_in_differences",
+    "sia.causal.sensitivity_bounds",
+    "sia.evidence.graph_audit"
+  ],
+  "true_ate": 1.76
+}

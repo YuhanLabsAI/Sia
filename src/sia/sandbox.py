@@ -56,7 +56,8 @@ def _limits(cpu_seconds, memory_mb):
                              (resource.RLIMIT_NOFILE, (64, 64)),
                              (resource.RLIMIT_FSIZE,
                               (64 * 1024 * 1024, 64 * 1024 * 1024)),
-                             (resource.RLIMIT_CORE, (0, 0))):
+                             (resource.RLIMIT_CORE, (0, 0)),
+                             (resource.RLIMIT_NPROC, (128, 128))):
                 try:
                     resource.setrlimit(res, lim)
                 except Exception:
@@ -69,6 +70,8 @@ def _limits(cpu_seconds, memory_mb):
 def run_sandboxed(code, timeout_s=10, memory_mb=512, allow_network=False):
     if not isinstance(code, str) or not code.strip():
         raise ValidationError("code must be a non-empty string")
+    if len(code) > 1024 * 1024:
+        raise ValidationError("code exceeds 1 MiB cap")
     if timeout_s <= 0 or timeout_s > 300:
         raise ValidationError("timeout_s must be in (0, 300]")
     if not isinstance(memory_mb, (int, float)) or \
@@ -79,19 +82,33 @@ def run_sandboxed(code, timeout_s=10, memory_mb=512, allow_network=False):
     with tempfile.TemporaryDirectory(prefix="sia-sandbox-") as tmp:
         env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"),
                "HOME": tmp, "TMPDIR": tmp, "PYTHONDONTWRITEBYTECODE": "1"}
+        # stdout/stderr go to files inside the temp dir, NOT pipes:
+        # RLIMIT_FSIZE then caps runaway printing (a pipe would let a
+        # child exhaust parent memory via capture_output).
+        out_path = os.path.join(tmp, ".stdout")
+        err_path = os.path.join(tmp, ".stderr")
         try:
-            proc = subprocess.run(
-                [sys.executable, "-I", "-c", _RUNNER],
-                input=full, capture_output=True, text=True,
-                timeout=timeout_s, cwd=tmp, env=env,
-                preexec_fn=_limits(int(timeout_s) + 1, memory_mb)
-                if os.name == "posix" else None)
-            stdout, stderr, rc = proc.stdout, proc.stderr, proc.returncode
-            timed_out = False
-        except subprocess.TimeoutExpired as e:
-            stdout = (e.stdout or b"").decode() if isinstance(e.stdout, bytes) \
-                else (e.stdout or "")
-            stderr, rc, timed_out = "", None, True
+            with open(out_path, "wb") as out_fh, \
+                    open(err_path, "wb") as err_fh:
+                proc = subprocess.run(
+                    [sys.executable, "-I", "-c", _RUNNER],
+                    input=full.encode(), stdout=out_fh, stderr=err_fh,
+                    timeout=timeout_s, cwd=tmp, env=env,
+                    preexec_fn=_limits(int(timeout_s) + 1, memory_mb)
+                    if os.name == "posix" else None)
+            rc, timed_out = proc.returncode, False
+        except subprocess.TimeoutExpired:
+            rc, timed_out = None, True
+        def _tail(path, limit=256 * 1024):
+            try:
+                size = os.path.getsize(path)
+                with open(path, "rb") as fh:
+                    if size > limit:
+                        fh.seek(size - limit)
+                    return fh.read().decode("utf-8", "replace")
+            except OSError:
+                return ""
+        stdout, stderr = _tail(out_path), _tail(err_path)
     result, user_stdout = None, stdout
     marker = "__SIA_RESULT__"
     if marker in stdout:

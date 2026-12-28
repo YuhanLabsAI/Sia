@@ -154,22 +154,26 @@ def build_registry():
     # discovery
     T("sia.discovery.search_openalex", "research_discovery",
       "Search OpenAlex works metadata", R.search_openalex,
-      {"query": S, "limit": I, "mailto": S}, ["query"], net, network=True,
+      {"query": S, "limit": I, "mailto": S, "cache_dir": S,
+       "cache_ttl_s": N, "max_retries": I}, ["query"], net, network=True,
       limitations=["Requires explicit network permission",
-                   "Optional polite-pool contact via mailto parameter or SIA_OPENALEX_MAILTO; no default identity is shipped",
-                   "Live success unproven: persistent HTTP 429 in 2026-12-28 live validation (see LIVE_NETWORK_VALIDATION.json)",
+                   "Keyless use shares a small daily budget per network (HTTP 429 until UTC midnight observed live 2026-12-28); free API key via $SIA_OPENALEX_API_KEY gets its own budget; mailto polite pool deprecated by OpenAlex Feb 2026",
+                   "Live success unproven in this environment: keyless budget exhausted (see LIVE_NETWORK_VALIDATION.json)",
                    "Metadata as reported by source"])
     T("sia.discovery.search_crossref", "research_discovery",
       "Search Crossref works metadata", R.search_crossref,
-      {"query": S, "limit": I}, ["query"], net, network=True,
+      {"query": S, "limit": I, "mailto": S, "cache_dir": S,
+       "cache_ttl_s": N, "max_retries": I}, ["query"], net, network=True,
       limitations=["Requires explicit network permission"])
     T("sia.discovery.search_arxiv", "research_discovery",
       "Search arXiv preprints", R.search_arxiv,
-      {"query": S, "limit": I}, ["query"], net, network=True,
+      {"query": S, "limit": I, "cache_dir": S, "cache_ttl_s": N},
+      ["query"], net, network=True,
       limitations=["Preprints are not necessarily peer reviewed"])
     T("sia.literature.dedup", "literature_review",
-      "Deduplicate sources by DOI / normalized title", R.dedup_sources,
-      {"sources": A}, ["sources"])
+      "Deduplicate sources by DOI / arXiv id / exact+fuzzy title",
+      R.dedup_sources,
+      {"sources": A, "fuzzy_threshold": N}, ["sources"])
     T("sia.literature.prisma", "literature_review",
       "PRISMA 2020 screening flow counts", R.prisma_screening,
       {"identified": I, "duplicates_removed": I,
@@ -220,7 +224,9 @@ def build_registry():
       limitations=["Classification is asserted by the agent; the tool enforces the taxonomy, not truth"])
     T("sia.fact.verify_doi", "fact_verification",
       "Validate DOI syntax and optionally resolve via Crossref", R.verify_doi,
-      {"doi": S, "resolve": B}, ["doi"])
+      {"doi": S, "resolve": B, "expected_title": S, "expected_year": I,
+       "mailto": S, "cache_dir": S, "cache_ttl_s": N, "max_retries": I},
+      ["doi"])
     T("sia.contradiction.scan", "contradiction",
       "Find claims with conflicting evidence and polarity candidates",
       R.contradiction_scan, {"claims": A},
@@ -345,10 +351,44 @@ def build_registry():
       {"arrival_rate": N, "service_rate": N, "customers": I, "seed": I},
       ["arrival_rate", "service_rate"])
     T("sia.simulation.sir", "simulation",
-      "Stochastic agent-based SIR simulation", C.sir_simulation,
-      {"beta": N, "gamma": N, "population": I, "steps": I, "seed": I,
-       "initial_infected": I}, ["beta", "gamma"],
-      limitations=["Complete-graph mixing assumption"])
+      "Stochastic SIR simulation, standard mass action "
+      "dS/dt=-beta*S*I/N, dI/dt=beta*S*I/N-gamma*I, dR/dt=gamma*I; "
+      "beta/gamma are rates per unit time (one step = one time unit), "
+      "R0=beta/gamma -- do NOT pre-scale beta by 1/N",
+      C.sir_simulation,
+      {"beta": {"type": "number", "minimum": 0,
+                "description": "Transmission rate per unit time in "
+                               "incidence beta*S*I/N (frequency-"
+                               "dependent mass action); R0=beta/gamma. "
+                               "Not a probability, may exceed 1, and "
+                               "must not be pre-scaled by 1/N."},
+       "gamma": {"type": "number", "minimum": 0,
+                 "description": "Recovery rate per unit time; mean "
+                                "infectious period 1/gamma. Not a "
+                                "probability, may exceed 1."},
+       "population": {"type": "integer", "minimum": 1},
+       "steps": {"type": "integer", "minimum": 0,
+                 "description": "Horizon in time units (series holds "
+                                "state at each integer time 0..steps, "
+                                "stopping early once I=0)."},
+       "seed": I,
+       "initial_infected": {"type": "integer", "minimum": 0}},
+      ["beta", "gamma"],
+      limitations=["Complete-graph (homogeneous) mixing assumption; "
+                   "network structure changes dynamics",
+                   "beta/gamma are rates per unit time, not per-step "
+                   "probabilities; pre-2026-12-28 beta was an "
+                   "unnormalised per-contact probability, so old "
+                   "inputs/results (incl. beta pre-scaled by 1/N) are "
+                   "not comparable",
+                   "Stochastic: small populations can go extinct even "
+                   "when R0 > 1; attack rate is ever_infected_fraction "
+                   "only once I reaches 0",
+                   "steps * substeps capped at 5,000,000 substeps "
+                   "(substeps chosen so max(beta,gamma)*h <= 0.05)"],
+      basis="Kermack-McKendrick SIR, frequency-dependent mass action; "
+            "final-size equation z=1-exp(-R0*z) for negligible "
+            "initial infected fraction")
     T("sia.sensitivity.one_at_a_time", "sensitivity_analysis",
       "One-at-a-time central sensitivity ranking", E.sensitivity_oat,
       {"expression": S, "variables": A, "base": O, "relative_delta": N},

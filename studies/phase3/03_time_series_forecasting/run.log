@@ -1,0 +1,19 @@
+n01 sia.timeseries.stationarity ok — ADF test on raw (trending, seasonal) series
+n02 sia.timeseries.decompose ok — classical decomposition, period 12
+n03 sia.timeseries.autocorrelation ok — autocorrelation up to lag 24
+n04 sia.timeseries.leakage_check ok — leakage probe: contemporaneous feature must be flagged
+n05 sia.timeseries.cross_validation ok — rolling-origin CV: naive
+n06 sia.timeseries.forecast ok — 12-step holdout forecast: naive
+n07 sia.timeseries.cross_validation ok — rolling-origin CV: drift
+n08 sia.timeseries.forecast ok — 12-step holdout forecast: drift
+n09 sia.timeseries.cross_validation ok — rolling-origin CV: ses
+n10 sia.timeseries.forecast ok — 12-step holdout forecast: ses
+n11 sia.timeseries.cross_validation ok — rolling-origin CV: holt
+n12 sia.timeseries.forecast ok — 12-step holdout forecast: holt
+n13 sia.timeseries.cross_validation ok — rolling-origin CV: ar
+n14 sia.timeseries.forecast ok — 12-step holdout forecast: ar
+n15 sia.timeseries.forecast FAILED (ValidationError: method must be naive|mean|drift|ses|holt|ar) — recorded as negative result
+n16 sia.timeseries.change_points ok — detect the planted +8 break at t=84
+n17 sia.timeseries.forecast ok — forecast across the break (must fail badly)
+best CV=drift 2.204; best holdout=drift 2.419
+n18 sia.evidence.graph_audit ok — structural audit of claim-evidence graph

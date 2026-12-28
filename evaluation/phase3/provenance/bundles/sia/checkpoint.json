@@ -1,0 +1,15 @@
+{
+  "checkpointed_at": 1798464424.4537964,
+  "format": "sia-campaign-checkpoint/1",
+  "state": {
+    "budget_usage": [],
+    "experiments": {},
+    "n": 50,
+    "sum_x": 197.73620232157663,
+    "sum_xx": 1127.929000762724,
+    "sum_xy": 2153.3123710547297,
+    "sum_y": 408.25474019536966,
+    "upto": 50
+  },
+  "state_hash": "69464bff67e826af2ef8e1cd38c5fcf65204bd05203b6371b35cf693e4212a47"
+}

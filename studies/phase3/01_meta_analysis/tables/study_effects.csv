@@ -1,0 +1,14 @@
+trial,effect_log_or,variance,ablat,alloc
+"Aronson 1948",-0.938694,0.357125,44.0,random
+"Ferguson & Simes 1949",-1.666191,0.208132,55.0,random
+"Rosenthal et al 1960",-1.386294,0.433413,42.0,random
+"Hart & Sutherland 1977",-1.456444,0.020314,52.0,random
+"Frimodt-Moller et al 1973",-0.219141,0.051952,13.0,alternate
+"Stein & Aronson 1953",-0.958122,0.009905,44.0,alternate
+"Vandiviere et al 1973",-1.633776,0.227010,19.0,random
+"TPT Madras 1980",0.012021,0.004007,13.0,random
+"Coetzee & Berjak 1968",-0.471746,0.056977,27.0,random
+"Rosenthal et al 1961",-1.401210,0.075422,42.0,systematic
+"Comstock et al 1974",-0.340850,0.012525,18.0,systematic
+"Comstock & Webster 1969",0.446635,0.534162,33.0,systematic
+"Comstock et al 1976",-0.017342,0.071635,33.0,systematic

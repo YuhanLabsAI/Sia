@@ -1,0 +1,16 @@
+{
+  "commit_sha": "COMMIT_SHA_PLACEHOLDER: this checkout has no local .git directory; replace with the real commit SHA when the study is committed. Do not treat this placeholder as a verified revision.",
+  "data_provenance": "SYNTHETIC, generated in run_study.py (seed 20261228): trend+annual seasonality+Gaussian noise, n=120 months; break arm adds +8 level shift at t=84. No real series is bundled in this repo and none was invented from memory.",
+  "domain": "time-series forecasting",
+  "limitations": [
+    "No seasonal forecaster in Sia (no Holt-Winters/SARIMA); on seasonal data every available method is misspecified — this study quantifies that gap instead of hiding it.",
+    "Single synthetic DGP; rankings do not transfer automatically to real series.",
+    "ADF stationarity test has low power; conclusion is 'cannot reject', never 'proven non-stationary'."
+  ],
+  "question": "Which Sia forecaster wins rolling-origin evaluation on trend+seasonality+noise, do intervals cover, and how badly do all methods fail across a structural break?",
+  "sia_version": "0.2.0",
+  "study_date": "2026-12-28",
+  "study_dir": "03_time_series_forecasting",
+  "study_id": "phase3-03-time-series-forecasting",
+  "title": "Time-series forecasting bake-off on a seasonal synthetic series, with structural-break negative-result arm"
+}

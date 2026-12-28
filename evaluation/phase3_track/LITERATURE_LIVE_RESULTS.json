@@ -1,0 +1,110 @@
+{
+  "generated_at_iso": "2026-12-28T13:34:59Z",
+  "query": "attention is all you need",
+  "results": [
+    {
+      "adapter": "openalex",
+      "status": "error",
+      "error_code": "rate_limited",
+      "error_message": "request failed with HTTP 429 after 1 attempt(s)",
+      "details": {
+        "status": 429,
+        "retry_after": 59460.0,
+        "attempts": [
+          {
+            "attempt": 0,
+            "status": 429,
+            "retry_after": 59460.0,
+            "latency_s": 0.7832262516021729
+          }
+        ],
+        "rate_headers": {
+          "Retry-After": "59460",
+          "X-RateLimit-Limit": "1000",
+          "X-RateLimit-Remaining": "0",
+          "X-RateLimit-Reset": "59460"
+        },
+        "url_host": "api.openalex.org"
+      },
+      "latency_s": 0.784
+    },
+    {
+      "adapter": "crossref",
+      "status": "success",
+      "count": 2,
+      "total_reported": 1420117,
+      "first_title": "Is Attention All You Need?",
+      "auth_mode": null,
+      "cache_hit": false,
+      "resolved": null,
+      "bibliographic_check": null,
+      "retraction_status": null,
+      "latency_s": 7.473
+    },
+    {
+      "adapter": "arxiv",
+      "status": "success",
+      "count": 2,
+      "total_reported": 739113,
+      "first_title": "Do You Even Need Attention? A Stack of Feed-Forward Layers Does Surprisingly Well on ImageNet",
+      "auth_mode": null,
+      "cache_hit": false,
+      "resolved": null,
+      "bibliographic_check": null,
+      "retraction_status": null,
+      "latency_s": 0.374
+    },
+    {
+      "adapter": "semantic_scholar",
+      "status": "error",
+      "error_code": "rate_limited",
+      "error_message": "request failed with HTTP 429 after 1 attempt(s)",
+      "details": {
+        "status": 429,
+        "retry_after": null,
+        "attempts": [
+          {
+            "attempt": 0,
+            "status": 429,
+            "retry_after": null,
+            "latency_s": 1.0009796619415283
+          }
+        ],
+        "url_host": "api.semanticscholar.org"
+      },
+      "latency_s": 1.002
+    },
+    {
+      "adapter": "verify_doi_colditz1994",
+      "status": "success",
+      "count": null,
+      "total_reported": null,
+      "first_title": "Efficacy of BCG Vaccine in the Prevention of Tuberculosis",
+      "auth_mode": null,
+      "cache_hit": false,
+      "resolved": true,
+      "bibliographic_check": {
+        "expected_title": "Efficacy of BCG vaccine in the prevention of tuberculosis",
+        "title_token_jaccard": 1.0,
+        "expected_year": 1994,
+        "year_match": true,
+        "verdict": "match",
+        "note": "Token-overlap heuristic; a mismatch means the DOI probably does not denote the expected work, a match does not prove the citation supports any particular claim."
+      },
+      "retraction_status": "no_signal_found",
+      "latency_s": 0.589
+    }
+  ],
+  "api_keys_present_in_env": {
+    "SIA_OPENALEX_API_KEY": false,
+    "SIA_SEMANTIC_SCHOLAR_API_KEY": false,
+    "SIA_CROSSREF_MAILTO": false,
+    "SIA_OPENALEX_MAILTO": false
+  },
+  "cache_replay": {
+    "adapter": "crossref",
+    "cache_hit": true,
+    "count": 2,
+    "latency_s": 0.0007
+  }
+}

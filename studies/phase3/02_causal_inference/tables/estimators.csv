@@ -1,0 +1,6 @@
+estimator,estimate,truth,bias
+naive,3.236088,1.76,1.476088
+matching ATT,1.825959,1.76,0.065959
+IPW ATE,1.882630,1.76,0.122630
+AIPW ATE,1.809024,1.76,0.049024
+AIPW +mediator (wrong),1.437390,1.76,-0.322610

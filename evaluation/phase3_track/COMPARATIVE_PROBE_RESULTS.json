@@ -1,0 +1,136 @@
+{
+  "generated_at_iso": "2026-12-28T13:31:39Z",
+  "systems": {
+    "MLflow": {
+      "binaries": {
+        "mlflow": null
+      },
+      "python_modules": {
+        "mlflow": false
+      },
+      "installed": false
+    },
+    "DVC": {
+      "binaries": {
+        "dvc": null
+      },
+      "python_modules": {
+        "dvc": false
+      },
+      "installed": false
+    },
+    "Snakemake": {
+      "binaries": {
+        "snakemake": null
+      },
+      "python_modules": {
+        "snakemake": false
+      },
+      "installed": false
+    },
+    "Nextflow": {
+      "binaries": {
+        "nextflow": null
+      },
+      "python_modules": {
+        "nextflow": false
+      },
+      "installed": false
+    },
+    "AiiDA": {
+      "binaries": {
+        "aiida": null,
+        "verdi": null
+      },
+      "python_modules": {
+        "aiida": false
+      },
+      "installed": false
+    },
+    "REANA": {
+      "binaries": {
+        "reana-client": null
+      },
+      "python_modules": {
+        "reana_client": false
+      },
+      "installed": false
+    },
+    "Jupyter": {
+      "binaries": {
+        "jupyter": null
+      },
+      "python_modules": {
+        "jupyterlab": false,
+        "notebook": false,
+        "nbformat": true
+      },
+      "installed": true
+    },
+    "RO-Crate": {
+      "binaries": {
+        "rocrate": null
+      },
+      "python_modules": {
+        "rocrate": false
+      },
+      "installed": false
+    },
+    "prior autonomous research systems": {
+      "binaries": {},
+      "python_modules": {
+        "prior_autonomous_system": false
+      },
+      "installed": false
+    },
+    "FunSearch": {
+      "binaries": {},
+      "python_modules": {
+        "funsearch": false
+      },
+      "installed": false
+    },
+    "AlphaEvolve": {
+      "binaries": {},
+      "python_modules": {
+        "alphaevolve": false
+      },
+      "installed": false
+    },
+    "PySR": {
+      "binaries": {
+        "julia": null
+      },
+      "python_modules": {
+        "pysr": false
+      },
+      "installed": false
+    }
+  },
+  "actually_tested": {
+    "nbformat_notebook_roundtrip": {
+      "nbformat_version": "5.9.1",
+      "cells": 2,
+      "validated": true,
+      "note": "Notebook FORMAT tested. JupyterLab/Notebook server and kernel execution NOT tested: not installed."
+    },
+    "sia_ro_crate_export": {
+      "checks": {
+        "context_is_ro_crate_1_1": true,
+        "metadata_descriptor_present": true,
+        "conforms_to_1_1": true,
+        "root_dataset_present": true,
+        "has_part_lists_artifact": true,
+        "artifact_entity_with_hash": true,
+        "metadata_file_on_disk": true
+      },
+      "all_passed": true,
+      "gaps_vs_full_spec": [
+        "No ro-crate-preview.html (optional in spec).",
+        "No contextual entities (Person/Organization/SoftwareApplication) beyond the root Dataset.",
+        "sha256 is a Sia extension property, not core RO-Crate 1.1.",
+        "Not validated with the reference ro-crate validator (not installed); structural self-check only."
+      ]
+    }
+  }
+}

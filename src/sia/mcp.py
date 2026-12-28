@@ -9,6 +9,9 @@ import sys
 
 from .errors import SiaError
 
+SUPPORTED_PROTOCOL_VERSIONS = ("2024-11-05", "2025-03-26", "2025-06-18")
+DEFAULT_PROTOCOL_VERSION = "2024-11-05"
+
 
 def handle_message(lab, msg):
     method = msg.get("method")
@@ -16,8 +19,14 @@ def handle_message(lab, msg):
     params = msg.get("params") or {}
     try:
         if method == "initialize":
+            # Version negotiation: echo the client's version only if we
+            # actually support it; otherwise offer our default and let
+            # the client decide (never claim an unimplemented revision).
+            requested = params.get("protocolVersion")
+            negotiated = requested if requested in \
+                SUPPORTED_PROTOCOL_VERSIONS else DEFAULT_PROTOCOL_VERSION
             result = {
-                "protocolVersion": params.get("protocolVersion", "2024-11-05"),
+                "protocolVersion": negotiated,
                 "capabilities": {"tools": {"listChanged": False}},
                 "serverInfo": {"name": "sia-research-lab",
                                "version": lab.version},
@@ -39,7 +48,12 @@ def handle_message(lab, msg):
                     "inputSchema": t["input_schema"]})
             result = {"tools": tools}
         elif method == "tools/call":
-            name = params["name"]
+            name = params.get("name")
+            if not name or not isinstance(name, str):
+                return {"jsonrpc": "2.0", "id": mid,
+                        "error": {"code": -32602,
+                                  "message": "tools/call requires a "
+                                             "string params.name"}}
             args = dict(params.get("arguments") or {})
             options = args.pop("_sia_options", {})
             envelope = lab.invoke(
@@ -60,6 +74,7 @@ def handle_message(lab, msg):
             return {"jsonrpc": "2.0", "id": mid, "result": {
                 "content": [{"type": "text",
                              "text": json.dumps(e.to_dict())}],
+                "structuredContent": e.to_dict(),
                 "isError": True}}
         return {"jsonrpc": "2.0", "id": mid,
                 "error": {"code": -32000, "message": e.message,

@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "claim_id": "c1-best-method",
+      "description": "rolling-origin CV winner drift RMSE 2.204; holdout winner drift RMSE 2.419",
+      "id": "ev01",
+      "limitations": [],
+      "locator": "results.json:cv/holdout",
+      "recorded": "2026-12-28",
+      "source_id": "sia.timeseries.cross_validation/forecast",
+      "stance": "supports"
+    },
+    {
+      "claim_id": "c2-no-seasonal-method",
+      "description": "holt_winters rejected: method must be naive|mean|drift|ses|holt|ar",
+      "id": "ev02",
+      "limitations": [],
+      "locator": "execution_graph.json (failed node)",
+      "recorded": "2026-12-28",
+      "source_id": "sia.timeseries.forecast probe",
+      "stance": "supports"
+    }
+  ],
+  "study_id": "phase3-03-time-series-forecasting"
+}

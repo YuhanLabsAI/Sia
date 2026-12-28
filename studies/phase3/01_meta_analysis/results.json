@@ -1,0 +1,4084 @@
+{
+  "dataset_sha256": {
+    "data/bcg_trials.csv": "bfe624a6a7811ce5e2f0a67fe746d283b5398374de201ec431ce65c138cc091a"
+  },
+  "evidence_graph_audit": {
+    "claim_count": 3,
+    "claims_with_contradictory_evidence": [],
+    "evidence_count": 3,
+    "healthy": true,
+    "note": "Structural audit of the supplied graph; it does not judge whether evidence is actually sound. Complements sia.evidence.claim_report / sia.contradiction.scan.",
+    "only_contradicted_claims": [],
+    "orphan_evidence": [],
+    "retracted_claims_still_supported": [],
+    "support_cycles": [],
+    "unsupported_claims": []
+  },
+  "headline": {
+    "I2_pct": 92.64547774458556,
+    "ci95": [
+      -1.1242206092806333,
+      -0.3705640901836412
+    ],
+    "hartung_knapp_ci95": [
+      -1.155344417179382,
+      -0.33944028228489265
+    ],
+    "latitude_slope_p": 5.04307240167725e-07,
+    "latitude_slope_per_degree": -0.03153380350813455,
+    "log_or_random_effects": -0.7473923497321373,
+    "meta_regression_R2_analog_pct": 85.06890257583233,
+    "or_random_effects": 0.47359992691415015,
+    "prediction_interval": [
+      -2.088280904858685,
+      0.5979253638865913
+    ],
+    "tau2_dl": 0.3663434067255993
+  },
+  "k": 13,
+  "leave_one_out": {
+    "assumptions": [
+      "study effects independent, sampling variances treated as known",
+      "fixed-effect: one common true effect; random-effects: true effects normally distributed around the pooled mean",
+      "tau2 estimator choice matters with few studies; FE/DL/PM/ML/REML are all reported, REML is the default (metafor default), and Hartung-Knapp intervals are reported alongside Wald intervals",
+      "pooling does not fix publication bias or within-study bias"
+    ],
+    "full": {
+      "alpha": 0.05,
+      "estimators": {
+        "DL": {
+          "H2": 13.597076265066644,
+          "I2_pct": 92.64547774458558,
+          "ci": [
+            -1.1242206092806333,
+            -0.3705640901836412
+          ],
+          "estimate": -0.7473923497321373,
+          "hartung_knapp": {
+            "ci": [
+              -1.155344417179382,
+              -0.33944028228489265
+            ],
+            "ci_adhoc": [
+              -1.1662971117388272,
+              -0.32848758772544745
+            ],
+            "df": 12,
+            "log_p_value": -6.326565217869598,
+            "p_value": 0.0017881651908682637,
+            "q": 0.9483915637891797,
+            "se": 0.18723593963303028
+          },
+          "log_p_value": -9.196970585657107,
+          "loglik_ml": -1.1935713282552793,
+          "loglik_reml": -2.842463166384669,
+          "method": "DL",
+          "p_value": 0.00010134595615579458,
+          "prediction_interval": {
+            "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+            "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+              -2.145162473070121,
+              0.6503777736058465
+            ],
+            "pi_t_k_minus_p": [
+              -2.131081587113248,
+              0.636296887648973
+            ],
+            "pi_z": [
+              -1.9920981978599337,
+              0.4973134983956591
+            ],
+            "predicted": -0.7473923497321373,
+            "se_predicted": 0.19226284897113896
+          },
+          "se": 0.19226284897113896,
+          "selected_test_row": {
+            "ci": [
+              -1.1242206092806333,
+              -0.3705640901836412
+            ],
+            "estimate": -0.7473923497321373,
+            "log_p_value": -9.196970585657107,
+            "p_value": 0.00010134595615579458,
+            "se": 0.19226284897113896,
+            "statistic": -3.887346690906105,
+            "term": "pooled",
+            "test": "Wald z (normal)"
+          },
+          "tau": 0.6052630888511205,
+          "tau2": 0.3663434067255993,
+          "tau2_se": 0.1910626100221796,
+          "weights_pct": [
+            5.109415309697091,
+            6.434562268744556,
+            4.62203230527759,
+            9.560133330109407,
+            8.837061602584416,
+            9.82462021044098,
+            6.229849345868979,
+            9.981089858364523,
+            8.732154576157013,
+            8.367569174163068,
+            9.756683160139284,
+            4.10491660999206,
+            8.43991224846103
+          ],
+          "z": -3.887346690906105
+        },
+        "FE": {
+          "H2": 1.0,
+          "I2_pct": 0.0,
+          "ci": [
+            -0.5189778496328088,
+            -0.3533003026400113
+          ],
+          "estimate": -0.43613907613641006,
+          "hartung_knapp": {
+            "ci": [
+              -0.7757082513400841,
+              -0.09656990093273599
+            ],
+            "ci_adhoc": [
+              -0.7757082513400841,
+              -0.09656990093273599
+            ],
+            "df": 12,
+            "log_p_value": -4.129519722249156,
+            "p_value": 0.016090604926645873,
+            "q": 13.597076265066645,
+            "se": 0.1558505487851093
+          },
+          "log_p_value": -55.81028886514532,
+          "loglik_ml": -64.08277721968261,
+          "loglik_reml": -67.24656236577881,
+          "method": "FE",
+          "p_value": 5.779623023478394e-25,
+          "prediction_interval": {
+            "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+            "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+              -0.5291647197624857,
+              -0.34311343251033444
+            ],
+            "pi_t_k_minus_p": [
+              -0.5282275960844982,
+              -0.3440505561883219
+            ],
+            "pi_z": [
+              -0.5189778496328088,
+              -0.3533003026400113
+            ],
+            "predicted": -0.43613907613641006,
+            "se_predicted": 0.04226545699299603
+          },
+          "se": 0.04226545699299603,
+          "selected_test_row": {
+            "ci": [
+              -0.5189778496328088,
+              -0.3533003026400113
+            ],
+            "estimate": -0.43613907613641006,
+            "log_p_value": -55.81028886514532,
+            "p_value": 5.779623023478394e-25,
+            "se": 0.04226545699299603,
+            "statistic": -10.319043189540913,
+            "term": "pooled",
+            "test": "Wald z (normal)"
+          },
+          "tau": 0.0,
+          "tau2": 0.0,
+          "tau2_se": 0.006858314580259263,
+          "weights_pct": [
+            0.5002083566421104,
+            0.8582848750440636,
+            0.4121631175626135,
+            8.793603128890384,
+            3.4385134582067796,
+            18.0345378128493,
+            0.7869130921702332,
+            44.58162691362311,
+            3.135238723545378,
+            2.368506983475671,
+            14.262273604962248,
+            0.33442444015657996,
+            2.493705492871519
+          ],
+          "z": -10.319043189540913
+        },
+        "ML": {
+          "H2": 11.40026496453726,
+          "I2_pct": 91.22827405230761,
+          "ci": [
+            -1.0907490272206488,
+            -0.39318463326394554
+          ],
+          "estimate": -0.7419668302422971,
+          "hartung_knapp": {
+            "ci": [
+              -1.1472560716117954,
+              -0.3366775888727988
+            ],
+            "ci_adhoc": [
+              -1.1472560716117954,
+              -0.3366775888727988
+            ],
+            "df": 12,
+            "log_p_value": -6.321270293180424,
+            "p_value": 0.0017976585018894596,
+            "q": 1.0926419411197412,
+            "se": 0.18601379423279735
+          },
+          "log_p_value": -10.396663223305268,
+          "loglik_ml": -1.1265586235705936,
+          "loglik_reml": -2.8527923504325376,
+          "method": "ML",
+          "p_value": 3.05341990158944e-05,
+          "prediction_interval": {
+            "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+            "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+              -2.014212358777855,
+              0.5302786982932607
+            ],
+            "pi_t_k_minus_p": [
+              -2.001395985114301,
+              0.5174623246297066
+            ],
+            "pi_z": [
+              -1.8748937852418477,
+              0.3909601247572533
+            ],
+            "predicted": -0.7419668302422971,
+            "se_predicted": 0.17795337043410042
+          },
+          "se": 0.17795337043410042,
+          "selected_test_row": {
+            "ci": [
+              -1.0907490272206488,
+              -0.39318463326394554
+            ],
+            "estimate": -0.7419668302422971,
+            "log_p_value": -10.396663223305268,
+            "p_value": 3.05341990158944e-05,
+            "se": 0.17795337043410042,
+            "statistic": -4.16944522282629,
+            "term": "pooled",
+            "test": "Wald z (normal)"
+          },
+          "tau": 0.5499605181212304,
+          "tau2": 0.30245657149217214,
+          "tau2_se": 0.16261948388044287,
+          "weights_pct": [
+            4.801135403098496,
+            6.202132088693452,
+            4.303398307602217,
+            9.811105574222953,
+            8.935286698309818,
+            10.138050906678064,
+            5.9810048790253125,
+            10.333171352150345,
+            8.810359865279793,
+            8.380317745853302,
+            10.053727411707788,
+            3.7851652592318032,
+            8.465144508146663
+          ],
+          "z": -4.16944522282629
+        },
+        "PM": {
+          "H2": 12.73267108198263,
+          "I2_pct": 92.1461883876428,
+          "ci": [
+            -1.111562722675442,
+            -0.3793580583878024
+          ],
+          "estimate": -0.7454603905316223,
+          "hartung_knapp": {
+            "ci": [
+              -1.1524415720930976,
+              -0.338479208970147
+            ],
+            "ci_adhoc": [
+              -1.1524415720930976,
+              -0.338479208970147
+            ],
+            "df": 12,
+            "log_p_value": -6.3250883071,
+            "p_value": 0.0017908081024883883,
+            "q": 1.0000000000000033,
+            "se": 0.18679033647127652
+          },
+          "log_p_value": -9.628514489052337,
+          "loglik_ml": -1.153289816646816,
+          "loglik_reml": -2.831058303124837,
+          "method": "PM",
+          "p_value": 6.582476062976876e-05,
+          "prediction_interval": {
+            "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+            "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+              -2.09525073410718,
+              0.6043299530439353
+            ],
+            "pi_t_k_minus_p": [
+              -2.0816531878610287,
+              0.590732406797784
+            ],
+            "pi_z": [
+              -1.9474405347220944,
+              0.45651975365885
+            ],
+            "predicted": -0.7454603905316223,
+            "se_predicted": 0.18679033647127624
+          },
+          "se": 0.18679033647127624,
+          "selected_test_row": {
+            "ci": [
+              -1.111562722675442,
+              -0.3793580583878024
+            ],
+            "estimate": -0.7454603905316223,
+            "log_p_value": -9.628514489052337,
+            "p_value": 6.582476062976876e-05,
+            "se": 0.18679033647127624,
+            "statistic": -3.9908937722067637,
+            "term": "pooled",
+            "test": "Wald z (normal)"
+          },
+          "tau": 0.5841276420251539,
+          "tau2": 0.34120510217786637,
+          "tau2_se": 0.17992692048264847,
+          "weights_pct": [
+            4.99629502949816,
+            6.3514014724254455,
+            4.504235852596217,
+            9.65110549688397,
+            8.87448029495755,
+            9.93722572998458,
+            6.1403946512301815,
+            10.107013461687053,
+            8.762477957652328,
+            8.374551856219854,
+            9.863626642095074,
+            3.985827527411281,
+            8.451364027358307
+          ],
+          "z": -3.9908937722067637
+        },
+        "REML": {
+          "H2": 12.614621497045807,
+          "I2_pct": 92.07269120017443,
+          "ci": [
+            -1.109785777717833,
+            -0.3805697632542608
+          ],
+          "estimate": -0.7451777704860469,
+          "hartung_knapp": {
+            "ci": [
+              -1.1520191836224816,
+              -0.3383363573496123
+            ],
+            "ci_adhoc": [
+              -1.1520191836224816,
+              -0.3383363573496123
+            ],
+            "df": 12,
+            "log_p_value": -6.324831758594469,
+            "p_value": 0.0017912675905687445,
+            "q": 1.0075213048282146,
+            "se": 0.18672618758104714
+          },
+          "log_p_value": -9.691186856624519,
+          "loglik_ml": -1.1490185369308374,
+          "loglik_reml": -2.8308770900595626,
+          "method": "REML",
+          "p_value": 6.18259822792161e-05,
+          "prediction_interval": {
+            "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+            "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+              -2.088280904858685,
+              0.5979253638865913
+            ],
+            "pi_t_k_minus_p": [
+              -2.074750724360724,
+              0.5843951833886301
+            ],
+            "pi_z": [
+              -1.9412029952920284,
+              0.45084745431993456
+            ],
+            "predicted": -0.7451777704860469,
+            "se_predicted": 0.1860279117921389
+          },
+          "se": 0.1860279117921389,
+          "selected_test_row": {
+            "ci": [
+              -1.109785777717833,
+              -0.3805697632542608
+            ],
+            "estimate": -0.7451777704860469,
+            "log_p_value": -9.691186856624519,
+            "p_value": 6.18259822792161e-05,
+            "se": 0.1860279117921389,
+            "statistic": -4.005730985781761,
+            "term": "pooled",
+            "test": "Wald z (normal)"
+          },
+          "tau": 0.5811815798908855,
+          "tau2": 0.33777202880446566,
+          "tau2_se": 0.17840082367224114,
+          "weights_pct": [
+            4.980074012273003,
+            6.33927525439214,
+            4.487428978292071,
+            9.664254193469581,
+            8.879720310169434,
+            9.953593326664533,
+            6.127391117476893,
+            10.125368994465862,
+            8.766677197647715,
+            8.375340512042547,
+            9.879150520788581,
+            3.9689214983165075,
+            8.452804084001137
+          ],
+          "z": -4.005730985781761
+        }
+      },
+      "fixed_effect": {
+        "ci": [
+          -0.5189778496328088,
+          -0.3533003026400113
+        ],
+        "estimate": -0.43613907613641006,
+        "log_p_value": -55.81028886514532,
+        "p_value": 5.779623023478394e-25,
+        "se": 0.04226545699299603,
+        "weights_pct": [
+          0.5002083566421104,
+          0.8582848750440636,
+          0.4121631175626135,
+          8.793603128890384,
+          3.4385134582067796,
+          18.0345378128493,
+          0.7869130921702332,
+          44.58162691362311,
+          3.135238723545378,
+          2.368506983475671,
+          14.262273604962248,
+          0.33442444015657996,
+          2.493705492871519
+        ],
+        "z": -10.319043189540913
+      },
+      "heterogeneity": {
+        "H2": 13.597076265066645,
+        "H2_selected_estimator": 12.614621497045807,
+        "I2_pct": 92.64547774458556,
+        "I2_pct_selected_estimator": 92.07269120017443,
+        "Q": 163.16491518079974,
+        "Q_log_p_value": -64.29946126504743,
+        "Q_p_value": 1.1887725911107571e-28,
+        "df": 12,
+        "tau": 0.5811815798908855,
+        "tau2": 0.33777202880446566,
+        "tau2_by_estimator": {
+          "DL": 0.3663434067255993,
+          "FE": 0.0,
+          "ML": 0.30245657149217214,
+          "PM": 0.34120510217786637,
+          "REML": 0.33777202880446566
+        },
+        "tau2_dl": 0.3663434067255993,
+        "typical_sampling_variance": 0.029081621720550975
+      },
+      "k": 13,
+      "method": "REML",
+      "prediction_interval": [
+        -2.088280904858685,
+        0.5979253638865913
+      ],
+      "prediction_intervals": {
+        "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+        "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+          -2.088280904858685,
+          0.5979253638865913
+        ],
+        "pi_t_k_minus_p": [
+          -2.074750724360724,
+          0.5843951833886301
+        ],
+        "pi_z": [
+          -1.9412029952920284,
+          0.45084745431993456
+        ],
+        "predicted": -0.7451777704860469,
+        "se_predicted": 0.1860279117921389
+      },
+      "random_effects": {
+        "H2": 12.614621497045807,
+        "I2_pct": 92.07269120017443,
+        "ci": [
+          -1.109785777717833,
+          -0.3805697632542608
+        ],
+        "estimate": -0.7451777704860469,
+        "hartung_knapp": {
+          "ci": [
+            -1.1520191836224816,
+            -0.3383363573496123
+          ],
+          "ci_adhoc": [
+            -1.1520191836224816,
+            -0.3383363573496123
+          ],
+          "df": 12,
+          "log_p_value": -6.324831758594469,
+          "p_value": 0.0017912675905687445,
+          "q": 1.0075213048282146,
+          "se": 0.18672618758104714
+        },
+        "log_p_value": -9.691186856624519,
+        "loglik_ml": -1.1490185369308374,
+        "loglik_reml": -2.8308770900595626,
+        "method": "REML",
+        "p_value": 6.18259822792161e-05,
+        "prediction_interval": {
+          "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+          "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+            -2.088280904858685,
+            0.5979253638865913
+          ],
+          "pi_t_k_minus_p": [
+            -2.074750724360724,
+            0.5843951833886301
+          ],
+          "pi_z": [
+            -1.9412029952920284,
+            0.45084745431993456
+          ],
+          "predicted": -0.7451777704860469,
+          "se_predicted": 0.1860279117921389
+        },
+        "se": 0.1860279117921389,
+        "selected_test_row": {
+          "ci": [
+            -1.109785777717833,
+            -0.3805697632542608
+          ],
+          "estimate": -0.7451777704860469,
+          "log_p_value": -9.691186856624519,
+          "p_value": 6.18259822792161e-05,
+          "se": 0.1860279117921389,
+          "statistic": -4.005730985781761,
+          "term": "pooled",
+          "test": "Wald z (normal)"
+        },
+        "tau": 0.5811815798908855,
+        "tau2": 0.33777202880446566,
+        "tau2_se": 0.17840082367224114,
+        "weights_pct": [
+          4.980074012273003,
+          6.33927525439214,
+          4.487428978292071,
+          9.664254193469581,
+          8.879720310169434,
+          9.953593326664533,
+          6.127391117476893,
+          10.125368994465862,
+          8.766677197647715,
+          8.375340512042547,
+          9.879150520788581,
+          3.9689214983165075,
+          8.452804084001137
+        ],
+        "z": -4.005730985781761
+      },
+      "random_effects_dl": {
+        "H2": 13.597076265066644,
+        "I2_pct": 92.64547774458558,
+        "ci": [
+          -1.1242206092806333,
+          -0.3705640901836412
+        ],
+        "estimate": -0.7473923497321373,
+        "hartung_knapp": {
+          "ci": [
+            -1.155344417179382,
+            -0.33944028228489265
+          ],
+          "ci_adhoc": [
+            -1.1662971117388272,
+            -0.32848758772544745
+          ],
+          "df": 12,
+          "log_p_value": -6.326565217869598,
+          "p_value": 0.0017881651908682637,
+          "q": 0.9483915637891797,
+          "se": 0.18723593963303028
+        },
+        "log_p_value": -9.196970585657107,
+        "loglik_ml": -1.1935713282552793,
+        "loglik_reml": -2.842463166384669,
+        "method": "DL",
+        "p_value": 0.00010134595615579458,
+        "prediction_interval": {
+          "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+          "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+            -2.145162473070121,
+            0.6503777736058465
+          ],
+          "pi_t_k_minus_p": [
+            -2.131081587113248,
+            0.636296887648973
+          ],
+          "pi_z": [
+            -1.9920981978599337,
+            0.4973134983956591
+          ],
+          "predicted": -0.7473923497321373,
+          "se_predicted": 0.19226284897113896
+        },
+        "se": 0.19226284897113896,
+        "selected_test_row": {
+          "ci": [
+            -1.1242206092806333,
+            -0.3705640901836412
+          ],
+          "estimate": -0.7473923497321373,
+          "log_p_value": -9.196970585657107,
+          "p_value": 0.00010134595615579458,
+          "se": 0.19226284897113896,
+          "statistic": -3.887346690906105,
+          "term": "pooled",
+          "test": "Wald z (normal)"
+        },
+        "tau": 0.6052630888511205,
+        "tau2": 0.3663434067255993,
+        "tau2_se": 0.1910626100221796,
+        "weights_pct": [
+          5.109415309697091,
+          6.434562268744556,
+          4.62203230527759,
+          9.560133330109407,
+          8.837061602584416,
+          9.82462021044098,
+          6.229849345868979,
+          9.981089858364523,
+          8.732154576157013,
+          8.367569174163068,
+          9.756683160139284,
+          4.10491660999206,
+          8.43991224846103
+        ],
+        "z": -3.887346690906105
+      },
+      "test": "z"
+    },
+    "influence_diagnostics": {
+      "full_estimate": -0.7451777704860469,
+      "full_tau2": 0.33777202880446566,
+      "method": "REML",
+      "most_influential_by_cook": "TPT Madras 1980",
+      "note": "rstudent is externally studentised (leave-one-out refit incl. tau2); thresholds are guides, not tests",
+      "studies": [
+        {
+          "baujat_influence": 0.0018333169404712584,
+          "baujat_q_contribution": 0.7072079155936678,
+          "cooks_distance": 0.0020416284798291597,
+          "covratio": 1.1136254920026833,
+          "delta_estimate": -0.008405556441328899,
+          "dffits": -0.05312030743361428,
+          "hat": 0.04980074012273002,
+          "label": "Aronson 1948",
+          "omitted_I2_pct": 93.07944810903867,
+          "omitted_estimate": -0.736772214044718,
+          "omitted_tau2": 0.361634676689478,
+          "rstudent": -0.23203314426895869,
+          "weight_pct": 4.980074012273003
+        },
+        {
+          "baujat_influence": 0.11621844178030796,
+          "baujat_q_contribution": 7.269541478823641,
+          "cooks_distance": 0.11695842223292366,
+          "covratio": 1.0063671517297963,
+          "delta_estimate": -0.06362002882599271,
+          "dffits": -0.34317567501181373,
+          "hat": 0.0633927525439214,
+          "label": "Ferguson & Simes 1949",
+          "omitted_I2_pct": 92.07274406240998,
+          "omitted_estimate": -0.6815577416600542,
+          "omitted_tau2": 0.3142238883948986,
+          "rstudent": -1.3190931008150175,
+          "weight_pct": 6.33927525439214
+        },
+        {
+          "baujat_influence": 0.023807029135700167,
+          "baujat_q_contribution": 2.0829899029252563,
+          "cooks_distance": 0.025453527015584544,
+          "covratio": 1.0691601573005745,
+          "delta_estimate": -0.029679193539982718,
+          "dffits": -0.1608741049680461,
+          "hat": 0.044874289782920705,
+          "label": "Rosenthal et al 1960",
+          "omitted_I2_pct": 92.80793496380434,
+          "omitted_estimate": -0.7154985769460642,
+          "omitted_tau2": 0.3464429869560874,
+          "rstudent": -0.7421943047258176,
+          "weight_pct": 4.487428978292071
+        },
+        {
+          "baujat_influence": 0.19295944198587298,
+          "baujat_q_contribution": 51.24544919696377,
+          "cooks_distance": 0.19307929941808116,
+          "covratio": 1.0006211534972047,
+          "delta_estimate": -0.0817421333921432,
+          "dffits": -0.4371308850911034,
+          "hat": 0.0966425419346958,
+          "label": "Hart & Sutherland 1977",
+          "omitted_I2_pct": 90.53157528560524,
+          "omitted_estimate": -0.6634356370939037,
+          "omitted_tau2": 0.29713722963913103,
+          "rstudent": -1.3364636076023722,
+          "weight_pct": 9.664254193469581
+        },
+        {
+          "baujat_influence": 0.06985797430802511,
+          "baujat_q_contribution": 0.9063814617288328,
+          "cooks_distance": 0.07916483316869001,
+          "covratio": 1.1332254327849263,
+          "delta_estimate": 0.05234127064964833,
+          "dffits": 0.2713677854672647,
+          "hat": 0.08879720310169432,
+          "label": "Frimodt-Moller et al 1973",
+          "omitted_I2_pct": 92.55136187989955,
+          "omitted_estimate": -0.7975190411356953,
+          "omitted_tau2": 0.35151263558291607,
+          "rstudent": 0.8692929734794369,
+          "weight_pct": 8.879720310169434
+        },
+        {
+          "baujat_influence": 0.00913303796452469,
+          "baujat_q_contribution": 27.507209670685025,
+          "cooks_distance": 0.011118518839959733,
+          "covratio": 1.2173954475112458,
+          "delta_estimate": -0.01961559920333822,
+          "dffits": -0.11775737501987,
+          "hat": 0.09953593326664532,
+          "label": "Stein & Aronson 1953",
+          "omitted_I2_pct": 91.22107112045462,
+          "omitted_estimate": -0.7255621712827087,
+          "omitted_tau2": 0.3790936703855354,
+          "rstudent": -0.3541859774485468,
+          "weight_pct": 9.953593326664533
+        },
+        {
+          "baujat_influence": 0.09836721669903224,
+          "baujat_q_contribution": 6.318381859730229,
+          "cooks_distance": 0.1003107328735205,
+          "covratio": 1.019757763203108,
+          "delta_estimate": -0.05891851778266499,
+          "dffits": -0.3171655672487865,
+          "hat": 0.06127391117476893,
+          "label": "Vandiviere et al 1973",
+          "omitted_I2_pct": 92.2192650776443,
+          "omitted_estimate": -0.686259252703382,
+          "omitted_tau2": 0.3202570165348055,
+          "rstudent": -1.241416962054009,
+          "weight_pct": 6.127391117476893
+        },
+        {
+          "baujat_influence": 0.20049973900483287,
+          "baujat_q_contribution": 50.124532253575076,
+          "cooks_distance": 0.20026562582832108,
+          "covratio": 0.998832351714402,
+          "delta_estimate": 0.08324943929273554,
+          "dffits": 0.4890211072861107,
+          "hat": 0.10125368994465862,
+          "label": "TPT Madras 1980",
+          "omitted_I2_pct": 86.78015737812295,
+          "omitted_estimate": -0.8284272097787825,
+          "omitted_tau2": 0.29419389265327456,
+          "rstudent": 1.4569368748248368,
+          "weight_pct": 10.125368994465862
+        },
+        {
+          "baujat_influence": 0.020701270071456328,
+          "baujat_q_contribution": 0.022252010815999635,
+          "cooks_distance": 0.0246990099474368,
+          "covratio": 1.1931156814138038,
+          "delta_estimate": 0.029235995310827434,
+          "dffits": 0.13636070216536939,
+          "hat": 0.08766677197647713,
+          "label": "Coetzee & Berjak 1968",
+          "omitted_I2_pct": 93.02195563485625,
+          "omitted_estimate": -0.7744137657968744,
+          "omitted_tau2": 0.3751411421082989,
+          "rstudent": 0.4398944345711893,
+          "weight_pct": 8.766677197647715
+        },
+        {
+          "baujat_influence": 0.10140723475064274,
+          "baujat_q_contribution": 12.34872499516852,
+          "cooks_distance": 0.10767179139268729,
+          "covratio": 1.0617762298464102,
+          "delta_estimate": -0.06104204579807926,
+          "dffits": -0.32735924008946243,
+          "hat": 0.08375340512042545,
+          "label": "Rosenthal et al 1961",
+          "omitted_I2_pct": 92.16014970101746,
+          "omitted_estimate": -0.6841357246879677,
+          "omitted_tau2": 0.3264347631746403,
+          "rstudent": -1.082753395220693,
+          "weight_pct": 8.375340512042547
+        },
+        {
+          "baujat_influence": 0.05199958581249873,
+          "baujat_q_contribution": 0.7249483763019372,
+          "cooks_distance": 0.06132648456761606,
+          "covratio": 1.1793648662654443,
+          "delta_estimate": 0.04606829573813409,
+          "dffits": 0.2306428711951443,
+          "hat": 0.09879150520788581,
+          "label": "Comstock et al 1974",
+          "omitted_I2_pct": 91.42508748092283,
+          "omitted_estimate": -0.791246066224181,
+          "omitted_tau2": 0.3646881012003015,
+          "rstudent": 0.6966150820753026,
+          "weight_pct": 9.879150520788581
+        },
+        {
+          "baujat_influence": 0.06564755544761712,
+          "baujat_q_contribution": 1.4589005899247098,
+          "cooks_distance": 0.06724428075867826,
+          "covratio": 1.0243226925995024,
+          "delta_estimate": 0.04823983208340488,
+          "dffits": 0.2656308553528602,
+          "hat": 0.03968921498316507,
+          "label": "Comstock & Webster 1969",
+          "omitted_I2_pct": 92.50884580697603,
+          "omitted_estimate": -0.7934176025694518,
+          "omitted_tau2": 0.3310969658599059,
+          "rstudent": 1.3066165939195404,
+          "weight_pct": 3.9689214983165075
+        },
+        {
+          "baujat_influence": 0.11907977953981591,
+          "baujat_q_contribution": 2.448395468563085,
+          "cooks_distance": 0.12632810014072138,
+          "covratio": 1.0608694492794384,
+          "delta_estimate": 0.06611927660775441,
+          "dffits": 0.36617382365787704,
+          "hat": 0.08452804084001135,
+          "label": "Comstock et al 1976",
+          "omitted_I2_pct": 92.12891076091687,
+          "omitted_estimate": -0.8112970470938013,
+          "omitted_tau2": 0.32573538134707014,
+          "rstudent": 1.2050620691014196,
+          "weight_pct": 8.452804084001137
+        }
+      ]
+    },
+    "leave_one_out": [
+      {
+        "I2_pct": 93.07944810903867,
+        "delta_vs_full": 0.008405556441328899,
+        "omitted": "Aronson 1948",
+        "random_effects_ci": [
+          -1.1215374127024913,
+          -0.35200701538694473
+        ],
+        "random_effects_estimate": -0.736772214044718,
+        "tau2": 0.361634676689478
+      },
+      {
+        "I2_pct": 92.07274406240998,
+        "delta_vs_full": 0.06362002882599271,
+        "omitted": "Ferguson & Simes 1949",
+        "random_effects_ci": [
+          -1.0473246643233491,
+          -0.31579081899675937
+        ],
+        "random_effects_estimate": -0.6815577416600542,
+        "tau2": 0.3142238883948986
+      },
+      {
+        "I2_pct": 92.80793496380434,
+        "delta_vs_full": 0.029679193539982718,
+        "omitted": "Rosenthal et al 1960",
+        "random_effects_ci": [
+          -1.0925039893945263,
+          -0.33849316449760214
+        ],
+        "random_effects_estimate": -0.7154985769460642,
+        "tau2": 0.3464429869560874
+      },
+      {
+        "I2_pct": 90.53157528560524,
+        "delta_vs_full": 0.0817421333921432,
+        "omitted": "Hart & Sutherland 1977",
+        "random_effects_ci": [
+          -1.0281568655158853,
+          -0.2987144086719223
+        ],
+        "random_effects_estimate": -0.6634356370939037,
+        "tau2": 0.29713722963913103
+      },
+      {
+        "I2_pct": 92.55136187989955,
+        "delta_vs_full": -0.05234127064964833,
+        "omitted": "Frimodt-Moller et al 1973",
+        "random_effects_ci": [
+          -1.1856554277383715,
+          -0.40938265453301914
+        ],
+        "random_effects_estimate": -0.7975190411356953,
+        "tau2": 0.35151263558291607
+      },
+      {
+        "I2_pct": 91.22107112045462,
+        "delta_vs_full": 0.01961559920333822,
+        "omitted": "Stein & Aronson 1953",
+        "random_effects_ci": [
+          -1.127854766421193,
+          -0.3232695761442243
+        ],
+        "random_effects_estimate": -0.7255621712827087,
+        "tau2": 0.3790936703855354
+      },
+      {
+        "I2_pct": 92.2192650776443,
+        "delta_vs_full": 0.05891851778266499,
+        "omitted": "Vandiviere et al 1973",
+        "random_effects_ci": [
+          -1.0544515614212586,
+          -0.3180669439855052
+        ],
+        "random_effects_estimate": -0.686259252703382,
+        "tau2": 0.3202570165348055
+      },
+      {
+        "I2_pct": 86.78015737812295,
+        "delta_vs_full": -0.08324943929273554,
+        "omitted": "TPT Madras 1980",
+        "random_effects_ci": [
+          -1.1928222878785502,
+          -0.46403213167901486
+        ],
+        "random_effects_estimate": -0.8284272097787825,
+        "tau2": 0.29419389265327456
+      },
+      {
+        "I2_pct": 93.02195563485625,
+        "delta_vs_full": -0.029235995310827434,
+        "omitted": "Coetzee & Berjak 1968",
+        "random_effects_ci": [
+          -1.172674489825525,
+          -0.3761530417682237
+        ],
+        "random_effects_estimate": -0.7744137657968744,
+        "tau2": 0.3751411421082989
+      },
+      {
+        "I2_pct": 92.16014970101746,
+        "delta_vs_full": 0.06104204579807926,
+        "omitted": "Rosenthal et al 1961",
+        "random_effects_ci": [
+          -1.0598370277086666,
+          -0.3084344216672688
+        ],
+        "random_effects_estimate": -0.6841357246879677,
+        "tau2": 0.3264347631746403
+      },
+      {
+        "I2_pct": 91.42508748092283,
+        "delta_vs_full": -0.04606829573813409,
+        "omitted": "Comstock et al 1974",
+        "random_effects_ci": [
+          -1.18720513570413,
+          -0.395286996744232
+        ],
+        "random_effects_estimate": -0.791246066224181,
+        "tau2": 0.3646881012003015
+      },
+      {
+        "I2_pct": 92.50884580697603,
+        "delta_vs_full": -0.04823983208340488,
+        "omitted": "Comstock & Webster 1969",
+        "random_effects_ci": [
+          -1.162433094579174,
+          -0.42440211055972954
+        ],
+        "random_effects_estimate": -0.7934176025694518,
+        "tau2": 0.3310969658599059
+      },
+      {
+        "I2_pct": 92.12891076091687,
+        "delta_vs_full": -0.06611927660775441,
+        "omitted": "Comstock et al 1976",
+        "random_effects_ci": [
+          -1.1868378872039307,
+          -0.43575620698367196
+        ],
+        "random_effects_estimate": -0.8112970470938013,
+        "tau2": 0.32573538134707014
+      }
+    ],
+    "method": "REML",
+    "most_influential": "TPT Madras 1980"
+  },
+  "meta_regression_latitude": {
+    "H2_residual": 2.3466485495476794,
+    "I2_residual_pct": 57.386034641073465,
+    "QM_test_of_moderators": {
+      "QM": 25.247276790847366,
+      "df": 1,
+      "log_p_value": -14.500080151100393,
+      "p_value": 5.043072401677242e-07
+    },
+    "Q_residual": 25.09541766635601,
+    "Q_residual_log_p_value": -4.7298357931713735,
+    "Q_residual_p_value": 0.008827920525548602,
+    "R2_analog_pct": 85.06890257583233,
+    "assumptions": [
+      "study effects independent, sampling variances treated as known",
+      "fixed-effect: one common true effect; random-effects: true effects normally distributed around the pooled mean",
+      "tau2 estimator choice matters with few studies; FE/DL/PM/ML/REML are all reported, REML is the default (metafor default), and Hartung-Knapp intervals are reported alongside Wald intervals",
+      "pooling does not fix publication bias or within-study bias",
+      "moderator measured without error; ecological (across-study) association need not reflect within-study effects",
+      "rule of thumb: >=10 studies per moderator"
+    ],
+    "coefficients": [
+      {
+        "ci": [
+          -0.11961801121479526,
+          0.7217082402248423
+        ],
+        "estimate": 0.30104511450502347,
+        "log_p_value": -1.8280593844159214,
+        "p_value": 0.16072517109803588,
+        "se": 0.21462798757423907,
+        "statistic": 1.4026368038366526,
+        "term": "intercept",
+        "test": "Wald z (normal)"
+      },
+      {
+        "ci": [
+          -0.04383414524533431,
+          -0.01923346177093478
+        ],
+        "estimate": -0.03153380350813455,
+        "log_p_value": -14.500080151100391,
+        "p_value": 5.04307240167725e-07,
+        "se": 0.006275799879091298,
+        "statistic": -5.0246668338156875,
+        "term": "ablat_degrees",
+        "test": "Wald z (normal)"
+      }
+    ],
+    "df_residual": 11,
+    "k": 13,
+    "method": "REML",
+    "tau2_null": 0.33777202880446566,
+    "tau2_residual": 0.05043307069238244,
+    "tau2_se": 0.044920163193789275,
+    "test": "z"
+  },
+  "negative_results": [
+    {
+      "description": "95% prediction interval [-2.088, 0.598] includes no effect despite a significant pooled mean.",
+      "interpretation": "The average effect is protective, but a new similar trial could plausibly find no benefit; the mean alone overstates generalisability. Kept, not hidden.",
+      "kind": "prediction_interval_crosses_null"
+    }
+  ],
+  "pooled": {
+    "alpha": 0.05,
+    "assumptions": [
+      "study effects independent, sampling variances treated as known",
+      "fixed-effect: one common true effect; random-effects: true effects normally distributed around the pooled mean",
+      "tau2 estimator choice matters with few studies; FE/DL/PM/ML/REML are all reported, REML is the default (metafor default), and Hartung-Knapp intervals are reported alongside Wald intervals",
+      "pooling does not fix publication bias or within-study bias"
+    ],
+    "estimators": {
+      "DL": {
+        "H2": 13.597076265066644,
+        "I2_pct": 92.64547774458558,
+        "ci": [
+          -1.1242206092806333,
+          -0.3705640901836412
+        ],
+        "estimate": -0.7473923497321373,
+        "hartung_knapp": {
+          "ci": [
+            -1.155344417179382,
+            -0.33944028228489265
+          ],
+          "ci_adhoc": [
+            -1.1662971117388272,
+            -0.32848758772544745
+          ],
+          "df": 12,
+          "log_p_value": -6.326565217869598,
+          "p_value": 0.0017881651908682637,
+          "q": 0.9483915637891797,
+          "se": 0.18723593963303028
+        },
+        "log_p_value": -9.196970585657107,
+        "loglik_ml": -1.1935713282552793,
+        "loglik_reml": -2.842463166384669,
+        "method": "DL",
+        "p_value": 0.00010134595615579458,
+        "prediction_interval": {
+          "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+          "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+            -2.145162473070121,
+            0.6503777736058465
+          ],
+          "pi_t_k_minus_p": [
+            -2.131081587113248,
+            0.636296887648973
+          ],
+          "pi_z": [
+            -1.9920981978599337,
+            0.4973134983956591
+          ],
+          "predicted": -0.7473923497321373,
+          "se_predicted": 0.19226284897113896
+        },
+        "se": 0.19226284897113896,
+        "selected_test_row": {
+          "ci": [
+            -1.1242206092806333,
+            -0.3705640901836412
+          ],
+          "estimate": -0.7473923497321373,
+          "log_p_value": -9.196970585657107,
+          "p_value": 0.00010134595615579458,
+          "se": 0.19226284897113896,
+          "statistic": -3.887346690906105,
+          "term": "pooled",
+          "test": "Wald z (normal)"
+        },
+        "tau": 0.6052630888511205,
+        "tau2": 0.3663434067255993,
+        "tau2_se": 0.1910626100221796,
+        "weights_pct": [
+          5.109415309697091,
+          6.434562268744556,
+          4.62203230527759,
+          9.560133330109407,
+          8.837061602584416,
+          9.82462021044098,
+          6.229849345868979,
+          9.981089858364523,
+          8.732154576157013,
+          8.367569174163068,
+          9.756683160139284,
+          4.10491660999206,
+          8.43991224846103
+        ],
+        "z": -3.887346690906105
+      },
+      "FE": {
+        "H2": 1.0,
+        "I2_pct": 0.0,
+        "ci": [
+          -0.5189778496328088,
+          -0.3533003026400113
+        ],
+        "estimate": -0.43613907613641006,
+        "hartung_knapp": {
+          "ci": [
+            -0.7757082513400841,
+            -0.09656990093273599
+          ],
+          "ci_adhoc": [
+            -0.7757082513400841,
+            -0.09656990093273599
+          ],
+          "df": 12,
+          "log_p_value": -4.129519722249156,
+          "p_value": 0.016090604926645873,
+          "q": 13.597076265066645,
+          "se": 0.1558505487851093
+        },
+        "log_p_value": -55.81028886514532,
+        "loglik_ml": -64.08277721968261,
+        "loglik_reml": -67.24656236577881,
+        "method": "FE",
+        "p_value": 5.779623023478394e-25,
+        "prediction_interval": {
+          "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+          "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+            -0.5291647197624857,
+            -0.34311343251033444
+          ],
+          "pi_t_k_minus_p": [
+            -0.5282275960844982,
+            -0.3440505561883219
+          ],
+          "pi_z": [
+            -0.5189778496328088,
+            -0.3533003026400113
+          ],
+          "predicted": -0.43613907613641006,
+          "se_predicted": 0.04226545699299603
+        },
+        "se": 0.04226545699299603,
+        "selected_test_row": {
+          "ci": [
+            -0.5189778496328088,
+            -0.3533003026400113
+          ],
+          "estimate": -0.43613907613641006,
+          "log_p_value": -55.81028886514532,
+          "p_value": 5.779623023478394e-25,
+          "se": 0.04226545699299603,
+          "statistic": -10.319043189540913,
+          "term": "pooled",
+          "test": "Wald z (normal)"
+        },
+        "tau": 0.0,
+        "tau2": 0.0,
+        "tau2_se": 0.006858314580259263,
+        "weights_pct": [
+          0.5002083566421104,
+          0.8582848750440636,
+          0.4121631175626135,
+          8.793603128890384,
+          3.4385134582067796,
+          18.0345378128493,
+          0.7869130921702332,
+          44.58162691362311,
+          3.135238723545378,
+          2.368506983475671,
+          14.262273604962248,
+          0.33442444015657996,
+          2.493705492871519
+        ],
+        "z": -10.319043189540913
+      },
+      "ML": {
+        "H2": 11.40026496453726,
+        "I2_pct": 91.22827405230761,
+        "ci": [
+          -1.0907490272206488,
+          -0.39318463326394554
+        ],
+        "estimate": -0.7419668302422971,
+        "hartung_knapp": {
+          "ci": [
+            -1.1472560716117954,
+            -0.3366775888727988
+          ],
+          "ci_adhoc": [
+            -1.1472560716117954,
+            -0.3366775888727988
+          ],
+          "df": 12,
+          "log_p_value": -6.321270293180424,
+          "p_value": 0.0017976585018894596,
+          "q": 1.0926419411197412,
+          "se": 0.18601379423279735
+        },
+        "log_p_value": -10.396663223305268,
+        "loglik_ml": -1.1265586235705936,
+        "loglik_reml": -2.8527923504325376,
+        "method": "ML",
+        "p_value": 3.05341990158944e-05,
+        "prediction_interval": {
+          "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+          "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+            -2.014212358777855,
+            0.5302786982932607
+          ],
+          "pi_t_k_minus_p": [
+            -2.001395985114301,
+            0.5174623246297066
+          ],
+          "pi_z": [
+            -1.8748937852418477,
+            0.3909601247572533
+          ],
+          "predicted": -0.7419668302422971,
+          "se_predicted": 0.17795337043410042
+        },
+        "se": 0.17795337043410042,
+        "selected_test_row": {
+          "ci": [
+            -1.0907490272206488,
+            -0.39318463326394554
+          ],
+          "estimate": -0.7419668302422971,
+          "log_p_value": -10.396663223305268,
+          "p_value": 3.05341990158944e-05,
+          "se": 0.17795337043410042,
+          "statistic": -4.16944522282629,
+          "term": "pooled",
+          "test": "Wald z (normal)"
+        },
+        "tau": 0.5499605181212304,
+        "tau2": 0.30245657149217214,
+        "tau2_se": 0.16261948388044287,
+        "weights_pct": [
+          4.801135403098496,
+          6.202132088693452,
+          4.303398307602217,
+          9.811105574222953,
+          8.935286698309818,
+          10.138050906678064,
+          5.9810048790253125,
+          10.333171352150345,
+          8.810359865279793,
+          8.380317745853302,
+          10.053727411707788,
+          3.7851652592318032,
+          8.465144508146663
+        ],
+        "z": -4.16944522282629
+      },
+      "PM": {
+        "H2": 12.73267108198263,
+        "I2_pct": 92.1461883876428,
+        "ci": [
+          -1.111562722675442,
+          -0.3793580583878024
+        ],
+        "estimate": -0.7454603905316223,
+        "hartung_knapp": {
+          "ci": [
+            -1.1524415720930976,
+            -0.338479208970147
+          ],
+          "ci_adhoc": [
+            -1.1524415720930976,
+            -0.338479208970147
+          ],
+          "df": 12,
+          "log_p_value": -6.3250883071,
+          "p_value": 0.0017908081024883883,
+          "q": 1.0000000000000033,
+          "se": 0.18679033647127652
+        },
+        "log_p_value": -9.628514489052337,
+        "loglik_ml": -1.153289816646816,
+        "loglik_reml": -2.831058303124837,
+        "method": "PM",
+        "p_value": 6.582476062976876e-05,
+        "prediction_interval": {
+          "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+          "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+            -2.09525073410718,
+            0.6043299530439353
+          ],
+          "pi_t_k_minus_p": [
+            -2.0816531878610287,
+            0.590732406797784
+          ],
+          "pi_z": [
+            -1.9474405347220944,
+            0.45651975365885
+          ],
+          "predicted": -0.7454603905316223,
+          "se_predicted": 0.18679033647127624
+        },
+        "se": 0.18679033647127624,
+        "selected_test_row": {
+          "ci": [
+            -1.111562722675442,
+            -0.3793580583878024
+          ],
+          "estimate": -0.7454603905316223,
+          "log_p_value": -9.628514489052337,
+          "p_value": 6.582476062976876e-05,
+          "se": 0.18679033647127624,
+          "statistic": -3.9908937722067637,
+          "term": "pooled",
+          "test": "Wald z (normal)"
+        },
+        "tau": 0.5841276420251539,
+        "tau2": 0.34120510217786637,
+        "tau2_se": 0.17992692048264847,
+        "weights_pct": [
+          4.99629502949816,
+          6.3514014724254455,
+          4.504235852596217,
+          9.65110549688397,
+          8.87448029495755,
+          9.93722572998458,
+          6.1403946512301815,
+          10.107013461687053,
+          8.762477957652328,
+          8.374551856219854,
+          9.863626642095074,
+          3.985827527411281,
+          8.451364027358307
+        ],
+        "z": -3.9908937722067637
+      },
+      "REML": {
+        "H2": 12.614621497045807,
+        "I2_pct": 92.07269120017443,
+        "ci": [
+          -1.109785777717833,
+          -0.3805697632542608
+        ],
+        "estimate": -0.7451777704860469,
+        "hartung_knapp": {
+          "ci": [
+            -1.1520191836224816,
+            -0.3383363573496123
+          ],
+          "ci_adhoc": [
+            -1.1520191836224816,
+            -0.3383363573496123
+          ],
+          "df": 12,
+          "log_p_value": -6.324831758594469,
+          "p_value": 0.0017912675905687445,
+          "q": 1.0075213048282146,
+          "se": 0.18672618758104714
+        },
+        "log_p_value": -9.691186856624519,
+        "loglik_ml": -1.1490185369308374,
+        "loglik_reml": -2.8308770900595626,
+        "method": "REML",
+        "p_value": 6.18259822792161e-05,
+        "prediction_interval": {
+          "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+          "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+            -2.088280904858685,
+            0.5979253638865913
+          ],
+          "pi_t_k_minus_p": [
+            -2.074750724360724,
+            0.5843951833886301
+          ],
+          "pi_z": [
+            -1.9412029952920284,
+            0.45084745431993456
+          ],
+          "predicted": -0.7451777704860469,
+          "se_predicted": 0.1860279117921389
+        },
+        "se": 0.1860279117921389,
+        "selected_test_row": {
+          "ci": [
+            -1.109785777717833,
+            -0.3805697632542608
+          ],
+          "estimate": -0.7451777704860469,
+          "log_p_value": -9.691186856624519,
+          "p_value": 6.18259822792161e-05,
+          "se": 0.1860279117921389,
+          "statistic": -4.005730985781761,
+          "term": "pooled",
+          "test": "Wald z (normal)"
+        },
+        "tau": 0.5811815798908855,
+        "tau2": 0.33777202880446566,
+        "tau2_se": 0.17840082367224114,
+        "weights_pct": [
+          4.980074012273003,
+          6.33927525439214,
+          4.487428978292071,
+          9.664254193469581,
+          8.879720310169434,
+          9.953593326664533,
+          6.127391117476893,
+          10.125368994465862,
+          8.766677197647715,
+          8.375340512042547,
+          9.879150520788581,
+          3.9689214983165075,
+          8.452804084001137
+        ],
+        "z": -4.005730985781761
+      }
+    },
+    "fixed_effect": {
+      "ci": [
+        -0.5189778496328088,
+        -0.3533003026400113
+      ],
+      "estimate": -0.43613907613641006,
+      "log_p_value": -55.81028886514532,
+      "p_value": 5.779623023478394e-25,
+      "se": 0.04226545699299603,
+      "weights_pct": [
+        0.5002083566421104,
+        0.8582848750440636,
+        0.4121631175626135,
+        8.793603128890384,
+        3.4385134582067796,
+        18.0345378128493,
+        0.7869130921702332,
+        44.58162691362311,
+        3.135238723545378,
+        2.368506983475671,
+        14.262273604962248,
+        0.33442444015657996,
+        2.493705492871519
+      ],
+      "z": -10.319043189540913
+    },
+    "heterogeneity": {
+      "H2": 13.597076265066645,
+      "H2_selected_estimator": 12.614621497045807,
+      "I2_pct": 92.64547774458556,
+      "I2_pct_selected_estimator": 92.07269120017443,
+      "Q": 163.16491518079974,
+      "Q_log_p_value": -64.29946126504743,
+      "Q_p_value": 1.1887725911107571e-28,
+      "df": 12,
+      "tau": 0.5811815798908855,
+      "tau2": 0.33777202880446566,
+      "tau2_by_estimator": {
+        "DL": 0.3663434067255993,
+        "FE": 0.0,
+        "ML": 0.30245657149217214,
+        "PM": 0.34120510217786637,
+        "REML": 0.33777202880446566
+      },
+      "tau2_dl": 0.3663434067255993,
+      "typical_sampling_variance": 0.029081621720550975
+    },
+    "k": 13,
+    "method": "REML",
+    "prediction_interval": [
+      -2.088280904858685,
+      0.5979253638865913
+    ],
+    "prediction_intervals": {
+      "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+      "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+        -2.088280904858685,
+        0.5979253638865913
+      ],
+      "pi_t_k_minus_p": [
+        -2.074750724360724,
+        0.5843951833886301
+      ],
+      "pi_z": [
+        -1.9412029952920284,
+        0.45084745431993456
+      ],
+      "predicted": -0.7451777704860469,
+      "se_predicted": 0.1860279117921389
+    },
+    "random_effects": {
+      "H2": 12.614621497045807,
+      "I2_pct": 92.07269120017443,
+      "ci": [
+        -1.109785777717833,
+        -0.3805697632542608
+      ],
+      "estimate": -0.7451777704860469,
+      "hartung_knapp": {
+        "ci": [
+          -1.1520191836224816,
+          -0.3383363573496123
+        ],
+        "ci_adhoc": [
+          -1.1520191836224816,
+          -0.3383363573496123
+        ],
+        "df": 12,
+        "log_p_value": -6.324831758594469,
+        "p_value": 0.0017912675905687445,
+        "q": 1.0075213048282146,
+        "se": 0.18672618758104714
+      },
+      "log_p_value": -9.691186856624519,
+      "loglik_ml": -1.1490185369308374,
+      "loglik_reml": -2.8308770900595626,
+      "method": "REML",
+      "p_value": 6.18259822792161e-05,
+      "prediction_interval": {
+        "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+        "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+          -2.088280904858685,
+          0.5979253638865913
+        ],
+        "pi_t_k_minus_p": [
+          -2.074750724360724,
+          0.5843951833886301
+        ],
+        "pi_z": [
+          -1.9412029952920284,
+          0.45084745431993456
+        ],
+        "predicted": -0.7451777704860469,
+        "se_predicted": 0.1860279117921389
+      },
+      "se": 0.1860279117921389,
+      "selected_test_row": {
+        "ci": [
+          -1.109785777717833,
+          -0.3805697632542608
+        ],
+        "estimate": -0.7451777704860469,
+        "log_p_value": -9.691186856624519,
+        "p_value": 6.18259822792161e-05,
+        "se": 0.1860279117921389,
+        "statistic": -4.005730985781761,
+        "term": "pooled",
+        "test": "Wald z (normal)"
+      },
+      "tau": 0.5811815798908855,
+      "tau2": 0.33777202880446566,
+      "tau2_se": 0.17840082367224114,
+      "weights_pct": [
+        4.980074012273003,
+        6.33927525439214,
+        4.487428978292071,
+        9.664254193469581,
+        8.879720310169434,
+        9.953593326664533,
+        6.127391117476893,
+        10.125368994465862,
+        8.766677197647715,
+        8.375340512042547,
+        9.879150520788581,
+        3.9689214983165075,
+        8.452804084001137
+      ],
+      "z": -4.005730985781761
+    },
+    "random_effects_dl": {
+      "H2": 13.597076265066644,
+      "I2_pct": 92.64547774458558,
+      "ci": [
+        -1.1242206092806333,
+        -0.3705640901836412
+      ],
+      "estimate": -0.7473923497321373,
+      "hartung_knapp": {
+        "ci": [
+          -1.155344417179382,
+          -0.33944028228489265
+        ],
+        "ci_adhoc": [
+          -1.1662971117388272,
+          -0.32848758772544745
+        ],
+        "df": 12,
+        "log_p_value": -6.326565217869598,
+        "p_value": 0.0017881651908682637,
+        "q": 0.9483915637891797,
+        "se": 0.18723593963303028
+      },
+      "log_p_value": -9.196970585657107,
+      "loglik_ml": -1.1935713282552793,
+      "loglik_reml": -2.842463166384669,
+      "method": "DL",
+      "p_value": 0.00010134595615579458,
+      "prediction_interval": {
+        "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+        "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+          -2.145162473070121,
+          0.6503777736058465
+        ],
+        "pi_t_k_minus_p": [
+          -2.131081587113248,
+          0.636296887648973
+        ],
+        "pi_z": [
+          -1.9920981978599337,
+          0.4973134983956591
+        ],
+        "predicted": -0.7473923497321373,
+        "se_predicted": 0.19226284897113896
+      },
+      "se": 0.19226284897113896,
+      "selected_test_row": {
+        "ci": [
+          -1.1242206092806333,
+          -0.3705640901836412
+        ],
+        "estimate": -0.7473923497321373,
+        "log_p_value": -9.196970585657107,
+        "p_value": 0.00010134595615579458,
+        "se": 0.19226284897113896,
+        "statistic": -3.887346690906105,
+        "term": "pooled",
+        "test": "Wald z (normal)"
+      },
+      "tau": 0.6052630888511205,
+      "tau2": 0.3663434067255993,
+      "tau2_se": 0.1910626100221796,
+      "weights_pct": [
+        5.109415309697091,
+        6.434562268744556,
+        4.62203230527759,
+        9.560133330109407,
+        8.837061602584416,
+        9.82462021044098,
+        6.229849345868979,
+        9.981089858364523,
+        8.732154576157013,
+        8.367569174163068,
+        9.756683160139284,
+        4.10491660999206,
+        8.43991224846103
+      ],
+      "z": -3.887346690906105
+    },
+    "studies": [
+      {
+        "effect": -0.9386941408703922,
+        "label": "Aronson 1948",
+        "se": 0.5975993241743407
+      },
+      {
+        "effect": -1.6661907290265496,
+        "label": "Ferguson & Simes 1949",
+        "se": 0.45621529309875836
+      },
+      {
+        "effect": -1.3862943611198906,
+        "label": "Rosenthal et al 1960",
+        "se": 0.6583411563543026
+      },
+      {
+        "effect": -1.4564435493129846,
+        "label": "Hart & Sutherland 1977",
+        "se": 0.14252863913332423
+      },
+      {
+        "effect": -0.219141085675433,
+        "label": "Frimodt-Moller et al 1973",
+        "se": 0.227929325267988
+      },
+      {
+        "effect": -0.9581220407762677,
+        "label": "Stein & Aronson 1953",
+        "se": 0.09952520040340658
+      },
+      {
+        "effect": -1.6337758382288956,
+        "label": "Vandiviere et al 1973",
+        "se": 0.47645532342864383
+      },
+      {
+        "effect": 0.012020601452732425,
+        "label": "TPT Madras 1980",
+        "se": 0.06330056881378579
+      },
+      {
+        "effect": -0.47174603583869645,
+        "label": "Coetzee & Berjak 1968",
+        "se": 0.2386988143828173
+      },
+      {
+        "effect": -1.4012101392834806,
+        "label": "Rosenthal et al 1961",
+        "se": 0.274630162791563
+      },
+      {
+        "effect": -0.3408496463662109,
+        "label": "Comstock et al 1974",
+        "se": 0.11191574429103136
+      },
+      {
+        "effect": 0.4466346822744466,
+        "label": "Comstock & Webster 1969",
+        "se": 0.7308639904077345
+      },
+      {
+        "effect": -0.01734187392909359,
+        "label": "Comstock et al 1976",
+        "se": 0.2676473749089625
+      }
+    ],
+    "test": "z"
+  },
+  "subgroup_allocation": {
+    "Q_between": 26.092075440477572,
+    "Q_between_log_p_value": -13.046037720238786,
+    "Q_between_p_value": 2.1586280065410187e-06,
+    "Q_within": 137.07283974032217,
+    "assumptions": [
+      "study effects independent, sampling variances treated as known",
+      "fixed-effect: one common true effect; random-effects: true effects normally distributed around the pooled mean",
+      "tau2 estimator choice matters with few studies; FE/DL/PM/ML/REML are all reported, REML is the default (metafor default), and Hartung-Knapp intervals are reported alongside Wald intervals",
+      "pooling does not fix publication bias or within-study bias",
+      "subgroup test is observational across studies; confounding between subgroup and other study features is not controlled",
+      "pre-specify subgroups; data-dredged splits invalidate the p-value"
+    ],
+    "df_between": 2,
+    "overall": {
+      "alpha": 0.05,
+      "estimators": {
+        "DL": {
+          "H2": 13.597076265066644,
+          "I2_pct": 92.64547774458558,
+          "ci": [
+            -1.1242206092806333,
+            -0.3705640901836412
+          ],
+          "estimate": -0.7473923497321373,
+          "hartung_knapp": {
+            "ci": [
+              -1.155344417179382,
+              -0.33944028228489265
+            ],
+            "ci_adhoc": [
+              -1.1662971117388272,
+              -0.32848758772544745
+            ],
+            "df": 12,
+            "log_p_value": -6.326565217869598,
+            "p_value": 0.0017881651908682637,
+            "q": 0.9483915637891797,
+            "se": 0.18723593963303028
+          },
+          "log_p_value": -9.196970585657107,
+          "loglik_ml": -1.1935713282552793,
+          "loglik_reml": -2.842463166384669,
+          "method": "DL",
+          "p_value": 0.00010134595615579458,
+          "prediction_interval": {
+            "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+            "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+              -2.145162473070121,
+              0.6503777736058465
+            ],
+            "pi_t_k_minus_p": [
+              -2.131081587113248,
+              0.636296887648973
+            ],
+            "pi_z": [
+              -1.9920981978599337,
+              0.4973134983956591
+            ],
+            "predicted": -0.7473923497321373,
+            "se_predicted": 0.19226284897113896
+          },
+          "se": 0.19226284897113896,
+          "selected_test_row": {
+            "ci": [
+              -1.1242206092806333,
+              -0.3705640901836412
+            ],
+            "estimate": -0.7473923497321373,
+            "log_p_value": -9.196970585657107,
+            "p_value": 0.00010134595615579458,
+            "se": 0.19226284897113896,
+            "statistic": -3.887346690906105,
+            "term": "pooled",
+            "test": "Wald z (normal)"
+          },
+          "tau": 0.6052630888511205,
+          "tau2": 0.3663434067255993,
+          "tau2_se": 0.1910626100221796,
+          "weights_pct": [
+            5.109415309697091,
+            6.434562268744556,
+            4.62203230527759,
+            9.560133330109407,
+            8.837061602584416,
+            9.82462021044098,
+            6.229849345868979,
+            9.981089858364523,
+            8.732154576157013,
+            8.367569174163068,
+            9.756683160139284,
+            4.10491660999206,
+            8.43991224846103
+          ],
+          "z": -3.887346690906105
+        },
+        "FE": {
+          "H2": 1.0,
+          "I2_pct": 0.0,
+          "ci": [
+            -0.5189778496328088,
+            -0.3533003026400113
+          ],
+          "estimate": -0.43613907613641006,
+          "hartung_knapp": {
+            "ci": [
+              -0.7757082513400841,
+              -0.09656990093273599
+            ],
+            "ci_adhoc": [
+              -0.7757082513400841,
+              -0.09656990093273599
+            ],
+            "df": 12,
+            "log_p_value": -4.129519722249156,
+            "p_value": 0.016090604926645873,
+            "q": 13.597076265066645,
+            "se": 0.1558505487851093
+          },
+          "log_p_value": -55.81028886514532,
+          "loglik_ml": -64.08277721968261,
+          "loglik_reml": -67.24656236577881,
+          "method": "FE",
+          "p_value": 5.779623023478394e-25,
+          "prediction_interval": {
+            "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+            "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+              -0.5291647197624857,
+              -0.34311343251033444
+            ],
+            "pi_t_k_minus_p": [
+              -0.5282275960844982,
+              -0.3440505561883219
+            ],
+            "pi_z": [
+              -0.5189778496328088,
+              -0.3533003026400113
+            ],
+            "predicted": -0.43613907613641006,
+            "se_predicted": 0.04226545699299603
+          },
+          "se": 0.04226545699299603,
+          "selected_test_row": {
+            "ci": [
+              -0.5189778496328088,
+              -0.3533003026400113
+            ],
+            "estimate": -0.43613907613641006,
+            "log_p_value": -55.81028886514532,
+            "p_value": 5.779623023478394e-25,
+            "se": 0.04226545699299603,
+            "statistic": -10.319043189540913,
+            "term": "pooled",
+            "test": "Wald z (normal)"
+          },
+          "tau": 0.0,
+          "tau2": 0.0,
+          "tau2_se": 0.006858314580259263,
+          "weights_pct": [
+            0.5002083566421104,
+            0.8582848750440636,
+            0.4121631175626135,
+            8.793603128890384,
+            3.4385134582067796,
+            18.0345378128493,
+            0.7869130921702332,
+            44.58162691362311,
+            3.135238723545378,
+            2.368506983475671,
+            14.262273604962248,
+            0.33442444015657996,
+            2.493705492871519
+          ],
+          "z": -10.319043189540913
+        },
+        "ML": {
+          "H2": 11.40026496453726,
+          "I2_pct": 91.22827405230761,
+          "ci": [
+            -1.0907490272206488,
+            -0.39318463326394554
+          ],
+          "estimate": -0.7419668302422971,
+          "hartung_knapp": {
+            "ci": [
+              -1.1472560716117954,
+              -0.3366775888727988
+            ],
+            "ci_adhoc": [
+              -1.1472560716117954,
+              -0.3366775888727988
+            ],
+            "df": 12,
+            "log_p_value": -6.321270293180424,
+            "p_value": 0.0017976585018894596,
+            "q": 1.0926419411197412,
+            "se": 0.18601379423279735
+          },
+          "log_p_value": -10.396663223305268,
+          "loglik_ml": -1.1265586235705936,
+          "loglik_reml": -2.8527923504325376,
+          "method": "ML",
+          "p_value": 3.05341990158944e-05,
+          "prediction_interval": {
+            "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+            "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+              -2.014212358777855,
+              0.5302786982932607
+            ],
+            "pi_t_k_minus_p": [
+              -2.001395985114301,
+              0.5174623246297066
+            ],
+            "pi_z": [
+              -1.8748937852418477,
+              0.3909601247572533
+            ],
+            "predicted": -0.7419668302422971,
+            "se_predicted": 0.17795337043410042
+          },
+          "se": 0.17795337043410042,
+          "selected_test_row": {
+            "ci": [
+              -1.0907490272206488,
+              -0.39318463326394554
+            ],
+            "estimate": -0.7419668302422971,
+            "log_p_value": -10.396663223305268,
+            "p_value": 3.05341990158944e-05,
+            "se": 0.17795337043410042,
+            "statistic": -4.16944522282629,
+            "term": "pooled",
+            "test": "Wald z (normal)"
+          },
+          "tau": 0.5499605181212304,
+          "tau2": 0.30245657149217214,
+          "tau2_se": 0.16261948388044287,
+          "weights_pct": [
+            4.801135403098496,
+            6.202132088693452,
+            4.303398307602217,
+            9.811105574222953,
+            8.935286698309818,
+            10.138050906678064,
+            5.9810048790253125,
+            10.333171352150345,
+            8.810359865279793,
+            8.380317745853302,
+            10.053727411707788,
+            3.7851652592318032,
+            8.465144508146663
+          ],
+          "z": -4.16944522282629
+        },
+        "PM": {
+          "H2": 12.73267108198263,
+          "I2_pct": 92.1461883876428,
+          "ci": [
+            -1.111562722675442,
+            -0.3793580583878024
+          ],
+          "estimate": -0.7454603905316223,
+          "hartung_knapp": {
+            "ci": [
+              -1.1524415720930976,
+              -0.338479208970147
+            ],
+            "ci_adhoc": [
+              -1.1524415720930976,
+              -0.338479208970147
+            ],
+            "df": 12,
+            "log_p_value": -6.3250883071,
+            "p_value": 0.0017908081024883883,
+            "q": 1.0000000000000033,
+            "se": 0.18679033647127652
+          },
+          "log_p_value": -9.628514489052337,
+          "loglik_ml": -1.153289816646816,
+          "loglik_reml": -2.831058303124837,
+          "method": "PM",
+          "p_value": 6.582476062976876e-05,
+          "prediction_interval": {
+            "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+            "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+              -2.09525073410718,
+              0.6043299530439353
+            ],
+            "pi_t_k_minus_p": [
+              -2.0816531878610287,
+              0.590732406797784
+            ],
+            "pi_z": [
+              -1.9474405347220944,
+              0.45651975365885
+            ],
+            "predicted": -0.7454603905316223,
+            "se_predicted": 0.18679033647127624
+          },
+          "se": 0.18679033647127624,
+          "selected_test_row": {
+            "ci": [
+              -1.111562722675442,
+              -0.3793580583878024
+            ],
+            "estimate": -0.7454603905316223,
+            "log_p_value": -9.628514489052337,
+            "p_value": 6.582476062976876e-05,
+            "se": 0.18679033647127624,
+            "statistic": -3.9908937722067637,
+            "term": "pooled",
+            "test": "Wald z (normal)"
+          },
+          "tau": 0.5841276420251539,
+          "tau2": 0.34120510217786637,
+          "tau2_se": 0.17992692048264847,
+          "weights_pct": [
+            4.99629502949816,
+            6.3514014724254455,
+            4.504235852596217,
+            9.65110549688397,
+            8.87448029495755,
+            9.93722572998458,
+            6.1403946512301815,
+            10.107013461687053,
+            8.762477957652328,
+            8.374551856219854,
+            9.863626642095074,
+            3.985827527411281,
+            8.451364027358307
+          ],
+          "z": -3.9908937722067637
+        },
+        "REML": {
+          "H2": 12.614621497045807,
+          "I2_pct": 92.07269120017443,
+          "ci": [
+            -1.109785777717833,
+            -0.3805697632542608
+          ],
+          "estimate": -0.7451777704860469,
+          "hartung_knapp": {
+            "ci": [
+              -1.1520191836224816,
+              -0.3383363573496123
+            ],
+            "ci_adhoc": [
+              -1.1520191836224816,
+              -0.3383363573496123
+            ],
+            "df": 12,
+            "log_p_value": -6.324831758594469,
+            "p_value": 0.0017912675905687445,
+            "q": 1.0075213048282146,
+            "se": 0.18672618758104714
+          },
+          "log_p_value": -9.691186856624519,
+          "loglik_ml": -1.1490185369308374,
+          "loglik_reml": -2.8308770900595626,
+          "method": "REML",
+          "p_value": 6.18259822792161e-05,
+          "prediction_interval": {
+            "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+            "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+              -2.088280904858685,
+              0.5979253638865913
+            ],
+            "pi_t_k_minus_p": [
+              -2.074750724360724,
+              0.5843951833886301
+            ],
+            "pi_z": [
+              -1.9412029952920284,
+              0.45084745431993456
+            ],
+            "predicted": -0.7451777704860469,
+            "se_predicted": 0.1860279117921389
+          },
+          "se": 0.1860279117921389,
+          "selected_test_row": {
+            "ci": [
+              -1.109785777717833,
+              -0.3805697632542608
+            ],
+            "estimate": -0.7451777704860469,
+            "log_p_value": -9.691186856624519,
+            "p_value": 6.18259822792161e-05,
+            "se": 0.1860279117921389,
+            "statistic": -4.005730985781761,
+            "term": "pooled",
+            "test": "Wald z (normal)"
+          },
+          "tau": 0.5811815798908855,
+          "tau2": 0.33777202880446566,
+          "tau2_se": 0.17840082367224114,
+          "weights_pct": [
+            4.980074012273003,
+            6.33927525439214,
+            4.487428978292071,
+            9.664254193469581,
+            8.879720310169434,
+            9.953593326664533,
+            6.127391117476893,
+            10.125368994465862,
+            8.766677197647715,
+            8.375340512042547,
+            9.879150520788581,
+            3.9689214983165075,
+            8.452804084001137
+          ],
+          "z": -4.005730985781761
+        }
+      },
+      "fixed_effect": {
+        "ci": [
+          -0.5189778496328088,
+          -0.3533003026400113
+        ],
+        "estimate": -0.43613907613641006,
+        "log_p_value": -55.81028886514532,
+        "p_value": 5.779623023478394e-25,
+        "se": 0.04226545699299603,
+        "weights_pct": [
+          0.5002083566421104,
+          0.8582848750440636,
+          0.4121631175626135,
+          8.793603128890384,
+          3.4385134582067796,
+          18.0345378128493,
+          0.7869130921702332,
+          44.58162691362311,
+          3.135238723545378,
+          2.368506983475671,
+          14.262273604962248,
+          0.33442444015657996,
+          2.493705492871519
+        ],
+        "z": -10.319043189540913
+      },
+      "heterogeneity": {
+        "H2": 13.597076265066645,
+        "H2_selected_estimator": 12.614621497045807,
+        "I2_pct": 92.64547774458556,
+        "I2_pct_selected_estimator": 92.07269120017443,
+        "Q": 163.16491518079974,
+        "Q_log_p_value": -64.29946126504743,
+        "Q_p_value": 1.1887725911107571e-28,
+        "df": 12,
+        "tau": 0.5811815798908855,
+        "tau2": 0.33777202880446566,
+        "tau2_by_estimator": {
+          "DL": 0.3663434067255993,
+          "FE": 0.0,
+          "ML": 0.30245657149217214,
+          "PM": 0.34120510217786637,
+          "REML": 0.33777202880446566
+        },
+        "tau2_dl": 0.3663434067255993,
+        "typical_sampling_variance": 0.029081621720550975
+      },
+      "k": 13,
+      "method": "REML",
+      "prediction_interval": [
+        -2.088280904858685,
+        0.5979253638865913
+      ],
+      "prediction_intervals": {
+        "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+        "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+          -2.088280904858685,
+          0.5979253638865913
+        ],
+        "pi_t_k_minus_p": [
+          -2.074750724360724,
+          0.5843951833886301
+        ],
+        "pi_z": [
+          -1.9412029952920284,
+          0.45084745431993456
+        ],
+        "predicted": -0.7451777704860469,
+        "se_predicted": 0.1860279117921389
+      },
+      "random_effects": {
+        "H2": 12.614621497045807,
+        "I2_pct": 92.07269120017443,
+        "ci": [
+          -1.109785777717833,
+          -0.3805697632542608
+        ],
+        "estimate": -0.7451777704860469,
+        "hartung_knapp": {
+          "ci": [
+            -1.1520191836224816,
+            -0.3383363573496123
+          ],
+          "ci_adhoc": [
+            -1.1520191836224816,
+            -0.3383363573496123
+          ],
+          "df": 12,
+          "log_p_value": -6.324831758594469,
+          "p_value": 0.0017912675905687445,
+          "q": 1.0075213048282146,
+          "se": 0.18672618758104714
+        },
+        "log_p_value": -9.691186856624519,
+        "loglik_ml": -1.1490185369308374,
+        "loglik_reml": -2.8308770900595626,
+        "method": "REML",
+        "p_value": 6.18259822792161e-05,
+        "prediction_interval": {
+          "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+          "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+            -2.088280904858685,
+            0.5979253638865913
+          ],
+          "pi_t_k_minus_p": [
+            -2.074750724360724,
+            0.5843951833886301
+          ],
+          "pi_z": [
+            -1.9412029952920284,
+            0.45084745431993456
+          ],
+          "predicted": -0.7451777704860469,
+          "se_predicted": 0.1860279117921389
+        },
+        "se": 0.1860279117921389,
+        "selected_test_row": {
+          "ci": [
+            -1.109785777717833,
+            -0.3805697632542608
+          ],
+          "estimate": -0.7451777704860469,
+          "log_p_value": -9.691186856624519,
+          "p_value": 6.18259822792161e-05,
+          "se": 0.1860279117921389,
+          "statistic": -4.005730985781761,
+          "term": "pooled",
+          "test": "Wald z (normal)"
+        },
+        "tau": 0.5811815798908855,
+        "tau2": 0.33777202880446566,
+        "tau2_se": 0.17840082367224114,
+        "weights_pct": [
+          4.980074012273003,
+          6.33927525439214,
+          4.487428978292071,
+          9.664254193469581,
+          8.879720310169434,
+          9.953593326664533,
+          6.127391117476893,
+          10.125368994465862,
+          8.766677197647715,
+          8.375340512042547,
+          9.879150520788581,
+          3.9689214983165075,
+          8.452804084001137
+        ],
+        "z": -4.005730985781761
+      },
+      "random_effects_dl": {
+        "H2": 13.597076265066644,
+        "I2_pct": 92.64547774458558,
+        "ci": [
+          -1.1242206092806333,
+          -0.3705640901836412
+        ],
+        "estimate": -0.7473923497321373,
+        "hartung_knapp": {
+          "ci": [
+            -1.155344417179382,
+            -0.33944028228489265
+          ],
+          "ci_adhoc": [
+            -1.1662971117388272,
+            -0.32848758772544745
+          ],
+          "df": 12,
+          "log_p_value": -6.326565217869598,
+          "p_value": 0.0017881651908682637,
+          "q": 0.9483915637891797,
+          "se": 0.18723593963303028
+        },
+        "log_p_value": -9.196970585657107,
+        "loglik_ml": -1.1935713282552793,
+        "loglik_reml": -2.842463166384669,
+        "method": "DL",
+        "p_value": 0.00010134595615579458,
+        "prediction_interval": {
+          "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+          "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+            -2.145162473070121,
+            0.6503777736058465
+          ],
+          "pi_t_k_minus_p": [
+            -2.131081587113248,
+            0.636296887648973
+          ],
+          "pi_z": [
+            -1.9920981978599337,
+            0.4973134983956591
+          ],
+          "predicted": -0.7473923497321373,
+          "se_predicted": 0.19226284897113896
+        },
+        "se": 0.19226284897113896,
+        "selected_test_row": {
+          "ci": [
+            -1.1242206092806333,
+            -0.3705640901836412
+          ],
+          "estimate": -0.7473923497321373,
+          "log_p_value": -9.196970585657107,
+          "p_value": 0.00010134595615579458,
+          "se": 0.19226284897113896,
+          "statistic": -3.887346690906105,
+          "term": "pooled",
+          "test": "Wald z (normal)"
+        },
+        "tau": 0.6052630888511205,
+        "tau2": 0.3663434067255993,
+        "tau2_se": 0.1910626100221796,
+        "weights_pct": [
+          5.109415309697091,
+          6.434562268744556,
+          4.62203230527759,
+          9.560133330109407,
+          8.837061602584416,
+          9.82462021044098,
+          6.229849345868979,
+          9.981089858364523,
+          8.732154576157013,
+          8.367569174163068,
+          9.756683160139284,
+          4.10491660999206,
+          8.43991224846103
+        ],
+        "z": -3.887346690906105
+      },
+      "test": "z"
+    },
+    "subgroups": {
+      "alternate": {
+        "alpha": 0.05,
+        "estimators": {
+          "DL": {
+            "H2": 8.828305185568752,
+            "I2_pct": 88.67279756442204,
+            "ci": [
+              -1.3391187969579919,
+              0.10495770647683278
+            ],
+            "estimate": -0.6170805452405795,
+            "hartung_knapp": {
+              "ci": [
+                -5.297965462533602,
+                4.063804372052443
+              ],
+              "ci_adhoc": [
+                -5.297965462533602,
+                4.063804372052443
+              ],
+              "df": 1,
+              "log_p_value": -1.0710955338312873,
+              "p_value": 0.34263294574675435,
+              "q": 1.0,
+              "se": 0.3683936324405745
+            },
+            "log_p_value": -2.365280668491985,
+            "loglik_ml": 0.801086388655778,
+            "loglik_reml": -0.19751687045784516,
+            "method": "DL",
+            "p_value": 0.09392293546009434,
+            "prediction_interval": {
+              "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+              "pi_t_k_minus_p": [
+                -8.427333269368743,
+                7.193172178887584
+              ],
+              "pi_z": [
+                -1.8218316386859383,
+                0.5876705482047792
+              ],
+              "predicted": -0.6170805452405795,
+              "se_predicted": 0.3683936324405745
+            },
+            "se": 0.3683936324405745,
+            "selected_test_row": {
+              "ci": [
+                -1.3391187969579919,
+                0.10495770647683278
+              ],
+              "estimate": -0.6170805452405795,
+              "log_p_value": -2.365280668491985,
+              "p_value": 0.09392293546009434,
+              "se": 0.3683936324405745,
+              "statistic": -1.6750575767351807,
+              "term": "pooled",
+              "test": "Wald z (normal)"
+            },
+            "tau": 0.49205477803252934,
+            "tau2": 0.2421179045846417,
+            "tau2_se": 0.38614595880793334,
+            "weights_pct": [
+              46.15024151592008,
+              53.849758484079906
+            ],
+            "z": -1.6750575767351807
+          },
+          "FE": {
+            "H2": 1.0,
+            "I2_pct": 0.0,
+            "ci": [
+              -1.0185546230436222,
+              -0.6610210942976495
+            ],
+            "estimate": -0.8397878586706359,
+            "hartung_knapp": {
+              "ci": [
+                -4.283233300650079,
+                2.6036575833088076
+              ],
+              "ci_adhoc": [
+                -4.283233300650079,
+                2.6036575833088076
+              ],
+              "df": 1,
+              "log_p_value": -1.6158344539610283,
+              "p_value": 0.1987247745589229,
+              "q": 8.828305185568752,
+              "se": 0.2710050336412353
+            },
+            "log_p_value": -44.84416683654994,
+            "loglik_ml": -0.6280885213099983,
+            "loglik_reml": -3.022687934252627,
+            "method": "FE",
+            "p_value": 3.3452285708253764e-20,
+            "prediction_interval": {
+              "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+              "pi_t_k_minus_p": [
+                -1.998710739939653,
+                0.3191350225983812
+              ],
+              "pi_z": [
+                -1.0185546230436222,
+                -0.6610210942976495
+              ],
+              "predicted": -0.8397878586706359,
+              "se_predicted": 0.09120920883397643
+            },
+            "se": 0.09120920883397643,
+            "selected_test_row": {
+              "ci": [
+                -1.0185546230436222,
+                -0.6610210942976495
+              ],
+              "estimate": -0.8397878586706359,
+              "log_p_value": -44.84416683654994,
+              "p_value": 3.3452285708253764e-20,
+              "se": 0.09120920883397643,
+              "statistic": -9.207270509266886,
+              "term": "pooled",
+              "test": "Wald z (normal)"
+            },
+            "tau": 0.0,
+            "tau2": 0.0,
+            "tau2_se": 0.04373953445097817,
+            "weights_pct": [
+              16.013157211810018,
+              83.98684278818999
+            ],
+            "z": -9.207270509266886
+          },
+          "ML": {
+            "H2": 4.304056107397526,
+            "I2_pct": 76.76610213604636,
+            "ci": [
+              -1.146291126758992,
+              -0.14767879401777118
+            ],
+            "estimate": -0.6469849603883816,
+            "hartung_knapp": {
+              "ci": [
+                -5.2828885361757045,
+                3.988918615398941
+              ],
+              "ci_adhoc": [
+                -5.2828885361757045,
+                3.988918615398941
+              ],
+              "df": 1,
+              "log_p_value": -1.1181380807601156,
+              "p_value": 0.32688786716554746,
+              "q": 2.0511594099331667,
+              "se": 0.36485352408881483
+            },
+            "log_p_value": -4.501164202381733,
+            "loglik_ml": 1.003567933484724,
+            "loglik_reml": -0.36389397587477834,
+            "method": "ML",
+            "p_value": 0.011096070943477839,
+            "prediction_interval": {
+              "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+              "pi_t_k_minus_p": [
+                -5.840832012271968,
+                4.546862091495204
+              ],
+              "pi_z": [
+                -1.4481489093620286,
+                0.15417898858526524
+              ],
+              "predicted": -0.6469849603883816,
+              "se_predicted": 0.2547527252077456
+            },
+            "se": 0.2547527252077456,
+            "selected_test_row": {
+              "ci": [
+                -1.146291126758992,
+                -0.14767879401777118
+              ],
+              "estimate": -0.6469849603883816,
+              "log_p_value": -4.501164202381733,
+              "p_value": 0.011096070943477839,
+              "se": 0.2547527252077456,
+              "statistic": -2.5396586429478964,
+              "term": "pooled",
+              "test": "Wald z (normal)"
+            },
+            "tau": 0.3196710341555322,
+            "tau2": 0.10218957007806745,
+            "tau2_se": 0.18825741038845692,
+            "weights_pct": [
+              42.10353165940944,
+              57.89646834059056
+            ],
+            "z": -2.5396586429478964
+          },
+          "PM": {
+            "H2": 8.828305185568638,
+            "I2_pct": 88.67279756442188,
+            "ci": [
+              -1.3391187969579872,
+              0.10495770647682778
+            ],
+            "estimate": -0.6170805452405798,
+            "hartung_knapp": {
+              "ci": [
+                -5.297965462533602,
+                4.063804372052443
+              ],
+              "ci_adhoc": [
+                -5.297965462533602,
+                4.063804372052443
+              ],
+              "df": 1,
+              "log_p_value": -1.0710955338312873,
+              "p_value": 0.34263294574675435,
+              "q": 1.0000000000000129,
+              "se": 0.36839363244057444
+            },
+            "log_p_value": -2.365280668492009,
+            "loglik_ml": 0.8010863886557844,
+            "loglik_reml": -0.19751687045784516,
+            "method": "PM",
+            "p_value": 0.09392293546009209,
+            "prediction_interval": {
+              "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+              "pi_t_k_minus_p": [
+                -8.427333269368688,
+                7.193172178887529
+              ],
+              "pi_z": [
+                -1.82183163868593,
+                0.5876705482047703
+              ],
+              "predicted": -0.6170805452405798,
+              "se_predicted": 0.36839363244057205
+            },
+            "se": 0.36839363244057205,
+            "selected_test_row": {
+              "ci": [
+                -1.3391187969579872,
+                0.10495770647682778
+              ],
+              "estimate": -0.6170805452405798,
+              "log_p_value": -2.365280668492009,
+              "p_value": 0.09392293546009209,
+              "se": 0.36839363244057205,
+              "statistic": -1.6750575767351923,
+              "term": "pooled",
+              "test": "Wald z (normal)"
+            },
+            "tau": 0.49205477803252573,
+            "tau2": 0.24211790458463817,
+            "tau2_se": 0.38614595880792846,
+            "weights_pct": [
+              46.15024151592004,
+              53.849758484079956
+            ],
+            "z": -1.6750575767351923
+          },
+          "REML": {
+            "H2": 8.828304973754598,
+            "I2_pct": 88.67279729265277,
+            "ci": [
+              -1.3391187888754525,
+              0.10495769702916202
+            ],
+            "estimate": -0.6170805459231452,
+            "hartung_knapp": {
+              "ci": [
+                -5.297965462546415,
+                4.063804370700124
+              ],
+              "ci_adhoc": [
+                -5.297965462546415,
+                4.063804370700124
+              ],
+              "df": 1,
+              "log_p_value": -1.071095534852852,
+              "p_value": 0.34263294539673267,
+              "q": 1.0000000239926186,
+              "se": 0.36839363238786377
+            },
+            "log_p_value": -2.365280714835749,
+            "loglik_ml": 0.8010864007951695,
+            "loglik_reml": -0.19751687045784538,
+            "method": "REML",
+            "p_value": 0.09392293110735209,
+            "prediction_interval": {
+              "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+              "pi_t_k_minus_p": [
+                -8.42733316828609,
+                7.1931720764398
+              ],
+              "pi_z": [
+                -1.8218316236709633,
+                0.5876705318246729
+              ],
+              "predicted": -0.6170805459231452,
+              "se_predicted": 0.3683936279684999
+            },
+            "se": 0.3683936279684999,
+            "selected_test_row": {
+              "ci": [
+                -1.3391187888754525,
+                0.10495769702916202
+              ],
+              "estimate": -0.6170805459231452,
+              "log_p_value": -2.365280714835749,
+              "p_value": 0.09392293110735209,
+              "se": 0.3683936279684999,
+              "statistic": -1.675057598922177,
+              "term": "pooled",
+              "test": "Wald z (normal)"
+            },
+            "tau": 0.4920547713756499,
+            "tau2": 0.2421178980335431,
+            "tau2_se": 0.38614594954328085,
+            "weights_pct": [
+              46.150241423554306,
+              53.8497585764457
+            ],
+            "z": -1.675057598922177
+          }
+        },
+        "fixed_effect": {
+          "ci": [
+            -1.0185546230436222,
+            -0.6610210942976495
+          ],
+          "estimate": -0.8397878586706359,
+          "log_p_value": -44.84416683654994,
+          "p_value": 3.3452285708253764e-20,
+          "se": 0.09120920883397643,
+          "weights_pct": [
+            16.013157211810018,
+            83.98684278818999
+          ],
+          "z": -9.207270509266886
+        },
+        "heterogeneity": {
+          "H2": 8.828305185568752,
+          "H2_selected_estimator": 8.828304973754598,
+          "I2_pct": 88.67279756442203,
+          "I2_pct_selected_estimator": 88.67279729265277,
+          "Q": 8.828305185568752,
+          "Q_log_p_value": -5.820562235697189,
+          "Q_p_value": 0.002965937120188813,
+          "df": 1,
+          "tau": 0.4920547713756499,
+          "tau2": 0.2421178980335431,
+          "tau2_by_estimator": {
+            "DL": 0.2421179045846417,
+            "FE": 0.0,
+            "ML": 0.10218957007806745,
+            "PM": 0.24211790458463817,
+            "REML": 0.2421178980335431
+          },
+          "tau2_dl": 0.2421179045846417,
+          "typical_sampling_variance": 0.030928521416229256
+        },
+        "k": 2,
+        "method": "REML",
+        "prediction_interval": null,
+        "prediction_intervals": {
+          "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+          "pi_t_k_minus_p": [
+            -8.42733316828609,
+            7.1931720764398
+          ],
+          "pi_z": [
+            -1.8218316236709633,
+            0.5876705318246729
+          ],
+          "predicted": -0.6170805459231452,
+          "se_predicted": 0.3683936279684999
+        },
+        "random_effects": {
+          "H2": 8.828304973754598,
+          "I2_pct": 88.67279729265277,
+          "ci": [
+            -1.3391187888754525,
+            0.10495769702916202
+          ],
+          "estimate": -0.6170805459231452,
+          "hartung_knapp": {
+            "ci": [
+              -5.297965462546415,
+              4.063804370700124
+            ],
+            "ci_adhoc": [
+              -5.297965462546415,
+              4.063804370700124
+            ],
+            "df": 1,
+            "log_p_value": -1.071095534852852,
+            "p_value": 0.34263294539673267,
+            "q": 1.0000000239926186,
+            "se": 0.36839363238786377
+          },
+          "log_p_value": -2.365280714835749,
+          "loglik_ml": 0.8010864007951695,
+          "loglik_reml": -0.19751687045784538,
+          "method": "REML",
+          "p_value": 0.09392293110735209,
+          "prediction_interval": {
+            "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+            "pi_t_k_minus_p": [
+              -8.42733316828609,
+              7.1931720764398
+            ],
+            "pi_z": [
+              -1.8218316236709633,
+              0.5876705318246729
+            ],
+            "predicted": -0.6170805459231452,
+            "se_predicted": 0.3683936279684999
+          },
+          "se": 0.3683936279684999,
+          "selected_test_row": {
+            "ci": [
+              -1.3391187888754525,
+              0.10495769702916202
+            ],
+            "estimate": -0.6170805459231452,
+            "log_p_value": -2.365280714835749,
+            "p_value": 0.09392293110735209,
+            "se": 0.3683936279684999,
+            "statistic": -1.675057598922177,
+            "term": "pooled",
+            "test": "Wald z (normal)"
+          },
+          "tau": 0.4920547713756499,
+          "tau2": 0.2421178980335431,
+          "tau2_se": 0.38614594954328085,
+          "weights_pct": [
+            46.150241423554306,
+            53.8497585764457
+          ],
+          "z": -1.675057598922177
+        },
+        "random_effects_dl": {
+          "H2": 8.828305185568752,
+          "I2_pct": 88.67279756442204,
+          "ci": [
+            -1.3391187969579919,
+            0.10495770647683278
+          ],
+          "estimate": -0.6170805452405795,
+          "hartung_knapp": {
+            "ci": [
+              -5.297965462533602,
+              4.063804372052443
+            ],
+            "ci_adhoc": [
+              -5.297965462533602,
+              4.063804372052443
+            ],
+            "df": 1,
+            "log_p_value": -1.0710955338312873,
+            "p_value": 0.34263294574675435,
+            "q": 1.0,
+            "se": 0.3683936324405745
+          },
+          "log_p_value": -2.365280668491985,
+          "loglik_ml": 0.801086388655778,
+          "loglik_reml": -0.19751687045784516,
+          "method": "DL",
+          "p_value": 0.09392293546009434,
+          "prediction_interval": {
+            "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+            "pi_t_k_minus_p": [
+              -8.427333269368743,
+              7.193172178887584
+            ],
+            "pi_z": [
+              -1.8218316386859383,
+              0.5876705482047792
+            ],
+            "predicted": -0.6170805452405795,
+            "se_predicted": 0.3683936324405745
+          },
+          "se": 0.3683936324405745,
+          "selected_test_row": {
+            "ci": [
+              -1.3391187969579919,
+              0.10495770647683278
+            ],
+            "estimate": -0.6170805452405795,
+            "log_p_value": -2.365280668491985,
+            "p_value": 0.09392293546009434,
+            "se": 0.3683936324405745,
+            "statistic": -1.6750575767351807,
+            "term": "pooled",
+            "test": "Wald z (normal)"
+          },
+          "tau": 0.49205477803252934,
+          "tau2": 0.2421179045846417,
+          "tau2_se": 0.38614595880793334,
+          "weights_pct": [
+            46.15024151592008,
+            53.849758484079906
+          ],
+          "z": -1.6750575767351807
+        },
+        "test": "z"
+      },
+      "random": {
+        "alpha": 0.05,
+        "estimators": {
+          "DL": {
+            "H2": 18.552099586001244,
+            "I2_pct": 94.60977451439209,
+            "ci": [
+              -1.7512045051716338,
+              -0.30775981399264196
+            ],
+            "estimate": -1.029482159582138,
+            "hartung_knapp": {
+              "ci": [
+                -1.650022160390697,
+                -0.40894215877357876
+              ],
+              "ci_adhoc": [
+                -1.9305145125176992,
+                -0.12844980664657668
+              ],
+              "df": 6,
+              "log_p_value": -5.01244322328025,
+              "p_value": 0.006654624694236776,
+              "q": 0.47430619087793136,
+              "se": 0.25360128952671246
+            },
+            "log_p_value": -5.26331600768898,
+            "loglik_ml": -1.2840650460578902,
+            "loglik_reml": -2.2831059208448417,
+            "method": "DL",
+            "p_value": 0.005178105580309001,
+            "prediction_interval": {
+              "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+              "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+                -3.498128220431053,
+                1.439163901266777
+              ],
+              "pi_t_k_minus_p": [
+                -3.3793623380041935,
+                1.3203980188399176
+              ],
+              "pi_z": [
+                -2.911724266316255,
+                0.8527599471519789
+              ],
+              "predicted": -1.029482159582138,
+              "se_predicted": 0.3682324528829866
+            },
+            "se": 0.3682324528829866,
+            "selected_test_row": {
+              "ci": [
+                -1.7512045051716338,
+                -0.30775981399264196
+              ],
+              "estimate": -1.029482159582138,
+              "log_p_value": -5.26331600768898,
+              "p_value": 0.005178105580309001,
+              "se": 0.3682324528829866,
+              "statistic": -2.795739896149992,
+              "term": "pooled",
+              "test": "Wald z (normal)"
+            },
+            "tau": 0.886942987892115,
+            "tau2": 0.7866678637709925,
+            "tau2_se": 0.5446430114176074,
+            "weights_pct": [
+              11.854868946239488,
+              13.630388446698861,
+              11.113618342627177,
+              16.802740687600515,
+              13.376555575131327,
+              17.149292595969243,
+              16.072535405733383
+            ],
+            "z": -2.795739896149992
+          },
+          "FE": {
+            "H2": 1.0,
+            "I2_pct": 0.0,
+            "ci": [
+              -0.4041743797529337,
+              -0.18860484608026098
+            ],
+            "estimate": -0.2963896129165973,
+            "hartung_knapp": {
+              "ci": [
+                -0.8759839764639978,
+                0.28320475063080325
+              ],
+              "ci_adhoc": [
+                -0.8759839764639978,
+                0.28320475063080325
+              ],
+              "df": 6,
+              "log_p_value": -1.357101961421796,
+              "p_value": 0.2574056686277444,
+              "q": 18.552099586001244,
+              "se": 0.236867692342981
+            },
+            "log_p_value": -16.465830986957297,
+            "loglik_ml": -47.05663420799448,
+            "loglik_reml": -49.95717924582173,
+            "method": "FE",
+            "p_value": 7.062857799003288e-08,
+            "prediction_interval": {
+              "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+              "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+                -0.43775423286536724,
+                -0.1550249929678274
+              ],
+              "pi_t_k_minus_p": [
+                -0.43095321991400887,
+                -0.16182600591918578
+              ],
+              "pi_z": [
+                -0.4041743797529337,
+                -0.18860484608026098
+              ],
+              "predicted": -0.2963896129165973,
+              "se_predicted": 0.054993238491384974
+            },
+            "se": 0.054993238491384974,
+            "selected_test_row": {
+              "ci": [
+                -0.4041743797529337,
+                -0.18860484608026098
+              ],
+              "estimate": -0.2963896129165973,
+              "log_p_value": -16.465830986957297,
+              "p_value": 7.062857799003288e-08,
+              "se": 0.054993238491384974,
+              "statistic": -5.389564627350116,
+              "term": "pooled",
+              "test": "Wald z (normal)"
+            },
+            "tau": 0.0,
+            "tau2": 0.0,
+            "tau2_se": 0.01488760877299834,
+            "weights_pct": [
+              0.84683421325949,
+              1.4530444908790052,
+              0.6977768858936548,
+              14.887244262290618,
+              1.332214707057279,
+              75.47504245363471,
+              5.30784298698524
+            ],
+            "z": -5.389564627350116
+          },
+          "ML": {
+            "H2": 8.78706002661529,
+            "I2_pct": 88.61962935303639,
+            "ci": [
+              -1.5034897156977793,
+              -0.46429923038859433
+            ],
+            "estimate": -0.9838944730431869,
+            "hartung_knapp": {
+              "ci": [
+                -1.623817871541719,
+                -0.3439710745446548
+              ],
+              "ci_adhoc": [
+                -1.6325817790746953,
+                -0.3352071670116785
+              ],
+              "df": 6,
+              "log_p_value": -4.669758220153929,
+              "p_value": 0.009374535826851408,
+              "q": 0.9731620881209282,
+              "se": 0.261522865320668
+            },
+            "log_p_value": -8.486857662883436,
+            "loglik_ml": -0.5851700923040406,
+            "loglik_reml": -1.9128013401546593,
+            "method": "ML",
+            "p_value": 0.00020616006777237513,
+            "prediction_interval": {
+              "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+              "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+                -2.648410762511221,
+                0.6806218164248472
+              ],
+              "pi_t_k_minus_p": [
+                -2.5683313420273577,
+                0.6005423959409839
+              ],
+              "pi_z": [
+                -2.253020370460894,
+                0.28523142437452065
+              ],
+              "predicted": -0.9838944730431869,
+              "se_predicted": 0.26510448495640415
+            },
+            "se": 0.26510448495640415,
+            "selected_test_row": {
+              "ci": [
+                -1.5034897156977793,
+                -0.46429923038859433
+              ],
+              "estimate": -0.9838944730431869,
+              "log_p_value": -8.486857662883436,
+              "p_value": 0.00020616006777237513,
+              "se": 0.26510448495640415,
+              "statistic": -3.7113460121392747,
+              "term": "pooled",
+              "test": "Wald z (normal)"
+            },
+            "tau": 0.5907693136427546,
+            "tau2": 0.3490083819419314,
+            "tau2_se": 0.278375606249662,
+            "weights_pct": [
+              9.95284948898001,
+              12.61447573432851,
+              8.982420796043836,
+              19.029528886824036,
+              12.201073745821253,
+              19.908592968452467,
+              17.311058379549888
+            ],
+            "z": -3.7113460121392747
+          },
+          "PM": {
+            "H2": 8.54150102389737,
+            "I2_pct": 88.29245589033819,
+            "ci": [
+              -1.4948434705578806,
+              -0.46832963996920396
+            ],
+            "estimate": -0.9815865552635423,
+            "hartung_knapp": {
+              "ci": [
+                -1.6223607932710598,
+                -0.3408123172560249
+              ],
+              "ci_adhoc": [
+                -1.6223607932710598,
+                -0.3408123172560249
+              ],
+              "df": 6,
+              "log_p_value": -4.653510542384964,
+              "p_value": 0.009528094370964238,
+              "q": 1.0000000000000073,
+              "se": 0.2618705850428097
+            },
+            "log_p_value": -8.633777311787645,
+            "loglik_ml": -0.5864208257545878,
+            "loglik_reml": -1.9263256732275116,
+            "method": "PM",
+            "p_value": 0.00017799104609265995,
+            "prediction_interval": {
+              "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+              "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+                -2.620680468980267,
+                0.6575073584531828
+              ],
+              "pi_t_k_minus_p": [
+                -2.5418241119956138,
+                0.5786510014685289
+              ],
+              "pi_z": [
+                -2.2313289262814084,
+                0.26815581575432357
+              ],
+              "predicted": -0.9815865552635423,
+              "se_predicted": 0.26187058504280875
+            },
+            "se": 0.26187058504280875,
+            "selected_test_row": {
+              "ci": [
+                -1.4948434705578806,
+                -0.46832963996920396
+              ],
+              "estimate": -0.9815865552635423,
+              "log_p_value": -8.633777311787645,
+              "p_value": 0.00017799104609265995,
+              "se": 0.26187058504280875,
+              "statistic": -3.748365075455418,
+              "term": "pooled",
+              "test": "Wald z (normal)"
+            },
+            "tau": 0.5813799692354268,
+            "tau2": 0.3380026686281858,
+            "tau2_se": 0.2713928445748207,
+            "weights_pct": [
+              9.865268081804828,
+              12.556638100417333,
+              8.889655623064241,
+              19.13841310723552,
+              12.137115950986153,
+              20.05095680559337,
+              17.36195233089855
+            ],
+            "z": -3.748365075455418
+          },
+          "REML": {
+            "H2": 10.2176650081504,
+            "I2_pct": 90.21302813115989,
+            "ci": [
+              -1.5501218161530157,
+              -0.44064313782643816
+            ],
+            "estimate": -0.9953824769897269,
+            "hartung_knapp": {
+              "ci": [
+                -1.6309006323264967,
+                -0.3598643216529571
+              ],
+              "ci_adhoc": [
+                -1.6879453373289803,
+                -0.3028196166504735
+              ],
+              "df": 6,
+              "log_p_value": -4.752031265541757,
+              "p_value": 0.008634139149316735,
+              "q": 0.8420493160082932,
+              "se": 0.2597225376301952
+            },
+            "log_p_value": -7.736118731653036,
+            "loglik_ml": -0.6187144974295584,
+            "loglik_reml": -1.8808975299938493,
+            "method": "REML",
+            "p_value": 0.0004367634858676987,
+            "prediction_interval": {
+              "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+              "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+                -2.8007212846317255,
+                0.8099563306522718
+              ],
+              "pi_t_k_minus_p": [
+                -2.713866931563662,
+                0.7231019775842081
+              ],
+              "pi_z": [
+                -2.3718798107129766,
+                0.38111485673352263
+              ],
+              "predicted": -0.9953824769897269,
+              "se_predicted": 0.2830354759265997
+            },
+            "se": 0.2830354759265997,
+            "selected_test_row": {
+              "ci": [
+                -1.5501218161530157,
+                -0.44064313782643816
+              ],
+              "estimate": -0.9953824769897269,
+              "log_p_value": -7.736118731653036,
+              "p_value": 0.0004367634858676987,
+              "se": 0.2830354759265997,
+              "statistic": -3.5168117131997327,
+              "term": "pooled",
+              "test": "Wald z (normal)"
+            },
+            "tau": 0.6427493228887997,
+            "tau2": 0.41312669207401054,
+            "tau2_se": 0.3186017578401587,
+            "weights_pct": [
+              10.400377749654124,
+              12.894633249300766,
+              9.46312074762961,
+              18.482114340371986,
+              12.514377361685815,
+              19.204655354048754,
+              17.04072119730894
+            ],
+            "z": -3.5168117131997327
+          }
+        },
+        "fixed_effect": {
+          "ci": [
+            -0.4041743797529337,
+            -0.18860484608026098
+          ],
+          "estimate": -0.2963896129165973,
+          "log_p_value": -16.465830986957297,
+          "p_value": 7.062857799003288e-08,
+          "se": 0.054993238491384974,
+          "weights_pct": [
+            0.84683421325949,
+            1.4530444908790052,
+            0.6977768858936548,
+            14.887244262290618,
+            1.332214707057279,
+            75.47504245363471,
+            5.30784298698524
+          ],
+          "z": -5.389564627350116
+        },
+        "heterogeneity": {
+          "H2": 18.552099586001244,
+          "H2_selected_estimator": 10.2176650081504,
+          "I2_pct": 94.60977451439209,
+          "I2_pct_selected_estimator": 90.21302813115989,
+          "Q": 111.31259751600747,
+          "Q_log_p_value": -48.27512811731063,
+          "Q_p_value": 1.082376228256578e-21,
+          "df": 6,
+          "tau": 0.6427493228887997,
+          "tau2": 0.41312669207401054,
+          "tau2_by_estimator": {
+            "DL": 0.7866678637709925,
+            "FE": 0.0,
+            "ML": 0.3490083819419314,
+            "PM": 0.3380026686281858,
+            "REML": 0.41312669207401054
+          },
+          "tau2_dl": 0.7866678637709925,
+          "typical_sampling_variance": 0.04481901779992195
+        },
+        "k": 7,
+        "method": "REML",
+        "prediction_interval": [
+          -2.8007212846317255,
+          0.8099563306522718
+        ],
+        "prediction_intervals": {
+          "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+          "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+            -2.8007212846317255,
+            0.8099563306522718
+          ],
+          "pi_t_k_minus_p": [
+            -2.713866931563662,
+            0.7231019775842081
+          ],
+          "pi_z": [
+            -2.3718798107129766,
+            0.38111485673352263
+          ],
+          "predicted": -0.9953824769897269,
+          "se_predicted": 0.2830354759265997
+        },
+        "random_effects": {
+          "H2": 10.2176650081504,
+          "I2_pct": 90.21302813115989,
+          "ci": [
+            -1.5501218161530157,
+            -0.44064313782643816
+          ],
+          "estimate": -0.9953824769897269,
+          "hartung_knapp": {
+            "ci": [
+              -1.6309006323264967,
+              -0.3598643216529571
+            ],
+            "ci_adhoc": [
+              -1.6879453373289803,
+              -0.3028196166504735
+            ],
+            "df": 6,
+            "log_p_value": -4.752031265541757,
+            "p_value": 0.008634139149316735,
+            "q": 0.8420493160082932,
+            "se": 0.2597225376301952
+          },
+          "log_p_value": -7.736118731653036,
+          "loglik_ml": -0.6187144974295584,
+          "loglik_reml": -1.8808975299938493,
+          "method": "REML",
+          "p_value": 0.0004367634858676987,
+          "prediction_interval": {
+            "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+            "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+              -2.8007212846317255,
+              0.8099563306522718
+            ],
+            "pi_t_k_minus_p": [
+              -2.713866931563662,
+              0.7231019775842081
+            ],
+            "pi_z": [
+              -2.3718798107129766,
+              0.38111485673352263
+            ],
+            "predicted": -0.9953824769897269,
+            "se_predicted": 0.2830354759265997
+          },
+          "se": 0.2830354759265997,
+          "selected_test_row": {
+            "ci": [
+              -1.5501218161530157,
+              -0.44064313782643816
+            ],
+            "estimate": -0.9953824769897269,
+            "log_p_value": -7.736118731653036,
+            "p_value": 0.0004367634858676987,
+            "se": 0.2830354759265997,
+            "statistic": -3.5168117131997327,
+            "term": "pooled",
+            "test": "Wald z (normal)"
+          },
+          "tau": 0.6427493228887997,
+          "tau2": 0.41312669207401054,
+          "tau2_se": 0.3186017578401587,
+          "weights_pct": [
+            10.400377749654124,
+            12.894633249300766,
+            9.46312074762961,
+            18.482114340371986,
+            12.514377361685815,
+            19.204655354048754,
+            17.04072119730894
+          ],
+          "z": -3.5168117131997327
+        },
+        "random_effects_dl": {
+          "H2": 18.552099586001244,
+          "I2_pct": 94.60977451439209,
+          "ci": [
+            -1.7512045051716338,
+            -0.30775981399264196
+          ],
+          "estimate": -1.029482159582138,
+          "hartung_knapp": {
+            "ci": [
+              -1.650022160390697,
+              -0.40894215877357876
+            ],
+            "ci_adhoc": [
+              -1.9305145125176992,
+              -0.12844980664657668
+            ],
+            "df": 6,
+            "log_p_value": -5.01244322328025,
+            "p_value": 0.006654624694236776,
+            "q": 0.47430619087793136,
+            "se": 0.25360128952671246
+          },
+          "log_p_value": -5.26331600768898,
+          "loglik_ml": -1.2840650460578902,
+          "loglik_reml": -2.2831059208448417,
+          "method": "DL",
+          "p_value": 0.005178105580309001,
+          "prediction_interval": {
+            "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+            "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+              -3.498128220431053,
+              1.439163901266777
+            ],
+            "pi_t_k_minus_p": [
+              -3.3793623380041935,
+              1.3203980188399176
+            ],
+            "pi_z": [
+              -2.911724266316255,
+              0.8527599471519789
+            ],
+            "predicted": -1.029482159582138,
+            "se_predicted": 0.3682324528829866
+          },
+          "se": 0.3682324528829866,
+          "selected_test_row": {
+            "ci": [
+              -1.7512045051716338,
+              -0.30775981399264196
+            ],
+            "estimate": -1.029482159582138,
+            "log_p_value": -5.26331600768898,
+            "p_value": 0.005178105580309001,
+            "se": 0.3682324528829866,
+            "statistic": -2.795739896149992,
+            "term": "pooled",
+            "test": "Wald z (normal)"
+          },
+          "tau": 0.886942987892115,
+          "tau2": 0.7866678637709925,
+          "tau2_se": 0.5446430114176074,
+          "weights_pct": [
+            11.854868946239488,
+            13.630388446698861,
+            11.113618342627177,
+            16.802740687600515,
+            13.376555575131327,
+            17.149292595969243,
+            16.072535405733383
+          ],
+          "z": -2.795739896149992
+        },
+        "test": "z"
+      },
+      "systematic": {
+        "alpha": 0.05,
+        "estimators": {
+          "DL": {
+            "H2": 5.643979012915315,
+            "I2_pct": 82.28200357032397,
+            "ci": [
+              -1.0695897222855826,
+              0.17983639648729027
+            ],
+            "estimate": -0.4448766628991461,
+            "hartung_knapp": {
+              "ci": [
+                -1.6083441779429721,
+                0.71859085214468
+              ],
+              "ci_adhoc": [
+                -1.6083441779429721,
+                0.71859085214468
+              ],
+              "df": 3,
+              "log_p_value": -1.169089052213848,
+              "p_value": 0.3106497981578954,
+              "q": 1.3155924319540029,
+              "se": 0.36558904799498443
+            },
+            "log_p_value": -1.8152925222107092,
+            "loglik_ml": -0.2996022428720271,
+            "loglik_reml": -1.4429911803593567,
+            "method": "DL",
+            "p_value": 0.16279028165152645,
+            "prediction_interval": {
+              "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+              "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+                -3.159851376285339,
+                2.270098050487047
+              ],
+              "pi_t_k_minus_p": [
+                -2.4530009035133076,
+                1.5632475777150154
+              ],
+              "pi_z": [
+                -1.6816143202010279,
+                0.7918609944027357
+              ],
+              "predicted": -0.4448766628991461,
+              "se_predicted": 0.3187370096155304
+            },
+            "se": 0.3187370096155304,
+            "selected_test_row": {
+              "ci": [
+                -1.0695897222855826,
+                0.17983639648729027
+              ],
+              "estimate": -0.4448766628991461,
+              "log_p_value": -1.8152925222107092,
+              "p_value": 0.16279028165152645,
+              "se": 0.3187370096155304,
+              "statistic": -1.3957483739832062,
+              "term": "pooled",
+              "test": "Wald z (normal)"
+            },
+            "tau": 0.5445805407355208,
+            "tau2": 0.2965679653477922,
+            "tau2_se": 0.3285815582383867,
+            "weights_pct": [
+              27.31077865210484,
+              32.86818164886614,
+              12.229396367506865,
+              27.59164333152215
+            ],
+            "z": -1.3957483739832062
+          },
+          "FE": {
+            "H2": 1.0,
+            "I2_pct": 0.0,
+            "ci": [
+              -0.6027137020468761,
+              -0.22713202632852783
+            ],
+            "estimate": -0.41492286418770197,
+            "hartung_knapp": {
+              "ci": [
+                -1.139325611289402,
+                0.309479882913998
+              ],
+              "ci_adhoc": [
+                -1.139325611289402,
+                0.309479882913998
+              ],
+              "df": 3,
+              "log_p_value": -1.7966717480998318,
+              "p_value": 0.16584996110639566,
+              "q": 5.643979012915317,
+              "se": 0.22762449939815127
+            },
+            "log_p_value": -11.115823023140921,
+            "loglik_ml": -3.3520167701393593,
+            "loglik_reml": -5.697369368068739,
+            "method": "FE",
+            "p_value": 1.4875083053182796e-05,
+            "prediction_interval": {
+              "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+              "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+                -0.8271747052981024,
+                -0.0026710230773014376
+              ],
+              "pi_t_k_minus_p": [
+                -0.719843904995147,
+                -0.11000182338025682
+              ],
+              "pi_z": [
+                -0.6027137020468761,
+                -0.22713202632852783
+              ],
+              "predicted": -0.41492286418770197,
+              "se_predicted": 0.09581341256290644
+            },
+            "se": 0.09581341256290644,
+            "selected_test_row": {
+              "ci": [
+                -0.6027137020468761,
+                -0.22713202632852783
+              ],
+              "estimate": -0.41492286418770197,
+              "log_p_value": -11.115823023140921,
+              "p_value": 1.4875083053182796e-05,
+              "se": 0.09581341256290644,
+              "statistic": -4.330530069736152,
+              "term": "pooled",
+              "test": "Wald z (normal)"
+            },
+            "tau": 0.0,
+            "tau2": 0.0,
+            "tau2_se": 0.04170766359052231,
+            "weights_pct": [
+              12.171837579821656,
+              73.29430694091984,
+              1.7186185207422633,
+              12.815236958516243
+            ],
+            "z": -4.330530069736152
+          },
+          "ML": {
+            "H2": 5.215018443437757,
+            "I2_pct": 80.82461239886246,
+            "ci": [
+              -1.0499253599794351,
+              0.1523236430837247
+            ],
+            "estimate": -0.4488008584478552,
+            "hartung_knapp": {
+              "ci": [
+                -1.606164074794549,
+                0.7085623578988384
+              ],
+              "ci_adhoc": [
+                -1.606164074794549,
+                0.7085623578988384
+              ],
+              "df": 3,
+              "log_p_value": -1.1873388351883287,
+              "p_value": 0.3050319251625803,
+              "q": 1.4059973530323908,
+              "se": 0.3636709327743135
+            },
+            "log_p_value": -1.9422453118922958,
+            "loglik_ml": -0.29514032906077614,
+            "loglik_reml": -1.4770196355102645,
+            "method": "ML",
+            "p_value": 0.14338165155571606,
+            "prediction_interval": {
+              "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+              "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+                -3.0419844348266016,
+                2.144382717930891
+              ],
+              "pi_t_k_minus_p": [
+                -2.3668425898913967,
+                1.469240872995686
+              ],
+              "pi_z": [
+                -1.6300596618509986,
+                0.732457944955288
+              ],
+              "predicted": -0.4488008584478552,
+              "se_predicted": 0.3067018099685369
+            },
+            "se": 0.3067018099685369,
+            "selected_test_row": {
+              "ci": [
+                -1.0499253599794351,
+                0.1523236430837247
+              ],
+              "estimate": -0.4488008584478552,
+              "log_p_value": -1.9422453118922958,
+              "p_value": 0.14338165155571606,
+              "se": 0.3067018099685369,
+              "statistic": -1.4633133677753503,
+              "term": "pooled",
+              "test": "Wald z (normal)"
+            },
+            "tau": 0.5188200297481456,
+            "tau2": 0.2691742232678666,
+            "tau2_se": 0.3038935625464065,
+            "weights_pct": [
+              27.297477045758995,
+              33.39233756524472,
+              11.709415972747545,
+              27.60076941624874
+            ],
+            "z": -1.4633133677753503
+          },
+          "PM": {
+            "H2": 7.795777844943855,
+            "I2_pct": 87.17254365260581,
+            "ci": [
+              -1.1577175621951858,
+              0.3018008194909181
+            ],
+            "estimate": -0.4279583713521339,
+            "hartung_knapp": {
+              "ci": [
+                -1.6128880225927964,
+                0.7569712798885285
+              ],
+              "ci_adhoc": [
+                -1.6128880225927964,
+                0.7569712798885285
+              ],
+              "df": 3,
+              "log_p_value": -1.0974670543868998,
+              "p_value": 0.33371529677080064,
+              "q": 1.0000000000000056,
+              "se": 0.3723329594825729
+            },
+            "log_p_value": -1.3847262574613821,
+            "loglik_ml": -0.40242313574507516,
+            "loglik_reml": -1.390389908402081,
+            "method": "PM",
+            "p_value": 0.2503923334439876,
+            "prediction_interval": {
+              "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+              "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+                -3.683833653191846,
+                2.8279169104875783
+              ],
+              "pi_t_k_minus_p": [
+                -2.8361583614449186,
+                1.980241618740651
+              ],
+              "pi_z": [
+                -1.91108952122107,
+                1.0551727785168024
+              ],
+              "predicted": -0.4279583713521339,
+              "se_predicted": 0.3723329594825719
+            },
+            "se": 0.3723329594825719,
+            "selected_test_row": {
+              "ci": [
+                -1.1577175621951858,
+                0.3018008194909181
+              ],
+              "estimate": -0.4279583713521339,
+              "log_p_value": -1.3847262574613821,
+              "p_value": 0.2503923334439876,
+              "se": 0.3723329594825719,
+              "statistic": -1.1493969589661472,
+              "term": "pooled",
+              "test": "Wald z (normal)"
+            },
+            "tau": 0.6587741984529696,
+            "tau2": 0.4339834445473526,
+            "tau2_se": 0.45013073749820287,
+            "weights_pct": [
+              27.214453375568933,
+              31.04796625047775,
+              14.319316255696101,
+              27.418264118257216
+            ],
+            "z": -1.1493969589661472
+          },
+          "REML": {
+            "H2": 7.576068729058003,
+            "I2_pct": 86.80054213124413,
+            "ci": [
+              -1.1493384977223615,
+              0.29036740133631095
+            ],
+            "estimate": -0.42948554819302526,
+            "hartung_knapp": {
+              "ci": [
+                -1.6127229398352902,
+                0.7537518434492396
+              ],
+              "ci_adhoc": [
+                -1.6127229398352902,
+                0.7537518434492396
+              ],
+              "df": 3,
+              "log_p_value": -1.103573552760548,
+              "p_value": 0.3316836742168674,
+              "q": 1.0247789738640194,
+              "se": 0.3718012114384385
+            },
+            "log_p_value": -1.4177701462682752,
+            "loglik_ml": -0.3882925606243137,
+            "loglik_reml": -1.3899269830592615,
+            "method": "REML",
+            "p_value": 0.24225360517751438,
+            "prediction_interval": {
+              "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+              "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+                -3.6344456796079347,
+                2.775474583221884
+              ],
+              "pi_t_k_minus_p": [
+                -2.800026274912767,
+                1.9410551785267165
+              ],
+              "pi_z": [
+                -1.8894235966503437,
+                1.030452500264293
+              ],
+              "predicted": -0.42948554819302526,
+              "se_predicted": 0.36727866185677116
+            },
+            "se": 0.36727866185677116,
+            "selected_test_row": {
+              "ci": [
+                -1.1493384977223615,
+                0.29036740133631095
+              ],
+              "estimate": -0.42948554819302526,
+              "log_p_value": -1.4177701462682752,
+              "p_value": 0.24225360517751438,
+              "se": 0.36727866185677116,
+              "statistic": -1.1693724487607535,
+              "term": "pooled",
+              "test": "Wald z (normal)"
+            },
+            "tau": 0.6480375424682641,
+            "tau2": 0.4199526564483071,
+            "tau2_se": 0.43786374796056743,
+            "weights_pct": [
+              27.230640127746597,
+              31.19087696307963,
+              14.13809023464862,
+              27.440392674525146
+            ],
+            "z": -1.1693724487607535
+          }
+        },
+        "fixed_effect": {
+          "ci": [
+            -0.6027137020468761,
+            -0.22713202632852783
+          ],
+          "estimate": -0.41492286418770197,
+          "log_p_value": -11.115823023140921,
+          "p_value": 1.4875083053182796e-05,
+          "se": 0.09581341256290644,
+          "weights_pct": [
+            12.171837579821656,
+            73.29430694091984,
+            1.7186185207422633,
+            12.815236958516243
+          ],
+          "z": -4.330530069736152
+        },
+        "heterogeneity": {
+          "H2": 5.643979012915317,
+          "H2_selected_estimator": 7.576068729058003,
+          "I2_pct": 82.28200357032397,
+          "I2_pct_selected_estimator": 86.80054213124413,
+          "Q": 16.93193703874595,
+          "Q_log_p_value": -7.222616042330256,
+          "Q_p_value": 0.0007298904947029703,
+          "df": 3,
+          "tau": 0.6480375424682641,
+          "tau2": 0.4199526564483071,
+          "tau2_by_estimator": {
+            "DL": 0.2965679653477922,
+            "FE": 0.0,
+            "ML": 0.2691742232678666,
+            "PM": 0.4339834445473526,
+            "REML": 0.4199526564483071
+          },
+          "tau2_dl": 0.2965679653477922,
+          "typical_sampling_variance": 0.06386074625294613
+        },
+        "k": 4,
+        "method": "REML",
+        "prediction_interval": [
+          -3.6344456796079347,
+          2.775474583221884
+        ],
+        "prediction_intervals": {
+          "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+          "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+            -3.6344456796079347,
+            2.775474583221884
+          ],
+          "pi_t_k_minus_p": [
+            -2.800026274912767,
+            1.9410551785267165
+          ],
+          "pi_z": [
+            -1.8894235966503437,
+            1.030452500264293
+          ],
+          "predicted": -0.42948554819302526,
+          "se_predicted": 0.36727866185677116
+        },
+        "random_effects": {
+          "H2": 7.576068729058003,
+          "I2_pct": 86.80054213124413,
+          "ci": [
+            -1.1493384977223615,
+            0.29036740133631095
+          ],
+          "estimate": -0.42948554819302526,
+          "hartung_knapp": {
+            "ci": [
+              -1.6127229398352902,
+              0.7537518434492396
+            ],
+            "ci_adhoc": [
+              -1.6127229398352902,
+              0.7537518434492396
+            ],
+            "df": 3,
+            "log_p_value": -1.103573552760548,
+            "p_value": 0.3316836742168674,
+            "q": 1.0247789738640194,
+            "se": 0.3718012114384385
+          },
+          "log_p_value": -1.4177701462682752,
+          "loglik_ml": -0.3882925606243137,
+          "loglik_reml": -1.3899269830592615,
+          "method": "REML",
+          "p_value": 0.24225360517751438,
+          "prediction_interval": {
+            "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+            "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+              -3.6344456796079347,
+              2.775474583221884
+            ],
+            "pi_t_k_minus_p": [
+              -2.800026274912767,
+              1.9410551785267165
+            ],
+            "pi_z": [
+              -1.8894235966503437,
+              1.030452500264293
+            ],
+            "predicted": -0.42948554819302526,
+            "se_predicted": 0.36727866185677116
+          },
+          "se": 0.36727866185677116,
+          "selected_test_row": {
+            "ci": [
+              -1.1493384977223615,
+              0.29036740133631095
+            ],
+            "estimate": -0.42948554819302526,
+            "log_p_value": -1.4177701462682752,
+            "p_value": 0.24225360517751438,
+            "se": 0.36727866185677116,
+            "statistic": -1.1693724487607535,
+            "term": "pooled",
+            "test": "Wald z (normal)"
+          },
+          "tau": 0.6480375424682641,
+          "tau2": 0.4199526564483071,
+          "tau2_se": 0.43786374796056743,
+          "weights_pct": [
+            27.230640127746597,
+            31.19087696307963,
+            14.13809023464862,
+            27.440392674525146
+          ],
+          "z": -1.1693724487607535
+        },
+        "random_effects_dl": {
+          "H2": 5.643979012915315,
+          "I2_pct": 82.28200357032397,
+          "ci": [
+            -1.0695897222855826,
+            0.17983639648729027
+          ],
+          "estimate": -0.4448766628991461,
+          "hartung_knapp": {
+            "ci": [
+              -1.6083441779429721,
+              0.71859085214468
+            ],
+            "ci_adhoc": [
+              -1.6083441779429721,
+              0.71859085214468
+            ],
+            "df": 3,
+            "log_p_value": -1.169089052213848,
+            "p_value": 0.3106497981578954,
+            "q": 1.3155924319540029,
+            "se": 0.36558904799498443
+          },
+          "log_p_value": -1.8152925222107092,
+          "loglik_ml": -0.2996022428720271,
+          "loglik_reml": -1.4429911803593567,
+          "method": "DL",
+          "p_value": 0.16279028165152645,
+          "prediction_interval": {
+            "note": "prediction interval is for the true effect in a new study, not the mean; pi_z matches metafor predict() under test='z'",
+            "pi_higgins_thompson_spiegelhalter_t_k_minus_2": [
+              -3.159851376285339,
+              2.270098050487047
+            ],
+            "pi_t_k_minus_p": [
+              -2.4530009035133076,
+              1.5632475777150154
+            ],
+            "pi_z": [
+              -1.6816143202010279,
+              0.7918609944027357
+            ],
+            "predicted": -0.4448766628991461,
+            "se_predicted": 0.3187370096155304
+          },
+          "se": 0.3187370096155304,
+          "selected_test_row": {
+            "ci": [
+              -1.0695897222855826,
+              0.17983639648729027
+            ],
+            "estimate": -0.4448766628991461,
+            "log_p_value": -1.8152925222107092,
+            "p_value": 0.16279028165152645,
+            "se": 0.3187370096155304,
+            "statistic": -1.3957483739832062,
+            "term": "pooled",
+            "test": "Wald z (normal)"
+          },
+          "tau": 0.5445805407355208,
+          "tau2": 0.2965679653477922,
+          "tau2_se": 0.3285815582383867,
+          "weights_pct": [
+            27.31077865210484,
+            32.86818164886614,
+            12.229396367506865,
+            27.59164333152215
+          ],
+          "z": -1.3957483739832062
+        },
+        "test": "z"
+      }
+    }
+  },
+  "transcription_max_yi_diff": 0.0
+}

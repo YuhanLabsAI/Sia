@@ -78,19 +78,32 @@ def rate_limit_policy(params, ctx):
                       "backoff with cap; never retry other 4xx."}
 
 
-def _fetch_json(url, timeout=20, max_retries=2, sleep=time.sleep):
-    """GET JSON with rate-limit handling. Returns (data, meta)."""
+def _fetch_json(url, timeout=20, max_retries=2, sleep=time.sleep,
+                extra_headers=None, cache_dir=None, cache_ttl_s=86400):
+    """GET JSON with rate-limit handling. Returns (data, meta).
+    Response size is capped and an opt-in disk cache (shared with
+    research.py adapters) can replay stored responses."""
+    from .research import _cache_read, _cache_write, _read_capped
+    cached = _cache_read(cache_dir, url, cache_ttl_s)
+    if cached is not None:
+        return json.loads(cached["body"]), {
+            "attempts": [], "status": cached.get("http_status"),
+            "cache_hit": True, "cache_age_s": cached["cache_age_s"],
+            "latency_s": 0.0}
     attempts = []
     for attempt in range(max_retries + 1):
         started = time.time()
-        req = urllib.request.Request(url, headers=_UA)
+        req = urllib.request.Request(
+            url, headers={**_UA, **(extra_headers or {})})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                body = r.read().decode("utf-8", "replace")
+                body = _read_capped(r).decode("utf-8", "replace")
                 attempts.append({"attempt": attempt, "status": r.status,
                                  "latency_s": time.time() - started})
+                _cache_write(cache_dir, url, body, r.status)
                 return json.loads(body), {"attempts": attempts,
                                           "status": r.status,
+                                          "cache_hit": False,
                                           "latency_s": attempts[-1]["latency_s"]}
         except urllib.error.HTTPError as e:
             retry_after = e.headers.get("Retry-After") if e.headers else None
@@ -154,11 +167,22 @@ def search_semantic_scholar(params, ctx):
     if not query:
         raise ValidationError("query must be non-empty")
     limit = max(1, min(int(params.get("limit", 10)), 100))
-    fields = ("title,authors,year,externalIds,citationCount,venue,abstract,"
-              "isOpenAccess,openAccessPdf,publicationTypes")
+    fields = ("title,authors,year,externalIds,citationCount,referenceCount,"
+              "venue,abstract,isOpenAccess,openAccessPdf,publicationTypes,"
+              "publicationDate,fieldsOfStudy,tldr")
     url = ("https://api.semanticscholar.org/graph/v1/paper/search?query="
            + urllib.parse.quote(query) + f"&limit={limit}&fields={fields}")
-    data, meta = _fetch_json(url, max_retries=int(params.get("max_retries", 2)))
+    # Keyless traffic shares one global pool and 429s under load (observed
+    # live 2026-12-28); a free key ($SIA_SEMANTIC_SCHOLAR_API_KEY, sent as
+    # x-api-key header, never logged) gets its own limit.
+    from .research import cache_dir_from
+    api_key = params.get("api_key") or os.environ.get(
+        "SIA_SEMANTIC_SCHOLAR_API_KEY")
+    data, meta = _fetch_json(
+        url, max_retries=int(params.get("max_retries", 2)),
+        extra_headers={"x-api-key": api_key} if api_key else None,
+        cache_dir=cache_dir_from(params),
+        cache_ttl_s=float(params.get("cache_ttl_s", 86400)))
     works = []
     for w in data.get("data") or []:
         ext = w.get("externalIds") or {}
@@ -170,6 +194,11 @@ def search_semantic_scholar(params, ctx):
             "authors": [a.get("name") for a in w.get("authors") or []],
             "abstract": w.get("abstract"),
             "is_open_access": w.get("isOpenAccess"),
+            "reference_count": w.get("referenceCount"),
+            "publication_date": w.get("publicationDate"),
+            "fields_of_study": w.get("fieldsOfStudy"),
+            "tldr": (w.get("tldr") or {}).get("text")
+                    if isinstance(w.get("tldr"), dict) else None,
             "publication_types": w.get("publicationTypes"),
             "source": "Semantic Scholar",
             "provenance": {"source": "Semantic Scholar", "query": query,
@@ -177,17 +206,19 @@ def search_semantic_scholar(params, ctx):
         })
     return {"query": query, "count": len(works),
             "total_reported": data.get("total"), "works": works,
+            "auth_mode": "api_key" if api_key else "keyless_shared_pool",
+            "cache_hit": bool(meta.get("cache_hit")),
             "untrusted_content": True,
             "provenance": _provenance("Semantic Scholar", query, url, meta)}
 
 
 # ---------------------------------------------------------- hybrid ranking
 def hybrid_rank(params, ctx):
-    """TF-IDF lexical (existing tool) + optional caller-supplied embeddings.
-
-    No embedding model is bundled or called: semantic scores exist only when
-    the caller supplies vectors, and are labelled as such."""
-    from .research import tfidf_search
+    """TF-IDF lexical + optional semantic component: caller-supplied
+    embeddings, or local LSA (params local_semantic="lsa", stdlib
+    truncated SVD over this corpus). No embedding model is bundled or
+    called; the semantic source is always labelled."""
+    from .research import tfidf_search, lsa_search
     docs = params["documents"]
     if not isinstance(docs, list) or not docs:
         raise ValidationError("documents must be a non-empty array")
@@ -204,6 +235,13 @@ def hybrid_rank(params, ctx):
                          "top_k": len(docs)}, ctx)["ranked"]}
     max_lex = max(lex.values()) if lex else 0.0
     qvec = params.get("query_embedding")
+    lsa_scores = {}
+    if params.get("local_semantic") == "lsa" and qvec is None:
+        lsa = lsa_search({"documents": norm_docs, "query": query,
+                          "top_k": len(docs),
+                          "dimensions": int(params.get("dimensions", 16))},
+                         ctx)
+        lsa_scores = {r["id"]: r["score"] for r in lsa["ranked"]}
     ranked = []
     for d, nd in zip(docs, norm_docs):
         lex_n = lex.get(nd["id"], 0.0) / max_lex if max_lex else 0.0
@@ -218,6 +256,10 @@ def hybrid_rank(params, ctx):
                      math.sqrt(sum(float(b) ** 2 for b in qvec)))
             sem = dot / norms if norms else 0.0
             sem_note = "cosine over caller-supplied vectors"
+        elif nd["id"] in lsa_scores:
+            sem = lsa_scores[nd["id"]]
+            sem_note = ("LSA cosine (corpus-local co-occurrence, stdlib "
+                        "SVD; not a pretrained embedding)")
         combined = (alpha * lex_n + (1 - alpha) * max(0.0, sem)
                     if sem is not None else lex_n)
         ranked.append({"id": nd["id"], "title": d.get("title"),
@@ -229,10 +271,16 @@ def hybrid_rank(params, ctx):
     top_k = int(params.get("top_k", 10))
     has_sem = any(r["semantic_score"] is not None for r in ranked)
     return {"query": query, "ranked": ranked[:top_k],
-            "method": ("hybrid TF-IDF lexical + caller-embedding cosine"
+            "method": ("hybrid TF-IDF lexical + local LSA cosine"
+                       if lsa_scores else
+                       "hybrid TF-IDF lexical + caller-embedding cosine"
                        if has_sem else "TF-IDF lexical only"),
             "lexical_weight": alpha if has_sem else 1.0,
-            "honesty_note": ("Semantic component uses ONLY vectors supplied "
+            "honesty_note": ("Semantic component is corpus-local LSA: it "
+                             "knows only co-occurrence in the supplied "
+                             "documents, not external semantics."
+                             if lsa_scores else
+                             "Semantic component uses ONLY vectors supplied "
                              "by the caller; Sia bundles/calls no embedding "
                              "model." if has_sem else
                              "No embeddings supplied, so this is lexical "
@@ -1083,7 +1131,7 @@ def secret_scan(params, ctx):
             line = text.count("\n", 0, m.start()) + 1
             findings.append({
                 "type": name, "line": line, "offset": m.start(),
-                "redacted": secret[:4] + "…[REDACTED]",
+                "redacted": "[REDACTED]",
                 "fingerprint_sha256_prefix": _sha(secret)[:12],
                 "length": len(secret)})
     return {"findings": findings, "finding_count": len(findings),
@@ -1159,7 +1207,8 @@ def register(reg, T, types):
     T("sia.discovery.search_semantic_scholar", "research_discovery",
       "Search Semantic Scholar (free public API) with provenance",
       search_semantic_scholar,
-      {"query": S, "limit": I, "max_retries": I}, ["query"], net,
+      {"query": S, "limit": I, "max_retries": I, "cache_dir": S,
+       "cache_ttl_s": N}, ["query"], net,
       network=True,
       limitations=["Requires explicit network permission",
                    "Free tier is rate-limited; 429 handled with backoff"])
@@ -1167,7 +1216,8 @@ def register(reg, T, types):
       "Hybrid TF-IDF lexical + caller-supplied embedding cosine ranking",
       hybrid_rank,
       {"documents": A, "query": S, "query_embedding": A,
-       "lexical_weight": N, "top_k": I}, ["documents", "query"],
+       "lexical_weight": N, "top_k": I, "local_semantic": S,
+       "dimensions": I}, ["documents", "query"],
       limitations=["No embedding model bundled/called; semantic scores "
                    "only from caller-supplied vectors"])
     T("sia.retrieval.citation_graph_explore", "citation_intelligence",

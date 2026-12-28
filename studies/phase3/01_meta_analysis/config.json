@@ -1,0 +1,16 @@
+{
+  "alpha": 0.05,
+  "effect_measure": "log odds ratio",
+  "estimator": "DerSimonian-Laird random effects + Hartung-Knapp CI",
+  "moderator": "absolute latitude (degrees)",
+  "seeds": {},
+  "tools_chosen_by_agent": [
+    "sia.meta.pool",
+    "sia.meta.meta_regression",
+    "sia.meta.subgroup",
+    "sia.meta.leave_one_out",
+    "sia.meta.forest_plot",
+    "sia.meta.funnel_plot",
+    "sia.evidence.graph_audit"
+  ]
+}

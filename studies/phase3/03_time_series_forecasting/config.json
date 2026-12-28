@@ -1,0 +1,24 @@
+{
+  "horizon": 12,
+  "methods": [
+    "naive",
+    "drift",
+    "ses",
+    "holt",
+    "ar"
+  ],
+  "n": 120,
+  "seeds": {
+    "series": 20261228
+  },
+  "tools_chosen_by_agent": [
+    "sia.timeseries.stationarity",
+    "sia.timeseries.decompose",
+    "sia.timeseries.autocorrelation",
+    "sia.timeseries.cross_validation",
+    "sia.timeseries.forecast",
+    "sia.timeseries.change_points",
+    "sia.timeseries.leakage_check",
+    "sia.evidence.graph_audit"
+  ]
+}

@@ -3,16 +3,42 @@ Endpoints mirror SRP operations; see schemas/openapi.json.
 """
 from __future__ import annotations
 
+import hmac
 import json
+import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 from .lab import dispatch
 
+MAX_BODY_BYTES = 10 * 1024 * 1024
+
 
 def make_handler(lab):
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
+        server_version = "SiaREST"
+        sys_version = ""
+
+        def _authorized(self):
+            """Optional shared-token auth: when $SIA_REST_TOKEN is set,
+            every request must carry it (Authorization: Bearer or
+            X-Sia-Token). Unset = no auth, which is only appropriate on
+            the default 127.0.0.1 bind; permissions inside requests are
+            caller-asserted and are NOT an authentication boundary."""
+            token = os.environ.get("SIA_REST_TOKEN")
+            if not token:
+                return True
+            supplied = self.headers.get("X-Sia-Token") or ""
+            auth = self.headers.get("Authorization") or ""
+            if auth.lower().startswith("bearer "):
+                supplied = auth[7:]
+            return hmac.compare_digest(supplied, token)
+
+        def _reject_unauthorized(self):
+            self._send(401, {"error": {"code": "unauthorized",
+                                       "message": "missing or invalid "
+                                                  "SIA_REST_TOKEN"}})
 
         def log_message(self, *args):
             pass
@@ -26,6 +52,8 @@ def make_handler(lab):
             self.wfile.write(body)
 
         def do_GET(self):
+            if not self._authorized():
+                return self._reject_unauthorized()
             parsed = urlparse(self.path)
             qs = {k: v[0] for k, v in parse_qs(parsed.query).items()}
             routes = {
@@ -53,14 +81,40 @@ def make_handler(lab):
             self._send(200 if resp["ok"] else 400, resp)
 
         def do_POST(self):
+            if not self._authorized():
+                return self._reject_unauthorized()
             parsed = urlparse(self.path)
-            length = int(self.headers.get("Content-Length") or 0)
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                return self._send(400, {"error": {
+                    "code": "parse_error",
+                    "message": "invalid Content-Length"}})
+            if length < 0 or length > MAX_BODY_BYTES:
+                # drain a bounded amount so well-behaved clients get the
+                # 413 instead of a broken pipe; beyond that, close.
+                if 0 < length <= 64 * 1024 * 1024:
+                    remaining = length
+                    while remaining > 0:
+                        chunk = self.rfile.read(min(remaining, 65536))
+                        if not chunk:
+                            break
+                        remaining -= len(chunk)
+                else:
+                    self.close_connection = True
+                return self._send(413, {"error": {
+                    "code": "payload_too_large",
+                    "message": f"body exceeds {MAX_BODY_BYTES} bytes"}})
             raw = self.rfile.read(length) if length else b"{}"
             try:
                 body = json.loads(raw or b"{}")
             except json.JSONDecodeError:
                 return self._send(400, {"error": {"code": "parse_error",
                                                   "message": "invalid JSON"}})
+            if not isinstance(body, dict):
+                return self._send(400, {"error": {
+                    "code": "validation_error",
+                    "message": "request body must be a JSON object"}})
             if parsed.path == "/srp":
                 resp = dispatch(lab, body.get("operation", ""),
                                 body.get("params", {}),
