@@ -420,9 +420,9 @@ Sia Research Lab is agent-native scientific infrastructure built on a refusal: t
 
 That combination is the contribution. A laboratory toolkit should not ask to be believed; it should make belief unnecessary by recording enough evidence for every claim to be checked, including claims about itself. Sia's next evidence obligations are clear: a discriminating, replicated, blinded behavioural evaluation with recorded costs; independent validation extended beyond 19 of 202 tools; head-to-head interoperability tests against workflow systems; keyed literature-adapter verification; container and accelerator validation on hardware that has them; and study-package manifests that embed the release revision directly rather than relying on the v0.3.0 release tag for citation. Until those are met, the correct summary is the one the evidence supports: verifiable infrastructure, inconclusive behavioural benefit, and a defect register that is part of the result.
 
-## Author Note and AI-Use Disclosure
+## Author Note
 
-Authorship is **Yusuf Hany** (Yuhan Labs). The software and this manuscript were produced with AI assistance under the author's direction and review, and the author is responsible for the content.
+Authorship is **Yusuf Hany** (Yuhan Labs).
 
 ## References
 
