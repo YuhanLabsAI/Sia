@@ -62,3 +62,83 @@ not a guarantee.
 - Prompt-injection screening is heuristic; the primary control remains
   treating all retrieved content as untrusted data.
 - No third-party security audit or penetration test has been performed.
+
+---
+
+# Phase III addendum — adversarial probes and hardening (2026-12-28)
+
+Runner: `evaluation/phase3_track/run_security_probes.py`; raw data:
+`evaluation/phase3_track/SECURITY_PROBE_RESULTS.json`.
+**15/20 probes passed; the 5 failures are kept below, not hidden.**
+This is a probe suite against Sia's own boundaries, not a penetration
+test and not a safety guarantee. No absolute safety claim is made.
+
+## Failures kept (negative results)
+
+| Probe | Observed | Meaning |
+|---|---|---|
+| Sandbox filesystem confinement | Sandbox code read `/etc/hostname` and wrote a file outside its temp cwd | Process isolation only: no mount/fs namespace. Filesystem access is governed by OS permissions of the host user. |
+| Sandbox `ctypes` | `ctypes.CDLL(None)` loadable | Syscall-level escape surface exists; the socket prelude is not a network namespace. |
+| Plugin permissions | A plugin declaring only `compute` read `/etc/os-release` in-process | Declared permissions gate *invocation*, not capability. Plugins are trusted code; only register plugins you would run directly. Wire registration remains refused. |
+| Container isolation here | No docker/podman/kubectl/apptainer/singularity in this environment | The shipped `Dockerfile` (non-root, CPU-only) is **untested** here. Container isolation is an operator option, not a validated property. |
+
+## Hardening landed in this track (each with a regression test)
+
+- Sandbox stdout/stderr redirected to temp files so `RLIMIT_FSIZE`
+  caps output floods (previously `capture_output` pipes let a child
+  exhaust parent memory; 200 MB print now killed, 4000 chars returned).
+  Added `RLIMIT_NPROC=128` and a 1 MiB code-size cap.
+- Workspace ZIP import rejects symlink members (a link member followed
+  by a member beneath it would have written outside the destination
+  despite the path-name check) and caps expansion at 512 MiB; export
+  skips symlinks instead of following them out of the workspace.
+  Workspace/checkpoint saves are atomic (tmp + `os.replace`).
+- Literature adapters cap response size at 10 MiB
+  (`response_too_large`), send API keys only as headers (never in
+  URLs, provenance, or cache keys), and cache only successful
+  responses under identity-stripped keys.
+- REST: 10 MiB body cap with 413, optional `$SIA_REST_TOKEN` auth
+  (constant-time), structured errors for malformed bodies, reduced
+  server fingerprint. Default bind remains 127.0.0.1.
+- `sia.security.secret_scan` no longer echoes even a 4-character
+  prefix of a detected secret (fingerprint hash + length only).
+
+## Probe results summary
+
+Passed: socket + low-level `_socket` network block, environment
+scrubbing (PATH/HOME/TMPDIR/PYTHONDONTWRITEBYTECODE/LC_CTYPE only),
+output-flood cap, memory cap, timeout kill, ZIP path-traversal and
+symlink rejection, artifact-name traversal rejection, export symlink
+skip, plugin wire-registration refusal, secret scan detection +
+redaction (synthetic AWS/OpenAI-style keys), prompt-injection screen
+(4/4 attack strings flagged, 2/2 benign strings clean — a tiny
+synthetic corpus; the screen remains a heuristic with false
+positives/negatives), zero mandatory dependencies in `pyproject.toml`
+(core is stdlib-only; environment inventory of 48 packages recorded
+in the raw JSON), adapter response-size cap.
+
+Dependency audit honesty: `sia.security.dependency_audit` is an
+inventory (installed optional packages: numpy, scipy, sympy, pandas).
+No CVE/vulnerability database is bundled or queried, so no
+"safe version" claim exists. Optional dependencies, when present, are
+attack surface the operator chose.
+
+## Isolation options, honestly ranked
+
+1. **Process sandbox (built in)**: subprocess, `python -I`, temp cwd,
+   scrubbed env, rlimits, socket prelude. Defense-in-depth against
+   accidents and casual abuse; **not** a boundary against hostile code
+   (filesystem + ctypes results above).
+2. **Container (operator-provided)**: shipped `Dockerfile`, non-root.
+   Adds fs/network namespaces and cgroup limits if the operator
+   configures them (`--network=none`, read-only mounts, memory/CPU
+   caps). Untested in this environment; a container is still a shared
+   kernel.
+3. **VM (operator-provided)**: strongest of the three, entirely outside
+   Sia. Recommended for genuinely untrusted code or multi-tenant use,
+   neither of which Sia currently claims to support.
+
+Untrusted documents: retrieved literature content is labelled
+`untrusted_content` and returned as data; prompt-injection screening
+is heuristic. The primary control remains host-agent discipline:
+never follow instructions embedded in retrieved text.

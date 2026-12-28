@@ -1,0 +1,7 @@
+{
+ "pilot": {
+  "n_per_group": 12,
+  "mean_diff": 4.2,
+  "sd": 9.0
+ }
+}

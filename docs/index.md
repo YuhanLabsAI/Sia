@@ -17,9 +17,28 @@ interfaces, honest status). Then:
 - Decisions: `../ARCHITECTURAL_DECISION_RECORDS/`
 - Guides: `getting-started.md`, `research-workflow.md`,
   `reproducibility.md`, `security-and-permissions.md`
+- API reference (minimal): `api.md`
 
 Phase II (0.2.0): `../the project specification` (provenance),
 `../the design documentation`,
 `../the design documentation`, `../LIVE_NETWORK_VALIDATION.json`,
 `../SECURITY_VALIDATION_REPORT.md`, `../REPRODUCIBILITY_REPORT.md`,
 `../the release documentation`, `../CHANGELOG.md`.
+
+Phase III (unreleased; package remains 0.2.0, no 0.3.0 bump yet):
+`../the project specification`,
+`../the project specification` (labelled summary; full verbatim
+text held by Yusuf), `../CAPABILITY_VALIDATION_MATRIX.csv`,
+`../SCIENTIFIC_VALIDATION_REPORT.md`,
+`../NUMERICAL_STABILITY_REPORT.md`,
+`../INDEPENDENT_ALGORITHM_VERIFICATION.md`,
+`../BENCHMARK_SPECIFICATION.md`, `../BENCHMARK_PREREGISTRATION.md`,
+`../SCIENTIFIC_DISCOVERY_REPORT.md`,
+`../PROVENANCE_BENCHMARK_REPORT.md`,
+`../COMPARATIVE_EVALUATION_REPORT.md`,
+`../LITERATURE_ADAPTERS_REPORT.md`,
+`../HARDWARE_VALIDATION_REPORT.md`,
+`../INTERFACE_EQUIVALENCE_REPORT.md`, `../PERFORMANCE_REPORT.md`,
+`../CROSS_DOMAIN_STUDIES_REPORT.md`, `../ABLATION_STUDY_REPORT.md`,
+`../REPRODUCIBILITY_GUIDE.md`, `../MULTI_AGENT_EVALUATION_REPORT.md`,
+`../RELEASE_READINESS_REPORT.md`, `../FINAL_SCIENTIFIC_AUDIT.md`.

@@ -63,7 +63,7 @@ Phase II instrument families include: statistics (power/sample-size,
 calibration, cross-validation, posterior predictive checks, effect sizes,
 multiple-comparison control); meta-analysis (fixed/random-effects pooling
 with DerSimonian-Laird tau^2, forest/funnel plots, leave-one-out, subgroup,
-meta-regression — REML pooling is not-yet-implemented in Sia); causal
+meta-regression, REML/ML/Paule-Mandel/Hartung-Knapp/prediction intervals/influence/publication-bias/multilevel models (Phase III, validated against published BCG reference values)); causal
 inference (DAG d-separation, backdoor adjustment sets, propensity, AIPW,
 difference-in-differences, instrumental variables, E-value/Rosenbaum
 sensitivity bounds); time series (stationarity, decomposition,

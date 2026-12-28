@@ -1,0 +1,100 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 7 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2578 >>
+stream
+BT /F1 11 Tf 56 740 Td 14 TL
+(Validating an Agent-Operated Scientific Toolkit Against Known References) Tj T*
+(Sia Research Lab demonstration \(host-agent authored\)) Tj T*
+() Tj T*
+(Abstract) Tj T*
+() Tj T*
+(We report measured validation of Phase II Sia tools against hand-computed, analytical) Tj T*
+(and known-effect references. All numbers are taken from the measured benchmark artifact;) Tj T*
+(no result is asserted without an evidence link.) Tj T*
+() Tj T*
+(Introduction) Tj T*
+() Tj T*
+(Agent-operated toolkits must prove their instruments against known answers before their) Tj T*
+(outputs can be trusted. Random-effects pooling follows [@dersimonian1986]; Sobol indices) Tj T*
+(follow the variance-decomposition framework of [@saltelli2010] applied to the Ishigami) Tj T*
+(function [@ishigami1990].) Tj T*
+() Tj T*
+(Methods) Tj T*
+() Tj T*
+(Each benchmark task states its reference and tolerance before measurement, uses fixed) Tj T*
+(seeds, and records failures as failures. Synthetic fixtures are labeled synthetic.) Tj T*
+() Tj T*
+(Results) Tj T*
+() Tj T*
+(Phase II benchmark suite: 10/10 tasks passed their pre-stated tolerances. Meta-analysis) Tj T*
+(fixed-effect estimate matched the hand-computed reference with abs error 0. Power at) Tj T*
+(d=0.5, n=64/group measured 0.80146 vs reference 0.8015. Sobol worst-index abs error on) Tj T*
+(Ishigami was 0.0451033 at base_samples=4096.) Tj T*
+() Tj T*
+(**Table: Phase II benchmark results \(measured\)**) Tj T*
+() Tj T*
+(| task | value | reference | abs error | verdict | | --- | --- | --- | --- | --- | |) Tj T*
+(phase2-ablation-factorial-interaction | 4 | 4 | 0 | pass | | phase2-causal-aipw-known-) Tj T*
+(effect | 2.05313 | 2 | 0.0531306 | pass | | phase2-causal-did-known-effect | 2.55063 |) Tj T*
+(2.5 | 0.0506319 | pass | | phase2-causal-iv-known-effect | 2.95172 | 3 | 0.0482831 |) Tj T*
+(pass | | phase2-meta-analysis-reference | 0.304082 | 0.304082 | 0 | pass | |) Tj T*
+(phase2-power-analysis-reference | 0.80146 | 0.8015 | 4.04421e-05 | pass | |) Tj T*
+(phase2-publishing-export-correctness | 7 | 7 | 0 | pass | | phase2-sealed-tamper-) Tj T*
+(detection | 2 | 2 | 0 | pass | | phase2-sobol-ishigami | 0.0451033 | 0 | 0.0451033 |) Tj T*
+(pass | | phase2-timeseries-forecast-vs-naive | 0.242039 | 1 | 0.757961 | pass |) Tj T*
+() Tj T*
+(Limitations) Tj T*
+() Tj T*
+(Validation covers the tested fixtures and tolerances only; it does not establish) Tj T*
+(correctness on arbitrary real-world data, nor any host-agent behavioral improvement \(see) Tj T*
+(HOST_AGENT_EVALUATION_REPORT.md\).) Tj T*
+() Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 7 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 640 >>
+stream
+BT /F1 11 Tf 56 740 Td 14 TL
+(References) Tj T*
+() Tj T*
+([dersimonian1986] DerSimonian, R., Laird, N. \(1986\) Meta-analysis in clinical trials.) Tj T*
+(  Controlled Clinical Trials.) Tj T*
+([saltelli2010] Saltelli, A., Annoni, P., Azzini, I., Campolongo, F., Ratto, M.,) Tj T*
+(  Tarantola, S. \(2010\) Variance based sensitivity analysis of model output. Design and) Tj T*
+(  estimator for the total sensitivity index. Computer Physics Communications.) Tj T*
+([ishigami1990] Ishigami, T., Homma, T. \(1990\) An importance quantification technique in) Tj T*
+(  uncertainty analysis for computer models. Proceedings of ISUMA '90.) Tj T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000002877 00000 n 
+0000003003 00000 n 
+0000003694 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3764
+%%EOF

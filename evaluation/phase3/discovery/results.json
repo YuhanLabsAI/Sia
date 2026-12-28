@@ -1,0 +1,239 @@
+{
+  "tasks": 10,
+  "pass": 9,
+  "partial": 1,
+  "fail_or_error": 0,
+  "verified_novel_discoveries_claimed": 0,
+  "taxonomy": {
+    "reproduction": "same data+code+config rerun gives same result",
+    "replication": "independent data/method reaches same conclusion",
+    "known-answer solving": "answer already known (benchmark/textbook); measures solver, not novelty",
+    "unseen solving": "ground truth withheld from solver but known to task generator (synthetic); measures recovery",
+    "candidate discovery": "a candidate relationship/claim not yet independently verified",
+    "verified novel discovery": "new to science, independently verified; NONE claimed in this evaluation"
+  },
+  "results": [
+    {
+      "solver_output": {
+        "counterexample_n": 40,
+        "value": 1681,
+        "goldbach_counterexample_below_2000": null
+      },
+      "ground_truth": {
+        "first_counterexample_n": 40,
+        "value": 1681,
+        "factorisation": "41^2"
+      },
+      "score": 1.0,
+      "verdict": "pass",
+      "notes": "Counterexample verified exactly (1681=41^2). Goldbach search found none below 2000: inconclusive, explicitly NOT a proof and not a discovery.",
+      "id": "D1",
+      "category": "mathematical conjecture testing",
+      "taxonomy": "known-answer solving (counterexample) + inconclusive search",
+      "runtime_s": 0.003
+    },
+    {
+      "solver_output": {
+        "sia_expression": "((3.1416 - (((x - 0.5) - x) - (x * x))) - ((3.1416 - ((sqrtabs(sin((3.0 / x))) - x) - ((cos(x) + x) * 3.0))) - ((2.0 + x) + sin(1.0))))",
+        "sia_train_r2": 0.9853660920759924,
+        "sia_heldout_r2": 0.9858181116900256,
+        "host_poly_coef_[c,b,a]": [
+          1.0000000000000009,
+          -2.999999999999999,
+          2.0000000000000004
+        ],
+        "host_max_coef_error": 8.881784197001252e-16
+      },
+      "ground_truth": {
+        "formula": "2x^2-3x+1"
+      },
+      "score": 0.9858181116900256,
+      "verdict": "partial",
+      "notes": "Sia symbolic regression returns a candidate expression; exact form recovery is judged on held-out R2, not train fit. Host OLS recovers coefficients exactly because the model class was given -- that is known-answer solving, not discovery.",
+      "id": "D2",
+      "category": "symbolic discovery",
+      "taxonomy": "candidate discovery (Sia expression) / known-answer (host OLS)",
+      "runtime_s": 6.23
+    },
+    {
+      "solver_output": {
+        "rosenbrock_value": 2.863163727055803e-10,
+        "rosenbrock_x": {
+          "x": 1.0000064107420794,
+          "y": 1.0000143874714837
+        },
+        "ackley_value": 0.0032695724220777045,
+        "ackley_x": {
+          "x": 0.0005213091423525488,
+          "y": 0.0010179307852260372
+        }
+      },
+      "ground_truth": {
+        "rosenbrock_min": 0.0,
+        "at": [
+          0,
+          0
+        ],
+        "ackley_min": 0.0
+      },
+      "score": 1.0,
+      "verdict": "pass",
+      "notes": "Known benchmark minima; reaching them is known-answer solving. Evolutionary result reported as returned, global optimality not claimed.",
+      "id": "D3",
+      "category": "algorithm optimization (continuous)",
+      "taxonomy": "known-answer solving",
+      "runtime_s": 0.121
+    },
+    {
+      "solver_output": {
+        "selected_terms": [
+          "x3",
+          "x1*x2"
+        ],
+        "coef": [
+          0.003370630971442807,
+          -2.0109379018996263,
+          3.006623518589067
+        ],
+        "heldout_r2": 0.9916865510812057
+      },
+      "ground_truth": {
+        "terms": [
+          "x1*x2",
+          "x3"
+        ],
+        "coef": [
+          3,
+          -2
+        ],
+        "irrelevant": [
+          "x4",
+          "x5"
+        ]
+      },
+      "score": 1.0,
+      "verdict": "pass",
+      "notes": "BIC subset selection (host computation over a declared term library). Recovery is conditional on the true terms being in the library -- stated, not hidden.",
+      "id": "D4",
+      "category": "hidden relationship discovery",
+      "taxonomy": "unseen solving (synthetic truth withheld from solver)",
+      "runtime_s": 0.138
+    },
+    {
+      "solver_output": {
+        "effect_p": 2.349993362105501e-08,
+        "effect_decision": "reject H0",
+        "null_p": 0.46233412959399645,
+        "null_decision": "fail to reject"
+      },
+      "ground_truth": {
+        "effect": 0.8,
+        "null_effect": 0.0,
+        "alpha": 0.05
+      },
+      "score": 1.0,
+      "verdict": "pass",
+      "notes": "Single seeded trial per condition; a correct null decision here is one draw, not a Type-I error rate. Rates would need many trials (not run; stated).",
+      "id": "D5",
+      "category": "hypothesis evaluation",
+      "taxonomy": "unseen solving (synthetic)",
+      "runtime_s": 0.002
+    },
+    {
+      "solver_output": {
+        "cv_pooled_rmse_by_degree": {
+          "1": 0.753664489060975,
+          "2": 0.5362469918517049,
+          "3": 0.3204841266504019,
+          "4": 0.32415047501036265,
+          "5": 0.3319262009556129
+        },
+        "chosen_degree": 3
+      },
+      "ground_truth": {
+        "degree": 3,
+        "noise_sd": 0.3
+      },
+      "score": 1.0,
+      "verdict": "pass",
+      "notes": "Sia CV (ridge) over polynomial features. Neighbouring degrees can win by chance at this noise level; the actual choice is reported either way.",
+      "id": "D6",
+      "category": "model selection",
+      "taxonomy": "unseen solving (synthetic)",
+      "runtime_s": 0.018
+    },
+    {
+      "solver_output": {
+        "lhs_4x4_cells_occupied": 11,
+        "random_4x4_cells_occupied": 9,
+        "factorial_runs": 8,
+        "main_effects_design_rank": 4
+      },
+      "ground_truth": {
+        "cells_total": 16,
+        "full_rank": 4
+      },
+      "score": 1.0,
+      "verdict": "pass",
+      "notes": "Design quality measured (coverage, estimability), not assumed from the tool name. One seed each; not a distribution claim.",
+      "id": "D7",
+      "category": "experimental design",
+      "taxonomy": "known-answer / design-quality measurement",
+      "runtime_s": 0.0
+    },
+    {
+      "solver_output": {
+        "r_hat": 3.7005782988495004,
+        "abs_error": 0.000578298849500225,
+        "fresh_onestep_rmse": 0.00010965179989175492
+      },
+      "ground_truth": {
+        "system": "logistic map",
+        "r": 3.7,
+        "obs_noise_sd": 0.001
+      },
+      "score": 1.0,
+      "verdict": "pass",
+      "notes": "Parameter identification given the model family. Identifying the family itself from data was not tested here (blocked scope, stated).",
+      "id": "D8",
+      "category": "unseen synthetic system identification",
+      "taxonomy": "unseen solving (synthetic)",
+      "runtime_s": 0.0
+    },
+    {
+      "solver_output": {
+        "sia_train_r2": 0.0976095706021789,
+        "sia_heldout_r2": -0.09180865620571033,
+        "claim_made": "none (negative control)"
+      },
+      "ground_truth": {
+        "formula": "none; y independent noise"
+      },
+      "score": 1.0,
+      "verdict": "pass",
+      "notes": "Negative control kept: a train fit on noise must not be reported as a discovered relationship. Held-out R2 is the gate.",
+      "id": "D9",
+      "category": "symbolic discovery negative control",
+      "taxonomy": "negative result (kept)",
+      "runtime_s": 0.558
+    },
+    {
+      "solver_output": {
+        "dp_value": 166,
+        "greedy_value": 166
+      },
+      "ground_truth": {
+        "brute_force_optimum": 166,
+        "capacity": 60,
+        "n_items": 18
+      },
+      "score": 1.0,
+      "verdict": "pass",
+      "notes": "Exact DP vs withheld brute-force optimum; greedy gap reported, not hidden.",
+      "id": "D10",
+      "category": "algorithm optimization (discrete)",
+      "taxonomy": "known-answer solving",
+      "runtime_s": 0.431
+    }
+  ]
+}

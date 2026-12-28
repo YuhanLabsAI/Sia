@@ -1,0 +1,22 @@
+{
+ "mild": {
+  "A": {
+   "recovered": 81,
+   "n": 87
+  },
+  "B": {
+   "recovered": 234,
+   "n": 270
+  }
+ },
+ "severe": {
+  "A": {
+   "recovered": 192,
+   "n": 263
+  },
+  "B": {
+   "recovered": 55,
+   "n": 80
+  }
+ }
+}

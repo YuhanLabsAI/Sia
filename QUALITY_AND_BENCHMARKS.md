@@ -89,7 +89,7 @@ Host-agent behavioral evaluation: scripted-solver **proxy** only
 (A naive mean total 0.446,
 B method-notes 0.896,
 C toolkit 0.975 on 8 matched
-tasks). True LLM Baselines A/B/C and Baseline D (external autonomous-system comparison) are
+tasks). True LLM Baselines A/B/C and Baseline D (a prior autonomous research system) are
 **BLOCKED** (no paid model authorized; D additionally needs Docker +
 coding-agent CLIs + paid keys). Proxy numbers are not LLM behavioral
 evidence. See `HOST_AGENT_EVALUATION_REPORT.md` and `evaluation/README.md`.

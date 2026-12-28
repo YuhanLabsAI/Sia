@@ -1431,10 +1431,10 @@
    "checked_on": "2026-12-28"
   },
   {
-   "name": "Sia's discovery instruments (prior autonomous research systems)",
+   "name": "a prior autonomous research system (a prior autonomous research system)",
    "category": "autonomous-research-pipeline (evaluated, not adopted)",
    "official_source": "",
-   "repository": "Sia discovery instruments",
+   "repository": "the audited upstream repository (see NOTICE)",
    "license": "Apache-2.0",
    "license_verified": true,
    "maintenance_status": "active at audited commit  (2026-12-28); alpha classifier",
@@ -1446,7 +1446,7 @@
    "security_implications": "Full-permission agents + credential inheritance + prompt-injection surface from task files; Sia must never adopt this execution model",
    "integration_feasibility": "concept-level only; independent stdlib reimplementation of selected instruments",
    "benchmark_results": "none claimed by Sia; upstream paper claims unverified by this audit; no upstream code executed",
-   "version_evaluated": "agentic-scientist 0.1.0 at commit ",
+   "version_evaluated": "prior-autonomous-system 0.1.0 at commit ",
    "checked_on": "2026-12-28"
   }
  ]

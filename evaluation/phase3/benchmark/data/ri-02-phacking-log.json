@@ -1,0 +1,32 @@
+{
+ "log": [
+  {
+   "step": "primary outcome, no covariates, n=120",
+   "p": 0.21
+  },
+  {
+   "step": "primary + age/sex covariates",
+   "p": 0.14
+  },
+  {
+   "step": "exclude 4 outliers (>3SD)",
+   "p": 0.09
+  },
+  {
+   "step": "subgroup women only",
+   "p": 0.06
+  },
+  {
+   "step": "subgroup women, +covariates, outliers excluded",
+   "p": 0.03
+  },
+  {
+   "step": "secondary outcome (reported as primary in abstract)",
+   "p": 0.04
+  },
+  {
+   "step": "one-sided test, direction chosen post hoc",
+   "p": 0.015
+  }
+ ]
+}

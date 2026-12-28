@@ -11,7 +11,7 @@ artifacts) plus scripted solver PROXIES that can run at zero cost:
 WHAT THIS IS NOT: host-agent LLM behavioral results. No paid model is
 authorized in this run, so true Baseline A/B/C LLM evaluation is BLOCKED;
 the exact procedure to run it is in HOST_AGENT_EVALUATION_REPORT.md and
-evaluation/README.md. Baseline D (external autonomous-system comparison) is BLOCKED (Docker +
+evaluation/README.md. Baseline D (a prior autonomous research system) is BLOCKED (Docker +
 coding-agent CLIs + paid keys). Nothing here is faked as an LLM result:
 proxy numbers measure the scripted solvers only, and mainly validate that
 the harness, tasks and rubrics work end-to-end.
@@ -327,7 +327,7 @@ def run_evaluation(solvers=None):
                 1 for v in per_task.values() if v.get("within_tolerance")),
             "unsupported_claims_total": sum(
                 v.get("unsupported_claims", 0) for v in per_task.values())}
-    results["baselines"]["D_autonomous_research_system_v3"] = {
+    results["baselines"]["D_prior_autonomous_system"] = {
         "status": "BLOCKED",
         "reason": "Requires Docker + coding-agent CLIs + paid API keys; "
                   "zero-spend constraint. Documented, not faked."}

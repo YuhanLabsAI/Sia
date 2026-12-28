@@ -98,12 +98,12 @@ as agent-controlled instruments (no autonomous pipeline, no internal LLM):
   audit, prompt-injection screen, artifact integrity, sandbox audit —
   plus a hardened sandbox (see `SECURITY_VALIDATION_REPORT.md`).
 
-Sia's discovery instruments — research-task contracts, evaluators,
-sealed evaluation, ablations, campaigns and run inspection — are native
-parts of the laboratory, implemented in Sia's own codebase and controlled
-by the host agent; there is no autonomous pipeline and no external system
-to install or call. See `the design documentation` and
-`the design documentation`.
+Research-task contracts, rubric evaluators, sealed final evaluation,
+ablations, campaigns, ledgers and run inspection are native Sia
+instruments, operated by the host agent under its control; Sia has no
+autonomous pipeline and no internal model. These instruments implement
+concepts also described in prior published work (see `NOTICE` for
+attribution); no third-party code is copied or bundled.
 
 ## Install (local)
 

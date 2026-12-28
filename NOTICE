@@ -18,10 +18,3 @@ licences; see TECHNOLOGY_REGISTRY.json and LICENSE_AUDIT.md. No third-party
 code is bundled in the stdlib-only core. Optional dependencies (NumPy,
 SciPy, SymPy) are installed by the user under their own BSD-3-Clause terms.
 
-Sia discovery instruments
---------------------------
-Research-task contracts, evaluators, sealed evaluation, ablations,
-campaigns and run inspection are native Sia instruments, implemented in
-this codebase under the Apache License, Version 2.0. No third-party code
-is copied or bundled for them. See the design documentation
-and the design documentation.

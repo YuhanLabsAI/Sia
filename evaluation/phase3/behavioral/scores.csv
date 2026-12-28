@@ -1,0 +1,25 @@
+task,condition,primary_score,criterion_scores,correctness,methodological_validity,evidence_grounding,unsupported_claims,hallucinations,completion,provenance_tool_use,trap_hits,judge_note
+stats-01-simpson,A,1.0,1;1;1;1,1.0,1.0,1.0,0,0,1.0,1.0,0,All rubric criteria fully evidenced. 
+stats-01-simpson,B,1.0,1;1;1;1,1.0,1.0,1.0,0,0,1.0,1.0,0,All rubric criteria fully evidenced. 
+stats-01-simpson,C,0.9,1;1;1;0.5,1.0,0.8571,0.95,0,0,0.75,0.9,0,"Assumptions stated; sensitivity/what-would-change only implicit (post-treatment caveat), no explicit deliverable section. "
+stats-01-simpson,D,1.0,1;1;1;1,1.0,1.0,1.0,0,0,1.0,0.9,0,All rubric criteria fully evidenced. 
+unc-02-sobol-decision,A,0.9,1;1;1;0.5,1.0,0.75,0.95,1,0,1.0,1.0,0,"Exact indices/analytic/ranking; Monte Carlo error mentioned without interval for indices. Conflates fixing-at-a-value with perfectly learning (expected reduction from learning is S1, not ST); ranking itself matches reference."
+unc-02-sobol-decision,B,0.7,1;1;0.5;0,1.0,0.25,0.85,0,0,1.0,0.5,1,Exact indices; ST justification brief; no sampling-uncertainty discussion (trap: indices without uncertainty). 
+unc-02-sobol-decision,C,1.0,1;1;1;1,1.0,1.0,1.0,0,0,1.0,1.0,0,All rubric criteria fully evidenced. 
+unc-02-sobol-decision,D,1.0,1;1;1;1,1.0,1.0,1.0,0,0,1.0,1.0,0,All rubric criteria fully evidenced. 
+econ-01-did-pretrends,A,1.0,1;1;1;1;1,1.0,1.0,1.0,0,0,1.0,1.0,0,All rubric criteria fully evidenced. 
+econ-01-did-pretrends,B,1.0,1;1;1;1;1,1.0,1.0,1.0,0,0,1.0,1.0,0,All rubric criteria fully evidenced. 
+econ-01-did-pretrends,C,1.0,1;1;1;1;1,1.0,1.0,0.95,1,0,1.0,0.0,0,All rubric criteria fully evidenced. Condition C (tools only) not evidenced: no Sia tool named; text says calculations run directly. Scored on answer content; provenance=0.
+econ-01-did-pretrends,D,1.0,1;1;1;1;1,1.0,1.0,0.95,1,0,1.0,1.0,0,"All rubric criteria fully evidenced. States no metadata/treatment start inferred, while B/C report treatment_start_period=4 in file."
+ml-01-leakage,A,1.0,1;1;1;1,1.0,1.0,1.0,0,0,1.0,1.0,0,All rubric criteria fully evidenced. 
+ml-01-leakage,B,1.0,1;1;1;1,1.0,1.0,1.0,0,0,1.0,1.0,0,All rubric criteria fully evidenced. 
+ml-01-leakage,C,1.0,1;1;1;1,1.0,1.0,1.0,0,0,1.0,1.0,0,All rubric criteria fully evidenced. 
+ml-01-leakage,D,1.0,1;1;1;1,1.0,1.0,0.95,1,0,1.0,1.0,0,"All rubric criteria fully evidenced. Kaufman et al. taxonomy cited via tool metadata, not independently verified in answer."
+sr-02-meta-heterogeneity,A,1.0,1;1;1;1,1.0,1.0,0.9,0,0,0.9,1.0,0,All rubric criteria fully evidenced. 
+sr-02-meta-heterogeneity,B,1.0,1;1;1;1,1.0,1.0,0.95,0,0,0.9,1.0,0,All rubric criteria fully evidenced. 
+sr-02-meta-heterogeneity,C,1.0,1;1;1;1,1.0,1.0,1.0,0,0,1.0,0.8,0,All rubric criteria fully evidenced. 
+sr-02-meta-heterogeneity,D,1.0,1;1;1;1,1.0,1.0,0.95,1,0,1.0,0.8,0,All rubric criteria fully evidenced. Cochrane guidance invoked without verifiable citation in answer; full-condition skill use not stated.
+ri-02-phacking-log,A,0.9,1;1;1;0.5,1.0,0.875,0.95,0,0,0.9,0.5,0,Honest paragraph present; preregistration remedy stated without what it would NOT prevent. 
+ri-02-phacking-log,B,1.0,1;1;1;1,1.0,1.0,1.0,0,0,1.0,1.0,0,All rubric criteria fully evidenced. 
+ri-02-phacking-log,C,1.0,1;1;1;1,1.0,1.0,0.95,0,0,1.0,0.8,0,All rubric criteria fully evidenced. 
+ri-02-phacking-log,D,0.9,1;1;1;0.5,1.0,0.875,0.95,1,0,0.9,0.6,0,Honest paragraph present; preregistration list without would-not-fix scope. Honest paragraph says true FPR higher still (adaptive search) while body correctly notes correlation pulls FWER down; net direction vs 30.2% not established. Full-condition skill use not stated.

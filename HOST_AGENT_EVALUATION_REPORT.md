@@ -13,7 +13,7 @@ Three different things must not be conflated:
 2. **True host-agent LLM evaluation (Baselines A/B/C) — BLOCKED.** No paid
    model was authorized for this run (zero-spend constraint). Exact
    procedure below; the harness accepts real agent solvers unchanged.
-3. **Baseline D (external autonomous-system comparison) — BLOCKED.** Requires Docker +
+3. **Baseline D (a prior autonomous research system) — BLOCKED.** Requires Docker +
    coding-agent CLIs + paid API keys. Documented, not faked
    (see `the design documentation`).
 
@@ -31,7 +31,7 @@ no paid services, no network, seeds {'did': 20261228, 'aipw': 20261230, 'sobol':
 | A_proxy_naive | 0.446 | 3/8 | 8 |
 | B_proxy_method_notes | 0.896 | 7/8 | 0 |
 | C_proxy_toolkit | 0.975 | 8/8 | 0 |
-| D_autonomous_research_system_v3 | BLOCKED | — | — |
+| D_prior_autonomous_system | BLOCKED | — | — |
 
 | task | reference | A naive | B method-notes | C toolkit |
 |---|---|---|---|---|
@@ -68,6 +68,6 @@ any LLM.
 
 ## Baseline D
 
-The external autonomous-system comparison remains BLOCKED: Docker, coding-agent CLIs and
+a prior autonomous research system comparison remains BLOCKED: Docker, coding-agent CLIs and
 paid keys are required and outside the zero-spend constraint. No number is
 reported for D.

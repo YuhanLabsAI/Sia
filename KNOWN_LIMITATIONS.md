@@ -45,6 +45,16 @@ SRP wire protocol_version remains 1.0 (23 operations).
   capability-unavailable is returned — never numeric impersonation.
 - **Single-host** execution; distributed scale-out is designed, not
   validated. Resource budgets are enforced cooperatively.
+- **SIR semantics corrected 2026-12-28 (unreleased):**
+  `sia.simulation.sir` now uses standard mass action
+  (dS/dt = −β·S·I/N, R0 = β/γ; β/γ are rates per unit time, one step =
+  one time unit, and may exceed 1). Previously β was an unnormalised
+  per-contact probability, so textbook inputs infected ~the whole
+  population even at R0 = 0.5, and callers had to pre-scale β by 1/N.
+  Old inputs/results are not comparable: un-scale any β that was
+  divided by N. Homogeneous (complete-graph) mixing only; stochastic
+  extinction can occur at small N even when R0 > 1; horizon is capped
+  at 5,000,000 substeps.
 - **Versions:** package 0.2.0; SRP protocol_version 1.0; engine/tool
   spec versions reported by the registry are 0.2.0 at this release.
   Domain-pack/skill/prompt registry files carry their own component
@@ -61,6 +71,43 @@ SRP wire protocol_version remains 1.0 (23 operations).
   A/B/C and Baseline D are blocked — no paid model is authorized
   (see `HOST_AGENT_EVALUATION_REPORT.md`). No improvement over any
   external system is claimed.
+
+## Phase III limits (2026-12-28, unreleased; no version bump yet)
+
+- **OpenAlex / Semantic Scholar keys:** both adapters now accept an
+  optional caller-provided free API key (`SIA_OPENALEX_API_KEY`,
+  `SIA_SEMANTIC_SCHOLAR_API_KEY`; sent as headers, never in URLs,
+  provenance or cache keys). No key is configured in this environment,
+  so live success *with a key* is unproven for both; keyless use is
+  rate-limited here (OpenAlex persistent HTTP 429, Semantic Scholar
+  429 on the shared pool in the Phase III live check). Sia ships no
+  identity/key and invents none. See `LITERATURE_ADAPTERS_REPORT.md`.
+- **Sandbox is process-only isolation:** hardened subprocess isolation
+  (timeouts, resource limits, permission boundaries), not a
+  container/VM security boundary against hostile code. See
+  `SECURITY_VALIDATION_REPORT.md`.
+- **No GPU:** the build/validation host has no GPU; no CUDA/ROCm/Metal
+  execution is validated and no accelerator claim is made. See
+  `HARDWARE_VALIDATION_REPORT.md`.
+- **No seasonal forecaster:** there is no Holt-Winters/SARIMA (or other
+  seasonal) forecasting method in Sia; on seasonal data every
+  available forecaster is misspecified. Study 03 quantifies this gap
+  instead of hiding it (`CROSS_DOMAIN_STUDIES_REPORT.md`).
+- **Systematic literature review is a pilot only:** Study 08 is a
+  pilot-bounded review over a frozen real search corpus; a definitive
+  SLR is blocked on bibliographic-database access, full texts and
+  dual screening.
+- **Behavioural evaluation n is small:** agent-level behavioural
+  evidence is limited (free-agent A/B/C, n = 1 per cell, 8 tasks,
+  ceiling effect; agent-level skill/prompt ablation Not Yet Tested).
+  No behavioural improvement claim is made; a publishable claim needs
+  more agents/trials, harder tasks and blinding, and paid-model
+  evaluation is not authorized (zero-paid constraint).
+- **SIR breaking change (unreleased):** `sia.simulation.sir` beta/gamma
+  semantics changed to textbook mass-action rates (see the SIR bullet
+  above and `CHANGELOG.md` Unreleased). Old pre-scaled inputs/results
+  are not comparable; un-scale any beta previously divided by N. No
+  version bump has been made for this change yet.
 
 ## Integration findings (2026-12-28, 0.1.0 — historical; superseded above where Phase II changed the state)
 

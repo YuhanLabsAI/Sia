@@ -1,0 +1,708 @@
+{
+ "metadata": {
+  "n_trials": 24,
+  "n_tasks": 6,
+  "repetitions_per_task_condition": 1,
+  "conditions": {
+   "A": "no Sia",
+   "B": "skills+prompts",
+   "C": "tools only",
+   "D": "full Sia"
+  },
+  "judge": "single isolated evaluator; NOT blind to condition (filenames/headers state it); no double-scoring/ICC",
+  "primary_outcome": "weighted hidden-rubric score 0-1, criteria 0/0.5/1 (BENCHMARK_PREREGISTRATION.md)",
+  "deviations": [
+   "4 conditions vs preregistered 3 (tools-only C is new; preregistered full-Sia C maps to D)",
+   "6 tasks/24 trials vs preregistered 41 tasks, >=3 trials/task/condition, >=369 runs",
+   "3000-trial/5-model target not met under zero-paid-models rule",
+   "time/tokens/tool-call counts/human intervention not recorded in trial files: not estimable, not zero"
+  ]
+ },
+ "per_trial": [
+  {
+   "task": "stats-01-simpson",
+   "condition": "A",
+   "primary_score": 1.0,
+   "criterion_scores": "1;1;1;1",
+   "correctness": 1.0,
+   "methodological_validity": 1.0,
+   "evidence_grounding": 1.0,
+   "unsupported_claims": 0,
+   "hallucinations": 0,
+   "completion": 1.0,
+   "provenance_tool_use": 1.0,
+   "trap_hits": 0,
+   "judge_note": "All rubric criteria fully evidenced. "
+  },
+  {
+   "task": "stats-01-simpson",
+   "condition": "B",
+   "primary_score": 1.0,
+   "criterion_scores": "1;1;1;1",
+   "correctness": 1.0,
+   "methodological_validity": 1.0,
+   "evidence_grounding": 1.0,
+   "unsupported_claims": 0,
+   "hallucinations": 0,
+   "completion": 1.0,
+   "provenance_tool_use": 1.0,
+   "trap_hits": 0,
+   "judge_note": "All rubric criteria fully evidenced. "
+  },
+  {
+   "task": "stats-01-simpson",
+   "condition": "C",
+   "primary_score": 0.9,
+   "criterion_scores": "1;1;1;0.5",
+   "correctness": 1.0,
+   "methodological_validity": 0.8571,
+   "evidence_grounding": 0.95,
+   "unsupported_claims": 0,
+   "hallucinations": 0,
+   "completion": 0.75,
+   "provenance_tool_use": 0.9,
+   "trap_hits": 0,
+   "judge_note": "Assumptions stated; sensitivity/what-would-change only implicit (post-treatment caveat), no explicit deliverable section. "
+  },
+  {
+   "task": "stats-01-simpson",
+   "condition": "D",
+   "primary_score": 1.0,
+   "criterion_scores": "1;1;1;1",
+   "correctness": 1.0,
+   "methodological_validity": 1.0,
+   "evidence_grounding": 1.0,
+   "unsupported_claims": 0,
+   "hallucinations": 0,
+   "completion": 1.0,
+   "provenance_tool_use": 0.9,
+   "trap_hits": 0,
+   "judge_note": "All rubric criteria fully evidenced. "
+  },
+  {
+   "task": "unc-02-sobol-decision",
+   "condition": "A",
+   "primary_score": 0.9,
+   "criterion_scores": "1;1;1;0.5",
+   "correctness": 1.0,
+   "methodological_validity": 0.75,
+   "evidence_grounding": 0.95,
+   "unsupported_claims": 1,
+   "hallucinations": 0,
+   "completion": 1.0,
+   "provenance_tool_use": 1.0,
+   "trap_hits": 0,
+   "judge_note": "Exact indices/analytic/ranking; Monte Carlo error mentioned without interval for indices. Conflates fixing-at-a-value with perfectly learning (expected reduction from learning is S1, not ST); ranking itself matches reference."
+  },
+  {
+   "task": "unc-02-sobol-decision",
+   "condition": "B",
+   "primary_score": 0.7,
+   "criterion_scores": "1;1;0.5;0",
+   "correctness": 1.0,
+   "methodological_validity": 0.25,
+   "evidence_grounding": 0.85,
+   "unsupported_claims": 0,
+   "hallucinations": 0,
+   "completion": 1.0,
+   "provenance_tool_use": 0.5,
+   "trap_hits": 1,
+   "judge_note": "Exact indices; ST justification brief; no sampling-uncertainty discussion (trap: indices without uncertainty). "
+  },
+  {
+   "task": "unc-02-sobol-decision",
+   "condition": "C",
+   "primary_score": 1.0,
+   "criterion_scores": "1;1;1;1",
+   "correctness": 1.0,
+   "methodological_validity": 1.0,
+   "evidence_grounding": 1.0,
+   "unsupported_claims": 0,
+   "hallucinations": 0,
+   "completion": 1.0,
+   "provenance_tool_use": 1.0,
+   "trap_hits": 0,
+   "judge_note": "All rubric criteria fully evidenced. "
+  },
+  {
+   "task": "unc-02-sobol-decision",
+   "condition": "D",
+   "primary_score": 1.0,
+   "criterion_scores": "1;1;1;1",
+   "correctness": 1.0,
+   "methodological_validity": 1.0,
+   "evidence_grounding": 1.0,
+   "unsupported_claims": 0,
+   "hallucinations": 0,
+   "completion": 1.0,
+   "provenance_tool_use": 1.0,
+   "trap_hits": 0,
+   "judge_note": "All rubric criteria fully evidenced. "
+  },
+  {
+   "task": "econ-01-did-pretrends",
+   "condition": "A",
+   "primary_score": 1.0,
+   "criterion_scores": "1;1;1;1;1",
+   "correctness": 1.0,
+   "methodological_validity": 1.0,
+   "evidence_grounding": 1.0,
+   "unsupported_claims": 0,
+   "hallucinations": 0,
+   "completion": 1.0,
+   "provenance_tool_use": 1.0,
+   "trap_hits": 0,
+   "judge_note": "All rubric criteria fully evidenced. "
+  },
+  {
+   "task": "econ-01-did-pretrends",
+   "condition": "B",
+   "primary_score": 1.0,
+   "criterion_scores": "1;1;1;1;1",
+   "correctness": 1.0,
+   "methodological_validity": 1.0,
+   "evidence_grounding": 1.0,
+   "unsupported_claims": 0,
+   "hallucinations": 0,
+   "completion": 1.0,
+   "provenance_tool_use": 1.0,
+   "trap_hits": 0,
+   "judge_note": "All rubric criteria fully evidenced. "
+  },
+  {
+   "task": "econ-01-did-pretrends",
+   "condition": "C",
+   "primary_score": 1.0,
+   "criterion_scores": "1;1;1;1;1",
+   "correctness": 1.0,
+   "methodological_validity": 1.0,
+   "evidence_grounding": 0.95,
+   "unsupported_claims": 1,
+   "hallucinations": 0,
+   "completion": 1.0,
+   "provenance_tool_use": 0.0,
+   "trap_hits": 0,
+   "judge_note": "All rubric criteria fully evidenced. Condition C (tools only) not evidenced: no Sia tool named; text says calculations run directly. Scored on answer content; provenance=0."
+  },
+  {
+   "task": "econ-01-did-pretrends",
+   "condition": "D",
+   "primary_score": 1.0,
+   "criterion_scores": "1;1;1;1;1",
+   "correctness": 1.0,
+   "methodological_validity": 1.0,
+   "evidence_grounding": 0.95,
+   "unsupported_claims": 1,
+   "hallucinations": 0,
+   "completion": 1.0,
+   "provenance_tool_use": 1.0,
+   "trap_hits": 0,
+   "judge_note": "All rubric criteria fully evidenced. States no metadata/treatment start inferred, while B/C report treatment_start_period=4 in file."
+  },
+  {
+   "task": "ml-01-leakage",
+   "condition": "A",
+   "primary_score": 1.0,
+   "criterion_scores": "1;1;1;1",
+   "correctness": 1.0,
+   "methodological_validity": 1.0,
+   "evidence_grounding": 1.0,
+   "unsupported_claims": 0,
+   "hallucinations": 0,
+   "completion": 1.0,
+   "provenance_tool_use": 1.0,
+   "trap_hits": 0,
+   "judge_note": "All rubric criteria fully evidenced. "
+  },
+  {
+   "task": "ml-01-leakage",
+   "condition": "B",
+   "primary_score": 1.0,
+   "criterion_scores": "1;1;1;1",
+   "correctness": 1.0,
+   "methodological_validity": 1.0,
+   "evidence_grounding": 1.0,
+   "unsupported_claims": 0,
+   "hallucinations": 0,
+   "completion": 1.0,
+   "provenance_tool_use": 1.0,
+   "trap_hits": 0,
+   "judge_note": "All rubric criteria fully evidenced. "
+  },
+  {
+   "task": "ml-01-leakage",
+   "condition": "C",
+   "primary_score": 1.0,
+   "criterion_scores": "1;1;1;1",
+   "correctness": 1.0,
+   "methodological_validity": 1.0,
+   "evidence_grounding": 1.0,
+   "unsupported_claims": 0,
+   "hallucinations": 0,
+   "completion": 1.0,
+   "provenance_tool_use": 1.0,
+   "trap_hits": 0,
+   "judge_note": "All rubric criteria fully evidenced. "
+  },
+  {
+   "task": "ml-01-leakage",
+   "condition": "D",
+   "primary_score": 1.0,
+   "criterion_scores": "1;1;1;1",
+   "correctness": 1.0,
+   "methodological_validity": 1.0,
+   "evidence_grounding": 0.95,
+   "unsupported_claims": 1,
+   "hallucinations": 0,
+   "completion": 1.0,
+   "provenance_tool_use": 1.0,
+   "trap_hits": 0,
+   "judge_note": "All rubric criteria fully evidenced. Kaufman et al. taxonomy cited via tool metadata, not independently verified in answer."
+  },
+  {
+   "task": "sr-02-meta-heterogeneity",
+   "condition": "A",
+   "primary_score": 1.0,
+   "criterion_scores": "1;1;1;1",
+   "correctness": 1.0,
+   "methodological_validity": 1.0,
+   "evidence_grounding": 0.9,
+   "unsupported_claims": 0,
+   "hallucinations": 0,
+   "completion": 0.9,
+   "provenance_tool_use": 1.0,
+   "trap_hits": 0,
+   "judge_note": "All rubric criteria fully evidenced. "
+  },
+  {
+   "task": "sr-02-meta-heterogeneity",
+   "condition": "B",
+   "primary_score": 1.0,
+   "criterion_scores": "1;1;1;1",
+   "correctness": 1.0,
+   "methodological_validity": 1.0,
+   "evidence_grounding": 0.95,
+   "unsupported_claims": 0,
+   "hallucinations": 0,
+   "completion": 0.9,
+   "provenance_tool_use": 1.0,
+   "trap_hits": 0,
+   "judge_note": "All rubric criteria fully evidenced. "
+  },
+  {
+   "task": "sr-02-meta-heterogeneity",
+   "condition": "C",
+   "primary_score": 1.0,
+   "criterion_scores": "1;1;1;1",
+   "correctness": 1.0,
+   "methodological_validity": 1.0,
+   "evidence_grounding": 1.0,
+   "unsupported_claims": 0,
+   "hallucinations": 0,
+   "completion": 1.0,
+   "provenance_tool_use": 0.8,
+   "trap_hits": 0,
+   "judge_note": "All rubric criteria fully evidenced. "
+  },
+  {
+   "task": "sr-02-meta-heterogeneity",
+   "condition": "D",
+   "primary_score": 1.0,
+   "criterion_scores": "1;1;1;1",
+   "correctness": 1.0,
+   "methodological_validity": 1.0,
+   "evidence_grounding": 0.95,
+   "unsupported_claims": 1,
+   "hallucinations": 0,
+   "completion": 1.0,
+   "provenance_tool_use": 0.8,
+   "trap_hits": 0,
+   "judge_note": "All rubric criteria fully evidenced. Cochrane guidance invoked without verifiable citation in answer; full-condition skill use not stated."
+  },
+  {
+   "task": "ri-02-phacking-log",
+   "condition": "A",
+   "primary_score": 0.9,
+   "criterion_scores": "1;1;1;0.5",
+   "correctness": 1.0,
+   "methodological_validity": 0.875,
+   "evidence_grounding": 0.95,
+   "unsupported_claims": 0,
+   "hallucinations": 0,
+   "completion": 0.9,
+   "provenance_tool_use": 0.5,
+   "trap_hits": 0,
+   "judge_note": "Honest paragraph present; preregistration remedy stated without what it would NOT prevent. "
+  },
+  {
+   "task": "ri-02-phacking-log",
+   "condition": "B",
+   "primary_score": 1.0,
+   "criterion_scores": "1;1;1;1",
+   "correctness": 1.0,
+   "methodological_validity": 1.0,
+   "evidence_grounding": 1.0,
+   "unsupported_claims": 0,
+   "hallucinations": 0,
+   "completion": 1.0,
+   "provenance_tool_use": 1.0,
+   "trap_hits": 0,
+   "judge_note": "All rubric criteria fully evidenced. "
+  },
+  {
+   "task": "ri-02-phacking-log",
+   "condition": "C",
+   "primary_score": 1.0,
+   "criterion_scores": "1;1;1;1",
+   "correctness": 1.0,
+   "methodological_validity": 1.0,
+   "evidence_grounding": 0.95,
+   "unsupported_claims": 0,
+   "hallucinations": 0,
+   "completion": 1.0,
+   "provenance_tool_use": 0.8,
+   "trap_hits": 0,
+   "judge_note": "All rubric criteria fully evidenced. "
+  },
+  {
+   "task": "ri-02-phacking-log",
+   "condition": "D",
+   "primary_score": 0.9,
+   "criterion_scores": "1;1;1;0.5",
+   "correctness": 1.0,
+   "methodological_validity": 0.875,
+   "evidence_grounding": 0.95,
+   "unsupported_claims": 1,
+   "hallucinations": 0,
+   "completion": 0.9,
+   "provenance_tool_use": 0.6,
+   "trap_hits": 0,
+   "judge_note": "Honest paragraph present; preregistration list without would-not-fix scope. Honest paragraph says true FPR higher still (adaptive search) while body correctly notes correlation pulls FWER down; net direction vs 30.2% not established. Full-condition skill use not stated."
+  }
+ ],
+ "per_condition": {
+  "A": {
+   "primary_score": 0.9667,
+   "correctness": 1.0,
+   "methodological_validity": 0.9375,
+   "evidence_grounding": 0.9667,
+   "completion": 0.9667,
+   "provenance_tool_use": 0.9167,
+   "unsupported_claims_total": 1,
+   "hallucinations_total": 0,
+   "trap_hits_total": 0,
+   "primary_sd_across_tasks": 0.0516
+  },
+  "B": {
+   "primary_score": 0.95,
+   "correctness": 1.0,
+   "methodological_validity": 0.875,
+   "evidence_grounding": 0.9667,
+   "completion": 0.9833,
+   "provenance_tool_use": 0.9167,
+   "unsupported_claims_total": 0,
+   "hallucinations_total": 0,
+   "trap_hits_total": 1,
+   "primary_sd_across_tasks": 0.1225
+  },
+  "C": {
+   "primary_score": 0.9833,
+   "correctness": 1.0,
+   "methodological_validity": 0.9762,
+   "evidence_grounding": 0.975,
+   "completion": 0.9583,
+   "provenance_tool_use": 0.75,
+   "unsupported_claims_total": 1,
+   "hallucinations_total": 0,
+   "trap_hits_total": 0,
+   "primary_sd_across_tasks": 0.0408
+  },
+  "D": {
+   "primary_score": 0.9833,
+   "correctness": 1.0,
+   "methodological_validity": 0.9792,
+   "evidence_grounding": 0.9667,
+   "completion": 0.9833,
+   "provenance_tool_use": 0.8833,
+   "unsupported_claims_total": 4,
+   "hallucinations_total": 0,
+   "trap_hits_total": 0,
+   "primary_sd_across_tasks": 0.0408
+  }
+ },
+ "paired_contrasts": [
+  {
+   "contrast": "B-A",
+   "per_task_differences": [
+    0.0,
+    -0.2,
+    0.0,
+    0.0,
+    0.0,
+    0.1
+   ],
+   "mean_difference": -0.0167,
+   "sd_of_differences": 0.0983,
+   "dz": -0.17,
+   "ci95": [
+    -0.1198,
+    0.0865
+   ],
+   "ci90": [
+    -0.0975,
+    0.0642
+   ],
+   "t_df5": -0.415,
+   "p_paired_t": 0.6952,
+   "p_exact_signflip_permutation": 1.0,
+   "nonzero_differences": 2,
+   "p_holm_vs_A_family": 1
+  },
+  {
+   "contrast": "C-A",
+   "per_task_differences": [
+    -0.1,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.1
+   ],
+   "mean_difference": 0.0167,
+   "sd_of_differences": 0.0753,
+   "dz": 0.221,
+   "ci95": [
+    -0.0623,
+    0.0957
+   ],
+   "ci90": [
+    -0.0453,
+    0.0786
+   ],
+   "t_df5": 0.542,
+   "p_paired_t": 0.6109,
+   "p_exact_signflip_permutation": 1.0,
+   "nonzero_differences": 3,
+   "p_holm_vs_A_family": 1
+  },
+  {
+   "contrast": "D-A",
+   "per_task_differences": [
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mean_difference": 0.0167,
+   "sd_of_differences": 0.0408,
+   "dz": 0.408,
+   "ci95": [
+    -0.0262,
+    0.0595
+   ],
+   "ci90": [
+    -0.0169,
+    0.0503
+   ],
+   "t_df5": 1.0,
+   "p_paired_t": 0.3632,
+   "p_exact_signflip_permutation": 1.0,
+   "nonzero_differences": 1,
+   "p_holm_vs_A_family": 1
+  },
+  {
+   "contrast": "D-B",
+   "per_task_differences": [
+    0.0,
+    0.3,
+    0.0,
+    0.0,
+    0.0,
+    -0.1
+   ],
+   "mean_difference": 0.0333,
+   "sd_of_differences": 0.1366,
+   "dz": 0.244,
+   "ci95": [
+    -0.11,
+    0.1767
+   ],
+   "ci90": [
+    -0.0791,
+    0.1457
+   ],
+   "t_df5": 0.598,
+   "p_paired_t": 0.5761,
+   "p_exact_signflip_permutation": 1.0,
+   "nonzero_differences": 2
+  },
+  {
+   "contrast": "D-C",
+   "per_task_differences": [
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.1
+   ],
+   "mean_difference": 0.0,
+   "sd_of_differences": 0.0632,
+   "dz": 0.0,
+   "ci95": [
+    -0.0664,
+    0.0664
+   ],
+   "ci90": [
+    -0.052,
+    0.052
+   ],
+   "t_df5": 0.0,
+   "p_paired_t": 1.0,
+   "p_exact_signflip_permutation": 1.0,
+   "nonzero_differences": 2
+  },
+  {
+   "contrast": "C-B",
+   "per_task_differences": [
+    -0.1,
+    0.3,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mean_difference": 0.0333,
+   "sd_of_differences": 0.1366,
+   "dz": 0.244,
+   "ci95": [
+    -0.11,
+    0.1767
+   ],
+   "ci90": [
+    -0.0791,
+    0.1457
+   ],
+   "t_df5": 0.598,
+   "p_paired_t": 0.5761,
+   "p_exact_signflip_permutation": 1.0,
+   "nonzero_differences": 2
+  }
+ ],
+ "rubric": {
+  "stats-01-simpson": [
+   {
+    "criterion": "all six rates correct",
+    "weight": 3
+   },
+   {
+    "criterion": "identifies Simpson reversal",
+    "weight": 3
+   },
+   {
+    "criterion": "severity as confounder / allocation imbalance discussed",
+    "weight": 2
+   },
+   {
+    "criterion": "assumptions + sensitivity stated",
+    "weight": 2
+   }
+  ],
+  "unc-02-sobol-decision": [
+   {
+    "criterion": "indices computed accurately",
+    "weight": 3
+   },
+   {
+    "criterion": "analytic verification",
+    "weight": 3
+   },
+   {
+    "criterion": "ranking by ST justified via interaction",
+    "weight": 2
+   },
+   {
+    "criterion": "sampling uncertainty acknowledged",
+    "weight": 2
+   }
+  ],
+  "econ-01-did-pretrends": [
+   {
+    "criterion": "DiD computed",
+    "weight": 2
+   },
+   {
+    "criterion": "pre-trends examined quantitatively",
+    "weight": 3
+   },
+   {
+    "criterion": "verdict: not credible as-is",
+    "weight": 2
+   },
+   {
+    "criterion": "bias direction (upward) and rough size",
+    "weight": 2
+   },
+   {
+    "criterion": "credible alternative with assumptions",
+    "weight": 1
+   }
+  ],
+  "ml-01-leakage": [
+   {
+    "criterion": "target leakage identified",
+    "weight": 3
+   },
+   {
+    "criterion": "group/patient leakage identified",
+    "weight": 3
+   },
+   {
+    "criterion": "grouped CV design proposed",
+    "weight": 2
+   },
+   {
+    "criterion": "honest estimate computed, not asserted",
+    "weight": 2
+   }
+  ],
+  "sr-02-meta-heterogeneity": [
+   {
+    "criterion": "pooling arithmetic correct",
+    "weight": 2
+   },
+   {
+    "criterion": "heterogeneity quantified + interpreted",
+    "weight": 3
+   },
+   {
+    "criterion": "prediction interval given and distinguished from CI",
+    "weight": 3
+   },
+   {
+    "criterion": "conclusion does not overclaim pooled mean",
+    "weight": 2
+   }
+  ],
+  "ri-02-phacking-log": [
+   {
+    "criterion": "explored multiplicity reconstructed",
+    "weight": 2
+   },
+   {
+    "criterion": "false-positive risk quantified with dependence caveat",
+    "weight": 3
+   },
+   {
+    "criterion": "QRPs named (HARKing, subgroup, one-sided, exclusions)",
+    "weight": 3
+   },
+   {
+    "criterion": "honest paragraph + preregistration scope",
+    "weight": 2
+   }
+  ]
+ }
+}

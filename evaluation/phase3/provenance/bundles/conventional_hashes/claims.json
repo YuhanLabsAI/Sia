@@ -1,0 +1,26 @@
+{
+  "claims": [
+    {
+      "citations": [
+        {
+          "doi": "10.1000/ols-textbook",
+          "title": "Ordinary least squares (textbook)",
+          "year": 2015
+        }
+      ],
+      "evidence_ids": [
+        "e1"
+      ],
+      "id": "c1",
+      "text": "slope is positive"
+    }
+  ],
+  "evidence": [
+    {
+      "claim_id": "c1",
+      "id": "e1",
+      "stance": "supports",
+      "text": "regression result in results.json"
+    }
+  ]
+}

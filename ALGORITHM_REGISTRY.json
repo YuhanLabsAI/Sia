@@ -265,11 +265,11 @@
    "checked_on": "2026-12-28"
   },
   {
-   "name": "Evaluator-guided idea-cycle search with rubric verification (Sia discovery-instrument pattern)",
+   "name": "Evaluator-guided idea-cycle search with rubric verification (a prior autonomous research system pattern)",
    "family": "search / experimental optimization",
    "mathematical_basis": "Iterated propose->execute->evaluate cycles against a sealed evaluator and typed rubrics; selection by verified score/correctness with attempt-history provenance; no-winner fallback to best verified candidate",
    "complexity": "O(idea_cycles * attempts * cost(evaluation)); dominated by evaluator and agent cost upstream",
-   "reference": "prior published work 2026, prior published work, ; repo Sia's discovery instruments commit ",
+   "reference": "prior published work 2026, prior published work, ; repo the prior system commit ",
    "limitations": "Hill-climbing/myopic search and limited ideation radius (paper abstract); validity bounded by evaluator/rubric quality; upstream form requires paid full-permission agents — rejected for Sia",
    "implementation": "Not implemented as an autonomous loop in Sia by design; host agent runs cycles, Sia provides/plans ledger, rubric-check, evidence-schema and selection-provenance instruments (SCIENTIFIC_ENGINEERING_GAP_ANALYSIS.json)",
    "checked_on": "2026-12-28"

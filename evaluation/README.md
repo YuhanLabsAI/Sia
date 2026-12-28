@@ -19,7 +19,7 @@ python3 evaluation/harness.py   # writes evaluation/results.json
   cited as such.
 - **True LLM evaluation: BLOCKED** in this run (no paid model authorized).
   Exact procedure below.
-- **Baseline D (external autonomous-system comparison): BLOCKED** — requires Docker +
+- **Baseline D (a prior autonomous research system): BLOCKED** — requires Docker +
   coding-agent CLIs + paid API keys, outside the zero-spend constraint.
   Documented, not faked. See `the design documentation`.
 

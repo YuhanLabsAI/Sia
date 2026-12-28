@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- SIR parameterisation fix (2026-12-28, local; not yet released):
+  `sia.simulation.sir` beta/gamma are now textbook rates per unit
+  time with standard mass action dS/dt=-beta*S*I/N and R0=beta/gamma
+  (one step = one time unit; rates may exceed 1; do not pre-scale
+  beta by 1/N). Previously beta was an unnormalised per-contact
+  probability, so R0=0.5 inputs infected ~the whole population
+  (Phase III phys-02 finding). Breaking for anyone who pre-scaled
+  beta by 1/N: un-scale it. Regression test vs the final-size
+  equation (R0=3 attack rate ~94.05%; R0=0.5 dies out) in
+  `tests/test_sia.py`; schema snapshot regenerated from the live
+  registry (also syncing previously stale OpenAlex/dedup/meta
+  entries). No version bump, no tool id or SRP change.
 - Professional-cleanliness audit (2026-12-28, local; not yet released):
   engine/tool spec versions unified at 0.2.0 in the registry and
   `schemas/tool-registry.json`; stale counts and not-yet-implemented
@@ -58,22 +70,22 @@ Not published to PyPI. Upgrade: `git pull && python3 -m pip install -e . --upgra
   CPU-only `Dockerfile` (Docker never required); reports added:
   `SECURITY_VALIDATION_REPORT.md`, `REPRODUCIBILITY_REPORT.md`,
   `the release documentation`.
-- Attribution: independent reimplementation inspired by Sia
-  Sia's discovery instruments (Apache-2.0; prior published work prior published work), no copied
-  code; see `NOTICE` and `the design documentation`.
+- Native instruments: research-task contracts, evaluators, sealed
+  evaluation, ablations, campaigns and run inspection are part of Sia,
+  implementing concepts also described in prior published work; no
+  third-party code copied; see `NOTICE` for attribution.
 - Known blockers carried honestly: no GPU validation, skills not
   behaviourally evaluated with a host agent, OpenAlex live success
   unproven (`KNOWN_LIMITATIONS.md`).
 
 ### Phase II Track A (2026-12-28, included in 0.2.0)
-- Upstream investigation of Sia's discovery instruments (commit
-  ``, Apache-2.0):
+- Design-evidence records for the native discovery instruments:
   `the design documentation`,
   `the capability documentation`,
   `SCIENTIFIC_ENGINEERING_GAP_ANALYSIS.json`,
   `the design documentation`, `the baseline documentation`.
-  Instruments extracted as decisions; autonomous pipeline, yolo agent
-  launching, internal LLM, mandatory Docker/Slurm rejected.
+  Instruments integrated as native Sia tools; autonomous pipeline,
+  agent launching, internal LLM, mandatory Docker/Slurm rejected.
 - Documentation reconciled to published state (Apache-2.0, public
   YuhanLabsAI/Sia, the project specification present).
 

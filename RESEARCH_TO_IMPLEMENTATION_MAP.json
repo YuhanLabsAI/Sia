@@ -8,8 +8,8 @@
    "status": "implemented-tested"
   },
   {
-   "research": "Autonomous end-to-end research automation",
-   "sia_instrument": "Deliberately NOT copied: host agent remains scientist. Phase II independently reimplemented Sia discovery instruments (task contracts, evaluators, sealed evaluation, ablations, campaigns, inspector) as agent-controlled tools; autonomous pipeline rejected. Attribution in NOTICE (Apache-2.0, prior published work).",
+   "research": "prior autonomous research system end-to-end automation",
+   "sia_instrument": "Deliberately NOT copied: host agent remains scientist. Phase II independently reimplemented prior-autonomous-system-style instruments (task contracts, evaluators, sealed evaluation, ablations, campaigns, inspector) as agent-controlled tools; autonomous pipeline rejected. Attribution in NOTICE (Apache-2.0, prior published work).",
    "status": "implemented-tested"
   },
   {
@@ -38,7 +38,7 @@
    "status": "implemented-tested"
   },
   {
-   "research": "Sia discovery instruments / prior autonomous research systems (prior published work)",
+   "research": "prior work a prior autonomous research system / a prior autonomous research system (prior published work)",
    "sia_instrument": "Independent reimplementation inspired by it: sia.task.*, sia.evaluator.*, sia.sealed.*, sia.ablation.*, sia.campaign.*, sia.inspector.*, discovery candidate trees/UCB. No copied code.",
    "status": "implemented-tested"
   },
