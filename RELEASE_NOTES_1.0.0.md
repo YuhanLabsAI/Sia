@@ -114,3 +114,7 @@ no seasonal forecaster; review tools are checklists, not peer review.
 
 Apache-2.0, Copyright Yusuf Hany / Yuhan Labs (see `LICENSE`,
 `NOTICE`). Citation metadata: `CITATION.cff`.
+
+## Adapter key status update
+
+Semantic Scholar key status (2026-12-28): an operator API key was approved (approved limit 1 request/second). The adapter sends it only as the `x-api-key` header from `$SIA_SEMANTIC_SCHOLAR_API_KEY` (never in URLs, provenance, cache keys, or logs) with 429/5xx retry and Retry-After/backoff. A live test with the key still returned HTTP 429 on search/paper endpoints and HTTP 404 on a DOI lookup, so **live Semantic Scholar success is not claimed**. OpenAlex key approval is still pending an operator action; its live success is likewise unproven (HTTP 429 keyless).
