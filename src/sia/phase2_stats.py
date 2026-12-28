@@ -1887,10 +1887,18 @@ def causal_iv(params, ctx):
     first = _ols(ZX, d)
     reduced = _ols(ZX, y)
     pi, se_pi = first["beta"][1], first["se"][1]
-    if se_pi:
-        first_F = (pi / se_pi) ** 2
-    elif pi:
+    # A perfect first stage leaves only floating-point residue in the
+    # residuals; its size varies by Python version (exactly zero on
+    # 3.12, ~1e-16 relative on 3.10/3.11), so detect it with a relative
+    # tolerance rather than se_pi == 0.
+    d_scale = max(1.0, max(abs(v) for v in d))
+    perfect_first = pi != 0 and max(
+        abs(r) for r in first["residuals"]) <= 1e-10 * d_scale
+    if perfect_first:
+        se_pi = 0.0
         first_F = math.inf  # perfect first stage (serialised as null)
+    elif se_pi:
+        first_F = (pi / se_pi) ** 2
     else:
         first_F = 0.0  # instrument does not move treatment at all
     # 2SLS: X_hat = [d_hat, X], regress y on it; correct SEs use original d
