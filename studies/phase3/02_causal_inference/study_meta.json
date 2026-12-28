@@ -1,0 +1,16 @@
+{
+  "commit_sha": "COMMIT_SHA_PLACEHOLDER: this checkout has no local .git directory; replace with the real commit SHA when the study is committed. Do not treat this placeholder as a verified revision.",
+  "data_provenance": "SYNTHETIC, generated in run_study.py with fixed seeds and known ground truth (ATE=1.76 main arm; IV effect 1.5; DiD ATT 2.5). No real persons.",
+  "domain": "causal inference",
+  "limitations": [
+    "Synthetic DGP is favourable to the fitted models (logistic PS, linear outcome are correctly specified); real data will not be.",
+    "Unconfoundedness is untestable; E-value bounds, not eliminates, that risk.",
+    "Matching SE ignores PS estimation (tool states this itself)."
+  ],
+  "question": "Which estimators recover a known ATE under measured confounding, how large is naive bias, what does mediator adjustment do, and how fragile is the estimate to unmeasured confounding (E-value)?",
+  "sia_version": "0.2.0",
+  "study_date": "2026-12-28",
+  "study_dir": "02_causal_inference",
+  "study_id": "phase3-02-causal-inference",
+  "title": "Causal inference under measured confounding: naive vs propensity vs AIPW vs IV vs DiD against known truth"
+}

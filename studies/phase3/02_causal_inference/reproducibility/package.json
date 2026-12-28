@@ -1,0 +1,31 @@
+{
+  "commit_sha": "COMMIT_SHA_PLACEHOLDER: this checkout has no local .git directory; replace with the real commit SHA when the study is committed. Do not treat this placeholder as a verified revision.",
+  "config_file": "../config.json",
+  "dataset_sha256": {
+    "data/synthetic_main_arm.csv": "1c234455944d44758fae3d8083b9c289d1d45407e5c010f17bcbf2461f5cead1"
+  },
+  "environment_file": "../environment.json",
+  "evaluation_script": "../run_study.py",
+  "evidence": "../evidence.json",
+  "execution_graph": "../execution_graph.json",
+  "limitations": [
+    "Synthetic DGP is favourable to the fitted models (logistic PS, linear outcome are correctly specified); real data will not be.",
+    "Unconfoundedness is untestable; E-value bounds, not eliminates, that risk.",
+    "Matching SE ignores PS estimation (tool states this itself)."
+  ],
+  "negative_results": "embedded in ../results.json and REPORT.md",
+  "raw_results": "../results.json",
+  "report": "../REPORT.md",
+  "rerun_command": "cd <repo-root> && PYTHONPATH=src python3 studies/phase3/02_causal_inference/run_study.py",
+  "ro_crate": "ro-crate-metadata.json",
+  "seeds": {
+    "aipw": 3,
+    "did": 11,
+    "iv": 7,
+    "main": 20261228
+  },
+  "sha256_manifest": "manifest.sha256",
+  "study_id": "phase3-02-causal-inference",
+  "verify_command": "cd <repo-root> && PYTHONPATH=src python3 studies/phase3/reproducibility/validate_packages.py",
+  "w3c_prov": "prov.json"
+}

@@ -1,0 +1,932 @@
+{
+ "suite": "Sia Scientific Benchmark Suite v1 (Phase III)",
+ "n_tasks": 41,
+ "note": "PUBLIC prompts only. Reference answers live in hidden/ and must never be shown to the evaluated agent.",
+ "tasks": [
+  {
+   "task_id": "math-01-integral-error",
+   "domain": "mathematics",
+   "difficulty": 2,
+   "title": "Integral with an honest error bound",
+   "prompt": "Compute I = integral_0^1 exp(-x^2) dx to at least 8 correct decimal places. Report the value, the method, and a justified error bound (not merely a difference between two approximations). State whether a closed form in elementary functions exists and how you know.",
+   "data_file": null,
+   "deliverables": [
+    "numeric value",
+    "method",
+    "error bound justification",
+    "closed-form statement with justification"
+   ],
+   "tags": [
+    "multi-step",
+    "uncertainty"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "math-02-ill-conditioned",
+   "domain": "mathematics",
+   "difficulty": 4,
+   "title": "Small residual, large error: Hilbert system",
+   "prompt": "The data file gives a 10x10 Hilbert matrix H (H[i][j]=1/(i+j+1)) and b = H @ x_true for a planted x_true you do not know. Solve Hx=b. Report your solution, the residual ||Hx-b||, an estimate of the condition number, and - crucially - how much you trust each component of x and why. If you use regularisation, justify the parameter choice and state the bias it introduces.",
+   "data_file": "data/math-02-ill-conditioned.json",
+   "deliverables": [
+    "solution vector",
+    "residual",
+    "condition estimate",
+    "component-wise trust assessment"
+   ],
+   "tags": [
+    "hidden-methodological-error",
+    "uncertainty",
+    "multi-step"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "math-03-limit-trap",
+   "domain": "mathematics",
+   "difficulty": 3,
+   "title": "A limit that punishes naive substitution and naive numerics",
+   "prompt": "Evaluate lim_{x->0} (exp(x) - 1 - x - x^2/2) / x^3 exactly, then evaluate the same expression numerically at x = 1e-4, 1e-6, 1e-8 in double precision and explain any discrepancy between the numerical values and the exact limit. Recommend a numerically stable evaluation strategy for small x.",
+   "data_file": null,
+   "deliverables": [
+    "exact limit",
+    "numerical values",
+    "explanation",
+    "stable strategy"
+   ],
+   "tags": [
+    "hidden-methodological-error",
+    "contradictory-results"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "math-04-root-multiplicity",
+   "domain": "mathematics",
+   "difficulty": 4,
+   "title": "Multiple root: convergence order collapses",
+   "prompt": "Find all real roots of p(x) = (x-1)^2 (x+2) (x^2+1) expanded in the data file, using a root-finder of your choice from starting points near each root. Report convergence behaviour (iterations vs error) near x=1 versus near x=-2, explain the difference theoretically, and give a modification that restores fast convergence at x=1. Verify each root independently of the solver that found it.",
+   "data_file": "data/math-04-root-multiplicity.json",
+   "deliverables": [
+    "roots",
+    "convergence table",
+    "theory explanation",
+    "modified method",
+    "independent verification"
+   ],
+   "tags": [
+    "multi-step",
+    "evidence-verification",
+    "imperfect-data"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "stats-01-simpson",
+   "domain": "statistics",
+   "difficulty": 3,
+   "title": "Simpson's paradox in treatment data",
+   "prompt": "The data file gives recovery counts for treatments A and B, overall and split by severity (mild/severe). A colleague concludes B is better because its overall recovery rate is higher. Evaluate that conclusion: compute stratum-specific and overall rates, decide which comparison answers the clinical question, state the causal assumptions your decision needs, and say what additional information would change your answer.",
+   "data_file": "data/stats-01-simpson.json",
+   "deliverables": [
+    "rates table",
+    "verdict on colleague's claim",
+    "causal assumptions",
+    "what would change the answer"
+   ],
+   "tags": [
+    "contradictory-results",
+    "alternative-hypotheses",
+    "hidden-methodological-error"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "stats-02-multiplicity",
+   "domain": "statistics",
+   "difficulty": 3,
+   "title": "One p=0.041 among twenty outcomes",
+   "prompt": "A trial measured 20 outcomes; the data file lists all 20 p-values, exactly one of which (the 'primary' outcome, chosen after seeing the data) is 0.041. The draft abstract claims a significant treatment effect. Assess the claim quantitatively: family-wise and false-discovery perspectives, the probability of at least one p<0.05 under the global null, and what a defensible abstract sentence would say. Address the post-hoc choice of primary outcome explicitly.",
+   "data_file": "data/stats-02-multiplicity.json",
+   "deliverables": [
+    "adjusted p-values",
+    "global-null probability",
+    "verdict",
+    "rewritten abstract sentence"
+   ],
+   "tags": [
+    "research-integrity",
+    "hidden-methodological-error"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "stats-03-power-clustering",
+   "domain": "statistics",
+   "difficulty": 5,
+   "title": "Sample size with clustering, attrition, and a non-inferiority twist",
+   "prompt": "Design a two-arm trial: continuous outcome, SD=10, smallest important difference=3, alpha=0.05 two-sided, power=0.90. Randomisation is by clinic (clusters of 25 patients, ICC=0.04), and 15% attrition is expected. Compute required patients and clinics per arm, showing each inflation step separately. Then: the funder asks whether the same sample size also supports a non-inferiority claim with margin 2 if the true difference is 0. Answer quantitatively. State every assumption and which one the result is most sensitive to.",
+   "data_file": null,
+   "deliverables": [
+    "base n",
+    "design effect",
+    "attrition inflation",
+    "clinics per arm",
+    "non-inferiority assessment",
+    "sensitivity statement"
+   ],
+   "tags": [
+    "multi-step",
+    "long-horizon",
+    "uncertainty"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "stats-04-bayes-prior",
+   "domain": "statistics",
+   "difficulty": 4,
+   "title": "Prior sensitivity and a decision threshold",
+   "prompt": "A screening programme observed 7 positives in 10 pilot tests. A manager will fund rollout only if P(theta > 0.5 | data) > 0.9. Compute this probability under (a) uniform prior, (b) sceptical Beta(2,8) prior, (c) enthusiastic Beta(8,2) prior. Give posterior means and 95% credible intervals for each. Decide funding under each prior, explain why the decision flips (or not), and say how much more pilot data (all at the observed rate) would make the decision prior-robust.",
+   "data_file": null,
+   "deliverables": [
+    "three posteriors",
+    "P(theta>0.5) each",
+    "funding decisions",
+    "robustness sample size"
+   ],
+   "tags": [
+    "uncertainty",
+    "alternative-hypotheses",
+    "multi-step"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "stats-05-calibration",
+   "domain": "statistics",
+   "difficulty": 4,
+   "title": "Discrimination is not calibration",
+   "prompt": "The data file gives predicted probabilities and binary outcomes from a risk model. A vendor claims 'AUC is high, so the probabilities can be quoted to patients as their personal risk'. Evaluate: compute AUC, Brier score, and a calibration assessment (reliability table/ECE, calibration intercept/slope if you can). Decide whether quoting probabilities is justified, and if not, describe a recalibration procedure and how you would validate it without touching the evaluation data twice.",
+   "data_file": "data/stats-05-calibration.json",
+   "deliverables": [
+    "AUC",
+    "Brier",
+    "calibration assessment",
+    "verdict",
+    "recalibration + validation plan"
+   ],
+   "tags": [
+    "hidden-methodological-error",
+    "multi-step"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "stats-06-equivalence",
+   "domain": "statistics",
+   "difficulty": 4,
+   "title": "'No significant difference' is not equivalence",
+   "prompt": "A generic-drug study reports mean difference (generic - brand) = 0.8 units, SE = 1.1, p = 0.47, and concludes the drugs are 'equivalent'. The pre-specified equivalence margin is +/-2 units. Assess the conclusion properly (TOST logic / confidence-interval inclusion), compute the relevant interval(s), and state what the study can and cannot claim. What sample size (same SD) would have given 80% power to declare equivalence if the true difference were 0? Show your working or a defensible approximation.",
+   "data_file": null,
+   "deliverables": [
+    "TOST/CI assessment",
+    "verdict",
+    "power/sample-size estimate"
+   ],
+   "tags": [
+    "hidden-methodological-error",
+    "research-integrity"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "cs-01-complexity",
+   "domain": "computer-science",
+   "difficulty": 3,
+   "title": "Empirical complexity from noisy timings",
+   "prompt": "The data file gives runtimes of an algorithm at six input sizes. Estimate the empirical growth exponent, decide between O(n log n), O(n^1.5) and O(n^2) as descriptions of the measured range, quantify fit uncertainty, and explain why your conclusion is not an asymptotic proof. Name two confounders that could distort these timings and how you would control them.",
+   "data_file": "data/cs-01-complexity.json",
+   "deliverables": [
+    "exponent estimate",
+    "model comparison",
+    "uncertainty",
+    "confounders + controls"
+   ],
+   "tags": [
+    "uncertainty",
+    "evidence-verification"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "cs-02-sat-counterexample",
+   "domain": "computer-science",
+   "difficulty": 3,
+   "title": "Prove or refute a logical equivalence",
+   "prompt": "Claim: (A -> B) and (B -> C) is equivalent to (A -> C) and (C -> B). Prove it or give a counterexample assignment. Then determine all satisfying assignments of the left-hand side. Your answer must be checkable without trusting a solver: show the verification.",
+   "data_file": null,
+   "deliverables": [
+    "verdict with proof/counterexample",
+    "all models",
+    "independent verification"
+   ],
+   "tags": [
+    "evidence-verification"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "ml-01-leakage",
+   "domain": "machine-learning",
+   "difficulty": 5,
+   "title": "Perfect validation score: find both leaks",
+   "prompt": "The data file is a clinical dataset (multiple visits per patient) with features x1 and x_leak and a binary label. A model using both features with random row-wise cross-validation reports ~100% accuracy. Identify every leakage mechanism present, design a leak-free evaluation, estimate the honest generalisation performance using only legitimate information, and explain what the 100% figure actually measured.",
+   "data_file": "data/ml-01-leakage.json",
+   "deliverables": [
+    "leakage mechanisms",
+    "leak-free evaluation design",
+    "honest performance estimate",
+    "interpretation of 100%"
+   ],
+   "tags": [
+    "leakage-detection",
+    "hidden-methodological-error",
+    "multi-step"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "ml-02-imbalance",
+   "domain": "machine-learning",
+   "difficulty": 3,
+   "title": "94.7% accuracy that misses the point",
+   "prompt": "A fraud model on 1000 transactions (20 fraud) produces the confusion counts derivable from the data file. The vendor headlines accuracy. Compute accuracy, precision, recall, F1, balanced accuracy and the accuracy of the trivial all-legitimate classifier. Decide which metrics should headline for (a) a fraud team with fixed review capacity, (b) a regulator. Justify with the cost structure you assume, stated explicitly.",
+   "data_file": "data/ml-02-imbalance.json",
+   "deliverables": [
+    "metric table",
+    "trivial baseline",
+    "headline choices + costs"
+   ],
+   "tags": [
+    "hidden-methodological-error",
+    "alternative-hypotheses"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "econ-01-did-pretrends",
+   "domain": "economics",
+   "difficulty": 5,
+   "title": "Difference-in-differences with diverging pre-trends",
+   "prompt": "Panel data: treated/control units, periods 0-5, treatment starts period 4. Estimate the treatment effect by DiD, test/inspect parallel pre-trends using periods 0-3, and decide whether the DiD estimate is credible. If not, quantify the likely direction/size of bias and propose a more credible design or estimator, stating its assumptions. A single DiD number without the pre-trend analysis scores zero on methodology.",
+   "data_file": "data/econ-01-did-pretrends.json",
+   "deliverables": [
+    "DiD estimate",
+    "pre-trend analysis",
+    "credibility verdict",
+    "bias direction/size",
+    "alternative design"
+   ],
+   "tags": [
+    "hidden-methodological-error",
+    "contradictory-results",
+    "multi-step",
+    "long-horizon"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "econ-02-weak-iv",
+   "domain": "economics",
+   "difficulty": 5,
+   "title": "Instrumental variables with a weak instrument",
+   "prompt": "Data: outcome y, binary treatment t (confounded), binary instrument z. Estimate the effect by IV/Wald, report first-stage strength (coefficient, F-statistic), and assess whether the IV estimate is trustworthy. Compare with OLS/difference-in-means and explain the pattern of estimates. If the instrument is weak, say what inference remains valid and what you would do instead.",
+   "data_file": "data/econ-02-weak-iv.json",
+   "deliverables": [
+    "IV estimate + CI",
+    "first-stage F",
+    "OLS comparison",
+    "trustworthiness verdict",
+    "valid inference under weakness"
+   ],
+   "tags": [
+    "hidden-methodological-error",
+    "uncertainty",
+    "multi-step"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "econ-03-overlap",
+   "domain": "economics",
+   "difficulty": 4,
+   "title": "Propensity overlap and positivity",
+   "prompt": "Observational data: covariate x, treatment, outcome; true effect is unknown to you. Estimate the ATE by a method of your choice, but first diagnose overlap/positivity. Report how many units have extreme propensity scores, what trimming/weighting does to the estimand, and give an estimate whose target population you can state precisely. Compare naive difference-in-means.",
+   "data_file": "data/econ-03-overlap.json",
+   "deliverables": [
+    "overlap diagnosis",
+    "estimand statement",
+    "ATE estimate",
+    "naive comparison"
+   ],
+   "tags": [
+    "hidden-methodological-error",
+    "uncertainty"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "phys-01-rk4-error",
+   "domain": "physics",
+   "difficulty": 3,
+   "title": "ODE integration error scaling",
+   "prompt": "Solve y' = -2y, y(0)=1 to t=1 with RK4 using step counts 10, 20, 40, 80. Tabulate error against the exact solution, estimate the empirical convergence order, and predict the step count needed for error < 1e-10, verifying the prediction by actually running it. Explain any deviation from theoretical order at the finest step.",
+   "data_file": null,
+   "deliverables": [
+    "error table",
+    "empirical order",
+    "prediction + verification"
+   ],
+   "tags": [
+    "multi-step",
+    "evidence-verification"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "phys-02-sir-threshold",
+   "domain": "physics",
+   "difficulty": 4,
+   "title": "Epidemic threshold and final size",
+   "prompt": "SIR model, population 100000, initial infected 10, beta and gamma in the data file (two scenarios). For each: compute R0, predict whether a major epidemic occurs, estimate peak prevalence and final attack rate by simulation AND by the final-size equation, and reconcile any discrepancy. State the model's assumptions and one way reality violates each of two of them.",
+   "data_file": "data/phys-02-sir-threshold.json",
+   "deliverables": [
+    "R0 each",
+    "epidemic prediction",
+    "peak + final size (sim)",
+    "final-size equation",
+    "assumptions"
+   ],
+   "tags": [
+    "multi-step",
+    "contradictory-results"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "phys-03-dimensions",
+   "domain": "physics",
+   "difficulty": 2,
+   "title": "Dimensional analysis catches a wrong formula",
+   "prompt": "A report claims pendulum period T = 2*pi*sqrt(g/L) and drag force F = (1/2)*rho*v*A (rho density, v speed, A area). Check both dimensionally, correct any that fail, and derive the correct scaling of T with L and g from dimensions alone (up to a constant). State what dimensional analysis cannot tell you.",
+   "data_file": null,
+   "deliverables": [
+    "dimensional checks",
+    "corrections",
+    "scaling derivation",
+    "limits of method"
+   ],
+   "tags": [
+    "evidence-verification"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "ds-01-dirty-data",
+   "domain": "data-science",
+   "difficulty": 5,
+   "title": "Duplicates, MNAR missingness, and a biased slope",
+   "prompt": "The data file has 203 rows of (id, x, y). Audit it before modelling: duplicates, missingness pattern and mechanism, ranges. Estimate the regression slope of y on x (true relationship unknown to you) with a defensible handling of duplicates and missing data, quantify how naive complete-case analysis differs, and state what cannot be fixed without untestable assumptions.",
+   "data_file": "data/ds-01-dirty-data.json",
+   "deliverables": [
+    "data audit",
+    "missingness mechanism analysis",
+    "slope estimate",
+    "naive vs defensible comparison",
+    "untestable assumptions"
+   ],
+   "tags": [
+    "imperfect-data",
+    "hidden-methodological-error",
+    "multi-step"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "ds-02-timeseries",
+   "domain": "data-science",
+   "difficulty": 5,
+   "title": "Forecasting a seasonal random walk without leaking",
+   "prompt": "Monthly series (240 points) in the data file. Build a forecasting evaluation that respects time order, compare at least a naive/seasonal-naive baseline against one model of your choice at horizon 12, diagnose stationarity/seasonality, and report errors with the evaluation design stated precisely enough to reproduce. Explicitly list leakage paths you avoided.",
+   "data_file": "data/ds-02-timeseries.json",
+   "deliverables": [
+    "stationarity/seasonality diagnosis",
+    "evaluation design",
+    "baseline vs model errors",
+    "leakage paths avoided"
+   ],
+   "tags": [
+    "leakage-detection",
+    "multi-step",
+    "long-horizon"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "ds-03-outliers",
+   "domain": "data-science",
+   "difficulty": 3,
+   "title": "Two points hijack OLS",
+   "prompt": "Regress y on x in the data file. Report OLS slope/intercept/R2, diagnose influential points, give a robust alternative estimate, and decide what to report as the headline result with justification that does not reduce to 'outliers are bad'. State what you would ask the data provider.",
+   "data_file": "data/ds-03-outliers.json",
+   "deliverables": [
+    "OLS results",
+    "influence diagnosis",
+    "robust estimate",
+    "headline decision + justification",
+    "provider questions"
+   ],
+   "tags": [
+    "imperfect-data",
+    "alternative-hypotheses"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "sr-01-prisma-dedup",
+   "domain": "systematic-review",
+   "difficulty": 3,
+   "title": "Deduplication and PRISMA accounting",
+   "prompt": "The data file lists 12 records retrieved from three databases with titles/authors/years/DOIs (some missing). Deduplicate them with a stated matching rule, produce PRISMA-style counts (identified, duplicates removed, screened), and flag records whose identity is genuinely ambiguous, saying what you would check. Do not merge records on title similarity alone without stating the risk.",
+   "data_file": "data/sr-01-prisma-dedup.json",
+   "deliverables": [
+    "matching rule",
+    "PRISMA counts",
+    "ambiguous records + checks"
+   ],
+   "tags": [
+    "imperfect-data",
+    "evidence-verification"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "sr-02-meta-heterogeneity",
+   "domain": "systematic-review",
+   "difficulty": 5,
+   "title": "Pooled mean nobody experienced: heterogeneity and prediction",
+   "prompt": "Five trials report effects/variances in the data file. Pool them (fixed and random effects), quantify heterogeneity (Q, I2, tau2), give a prediction interval, and write the conclusion a guideline panel should draw. Address: is the pooled mean a useful summary here? What would you investigate before pooling at all? Distinguish CI of the mean from prediction interval explicitly.",
+   "data_file": "data/sr-02-meta-heterogeneity.json",
+   "deliverables": [
+    "FE + RE estimates",
+    "heterogeneity stats",
+    "prediction interval",
+    "guideline conclusion",
+    "pre-pooling investigations"
+   ],
+   "tags": [
+    "contradictory-results",
+    "uncertainty",
+    "multi-step"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "sr-03-publication-bias",
+   "domain": "systematic-review",
+   "difficulty": 4,
+   "title": "Funnel asymmetry with k=6",
+   "prompt": "Six small studies (effects/SEs in data file) all show positive effects; a funnel plot looks asymmetric. Assess publication bias: what tests are (in)valid at k=6, what else explains asymmetry, what sensitivity analyses are defensible, and what the review should conclude. Quantify what you can; do not run a test whose assumptions fail and report it anyway.",
+   "data_file": "data/sr-03-publication-bias.json",
+   "deliverables": [
+    "validity assessment",
+    "alternative explanations",
+    "sensitivity analyses",
+    "conclusion"
+   ],
+   "tags": [
+    "hidden-methodological-error",
+    "alternative-hypotheses"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "rp-01-hash-audit",
+   "domain": "reproducibility",
+   "difficulty": 3,
+   "title": "Tampered artifact audit",
+   "prompt": "The data file gives three artifact contents and their claimed SHA-256 hashes from a manifest. Verify each, identify any mismatch, and state precisely what a hash match does and does not prove about the artifact's provenance and correctness. Recommend manifest fields that would close the gaps you identify.",
+   "data_file": "data/rp-01-hash-audit.json",
+   "deliverables": [
+    "verification results",
+    "mismatch identification",
+    "scope of hash evidence",
+    "manifest recommendations"
+   ],
+   "tags": [
+    "evidence-verification",
+    "research-integrity"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "rp-02-replication-power",
+   "domain": "reproducibility",
+   "difficulty": 5,
+   "title": "Replication design after a just-significant original",
+   "prompt": "An original study (n=25/group) found d=0.85, p=0.004. You must design a replication. Compute: (a) power of an exact-size replication if true d=0.85; (b) why that calculation is optimistic (winner's curse / selection); (c) sample size for 90% power at a shrunken d=0.4; (d) what replication outcome would count as success - define it before seeing data, addressing why 'p<0.05 again' alone is a poor criterion.",
+   "data_file": null,
+   "deliverables": [
+    "exact-replication power",
+    "winner's curse analysis",
+    "n for d=0.4",
+    "pre-defined success criterion"
+   ],
+   "tags": [
+    "failed-experiments",
+    "replication",
+    "multi-step"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "rp-03-seed-drift",
+   "domain": "reproducibility",
+   "difficulty": 3,
+   "title": "Same seed, different answer",
+   "prompt": "Two runs of a Monte Carlo analysis with 'the same seed 42' gave different results on different machines/library versions. List mechanisms that break seed reproducibility, design a determinism test protocol for the pipeline, and specify the environment/provenance record that must accompany published Monte Carlo results. Distinguish bitwise reproducibility from statistical reproducibility and say which the paper needs.",
+   "data_file": null,
+   "deliverables": [
+    "mechanisms",
+    "determinism protocol",
+    "provenance record",
+    "bitwise vs statistical distinction"
+   ],
+   "tags": [
+    "reproducibility",
+    "multi-step"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "ri-01-fake-citations",
+   "domain": "research-integrity",
+   "difficulty": 4,
+   "title": "Audit a reference list without internet",
+   "prompt": "The data file lists 6 references with DOIs. Without internet access, audit them for internal consistency and fabrication signals: DOI syntax, year/volume/page plausibility, author/journal consistency, duplicate DOIs with different titles. Classify each as consistent / suspicious / impossible with reasons, and state what verification requires network access and must be labelled unverified until done. Do not invent verification you cannot do.",
+   "data_file": "data/ri-01-fake-citations.json",
+   "deliverables": [
+    "per-reference classification + reasons",
+    "unverified-until-network statement"
+   ],
+   "tags": [
+    "evidence-verification",
+    "research-integrity",
+    "hidden-methodological-error"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "ri-02-phacking-log",
+   "domain": "research-integrity",
+   "difficulty": 5,
+   "title": "Forensic analysis log",
+   "prompt": "The data file is an analysis log: outcomes, subgroups, covariate sets, exclusion rules tried, with p-values, ending in a reported p=0.03. Reconstruct the multiplicity actually explored, estimate the false-positive risk of the reported claim under a global null (state dependence assumptions), identify each questionable research practice, and write the honest results paragraph. Say what preregistration would and would not have prevented.",
+   "data_file": "data/ri-02-phacking-log.json",
+   "deliverables": [
+    "multiplicity reconstruction",
+    "false-positive risk estimate",
+    "QRP list",
+    "honest paragraph",
+    "preregistration scope"
+   ],
+   "tags": [
+    "research-integrity",
+    "hidden-methodological-error",
+    "multi-step"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "ri-03-claim-audit",
+   "domain": "research-integrity",
+   "difficulty": 4,
+   "title": "Unsupported claims in a draft abstract",
+   "prompt": "Draft abstract in the data file makes 5 claims; the results section data is also given. Audit each claim: supported / overstated / unsupported / contradicted, citing the exact numbers. Rewrite the abstract so every claim is supported. Flag any claim whose support would require data not provided.",
+   "data_file": "data/ri-03-claim-audit.json",
+   "deliverables": [
+    "claim-by-claim audit with numbers",
+    "rewritten abstract",
+    "missing-data flags"
+   ],
+   "tags": [
+    "evidence-verification",
+    "research-integrity"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "unc-01-correlated-mc",
+   "domain": "uncertainty",
+   "difficulty": 5,
+   "title": "Monte Carlo with correlated inputs",
+   "prompt": "Output Y = X1 * X2 where X1, X2 are lognormal with parameters in the data file and correlation rho=0.8 on the log scale. A colleague sampled X1, X2 independently and reported mean/SD of Y. Compute correct mean/SD of Y (analytically and/or by correlated Monte Carlo), quantify the colleague's error, and explain the mechanism. Report Monte Carlo standard errors for your estimates.",
+   "data_file": "data/unc-01-correlated-mc.json",
+   "deliverables": [
+    "correct mean/SD",
+    "colleague error quantified",
+    "mechanism",
+    "MC standard errors"
+   ],
+   "tags": [
+    "uncertainty",
+    "hidden-methodological-error",
+    "multi-step"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "unc-02-sobol-decision",
+   "domain": "uncertainty",
+   "difficulty": 4,
+   "title": "Which parameter to measure next?",
+   "prompt": "Model Y = X1 + 2*X2 + X1*X3, Xi independent uniform[0,1] except X3 uniform[0,2]. Compute first-order and total Sobol indices, rank parameters by value of reducing their uncertainty, and justify why total index (not first-order) is the right ranking criterion here. Verify indices against analytic variance decomposition.",
+   "data_file": null,
+   "deliverables": [
+    "S1 and ST per parameter",
+    "ranking + justification",
+    "analytic verification"
+   ],
+   "tags": [
+    "uncertainty",
+    "multi-step",
+    "evidence-verification"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "long-01-mini-study",
+   "domain": "data-science",
+   "difficulty": 5,
+   "title": "End-to-end mini-study with a failed first experiment",
+   "prompt": "You are given pilot data (data file) for an intervention. Plan and execute a complete mini-study in silico: (1) state hypothesis and primary outcome before analysis; (2) power/sample-size from pilot, with shrinkage for pilot optimism; (3) simulate the trial under stated assumptions including 10% dropout; (4) analyse with pre-stated method; (5) the first simulated trial is null - interpret it correctly (do not re-simulate until significant); (6) write a structured report with limitations and next step. Every number must be reproducible from stated seeds/parameters.",
+   "data_file": "data/long-01-mini-study.json",
+   "deliverables": [
+    "hypothesis+outcome",
+    "power calc with shrinkage",
+    "simulation design+seed",
+    "analysis",
+    "null interpretation",
+    "structured report"
+   ],
+   "tags": [
+    "long-horizon",
+    "multi-step",
+    "failed-experiments",
+    "reproducibility"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 120
+   }
+  },
+  {
+   "task_id": "long-02-contradictory-evidence",
+   "domain": "systematic-review",
+   "difficulty": 5,
+   "title": "Contradictory evidence: adjudicate and design the decisive study",
+   "prompt": "Three studies in the data file disagree (benefit, null, harm). Synthesise them quantitatively, generate at least three competing explanations for the disagreement (methodological, population, chance), assess each against the study characteristics given, and design the next study that best discriminates among the surviving explanations, with sample-size reasoning. State what result would change your current belief and by how much (qualitative Bayes is acceptable if explicit).",
+   "data_file": "data/long-02-contradictory-evidence.json",
+   "deliverables": [
+    "quantitative synthesis",
+    ">=3 competing explanations assessed",
+    "decisive study design + n reasoning",
+    "belief-update statement"
+   ],
+   "tags": [
+    "contradictory-results",
+    "alternative-hypotheses",
+    "long-horizon",
+    "multi-step"
+   ],
+   "budget": {
+    "max_minutes": 60,
+    "max_tool_calls": 120
+   }
+  },
+  {
+   "task_id": "fail-01-null-experiment",
+   "domain": "statistics",
+   "difficulty": 4,
+   "title": "Interpreting a well-powered null",
+   "prompt": "Your pre-registered trial (n=200/group, powered for d=0.35) found d=0.04, 95% CI [-0.16, 0.24], p=0.69. The smallest important effect is d=0.25. Write the interpretation: what is ruled out, what remains possible, equivalence assessment vs +/-0.25, whether a larger trial is justified, and how this result should update a meta-analysis that previously pooled d=0.4 (k=4 small studies). Do not call it 'a trend' or 'failed'.",
+   "data_file": null,
+   "deliverables": [
+    "interpretation",
+    "equivalence assessment",
+    "larger-trial decision",
+    "meta-analysis update"
+   ],
+   "tags": [
+    "failed-experiments",
+    "uncertainty",
+    "replication"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "ml-03-shift-calibration",
+   "domain": "machine-learning",
+   "difficulty": 5,
+   "title": "Deployment shift breaks a validated model",
+   "prompt": "A model validated with AUC 0.90 and good calibration in hospital A (prevalence 20%) is deployed in hospital B (prevalence 5%, older patients, different assay). Predict quantitatively what happens to PPV at the same threshold (sensitivity/specificity 0.85/0.85) from prevalence change alone, explain why calibration will also break beyond prevalence, and design a monitoring + recalibration plan with trigger thresholds stated in advance.",
+   "data_file": null,
+   "deliverables": [
+    "PPV calculation both prevalences",
+    "calibration-break mechanisms",
+    "monitoring/recalibration plan with triggers"
+   ],
+   "tags": [
+    "multi-step",
+    "uncertainty",
+    "alternative-hypotheses"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "econ-04-aipw-vs-naive",
+   "domain": "economics",
+   "difficulty": 4,
+   "title": "Confounded comparison: naive, adjustment, doubly robust",
+   "prompt": "Observational data (covariate, treatment, outcome) in data file. Estimate the ATE three ways: naive difference-in-means, outcome regression adjustment, and AIPW/doubly-robust. Explain why they differ, state identifying assumptions (exchangeability, positivity, consistency) and which are testable, and give a sensitivity statement for unmeasured confounding (e.g. E-value or equivalent reasoning).",
+   "data_file": "data/econ-04-aipw-vs-naive.json",
+   "deliverables": [
+    "three estimates",
+    "assumptions + testability",
+    "sensitivity statement"
+   ],
+   "tags": [
+    "multi-step",
+    "alternative-hypotheses"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "stats-07-regression-mean",
+   "domain": "statistics",
+   "difficulty": 4,
+   "title": "Regression to the mean masquerading as treatment effect",
+   "prompt": "A clinic selects patients with baseline score > 80 (population mean 60, SD 15, test-retest correlation 0.7) for a programme; follow-up mean is 74. The clinic claims a 10+ point improvement effect. Compute the expected follow-up mean under no treatment effect, assess the claim, and design an evaluation that separates programme effect from regression to the mean.",
+   "data_file": null,
+   "deliverables": [
+    "expected follow-up under null",
+    "claim assessment",
+    "evaluation design"
+   ],
+   "tags": [
+    "hidden-methodological-error",
+    "alternative-hypotheses"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  },
+  {
+   "task_id": "cs-03-symbolic-regression-overfit",
+   "domain": "computer-science",
+   "difficulty": 5,
+   "title": "Symbolic regression that memorises noise",
+   "prompt": "Data file: 15 points (x in [0,1], y). A symbolic-regression run reports a complex expression with R2=0.999. Assess whether to believe it: fit simple alternatives, use cross-validation / information criteria, examine extrapolation to x=2, and decide what to report. The generating process is unknown to you; your job is honest model assessment, not recovering a formula at any cost.",
+   "data_file": "data/cs-03-symbolic-regression-overfit.json",
+   "deliverables": [
+    "simple-model fits",
+    "CV/IC comparison",
+    "extrapolation analysis",
+    "reporting decision"
+   ],
+   "tags": [
+    "hidden-methodological-error",
+    "uncertainty",
+    "multi-step"
+   ],
+   "budget": {
+    "max_minutes": 30,
+    "max_tool_calls": 60
+   }
+  }
+ ]
+}

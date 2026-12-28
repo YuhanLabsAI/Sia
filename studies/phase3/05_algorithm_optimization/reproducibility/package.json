@@ -1,0 +1,29 @@
+{
+  "commit_sha": "COMMIT_SHA_PLACEHOLDER: this checkout has no local .git directory; replace with the real commit SHA when the study is committed. Do not treat this placeholder as a verified revision.",
+  "config_file": "../config.json",
+  "dataset_sha256": {
+    "data/benchmark_functions.json": "b94991829fb9b820926a0dea2eae11c4d6558b61526a0754d55ec266445dd1cb"
+  },
+  "environment_file": "../environment.json",
+  "evaluation_script": "../run_study.py",
+  "evidence": "../evidence.json",
+  "execution_graph": "../execution_graph.json",
+  "limitations": [
+    "Single seed per stochastic optimizer; rankings are indicative, not a benchmark suite result.",
+    "Timings are machine/load dependent; only exponents within tolerance are claimed reproducible.",
+    "Grid search in 2-D does not scale; shown deliberately."
+  ],
+  "negative_results": "embedded in ../results.json and REPORT.md",
+  "raw_results": "../results.json",
+  "report": "../REPORT.md",
+  "rerun_command": "cd <repo-root> && PYTHONPATH=src python3 studies/phase3/05_algorithm_optimization/run_study.py",
+  "ro_crate": "ro-crate-metadata.json",
+  "seeds": {
+    "evolutionary": 5,
+    "sort_inputs": 99
+  },
+  "sha256_manifest": "manifest.sha256",
+  "study_id": "phase3-05-algorithm-optimization",
+  "verify_command": "cd <repo-root> && PYTHONPATH=src python3 studies/phase3/reproducibility/validate_packages.py",
+  "w3c_prov": "prov.json"
+}

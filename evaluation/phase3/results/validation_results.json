@@ -1,0 +1,1799 @@
+{
+ "suite": "Sia Phase III independent validation harness",
+ "sia_version": "0.2.0",
+ "capabilities": {
+  "version": "0.2.0",
+  "tools": 202,
+  "engines": 50,
+  "optional_backends": {
+   "numpy": "1.26.4",
+   "scipy": "1.11.4",
+   "sympy": "1.12",
+   "stdlib": true
+  }
+ },
+ "environment": {
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+  "numpy": "1.26.4",
+  "scipy": "1.11.4",
+  "sympy": "1.12",
+  "sklearn": null,
+  "hypothesis": null,
+  "pandas": "2.1.4"
+ },
+ "duration_s": 44.633,
+ "n_check_functions": 32,
+ "n_assertions": 149,
+ "by_status": {
+  "PASS": 148,
+  "BLOCKED": 1
+ },
+ "by_kind": {
+  "independent": {
+   "PASS": 76,
+   "FAIL": 0,
+   "BLOCKED": 0
+  },
+  "integration": {
+   "PASS": 7,
+   "FAIL": 0,
+   "BLOCKED": 0
+  },
+  "property": {
+   "PASS": 20,
+   "FAIL": 0,
+   "BLOCKED": 0
+  },
+  "calibration": {
+   "PASS": 13,
+   "FAIL": 0,
+   "BLOCKED": 0
+  },
+  "fuzz_edge": {
+   "PASS": 23,
+   "FAIL": 0,
+   "BLOCKED": 0
+  },
+  "determinism": {
+   "PASS": 8,
+   "FAIL": 0,
+   "BLOCKED": 0
+  },
+  "regression": {
+   "PASS": 1,
+   "FAIL": 0,
+   "BLOCKED": 0
+  },
+  "blocked": {
+   "PASS": 0,
+   "FAIL": 0,
+   "BLOCKED": 1
+  }
+ },
+ "failures_kept": [
+  {
+   "check_id": "blocked_sklearn_hypothesis",
+   "kind": "blocked",
+   "tool": null,
+   "description": "sklearn cross-checks (CV/metrics) and Hypothesis property tests.",
+   "status": "BLOCKED",
+   "observed": "BLOCKED",
+   "expected": "runnable check",
+   "tolerance": null,
+   "detail": "sklearn, hypothesis not installed in this environment; zero-paid constraint forbids assuming them. Cross-implementation ML-metric checks and Hypothesis shrinking are BLOCKED, not faked. Hand-rolled seeded property tests above substitute partially and are labelled as such."
+  }
+ ],
+ "records": [
+  {
+   "check_id": "describe.mean.0",
+   "kind": "independent",
+   "tool": "sia.stats.describe",
+   "description": "mean vs numpy",
+   "status": "PASS",
+   "observed": 3.378899721887089,
+   "expected": 3.378899721887089,
+   "tolerance": 1e-10,
+   "detail": "|diff|=0.000e+00 limit=1.000e-10"
+  },
+  {
+   "check_id": "describe.var.0",
+   "kind": "independent",
+   "tool": "sia.stats.describe",
+   "description": "sample variance vs numpy ddof=1",
+   "status": "PASS",
+   "observed": 5.362626047363051,
+   "expected": 5.362626047363051,
+   "tolerance": 1e-09,
+   "detail": "|diff|=0.000e+00 limit=5.363e-09"
+  },
+  {
+   "check_id": "describe.median.0",
+   "kind": "independent",
+   "tool": "sia.stats.describe",
+   "description": "median vs numpy",
+   "status": "PASS",
+   "observed": 3.132671617876524,
+   "expected": 3.132671617876524,
+   "tolerance": 1e-10,
+   "detail": "|diff|=0.000e+00 limit=1.000e-10"
+  },
+  {
+   "check_id": "describe.mean.1",
+   "kind": "independent",
+   "tool": "sia.stats.describe",
+   "description": "mean vs numpy",
+   "status": "PASS",
+   "observed": 3.3155616939622656,
+   "expected": 3.3155616939622656,
+   "tolerance": 1e-10,
+   "detail": "|diff|=0.000e+00 limit=1.000e-10"
+  },
+  {
+   "check_id": "describe.var.1",
+   "kind": "independent",
+   "tool": "sia.stats.describe",
+   "description": "sample variance vs numpy ddof=1",
+   "status": "PASS",
+   "observed": 2.6529901715389785,
+   "expected": 2.6529901715389785,
+   "tolerance": 1e-09,
+   "detail": "|diff|=0.000e+00 limit=2.653e-09"
+  },
+  {
+   "check_id": "describe.median.1",
+   "kind": "independent",
+   "tool": "sia.stats.describe",
+   "description": "median vs numpy",
+   "status": "PASS",
+   "observed": 3.3981032246771794,
+   "expected": 3.3981032246771794,
+   "tolerance": 1e-10,
+   "detail": "|diff|=0.000e+00 limit=1.000e-10"
+  },
+  {
+   "check_id": "describe.mean.2",
+   "kind": "independent",
+   "tool": "sia.stats.describe",
+   "description": "mean vs numpy",
+   "status": "PASS",
+   "observed": 3.0839063164302702,
+   "expected": 3.0839063164302707,
+   "tolerance": 1e-10,
+   "detail": "|diff|=4.441e-16 limit=1.000e-10"
+  },
+  {
+   "check_id": "describe.var.2",
+   "kind": "independent",
+   "tool": "sia.stats.describe",
+   "description": "sample variance vs numpy ddof=1",
+   "status": "PASS",
+   "observed": 4.010434659195175,
+   "expected": 4.010434659195175,
+   "tolerance": 1e-09,
+   "detail": "|diff|=0.000e+00 limit=4.010e-09"
+  },
+  {
+   "check_id": "describe.median.2",
+   "kind": "independent",
+   "tool": "sia.stats.describe",
+   "description": "median vs numpy",
+   "status": "PASS",
+   "observed": 3.0426939100403083,
+   "expected": 3.0426939100403083,
+   "tolerance": 1e-10,
+   "detail": "|diff|=0.000e+00 limit=1.000e-10"
+  },
+  {
+   "check_id": "describe.ci_lo",
+   "kind": "independent",
+   "tool": "sia.stats.describe",
+   "description": "mean CI lower vs scipy t.interval (Sia ci_method='Student-t (sia.numerics)'; kind follows actual backend)",
+   "status": "PASS",
+   "observed": -0.7192396615815471,
+   "expected": -0.7192396601091198,
+   "tolerance": 1e-07,
+   "detail": "|diff|=1.472e-09 limit=1.000e-07"
+  },
+  {
+   "check_id": "describe.ci_hi",
+   "kind": "independent",
+   "tool": "sia.stats.describe",
+   "description": "mean CI upper vs scipy t.interval",
+   "status": "PASS",
+   "observed": -0.0017610165841641101,
+   "expected": -0.0017610180565914013,
+   "tolerance": 1e-07,
+   "detail": "|diff|=1.472e-09 limit=1.000e-07"
+  },
+  {
+   "check_id": "ttest.t.0",
+   "kind": "independent",
+   "tool": "sia.stats.t_test",
+   "description": "Welch t vs scipy",
+   "status": "PASS",
+   "observed": 2.2996715447031884,
+   "expected": 2.299671544703188,
+   "tolerance": 1e-09,
+   "detail": "|diff|=4.441e-16 limit=2.300e-09"
+  },
+  {
+   "check_id": "ttest.df.0",
+   "kind": "independent",
+   "tool": "sia.stats.t_test",
+   "description": "Welch df vs scipy",
+   "status": "PASS",
+   "observed": 18.417234768016595,
+   "expected": 18.4172347680166,
+   "tolerance": 1e-07,
+   "detail": "|diff|=3.553e-15 limit=1.842e-06"
+  },
+  {
+   "check_id": "ttest.p.0",
+   "kind": "integration",
+   "tool": "sia.stats.t_test",
+   "description": "p-value vs scipy (Sia source='sia.numerics Student-t log survival function (stdlib; validated vs scipy)')",
+   "status": "PASS",
+   "observed": 0.033359241279736676,
+   "expected": 0.03335924127973666,
+   "tolerance": 1e-09,
+   "detail": "|diff|=1.388e-17 limit=1.000e-09"
+  },
+  {
+   "check_id": "ttest.t.1",
+   "kind": "independent",
+   "tool": "sia.stats.t_test",
+   "description": "Welch t vs scipy",
+   "status": "PASS",
+   "observed": -2.866892584418781,
+   "expected": -2.8668925844187805,
+   "tolerance": 1e-09,
+   "detail": "|diff|=4.441e-16 limit=2.867e-09"
+  },
+  {
+   "check_id": "ttest.df.1",
+   "kind": "independent",
+   "tool": "sia.stats.t_test",
+   "description": "Welch df vs scipy",
+   "status": "PASS",
+   "observed": 41.605498511189836,
+   "expected": 41.60549851118984,
+   "tolerance": 1e-07,
+   "detail": "|diff|=7.105e-15 limit=4.161e-06"
+  },
+  {
+   "check_id": "ttest.p.1",
+   "kind": "integration",
+   "tool": "sia.stats.t_test",
+   "description": "p-value vs scipy (Sia source='sia.numerics Student-t log survival function (stdlib; validated vs scipy)')",
+   "status": "PASS",
+   "observed": 0.006478185983305661,
+   "expected": 0.006478185983305663,
+   "tolerance": 1e-09,
+   "detail": "|diff|=1.735e-18 limit=1.000e-09"
+  },
+  {
+   "check_id": "ttest.t.2",
+   "kind": "independent",
+   "tool": "sia.stats.t_test",
+   "description": "Welch t vs scipy",
+   "status": "PASS",
+   "observed": 2.66169653807989,
+   "expected": 2.6616965380798914,
+   "tolerance": 1e-09,
+   "detail": "|diff|=1.332e-15 limit=2.662e-09"
+  },
+  {
+   "check_id": "ttest.df.2",
+   "kind": "independent",
+   "tool": "sia.stats.t_test",
+   "description": "Welch df vs scipy",
+   "status": "PASS",
+   "observed": 11.411717676743933,
+   "expected": 11.411717676743931,
+   "tolerance": 1e-07,
+   "detail": "|diff|=1.776e-15 limit=1.141e-06"
+  },
+  {
+   "check_id": "ttest.p.2",
+   "kind": "integration",
+   "tool": "sia.stats.t_test",
+   "description": "p-value vs scipy (Sia source='sia.numerics Student-t log survival function (stdlib; validated vs scipy)')",
+   "status": "PASS",
+   "observed": 0.021512738193403137,
+   "expected": 0.0215127381934031,
+   "tolerance": 1e-09,
+   "detail": "|diff|=3.816e-17 limit=1.000e-09"
+  },
+  {
+   "check_id": "regr.slope",
+   "kind": "independent",
+   "tool": "sia.stats.regression",
+   "description": "slope vs numpy polyfit",
+   "status": "PASS",
+   "observed": 2.2718484765451796,
+   "expected": 2.2718484765451783,
+   "tolerance": 1e-09,
+   "detail": "|diff|=1.332e-15 limit=2.272e-09"
+  },
+  {
+   "check_id": "regr.intercept",
+   "kind": "independent",
+   "tool": "sia.stats.regression",
+   "description": "intercept vs numpy polyfit",
+   "status": "PASS",
+   "observed": 1.6149429734709217,
+   "expected": 1.6149429734709222,
+   "tolerance": 1e-09,
+   "detail": "|diff|=4.441e-16 limit=1.615e-09"
+  },
+  {
+   "check_id": "regr.r2",
+   "kind": "independent",
+   "tool": "sia.stats.regression",
+   "description": "R^2 vs scipy linregress r^2",
+   "status": "PASS",
+   "observed": 0.9879818457894551,
+   "expected": 0.9879818457894547,
+   "tolerance": 1e-10,
+   "detail": "|diff|=4.441e-16 limit=1.000e-10"
+  },
+  {
+   "check_id": "regr.slope_se",
+   "kind": "independent",
+   "tool": "sia.stats.regression",
+   "description": "slope SE vs scipy linregress stderr",
+   "status": "PASS",
+   "observed": 0.032901050849539926,
+   "expected": 0.03290105084954058,
+   "tolerance": 1e-09,
+   "detail": "|diff|=6.523e-16 limit=1.000e-09"
+  },
+  {
+   "check_id": "meta.fe.0",
+   "kind": "independent",
+   "tool": "sia.meta.pool",
+   "description": "fixed-effect estimate",
+   "status": "PASS",
+   "observed": 0.3672131147540983,
+   "expected": 0.36721311475409835,
+   "tolerance": 1e-10,
+   "detail": "|diff|=5.551e-17 limit=1.000e-10"
+  },
+  {
+   "check_id": "meta.re.0",
+   "kind": "independent",
+   "tool": "sia.meta.pool",
+   "description": "random-effects DL estimate",
+   "status": "PASS",
+   "observed": 0.3716776634437885,
+   "expected": 0.3716776634437885,
+   "tolerance": 1e-10,
+   "detail": "|diff|=0.000e+00 limit=1.000e-10"
+  },
+  {
+   "check_id": "meta.q.0",
+   "kind": "independent",
+   "tool": "sia.meta.pool",
+   "description": "Cochran Q",
+   "status": "PASS",
+   "observed": 2.0655737704918034,
+   "expected": 2.0655737704918034,
+   "tolerance": 1e-09,
+   "detail": "|diff|=0.000e+00 limit=2.066e-09"
+  },
+  {
+   "check_id": "meta.tau2.0",
+   "kind": "independent",
+   "tool": "sia.meta.pool",
+   "description": "tau^2 DL",
+   "status": "PASS",
+   "observed": 0.002758620689655175,
+   "expected": 0.0027586206896551752,
+   "tolerance": 1e-10,
+   "detail": "|diff|=4.337e-19 limit=1.000e-10"
+  },
+  {
+   "check_id": "meta.i2.0",
+   "kind": "independent",
+   "tool": "sia.meta.pool",
+   "description": "I^2 %",
+   "status": "PASS",
+   "observed": 3.174603174603178,
+   "expected": 3.174603174603178,
+   "tolerance": 1e-07,
+   "detail": "|diff|=0.000e+00 limit=1.000e-07"
+  },
+  {
+   "check_id": "meta.fe.1",
+   "kind": "independent",
+   "tool": "sia.meta.pool",
+   "description": "fixed-effect estimate",
+   "status": "PASS",
+   "observed": 0.2272189349112426,
+   "expected": 0.2272189349112426,
+   "tolerance": 1e-10,
+   "detail": "|diff|=0.000e+00 limit=1.000e-10"
+  },
+  {
+   "check_id": "meta.re.1",
+   "kind": "independent",
+   "tool": "sia.meta.pool",
+   "description": "random-effects DL estimate",
+   "status": "PASS",
+   "observed": 0.4229046664731636,
+   "expected": 0.4229046664731636,
+   "tolerance": 1e-10,
+   "detail": "|diff|=0.000e+00 limit=1.000e-10"
+  },
+  {
+   "check_id": "meta.q.1",
+   "kind": "independent",
+   "tool": "sia.meta.pool",
+   "description": "Cochran Q",
+   "status": "PASS",
+   "observed": 59.17899408284024,
+   "expected": 59.178994082840234,
+   "tolerance": 1e-09,
+   "detail": "|diff|=7.105e-15 limit=5.918e-08"
+  },
+  {
+   "check_id": "meta.tau2.1",
+   "kind": "independent",
+   "tool": "sia.meta.pool",
+   "description": "tau^2 DL",
+   "status": "PASS",
+   "observed": 0.5166343490304709,
+   "expected": 0.5166343490304709,
+   "tolerance": 1e-10,
+   "detail": "|diff|=0.000e+00 limit=1.000e-10"
+  },
+  {
+   "check_id": "meta.i2.1",
+   "kind": "independent",
+   "tool": "sia.meta.pool",
+   "description": "I^2 %",
+   "status": "PASS",
+   "observed": 93.2408448943882,
+   "expected": 93.2408448943882,
+   "tolerance": 1e-07,
+   "detail": "|diff|=0.000e+00 limit=1.000e-07"
+  },
+  {
+   "check_id": "meta.fe.2",
+   "kind": "independent",
+   "tool": "sia.meta.pool",
+   "description": "fixed-effect estimate",
+   "status": "PASS",
+   "observed": 0.30000000000000004,
+   "expected": 0.3,
+   "tolerance": 1e-10,
+   "detail": "|diff|=5.551e-17 limit=1.000e-10"
+  },
+  {
+   "check_id": "meta.re.2",
+   "kind": "independent",
+   "tool": "sia.meta.pool",
+   "description": "random-effects DL estimate",
+   "status": "PASS",
+   "observed": 0.30000000000000004,
+   "expected": 0.3,
+   "tolerance": 1e-10,
+   "detail": "|diff|=5.551e-17 limit=1.000e-10"
+  },
+  {
+   "check_id": "meta.q.2",
+   "kind": "independent",
+   "tool": "sia.meta.pool",
+   "description": "Cochran Q",
+   "status": "PASS",
+   "observed": 7.5496453819979645e-31,
+   "expected": 0.0,
+   "tolerance": 1e-09,
+   "detail": "|diff|=7.550e-31 limit=1.000e-09"
+  },
+  {
+   "check_id": "meta.tau2.2",
+   "kind": "independent",
+   "tool": "sia.meta.pool",
+   "description": "tau^2 DL",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "tolerance": 1e-10,
+   "detail": "|diff|=0.000e+00 limit=1.000e-10"
+  },
+  {
+   "check_id": "meta.i2.2",
+   "kind": "independent",
+   "tool": "sia.meta.pool",
+   "description": "I^2 %",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "tolerance": 1e-07,
+   "detail": "|diff|=0.000e+00 limit=1.000e-07"
+  },
+  {
+   "check_id": "power.nct",
+   "kind": "integration",
+   "tool": "sia.stats.power_analysis",
+   "description": "power d=0.5 n=64 vs scipy nct (Sia backend='scipy')",
+   "status": "PASS",
+   "observed": 0.801459557922254,
+   "expected": 0.8014595579287103,
+   "tolerance": 1e-07,
+   "detail": "|diff|=6.456e-12 limit=1.000e-07"
+  },
+  {
+   "check_id": "power.known_value",
+   "kind": "independent",
+   "tool": "sia.stats.power_analysis",
+   "description": "power d=0.5,n=64/group ~= 0.8015 (standard tables)",
+   "status": "PASS",
+   "observed": 0.801459557922254,
+   "expected": 0.8015,
+   "tolerance": 0.002,
+   "detail": ""
+  },
+  {
+   "check_id": "samplesize.known",
+   "kind": "independent",
+   "tool": "sia.stats.sample_size",
+   "description": "n/group for d=0.5,power=.8 is 64 (standard tables)",
+   "status": "PASS",
+   "observed": 64,
+   "expected": 64,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "samplesize.small_effect",
+   "kind": "independent",
+   "tool": "sia.stats.sample_size",
+   "description": "n/group for d=0.2 is 394 (tables)",
+   "status": "PASS",
+   "observed": 394,
+   "expected": 394,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "effect.d",
+   "kind": "independent",
+   "tool": "sia.stats.effect_sizes",
+   "description": "Cohen d closed form",
+   "status": "PASS",
+   "observed": 0.4696519498892183,
+   "expected": 0.46965194988921805,
+   "tolerance": 1e-10,
+   "detail": "|diff|=2.776e-16 limit=1.000e-10"
+  },
+  {
+   "check_id": "effect.g",
+   "kind": "independent",
+   "tool": "sia.stats.effect_sizes",
+   "description": "Hedges g = J*d",
+   "status": "PASS",
+   "observed": 0.46227521769200547,
+   "expected": 0.4622752176920052,
+   "tolerance": 1e-10,
+   "detail": "|diff|=2.776e-16 limit=1.000e-10"
+  },
+  {
+   "check_id": "multcomp.bonf",
+   "kind": "independent",
+   "tool": "sia.stats.multiple_comparison",
+   "description": "Bonferroni adj p[2]=6*0.03",
+   "status": "PASS",
+   "observed": 0.18,
+   "expected": 0.18,
+   "tolerance": 1e-12,
+   "detail": "|diff|=0.000e+00 limit=1.000e-12"
+  },
+  {
+   "check_id": "multcomp.holm",
+   "kind": "independent",
+   "tool": "sia.stats.multiple_comparison",
+   "description": "Holm adj p for 0.03 = max(6*.001,5*.01,4*.03)=0.12",
+   "status": "PASS",
+   "observed": 0.12,
+   "expected": 0.12,
+   "tolerance": 1e-12,
+   "detail": "|diff|=0.000e+00 limit=1.000e-12"
+  },
+  {
+   "check_id": "multcomp.bh",
+   "kind": "independent",
+   "tool": "sia.stats.multiple_comparison",
+   "description": "BH adj p for 0.03 = 0.06",
+   "status": "PASS",
+   "observed": 0.06,
+   "expected": 0.06,
+   "tolerance": 1e-12,
+   "detail": "|diff|=0.000e+00 limit=1.000e-12"
+  },
+  {
+   "check_id": "multcomp.ordering",
+   "kind": "property",
+   "tool": "sia.stats.multiple_comparison",
+   "description": "BH <= Holm <= Bonferroni elementwise",
+   "status": "PASS",
+   "observed": [
+    0.006,
+    0.03,
+    0.06,
+    0.06,
+    0.24000000000000005,
+    0.9
+   ],
+   "expected": "bh<=holm<=bonf",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "beta.mean",
+   "kind": "independent",
+   "tool": "sia.stats.bayesian_beta",
+   "description": "posterior mean (7+1)/(10+2)",
+   "status": "PASS",
+   "observed": 0.6666666666666666,
+   "expected": 0.6666666666666666,
+   "tolerance": 1e-12,
+   "detail": "|diff|=0.000e+00 limit=1.000e-12"
+  },
+  {
+   "check_id": "beta.std",
+   "kind": "independent",
+   "tool": "sia.stats.bayesian_beta",
+   "description": "posterior std closed form",
+   "status": "PASS",
+   "observed": 0.1307440900921227,
+   "expected": 0.1307440900921227,
+   "tolerance": 1e-12,
+   "detail": "|diff|=0.000e+00 limit=1.000e-12"
+  },
+  {
+   "check_id": "beta.ci",
+   "kind": "independent",
+   "tool": "sia.stats.bayesian_beta",
+   "description": "credible interval vs scipy beta.ppf (Sia ci_source='sia.numerics incomplete-beta inversion (stdlib)')",
+   "status": "PASS",
+   "observed": 0.3902574404275787,
+   "expected": 0.39025744042757876,
+   "tolerance": 1e-08,
+   "detail": "|diff|=5.551e-17 limit=1.000e-08"
+  },
+  {
+   "check_id": "calib.brier",
+   "kind": "independent",
+   "tool": "sia.stats.calibration",
+   "description": "Brier score hand-computed",
+   "status": "PASS",
+   "observed": 0.16909316301295582,
+   "expected": 0.16909316301295582,
+   "tolerance": 1e-12,
+   "detail": "|diff|=0.000e+00 limit=1.000e-12"
+  },
+  {
+   "check_id": "calib.logloss",
+   "kind": "independent",
+   "tool": "sia.stats.calibration",
+   "description": "log loss hand-computed",
+   "status": "PASS",
+   "observed": 0.4954179981397124,
+   "expected": 0.4954179981397124,
+   "tolerance": 1e-09,
+   "detail": "|diff|=0.000e+00 limit=1.000e-09"
+  },
+  {
+   "check_id": "calib.ece_range",
+   "kind": "property",
+   "tool": "sia.stats.calibration",
+   "description": "0<=ECE<=MCE<=1",
+   "status": "PASS",
+   "observed": [
+    0.07996760719227565,
+    0.20635484948744542
+   ],
+   "expected": "0<=ece<=mce<=1",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "integrate.0",
+   "kind": "independent",
+   "tool": "sia.numeric.integrate",
+   "description": "integral x**2 vs analytic",
+   "status": "PASS",
+   "observed": 0.3333333333333333,
+   "expected": 0.3333333333333333,
+   "tolerance": 1e-08,
+   "detail": "|diff|=0.000e+00 limit=1.000e-08"
+  },
+  {
+   "check_id": "integrate.1",
+   "kind": "independent",
+   "tool": "sia.numeric.integrate",
+   "description": "integral sin(x) vs analytic",
+   "status": "PASS",
+   "observed": 2.0000000000422773,
+   "expected": 2.0,
+   "tolerance": 1e-08,
+   "detail": "|diff|=4.228e-11 limit=1.000e-08"
+  },
+  {
+   "check_id": "integrate.2",
+   "kind": "independent",
+   "tool": "sia.numeric.integrate",
+   "description": "integral exp(x) vs analytic",
+   "status": "PASS",
+   "observed": 1.7182818284594177,
+   "expected": 1.718281828459045,
+   "tolerance": 1e-08,
+   "detail": "|diff|=3.726e-13 limit=1.000e-08"
+  },
+  {
+   "check_id": "integrate.3",
+   "kind": "independent",
+   "tool": "sia.numeric.integrate",
+   "description": "integral 1/(1+x**2) vs analytic",
+   "status": "PASS",
+   "observed": 0.7853981633974477,
+   "expected": 0.7853981633974483,
+   "tolerance": 1e-08,
+   "detail": "|diff|=5.551e-16 limit=1.000e-08"
+  },
+  {
+   "check_id": "derivative.poly",
+   "kind": "independent",
+   "tool": "sia.numeric.derivative",
+   "description": "d/dx(x^3-2x) at 1.7 = 3*1.7^2-2",
+   "status": "PASS",
+   "observed": 6.670000001207654,
+   "expected": 6.669999999999998,
+   "tolerance": 1e-05,
+   "detail": "|diff|=1.208e-09 limit=1.000e-05"
+  },
+  {
+   "check_id": "root.brentq",
+   "kind": "independent",
+   "tool": "sia.numeric.root_find",
+   "description": "root of x^3-x-2 vs scipy brentq",
+   "status": "PASS",
+   "observed": 1.5213797068045096,
+   "expected": 1.5213797068045676,
+   "tolerance": 1e-08,
+   "detail": "|diff|=5.795e-14 limit=1.000e-08"
+  },
+  {
+   "check_id": "linsolve.backend_label",
+   "kind": "integration",
+   "tool": "sia.numeric.linear_solve",
+   "description": "backend field honestly names numpy",
+   "status": "PASS",
+   "observed": "numpy 1.26.4",
+   "expected": "numpy*",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "linsolve.residual",
+   "kind": "independent",
+   "tool": "sia.numeric.linear_solve",
+   "description": "||Ax-b||_inf recomputed here < 1e-9",
+   "status": "PASS",
+   "observed": 3.552713678800501e-15,
+   "expected": "<1e-9",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "linsolve.recovery",
+   "kind": "independent",
+   "tool": "sia.numeric.linear_solve",
+   "description": "recovers planted x_true",
+   "status": "PASS",
+   "observed": 4.440892098500626e-16,
+   "expected": "<1e-8",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "symbolic.backend",
+   "kind": "integration",
+   "tool": "sia.symbolic.compute",
+   "description": "backend names sympy",
+   "status": "PASS",
+   "observed": "sympy 1.12",
+   "expected": "sympy*",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "symbolic.diff_numeric",
+   "kind": "independent",
+   "tool": "sia.symbolic.compute",
+   "description": "returned derivative evaluated at x=0.7 vs analytic",
+   "status": "PASS",
+   "observed": 1.209340870477985,
+   "expected": 1.209340870477985,
+   "tolerance": 1e-09,
+   "detail": "|diff|=0.000e+00 limit=1.000e-09"
+  },
+  {
+   "check_id": "symbolic.solve",
+   "kind": "integration",
+   "tool": "sia.symbolic.compute",
+   "description": "roots of x^2-5x+6 are {2,3}",
+   "status": "PASS",
+   "observed": [
+    "2",
+    "3"
+   ],
+   "expected": "{2,3}",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "nelder.minimum",
+   "kind": "independent",
+   "tool": "sia.optimize.nelder_mead",
+   "description": "minimum at (1,-2)",
+   "status": "PASS",
+   "observed": [
+    0.9999963378671952,
+    -2.0000009386891593
+   ],
+   "expected": [
+    1,
+    -2
+   ],
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "nelder.value_vs_scipy",
+   "kind": "independent",
+   "tool": "sia.optimize.nelder_mead",
+   "description": "objective at optimum vs scipy",
+   "status": "PASS",
+   "observed": 1.6935766030946895e-11,
+   "expected": 1.6435620484061428e-09,
+   "tolerance": 1e-06,
+   "detail": "|diff|=1.627e-09 limit=1.000e-06"
+  },
+  {
+   "check_id": "ode.exp_decay",
+   "kind": "independent",
+   "tool": "sia.simulation.ode_rk4",
+   "description": "y(2)=e^-2",
+   "status": "PASS",
+   "observed": 0.13533528325935726,
+   "expected": 0.1353352832366127,
+   "tolerance": 1e-08,
+   "detail": "|diff|=2.274e-11 limit=1.000e-08"
+  },
+  {
+   "check_id": "sir.conservation",
+   "kind": "property",
+   "tool": "sia.simulation.sir",
+   "description": "S+I+R = population at final step",
+   "status": "PASS",
+   "observed": 10000,
+   "expected": 10000,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "queue.mm1_wq",
+   "kind": "calibration",
+   "tool": "sia.simulation.queue",
+   "description": "simulated mean queue wait near M/M/1 theory 0.667 (+-25%)",
+   "status": "PASS",
+   "observed": 0.6578175263979178,
+   "expected": 0.6666666666666666,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "did.recovery",
+   "kind": "independent",
+   "tool": "sia.causal.difference_in_differences",
+   "description": "DiD recovers planted 2.5 within 0.25",
+   "status": "PASS",
+   "observed": 2.5380639822219777,
+   "expected": 2.5,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "aipw.recovery",
+   "kind": "independent",
+   "tool": "sia.causal.aipw",
+   "description": "AIPW recovers planted ATE=2 within 0.2 (naive diff is biased)",
+   "status": "PASS",
+   "observed": 1.9905907410240047,
+   "expected": 2.0,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "aipw.naive_biased",
+   "kind": "independent",
+   "tool": "sia.causal.aipw",
+   "description": "naive diff-in-means is indeed biased here (>0.3 from 2)",
+   "status": "PASS",
+   "observed": 2.815992126067655,
+   "expected": "biased",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "iv.recovery",
+   "kind": "independent",
+   "tool": "sia.causal.instrumental_variable",
+   "description": "IV recovers planted 1.5 within 0.4 (~4 reported SE at n=20000)",
+   "status": "PASS",
+   "observed": 1.560349943756325,
+   "expected": 1.5,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "dsep.0",
+   "kind": "independent",
+   "tool": "sia.causal.dag_d_separation",
+   "description": "A vs C | [] matches brute-force path rules",
+   "status": "PASS",
+   "observed": false,
+   "expected": false,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "dsep.1",
+   "kind": "independent",
+   "tool": "sia.causal.dag_d_separation",
+   "description": "A vs C | ['B'] matches brute-force path rules",
+   "status": "PASS",
+   "observed": true,
+   "expected": true,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "dsep.2",
+   "kind": "independent",
+   "tool": "sia.causal.dag_d_separation",
+   "description": "A vs C | [] matches brute-force path rules",
+   "status": "PASS",
+   "observed": true,
+   "expected": true,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "dsep.3",
+   "kind": "independent",
+   "tool": "sia.causal.dag_d_separation",
+   "description": "A vs C | ['B'] matches brute-force path rules",
+   "status": "PASS",
+   "observed": false,
+   "expected": false,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "dsep.4",
+   "kind": "independent",
+   "tool": "sia.causal.dag_d_separation",
+   "description": "A vs C | ['D'] matches brute-force path rules",
+   "status": "PASS",
+   "observed": false,
+   "expected": false,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "dsep.5",
+   "kind": "independent",
+   "tool": "sia.causal.dag_d_separation",
+   "description": "X vs Y | ['M'] matches brute-force path rules",
+   "status": "PASS",
+   "observed": false,
+   "expected": false,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "sobol.s1.x1",
+   "kind": "calibration",
+   "tool": "sia.sensitivity.sobol",
+   "description": "Ishigami S1[x1] near analytic 0.3139 (+-0.08)",
+   "status": "PASS",
+   "observed": 0.286762314966211,
+   "expected": 0.3139,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "sobol.s1.x2",
+   "kind": "calibration",
+   "tool": "sia.sensitivity.sobol",
+   "description": "Ishigami S1[x2] near analytic 0.4424 (+-0.08)",
+   "status": "PASS",
+   "observed": 0.43163178763228444,
+   "expected": 0.4424,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "sobol.s1.x3",
+   "kind": "calibration",
+   "tool": "sia.sensitivity.sobol",
+   "description": "Ishigami S1[x3] near analytic 0.0 (+-0.08)",
+   "status": "PASS",
+   "observed": -0.0451033493158442,
+   "expected": 0.0,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "acf.lag1",
+   "kind": "independent",
+   "tool": "sia.timeseries.autocorrelation",
+   "description": "lag-1 ACF near numpy corrcoef (estimator variants allowed 0.03)",
+   "status": "PASS",
+   "observed": 0.7774215028355864,
+   "expected": 0.7788277594244125,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "adf.ar_stationary",
+   "kind": "calibration",
+   "tool": "sia.timeseries.stationarity",
+   "description": "AR(0.8) judged stationary",
+   "status": "PASS",
+   "observed": "{'test': 'Augmented Dickey-Fuller', 'statistic': -3.325393846769423, 'gamma': -0.1534998535354011, 'lags': 17, 'regression': 'constant', 'n_used': 482, 'critical_values': {'0.01': -3.43, '0.05': -2.86",
+   "expected": "stationary",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "adf.rw_nonstationary",
+   "kind": "calibration",
+   "tool": "sia.timeseries.stationarity",
+   "description": "random walk NOT judged stationary",
+   "status": "PASS",
+   "observed": "{'test': 'Augmented Dickey-Fuller', 'statistic': -2.8178139618423432, 'gamma': -0.026340814736391077, 'lags': 15, 'regression': 'constant', 'n_used': 284, 'critical_values': {'0.01': -3.43, '0.05': -2",
+   "expected": "non-stationary",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "leakage.planted",
+   "kind": "independent",
+   "tool": "sia.timeseries.leakage_check",
+   "description": "planted future feature + id overlap flagged",
+   "status": "PASS",
+   "observed": "{'findings': [{'feature': 'future_sales', 'severity': 'critical', 'issue': 'available_at is after prediction_time (future leakage)'}, {'feature': None, 'severity': 'critical', 'issue': '1 unit ids appear in both train and test'}], 'critical_count': 2, 'warning_count': 0, 'verdict': 'leakage detected",
+   "expected": "flagged",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "sat.satisfiable",
+   "kind": "independent",
+   "tool": "sia.logic.sat",
+   "description": "satisfiable matches brute force",
+   "status": "PASS",
+   "observed": true,
+   "expected": true,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "sat.models_valid",
+   "kind": "property",
+   "tool": "sia.logic.sat",
+   "description": "every returned model actually satisfies the formula",
+   "status": "PASS",
+   "observed": [
+    {
+     "A": false,
+     "B": true,
+     "C": false
+    },
+    {
+     "A": true,
+     "B": false,
+     "C": true
+    }
+   ],
+   "expected": "all satisfy",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "sat.unsat",
+   "kind": "independent",
+   "tool": "sia.logic.sat",
+   "description": "A and not A is UNSAT",
+   "status": "PASS",
+   "observed": false,
+   "expected": false,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "complexity.quadratic",
+   "kind": "independent",
+   "tool": "sia.algorithm.complexity_fit",
+   "description": "exponent of exact n^2 timings = 2",
+   "status": "PASS",
+   "observed": 2.0000000000000004,
+   "expected": 2.0,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "mc_pi.calibration",
+   "kind": "calibration",
+   "tool": "sia.experiment.monte_carlo_pi",
+   "description": "MC pi within 4 sigma (sigma~0.0037) of pi",
+   "status": "PASS",
+   "observed": 3.13974,
+   "expected": 3.141592653589793,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "prop.meta.200cases",
+   "kind": "property",
+   "tool": "sia.meta.pool",
+   "description": "200 random meta-analyses: FE in range, weights=100, tau2>=0, 0<=I2<=100, prediction interval at least as wide as RE CI",
+   "status": "PASS",
+   "observed": [],
+   "expected": "no violations",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "prop.power.monotone_n",
+   "kind": "property",
+   "tool": "sia.stats.power_analysis",
+   "description": "power strictly increasing in n",
+   "status": "PASS",
+   "observed": [
+    0.1354515620876968,
+    0.2833987304988229,
+    0.5081857353148252,
+    0.8036475044212711,
+    0.9788403194265203
+   ],
+   "expected": "strictly increasing",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "prop.power.monotone_d",
+   "kind": "property",
+   "tool": "sia.stats.power_analysis",
+   "description": "power strictly increasing in effect size",
+   "status": "PASS",
+   "observed": [
+    0.07852398767877958,
+    0.31780220491946515,
+    0.6968934055333869,
+    0.9772790906539641,
+    0.9999656012170117
+   ],
+   "expected": "strictly increasing",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "prop.samplesize.monotone",
+   "kind": "property",
+   "tool": "sia.stats.sample_size",
+   "description": "required n decreasing in effect size",
+   "status": "PASS",
+   "observed": [
+    394,
+    64,
+    26
+   ],
+   "expected": "decreasing",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "prop.ttest.swap_sign",
+   "kind": "property",
+   "tool": "sia.stats.t_test",
+   "description": "swapping groups flips t sign, p unchanged",
+   "status": "PASS",
+   "observed": 0.0,
+   "expected": 0.0,
+   "tolerance": 1e-09,
+   "detail": "|diff|=0.000e+00 limit=1.000e-09"
+  },
+  {
+   "check_id": "prop.ttest.swap_p",
+   "kind": "property",
+   "tool": "sia.stats.t_test",
+   "description": "p invariant under swap",
+   "status": "PASS",
+   "observed": 6.438393670828369e-08,
+   "expected": 6.438393670828369e-08,
+   "tolerance": 1e-12,
+   "detail": "|diff|=0.000e+00 limit=1.000e-12"
+  },
+  {
+   "check_id": "prop.ttest.location_invariant",
+   "kind": "property",
+   "tool": "sia.stats.t_test",
+   "description": "adding constant to both groups leaves t unchanged",
+   "status": "PASS",
+   "observed": 6.201936641127132,
+   "expected": 6.2019366411271,
+   "tolerance": 1e-07,
+   "detail": "|diff|=3.197e-14 limit=1.000e-07"
+  },
+  {
+   "check_id": "prop.effect.scale_invariant",
+   "kind": "property",
+   "tool": "sia.stats.effect_sizes",
+   "description": "Cohen d scale invariant",
+   "status": "PASS",
+   "observed": 1.6013331550212542,
+   "expected": 1.6013331550212546,
+   "tolerance": 1e-09,
+   "detail": "|diff|=4.441e-16 limit=1.000e-09"
+  },
+  {
+   "check_id": "prop.integrate.sign_flip",
+   "kind": "property",
+   "tool": "sia.numeric.integrate",
+   "description": "integral(b,a) = -integral(a,b)",
+   "status": "PASS",
+   "observed": -3.552713678800501e-15,
+   "expected": 0.0,
+   "tolerance": 1e-09,
+   "detail": "|diff|=3.553e-15 limit=1.000e-09"
+  },
+  {
+   "check_id": "prop.regr.residuals_sum_zero",
+   "kind": "property",
+   "tool": "sia.stats.regression",
+   "description": "OLS residuals sum to ~0",
+   "status": "PASS",
+   "observed": 6.716849298982197e-15,
+   "expected": 0.0,
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "prop.regr.r2_range",
+   "kind": "property",
+   "tool": "sia.stats.regression",
+   "description": "0<=R2<=1",
+   "status": "PASS",
+   "observed": 0.9264311856939558,
+   "expected": "[0,1]",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "prop.multcomp.100cases",
+   "kind": "property",
+   "tool": "sia.stats.multiple_comparison",
+   "description": "adjusted p in [raw,1]; BH monotone in raw p",
+   "status": "PASS",
+   "observed": [],
+   "expected": "no violations",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "prop.perm.p_range",
+   "kind": "property",
+   "tool": "sia.stats.permutation_test",
+   "description": "permutation p in (0,1]",
+   "status": "PASS",
+   "observed": 0.01999000499750125,
+   "expected": "(0,1]",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "prop.boot.ordered_n25",
+   "kind": "property",
+   "tool": "sia.stats.bootstrap_ci",
+   "description": "CI lower < upper",
+   "status": "PASS",
+   "observed": [
+    4.349899926627517,
+    5.963898940384023
+   ],
+   "expected": "ordered",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "prop.boot.ordered_n400",
+   "kind": "property",
+   "tool": "sia.stats.bootstrap_ci",
+   "description": "CI lower < upper",
+   "status": "PASS",
+   "observed": [
+    4.79780720921483,
+    5.197947175324342
+   ],
+   "expected": "ordered",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "prop.boot.width_shrinks",
+   "kind": "property",
+   "tool": "sia.stats.bootstrap_ci",
+   "description": "CI width at n=400 < width at n=25 (same DGP)",
+   "status": "PASS",
+   "observed": [
+    1.613999013756506,
+    0.40013996610951175
+   ],
+   "expected": "shrinking",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "fuzz.empty_describe",
+   "kind": "fuzz_edge",
+   "tool": "sia.stats.describe",
+   "description": "sia.stats.describe rejects empty_describe explicitly",
+   "status": "PASS",
+   "observed": "raised ValidationError: data must have length >= 2",
+   "expected": "explicit error",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "fuzz.single_describe",
+   "kind": "fuzz_edge",
+   "tool": "sia.stats.describe",
+   "description": "sia.stats.describe rejects single_describe explicitly",
+   "status": "PASS",
+   "observed": "raised ValidationError: data must have length >= 2",
+   "expected": "explicit error",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "fuzz.nan_describe",
+   "kind": "fuzz_edge",
+   "tool": "sia.stats.describe",
+   "description": "sia.stats.describe rejects nan_describe explicitly",
+   "status": "PASS",
+   "observed": "raised ValidationError: data must contain only finite numbers (NaN/Inf rejected, not propagated)",
+   "expected": "explicit error",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "fuzz.inf_describe",
+   "kind": "fuzz_edge",
+   "tool": "sia.stats.describe",
+   "description": "sia.stats.describe rejects inf_describe explicitly",
+   "status": "PASS",
+   "observed": "raised ValidationError: data must contain only finite numbers (NaN/Inf rejected, not propagated)",
+   "expected": "explicit error",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "fuzz.successes_gt_trials",
+   "kind": "fuzz_edge",
+   "tool": "sia.stats.bayesian_beta",
+   "description": "sia.stats.bayesian_beta rejects successes_gt_trials explicitly",
+   "status": "PASS",
+   "observed": "raised ValidationError: require 0 <= successes <= trials",
+   "expected": "explicit error",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "fuzz.negative_trials",
+   "kind": "fuzz_edge",
+   "tool": "sia.stats.bayesian_beta",
+   "description": "sia.stats.bayesian_beta rejects negative_trials explicitly",
+   "status": "PASS",
+   "observed": "raised ValidationError: require 0 <= successes <= trials",
+   "expected": "explicit error",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "fuzz.p_outside_unit",
+   "kind": "fuzz_edge",
+   "tool": "sia.stats.multiple_comparison",
+   "description": "sia.stats.multiple_comparison rejects p_outside_unit explicitly",
+   "status": "PASS",
+   "observed": "raised ValidationError: p_values must lie in [0,1]",
+   "expected": "explicit error",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "fuzz.negative_p",
+   "kind": "fuzz_edge",
+   "tool": "sia.stats.multiple_comparison",
+   "description": "sia.stats.multiple_comparison rejects negative_p explicitly",
+   "status": "PASS",
+   "observed": "raised ValidationError: p_values must lie in [0,1]",
+   "expected": "explicit error",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "fuzz.singular_matrix",
+   "kind": "fuzz_edge",
+   "tool": "sia.numeric.linear_solve",
+   "description": "sia.numeric.linear_solve rejects singular_matrix explicitly",
+   "status": "PASS",
+   "observed": "raised ExecutionError: singular system: Singular matrix",
+   "expected": "explicit error",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "fuzz.negative_variance_meta",
+   "kind": "fuzz_edge",
+   "tool": "sia.meta.pool",
+   "description": "sia.meta.pool rejects negative_variance_meta explicitly",
+   "status": "PASS",
+   "observed": "raised ValidationError: variances must be > 0",
+   "expected": "explicit error",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "fuzz.zero_variance_meta",
+   "kind": "fuzz_edge",
+   "tool": "sia.meta.pool",
+   "description": "sia.meta.pool rejects zero_variance_meta explicitly",
+   "status": "PASS",
+   "observed": "raised ValidationError: variances must be > 0",
+   "expected": "explicit error",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "fuzz.prob_outside_unit_calib",
+   "kind": "fuzz_edge",
+   "tool": "sia.stats.calibration",
+   "description": "sia.stats.calibration rejects prob_outside_unit_calib explicitly",
+   "status": "PASS",
+   "observed": "raised ValidationError: y_prob must lie in [0,1]",
+   "expected": "explicit error",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "fuzz.bad_expression_integrate",
+   "kind": "fuzz_edge",
+   "tool": "sia.numeric.integrate",
+   "description": "sia.numeric.integrate rejects bad_expression_integrate explicitly",
+   "status": "PASS",
+   "observed": "raised ValidationError: disallowed expression element: Call(func=Attribute(value=Call(func=Name(id='__import__', ctx=Load()), args=[Con",
+   "expected": "explicit error",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "fuzz.div_zero_expression",
+   "kind": "fuzz_edge",
+   "tool": "sia.numeric.derivative",
+   "description": "sia.numeric.derivative rejects div_zero_expression explicitly",
+   "status": "PASS",
+   "observed": "raised ZeroDivisionError: float division by zero",
+   "expected": "explicit error",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "fuzz.alpha_extreme_power",
+   "kind": "fuzz_edge",
+   "tool": "sia.stats.power_analysis",
+   "description": "sia.stats.power_analysis rejects alpha_extreme_power explicitly",
+   "status": "PASS",
+   "observed": "raised ValidationError: alpha must be in (0, 1)",
+   "expected": "explicit error",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "fuzz.zero_effect_samplesize",
+   "kind": "fuzz_edge",
+   "tool": "sia.stats.sample_size",
+   "description": "sia.stats.sample_size rejects zero_effect_samplesize explicitly",
+   "status": "PASS",
+   "observed": "raised ValidationError: effect size must be non-zero",
+   "expected": "explicit error",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "edge.constant_data",
+   "kind": "fuzz_edge",
+   "tool": "sia.stats.describe",
+   "description": "constant data: mean=5, std=0, CI degenerate at 5",
+   "status": "PASS",
+   "observed": {
+    "n": 10,
+    "mean": 5.0,
+    "variance_sample": 0.0,
+    "std": 0.0,
+    "median": 5.0,
+    "min": 5.0,
+    "max": 5.0,
+    "q1": 5.0,
+    "q3": 5.0,
+    "mean_ci95": [
+     5.0,
+     5.0
+    ],
+    "ci_method": "Student-t (sia.numerics)"
+   },
+   "expected": "mean=5,std=0,CI=[5,5]",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "edge.meta_k1",
+   "kind": "fuzz_edge",
+   "tool": "sia.meta.pool",
+   "description": "k=1 meta-analysis explicitly rejected (heterogeneity undefined) or handled without invention",
+   "status": "PASS",
+   "observed": "raised ValidationError: effects must be an array of length >= 2",
+   "expected": "explicit error",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "edge.ttest_zero_variance",
+   "kind": "fuzz_edge",
+   "tool": "sia.stats.t_test",
+   "description": "zero-variance groups explicitly rejected, no fake p",
+   "status": "PASS",
+   "observed": "raised ExecutionError: zero standard error (constant groups)",
+   "expected": "explicit error",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "edge.queue_unstable",
+   "kind": "fuzz_edge",
+   "tool": "sia.simulation.queue",
+   "description": "rho>=1 queue flagged unstable (no steady-state claim)",
+   "status": "PASS",
+   "observed": "{'utilization_rho': 1.6666666666666667, 'mean_wait': 125.7311725952418, 'mean_sojourn': 126.05977768081789, 'customers': 2000, 'seed': 1, 'model': 'M/M/1 discrete-event simulation', 'theory_mean_sojourn': None, 'warning': 'rho >= 1: queue is unstable, means grow without bound'}",
+   "expected": "instability flagged",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "edge.root_no_bracket",
+   "kind": "fuzz_edge",
+   "tool": "sia.numeric.root_find",
+   "description": "x^2+1 has no real root: explicit error, no fake root",
+   "status": "PASS",
+   "observed": "raised ExecutionError: no sign change on [a,b]; bisection cannot guarantee a root",
+   "expected": "explicit error",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "edge.huge_values",
+   "kind": "fuzz_edge",
+   "tool": "sia.stats.describe",
+   "description": "1e308-scale data raises explicitly",
+   "status": "PASS",
+   "observed": "raised OverflowError",
+   "expected": "explicit error",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "fuzz.300_random",
+   "kind": "fuzz_edge",
+   "tool": "multiple",
+   "description": "300 seeded fuzz cases: finite result or explicit exception, never NaN/inf in a successful result",
+   "status": "PASS",
+   "observed": [],
+   "expected": "no silent non-finite results",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "determinism.bootstrap",
+   "kind": "determinism",
+   "tool": "sia.stats.bootstrap_ci",
+   "description": "same seed -> identical result JSON",
+   "status": "PASS",
+   "observed": "79013e7adab8",
+   "expected": "79013e7adab8",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "determinism.permutation",
+   "kind": "determinism",
+   "tool": "sia.stats.permutation_test",
+   "description": "same seed -> identical result JSON",
+   "status": "PASS",
+   "observed": "ef85d3217be1",
+   "expected": "ef85d3217be1",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "determinism.sobol",
+   "kind": "determinism",
+   "tool": "sia.sensitivity.sobol",
+   "description": "same seed -> identical result JSON",
+   "status": "PASS",
+   "observed": "0f2035d2b4df",
+   "expected": "0f2035d2b4df",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "determinism.mc_pi",
+   "kind": "determinism",
+   "tool": "sia.experiment.monte_carlo_pi",
+   "description": "same seed -> identical result JSON",
+   "status": "PASS",
+   "observed": "21f0a71da572",
+   "expected": "21f0a71da572",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "determinism.queue",
+   "kind": "determinism",
+   "tool": "sia.simulation.queue",
+   "description": "same seed -> identical result JSON",
+   "status": "PASS",
+   "observed": "1fc04b73b7bc",
+   "expected": "1fc04b73b7bc",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "determinism.aipw",
+   "kind": "determinism",
+   "tool": "sia.causal.aipw",
+   "description": "same seed -> identical result JSON",
+   "status": "PASS",
+   "observed": "9f8aa2dbe4db",
+   "expected": "9f8aa2dbe4db",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "determinism.seed_matters",
+   "kind": "determinism",
+   "tool": "sia.stats.bootstrap_ci",
+   "description": "different seed -> different stream",
+   "status": "PASS",
+   "observed": "differs",
+   "expected": "differs",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "determinism.hash",
+   "kind": "determinism",
+   "tool": "sia.artifact.hash",
+   "description": "artifact hash stable and equals hashlib sha256",
+   "status": "PASS",
+   "observed": "{'sha256': '5934e6e061db069fec43c56c1d1060623cd36e19db5ee685d2949ba456ad9e19', 'bytes': 10, 'algorithm': 'SHA-256'}",
+   "expected": "sha256 match",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "calib.ci_coverage",
+   "kind": "calibration",
+   "tool": "sia.stats.describe",
+   "description": "95% mean-CI coverage over 400 reps within 3 SE of 0.95",
+   "status": "PASS",
+   "observed": 0.9475,
+   "expected": "0.95+-0.033",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "calib.ttest_type1",
+   "kind": "calibration",
+   "tool": "sia.stats.t_test",
+   "description": "Welch t type-I rate over 400 null reps within 3 SE of 0.05",
+   "status": "PASS",
+   "observed": 0.0625,
+   "expected": "0.05+-0.033",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "calib.empirical_power",
+   "kind": "calibration",
+   "tool": "sia.stats.t_test",
+   "description": "empirical power at d=0.5,n=64 near nominal 0.80 (3 SE band)",
+   "status": "PASS",
+   "observed": 0.8233333333333334,
+   "expected": "0.80+-0.069",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "calib.credible_coverage",
+   "kind": "calibration",
+   "tool": "sia.stats.bayesian_beta",
+   "description": "95% credible interval frequentist coverage >=0.90 (uniform prior, theta=0.35)",
+   "status": "PASS",
+   "observed": 0.93,
+   "expected": ">=0.90",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "calib.perm_type1",
+   "kind": "calibration",
+   "tool": "sia.stats.permutation_test",
+   "description": "permutation type-I rate over 120 null reps <=0.10",
+   "status": "PASS",
+   "observed": 0.05,
+   "expected": "<=0.10",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "calib.bootstrap_coverage",
+   "kind": "calibration",
+   "tool": "sia.stats.bootstrap_ci",
+   "description": "bootstrap 95% CI coverage for normal mean >=0.88 (percentile bootstrap is approximate; band stated a priori)",
+   "status": "PASS",
+   "observed": 0.9066666666666666,
+   "expected": ">=0.88",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "regression.golden",
+   "kind": "regression",
+   "tool": "multiple",
+   "description": "415 numeric leaves across 7 fixed cases match golden baseline (1e-9 rel)",
+   "status": "PASS",
+   "observed": [],
+   "expected": "no drift",
+   "tolerance": null,
+   "detail": ""
+  },
+  {
+   "check_id": "blocked_sklearn_hypothesis",
+   "kind": "blocked",
+   "tool": null,
+   "description": "sklearn cross-checks (CV/metrics) and Hypothesis property tests.",
+   "status": "BLOCKED",
+   "observed": "BLOCKED",
+   "expected": "runnable check",
+   "tolerance": null,
+   "detail": "sklearn, hypothesis not installed in this environment; zero-paid constraint forbids assuming them. Cross-implementation ML-metric checks and Hypothesis shrinking are BLOCKED, not faked. Hand-rolled seeded property tests above substitute partially and are labelled as such."
+  }
+ ],
+ "honesty_note": "integration = Sia delegates to the same library used for comparison (wiring evidence only). independent = separate implementation. BLOCKED checks are listed, never dropped. sklearn/hypothesis absent in this environment (see environment); property tests are hand-rolled seeded generators, not Hypothesis, and are labelled as such."
+}

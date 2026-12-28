@@ -45,9 +45,11 @@ section to its delivery surface. Requirement-level status lives in
 ## Phase II (0.2.0, 2026-12-28)
 
 Phase II executed Yusuf's 37-section Phase II directive (provenance:
-`the project specification`) after an independent audit of
-Sia discovery instruments (Apache-2.0, prior published work; independent
-reimplementation inspired by it, no copied code — see `NOTICE`).
+`the project specification`). Research-task contracts, evaluators,
+sealed evaluation, ablations, campaigns and run inspection are native
+Sia instruments under host-agent control, implementing concepts also
+described in prior published work; no third-party code is copied or
+bundled (see `NOTICE` for attribution).
 Delivery: 50 engines / 202 tools (was 41/73), SRP unchanged at 23
 operations / protocol_version 1.0, backward compatible with 0.1.0.
 Evidence: full unittest suite, `LIVE_NETWORK_VALIDATION.json`,

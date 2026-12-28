@@ -2,7 +2,7 @@
 evaluation, discovery/investigation, ablation/replication, evidence audit,
 post-hoc analysis, campaign management and a run inspector.
 
-These adapt Sia discovery-instrument mechanisms (task drafting, rubric/evaluator,
+These adapt prior-autonomous-system-style mechanisms (task drafting, rubric/evaluator,
 investigation loops, sealed final evaluation, ablations, post-hoc analysis,
 campaigns, inspector) as *agent-controlled instruments*. Nothing here is an
 autonomous pipeline and there is no internal LLM: the host agent supplies the
@@ -39,6 +39,7 @@ import time
 from collections import Counter, defaultdict
 
 from .errors import ValidationError
+from . import numerics as _numlib
 from .registry import EngineSpec
 
 # --------------------------------------------------------------------------
@@ -1326,7 +1327,8 @@ def replication_analyze(params, ctx):
                 / (_sd(scores) / math.sqrt(len(scores)))
             row["vs_reference"] = {
                 "reference": reference, "z": z,
-                "p_value_two_sided": 2 * (1 - statistics.NormalDist().cdf(abs(z))),
+                "p_value_two_sided": _numlib.two_sided_p_from_z(z),
+                "log_p_value_two_sided": _numlib.log_two_sided_p_from_z(z),
                 "method": "normal approximation (not a t-test)"}
         rows.append(row)
     rows.sort(key=lambda r: -r["mean"])
@@ -2192,7 +2194,7 @@ def register(reg, T, types):
     T("sia.task.validate", "research_task",
       "Validate a research-task contract and hash it", task_validate,
       {"task": O}, ["task"], limitations=[agent],
-      basis="Sia discovery-instrument task drafting as an agent-controlled contract")
+      basis="prior-autonomous-system-style task drafting as an agent-controlled contract")
     T("sia.task.register", "research_task",
       "Register an immutable, hashed research-task contract", task_register,
       {"task": O, "registered_at": N}, ["task"], limitations=[agent])

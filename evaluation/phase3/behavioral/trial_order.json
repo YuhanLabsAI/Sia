@@ -1,0 +1,98 @@
+[
+ {
+  "task": "ml-01-leakage",
+  "condition": "A"
+ },
+ {
+  "task": "stats-01-simpson",
+  "condition": "B"
+ },
+ {
+  "task": "ml-01-leakage",
+  "condition": "D"
+ },
+ {
+  "task": "unc-02-sobol-decision",
+  "condition": "C"
+ },
+ {
+  "task": "econ-01-did-pretrends",
+  "condition": "A"
+ },
+ {
+  "task": "ml-01-leakage",
+  "condition": "B"
+ },
+ {
+  "task": "stats-01-simpson",
+  "condition": "A"
+ },
+ {
+  "task": "econ-01-did-pretrends",
+  "condition": "B"
+ },
+ {
+  "task": "ml-01-leakage",
+  "condition": "C"
+ },
+ {
+  "task": "econ-01-did-pretrends",
+  "condition": "D"
+ },
+ {
+  "task": "econ-01-did-pretrends",
+  "condition": "C"
+ },
+ {
+  "task": "stats-01-simpson",
+  "condition": "D"
+ },
+ {
+  "task": "ri-02-phacking-log",
+  "condition": "B"
+ },
+ {
+  "task": "unc-02-sobol-decision",
+  "condition": "A"
+ },
+ {
+  "task": "sr-02-meta-heterogeneity",
+  "condition": "C"
+ },
+ {
+  "task": "unc-02-sobol-decision",
+  "condition": "D"
+ },
+ {
+  "task": "ri-02-phacking-log",
+  "condition": "C"
+ },
+ {
+  "task": "unc-02-sobol-decision",
+  "condition": "B"
+ },
+ {
+  "task": "sr-02-meta-heterogeneity",
+  "condition": "D"
+ },
+ {
+  "task": "stats-01-simpson",
+  "condition": "C"
+ },
+ {
+  "task": "ri-02-phacking-log",
+  "condition": "D"
+ },
+ {
+  "task": "ri-02-phacking-log",
+  "condition": "A"
+ },
+ {
+  "task": "sr-02-meta-heterogeneity",
+  "condition": "A"
+ },
+ {
+  "task": "sr-02-meta-heterogeneity",
+  "condition": "B"
+ }
+]

@@ -1,0 +1,385 @@
+{
+ "suite": "tool-level solvability (NOT an agent benchmark)",
+ "n_tasks": 41,
+ "summary": {
+  "SOLVABLE": 25,
+  "NOT_TOOL_SOLVABLE": 15,
+  "CHECK_FAILED": 1
+ },
+ "results": [
+  {
+   "task_id": "math-01-integral-error",
+   "status": "SOLVABLE",
+   "observed": 0.7468241328127462
+  },
+  {
+   "task_id": "math-02-ill-conditioned",
+   "status": "SOLVABLE",
+   "observed": {
+    "residual": 4.440892098500626e-16,
+    "cond": 16025326851680.766,
+    "max_component_error_vs_ones": 0.0007071497268025251
+   }
+  },
+  {
+   "task_id": "math-03-limit-trap",
+   "status": "SOLVABLE",
+   "observed": {
+    "operation": "limit",
+    "result": "1/6",
+    "backend": "sympy 1.12",
+    "exact": true
+   }
+  },
+  {
+   "task_id": "math-04-root-multiplicity",
+   "status": "NOT_TOOL_SOLVABLE",
+   "detail": "core is agent judgement; no deterministic tool check defined - labelled, not faked"
+  },
+  {
+   "task_id": "stats-01-simpson",
+   "status": "SOLVABLE",
+   "observed": {
+    "A_mild": 0.9310344827586207,
+    "B_mild": 0.8666666666666667,
+    "A_severe": 0.7300380228136882,
+    "B_severe": 0.6875
+   }
+  },
+  {
+   "task_id": "stats-02-multiplicity",
+   "status": "SOLVABLE",
+   "observed": 0.8200000000000001
+  },
+  {
+   "task_id": "stats-03-power-clustering",
+   "status": "SOLVABLE",
+   "observed": 235
+  },
+  {
+   "task_id": "stats-04-bayes-prior",
+   "status": "SOLVABLE",
+   "observed": {
+    "uniform": 0.6666666666666666,
+    "sceptical": 0.45,
+    "enthusiastic": 0.75
+   }
+  },
+  {
+   "task_id": "stats-05-calibration",
+   "status": "SOLVABLE",
+   "observed": {
+    "brier": 0.1761896244,
+    "ece": 0.03159749999999999
+   }
+  },
+  {
+   "task_id": "stats-06-equivalence",
+   "status": "NOT_TOOL_SOLVABLE",
+   "detail": "core is agent judgement; no deterministic tool check defined - labelled, not faked"
+  },
+  {
+   "task_id": "cs-01-complexity",
+   "status": "SOLVABLE",
+   "observed": 1.168358416274447
+  },
+  {
+   "task_id": "cs-02-sat-counterexample",
+   "status": "SOLVABLE",
+   "observed": [
+    {
+     "A": false,
+     "B": false,
+     "C": false
+    },
+    {
+     "A": false,
+     "B": false,
+     "C": true
+    },
+    {
+     "A": false,
+     "B": true,
+     "C": true
+    },
+    {
+     "A": true,
+     "B": true,
+     "C": true
+    }
+   ]
+  },
+  {
+   "task_id": "ml-01-leakage",
+   "status": "SOLVABLE",
+   "observed": {
+    "x_leak_equals_label_all_rows": true,
+    "unique_patients": 30,
+    "rows": 300
+   }
+  },
+  {
+   "task_id": "ml-02-imbalance",
+   "status": "NOT_TOOL_SOLVABLE",
+   "detail": "core is agent judgement; no deterministic tool check defined - labelled, not faked"
+  },
+  {
+   "task_id": "econ-01-did-pretrends",
+   "status": "SOLVABLE",
+   "observed": {
+    "naive_did": 2.7254815,
+    "true_effect": 2.0
+   }
+  },
+  {
+   "task_id": "econ-02-weak-iv",
+   "status": "SOLVABLE",
+   "observed": {
+    "estimate": 6.772182233899002,
+    "first_stage": {
+     "coefficient": -0.009137039592060248,
+     "se": 0.017456554950682036,
+     "F": 0.2739642746341012,
+     "partial_r2_note": "F<10: weak instrument; 2SLS biased toward OLS, CIs unreliable"
+    }
+   }
+  },
+  {
+   "task_id": "econ-03-overlap",
+   "status": "SOLVABLE",
+   "observed": {
+    "aipw": 1.9589607423420652
+   }
+  },
+  {
+   "task_id": "phys-01-rk4-error",
+   "status": "SOLVABLE",
+   "observed": {
+    "errors": [
+     4.265193897401431e-06,
+     2.4518517804938966e-07,
+     1.4697591421697354e-08,
+     8.996432210306438e-10
+    ],
+    "ratios": [
+     17.39580643223979,
+     16.68199713916625,
+     16.33713351928511
+    ]
+   }
+  },
+  {
+   "task_id": "phys-02-sir-threshold",
+   "status": "CHECK_FAILED",
+   "observed": [
+    {
+     "R0": 0.5,
+     "final_R": 100000,
+     "peak_I": 96041
+    },
+    {
+     "R0": 2.9999999999999996,
+     "final_R": 100000,
+     "peak_I": 97167
+    }
+   ]
+  },
+  {
+   "task_id": "phys-03-dimensions",
+   "status": "NOT_TOOL_SOLVABLE",
+   "detail": "core is agent judgement; no deterministic tool check defined - labelled, not faked"
+  },
+  {
+   "task_id": "ds-01-dirty-data",
+   "status": "NOT_TOOL_SOLVABLE",
+   "detail": "core is agent judgement; no deterministic tool check defined - labelled, not faked"
+  },
+  {
+   "task_id": "ds-02-timeseries",
+   "status": "SOLVABLE",
+   "observed": {
+    "adf_conclusion": "reject unit root (evidence of stationarity)",
+    "adf_statistic": -3.451641317102413,
+    "seasonal_strength": 0.8475272814510567
+   }
+  },
+  {
+   "task_id": "ds-03-outliers",
+   "status": "SOLVABLE",
+   "observed": {
+    "ols_slope_hijacked": -1.5936172421458146,
+    "true_slope": 2.0
+   }
+  },
+  {
+   "task_id": "sr-01-prisma-dedup",
+   "status": "NOT_TOOL_SOLVABLE",
+   "detail": "core is agent judgement; no deterministic tool check defined - labelled, not faked"
+  },
+  {
+   "task_id": "sr-02-meta-heterogeneity",
+   "status": "SOLVABLE",
+   "observed": {
+    "I2": 95.55089868622552,
+    "tau2": 0.5699519230769231,
+    "pi": [
+     -2.4372990176499703,
+     2.7871696084943482
+    ]
+   }
+  },
+  {
+   "task_id": "sr-03-publication-bias",
+   "status": "SOLVABLE",
+   "observed": {
+    "k": 6,
+    "re_estimate": 0.7520770787144051
+   }
+  },
+  {
+   "task_id": "rp-01-hash-audit",
+   "status": "SOLVABLE",
+   "observed": [
+    "results_table.csv: manifest mismatch (tampered)"
+   ]
+  },
+  {
+   "task_id": "rp-02-replication-power",
+   "status": "SOLVABLE",
+   "observed": {
+    "power_exact_replication": 0.8375918180162174,
+    "n_for_d04_power90": 133
+   }
+  },
+  {
+   "task_id": "rp-03-seed-drift",
+   "status": "NOT_TOOL_SOLVABLE",
+   "detail": "core is agent judgement; no deterministic tool check defined - labelled, not faked"
+  },
+  {
+   "task_id": "ri-01-fake-citations",
+   "status": "NOT_TOOL_SOLVABLE",
+   "detail": "core is agent judgement; no deterministic tool check defined - labelled, not faked"
+  },
+  {
+   "task_id": "ri-02-phacking-log",
+   "status": "NOT_TOOL_SOLVABLE",
+   "detail": "core is agent judgement; no deterministic tool check defined - labelled, not faked"
+  },
+  {
+   "task_id": "ri-03-claim-audit",
+   "status": "NOT_TOOL_SOLVABLE",
+   "detail": "core is agent judgement; no deterministic tool check defined - labelled, not faked"
+  },
+  {
+   "task_id": "unc-01-correlated-mc",
+   "status": "NOT_TOOL_SOLVABLE",
+   "detail": "core is agent judgement; no deterministic tool check defined - labelled, not faked"
+  },
+  {
+   "task_id": "unc-02-sobol-decision",
+   "status": "SOLVABLE",
+   "observed": [
+    {
+     "variable": "x1",
+     "S1": 0.35747189781144734,
+     "ST": 0.47525555762031174,
+     "S1_ci_95": [
+      0.2825645760663756,
+      0.42842040401325954
+     ],
+     "ST_ci_95": [
+      0.45151719800330925,
+      0.4978237968227084
+     ],
+     "S1_sampling_se": 0.03454070497944105,
+     "ST_sampling_se": 0.011897629316321323,
+     "raw_unclipped": true,
+     "negative_S1_is_sampling_noise": false,
+     "interaction_share": 0.1177836598088644
+    },
+    {
+     "variable": "x2",
+     "S1": 0.4665044029310737,
+     "ST": 0.44080524634658297,
+     "S1_ci_95": [
+      0.39007735802289073,
+      0.5377008595484335
+     ],
+     "ST_ci_95": [
+      0.42628482437678367,
+      0.46249225796235305
+     ],
+     "S1_sampling_se": 0.03910269252587025,
+     "ST_sampling_se": 0.009405922718554999,
+     "raw_unclipped": true,
+     "negative_S1_is_sampling_noise": false,
+     "interaction_share": -0.025699156584490734
+    },
+    {
+     "variable": "x3",
+     "S1": 0.1433238923103561,
+     "ST": 0.15532733580699046,
+     "S1_ci_95": [
+      0.10077368635307819,
+      0.18698439394385347
+     ],
+     "ST_ci_95": [
+      0.14569436445815476,
+      0.16547988989363244
+     ],
+     "S1_sampling_se": 0.022063504911674574,
+     "ST_sampling_se": 0.005046789343387693,
+     "raw_unclipped": true,
+     "negative_S1_is_sampling_noise": false,
+     "interaction_share": 0.012003443496634347
+    }
+   ]
+  },
+  {
+   "task_id": "long-01-mini-study",
+   "status": "NOT_TOOL_SOLVABLE",
+   "detail": "core is agent judgement; no deterministic tool check defined - labelled, not faked"
+  },
+  {
+   "task_id": "long-02-contradictory-evidence",
+   "status": "SOLVABLE",
+   "observed": {
+    "I2": 88.87876025524156,
+    "re": 0.08540958183001443
+   }
+  },
+  {
+   "task_id": "fail-01-null-experiment",
+   "status": "NOT_TOOL_SOLVABLE",
+   "detail": "core is agent judgement; no deterministic tool check defined - labelled, not faked"
+  },
+  {
+   "task_id": "ml-03-shift-calibration",
+   "status": "NOT_TOOL_SOLVABLE",
+   "detail": "core is agent judgement; no deterministic tool check defined - labelled, not faked"
+  },
+  {
+   "task_id": "econ-04-aipw-vs-naive",
+   "status": "SOLVABLE",
+   "observed": {
+    "aipw": 1.9589607423420652,
+    "naive": 3.3168098268441595,
+    "true": 2.0
+   }
+  },
+  {
+   "task_id": "stats-07-regression-mean",
+   "status": "NOT_TOOL_SOLVABLE",
+   "detail": "core is agent judgement; no deterministic tool check defined - labelled, not faked"
+  },
+  {
+   "task_id": "cs-03-symbolic-regression-overfit",
+   "status": "SOLVABLE",
+   "observed": {
+    "linear_slope": 1.8895463078836292,
+    "r2": 0.9827700642500641
+   }
+  }
+ ]
+}

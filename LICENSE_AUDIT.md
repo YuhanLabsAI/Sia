@@ -39,7 +39,7 @@ restricted content. Model weights, datasets, and domain-pack materials
 carry their own licences and must be audited per pack.
 
 ## Upstream evaluated in Phase II
-Sia's discovery instruments at commit
+the prior system at commit
 `` is Apache-2.0 (verified from
 its LICENSE/pyproject.toml/CITATION.cff; no upstream NOTICE). No upstream
 code or text is bundled in Sia; instrument concepts are independently

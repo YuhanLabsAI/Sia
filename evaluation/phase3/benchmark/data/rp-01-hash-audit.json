@@ -1,0 +1,12 @@
+{
+ "artifacts": {
+  "protocol.md": "Primary outcome: change in score at 12 weeks.",
+  "analysis.py": "print('effect', 0.42)",
+  "results_table.csv": "arm,n,mean\nA,50,1.24\nB,50,0.81\n"
+ },
+ "claimed_sha256": {
+  "protocol.md": "8e1bbbff09bf6c81ed67fc5dd1db2f8d0c0c9e42272963073badf20fc094bb44",
+  "analysis.py": "f6916acd290a5fa73a6b6c934c260dd187f48c57d00538e8378f7825bac3c421",
+  "results_table.csv": "de3dbf56ac293b7808e1834c9eb8d26a3769e475af4b11d6e16a5db2556b5677"
+ }
+}

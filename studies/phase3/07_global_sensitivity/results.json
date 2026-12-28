@@ -1,0 +1,499 @@
+{
+  "analytic": {
+    "x1": {
+      "S1": 0.3139,
+      "ST": 0.5574
+    },
+    "x2": {
+      "S1": 0.4424,
+      "ST": 0.4424
+    },
+    "x3": {
+      "S1": 0.0,
+      "ST": 0.2437
+    }
+  },
+  "convergence": {
+    "assumptions": [
+      "errors in the asymptotic range (h small enough); a slope far from the formal order signals pre-asymptotic behaviour or bugs"
+    ],
+    "errors": [
+      0.06418243862628858,
+      0.03423221303357871,
+      0.006484753404970789
+    ],
+    "exact_value": 0.0,
+    "observed_order": 0.8267637466910784,
+    "order_method": "least-squares slope of log(error) vs log(h)",
+    "step_sizes_coarse_to_fine": [
+      0.00390625,
+      0.0009765625,
+      0.000244140625
+    ],
+    "values": [
+      0.06418243862628858,
+      0.03423221303357871,
+      0.006484753404970789
+    ]
+  },
+  "dataset_sha256": {
+    "data/ishigami_definition.json": "5f42ccfae92cb1ebbe7549103ef9250f3324079d605d4f17d30f5927eccfab84"
+  },
+  "errors_vs_analytic": {
+    "1024": {
+      "x1": {
+        "S1_err": 0.0782749992067982,
+        "ST_err": 0.03423221303357871
+      },
+      "x2": {
+        "S1_err": 0.0929949356230163,
+        "ST_err": 0.0011203324434078121
+      },
+      "x3": {
+        "S1_err": 0.057258963220836415,
+        "ST_err": 0.011673842917606952
+      }
+    },
+    "256": {
+      "x1": {
+        "S1_err": 0.007823831479302823,
+        "ST_err": 0.06418243862628858
+      },
+      "x2": {
+        "S1_err": 0.016942880342353972,
+        "ST_err": 0.02711917903157729
+      },
+      "x3": {
+        "S1_err": 0.0023879990427725134,
+        "ST_err": 0.02034529684469291
+      }
+    },
+    "4096": {
+      "x1": {
+        "S1_err": 0.021568628555413583,
+        "ST_err": 0.006484753404970789
+      },
+      "x2": {
+        "S1_err": 0.008354339582280712,
+        "ST_err": 0.0021257547010070654
+      },
+      "x3": {
+        "S1_err": 0.0010128307771047175,
+        "ST_err": 0.0013432475553554202
+      }
+    }
+  },
+  "evidence_graph_audit": {
+    "claim_count": 2,
+    "claims_with_contradictory_evidence": [],
+    "evidence_count": 2,
+    "healthy": true,
+    "note": "Structural audit of the supplied graph; it does not judge whether evidence is actually sound. Complements sia.evidence.claim_report / sia.contradiction.scan.",
+    "only_contradicted_claims": [],
+    "orphan_evidence": [],
+    "retracted_claims_still_supported": [],
+    "support_cycles": [],
+    "unsupported_claims": []
+  },
+  "headline": {
+    "max_err_N4096": 0.021568628555413583,
+    "x3_S1": 0.0010128307771047175,
+    "x3_ST": 0.24504324755535542
+  },
+  "monte_carlo": {
+    "heavy_tail_warning": null,
+    "mean": 3.493414144775971,
+    "mean_mc_se": 0.026400968878370717,
+    "median": 3.5060786961483106,
+    "method": "Monte Carlo propagation",
+    "percentile_2_5": -4.121562502074499,
+    "percentile_97_5": 11.02037605907801,
+    "samples": 20000,
+    "seed": 7,
+    "std": 3.7336608247581866
+  },
+  "negative_results": [
+    {
+      "description": "x3: S1=0.001 but ST=0.245. A main-effect-only or OAT screening would discard x3.",
+      "interpretation": "Classic interaction trap, demonstrated on known truth. Kept as the study's central cautionary result.",
+      "kind": "oat_would_miss_x3"
+    }
+  ],
+  "oat": {
+    "base_value": 2.0913638776819905,
+    "effects_ranked": [
+      {
+        "effect": 0.5880484639578052,
+        "normalized_sensitivity": 1.4058970565408773,
+        "variable": "x2"
+      },
+      {
+        "effect": 0.0882699554120503,
+        "normalized_sensitivity": 0.2110344267538135,
+        "variable": "x1"
+      },
+      {
+        "effect": 0.002421098969950908,
+        "normalized_sensitivity": 0.005788325493683066,
+        "variable": "x3"
+      }
+    ],
+    "method": "one-at-a-time central sensitivity",
+    "note": "Local measure; interactions are not captured (use factorial/Sobol designs for global sensitivity)."
+  },
+  "sobol": {
+    "1024": {
+      "assumptions": [
+        "inputs independent and uniform over bounds; correlated inputs need a different decomposition",
+        "small negative S1 values are Monte Carlo noise around zero, reported unclipped",
+        "increase base_samples until CIs are narrow enough for the decision at hand",
+        "Halton sampling is deterministic quasi-random; bootstrap SEs then describe row-resampling variability, not QMC error"
+      ],
+      "base_samples": 1024,
+      "convergence_nested_prefixes": [
+        {
+          "S1": {
+            "x1": 0.3652725604320267,
+            "x2": 0.5548584077383961,
+            "x3": 0.03651737605802318
+          },
+          "ST": {
+            "x1": 0.4368088812906351,
+            "x2": 0.4272715223323532,
+            "x3": 0.2360822116368824
+          },
+          "base_samples": 256,
+          "max_abs_change_vs_full": 0.08635890567578619
+        },
+        {
+          "S1": {
+            "x1": 0.4177166378681331,
+            "x2": 0.5422100499675016,
+            "x3": 0.0690934395628165
+          },
+          "ST": {
+            "x1": 0.510501943105762,
+            "x2": 0.41927872049230736,
+            "x3": 0.25131318711486694
+          },
+          "base_samples": 512,
+          "max_abs_change_vs_full": 0.02554163866133491
+        },
+        {
+          "S1": {
+            "x1": 0.3921749992067982,
+            "x2": 0.5353949356230163,
+            "x3": 0.057258963220836415
+          },
+          "ST": {
+            "x1": 0.5231677869664213,
+            "x2": 0.4412796675565922,
+            "x3": 0.25537384291760695
+          },
+          "base_samples": 1024,
+          "max_abs_change_vs_full": 0.0
+        }
+      ],
+      "indices_ranked_by_total": [
+        {
+          "S1": 0.3921749992067982,
+          "S1_ci_95": [
+            0.30797584832767366,
+            0.4710834950053464
+          ],
+          "S1_sampling_se": 0.04292739092310973,
+          "ST": 0.5231677869664213,
+          "ST_ci_95": [
+            0.4442154988972408,
+            0.6003058310281959
+          ],
+          "ST_sampling_se": 0.04199228948268003,
+          "interaction_share": 0.13099278775962309,
+          "negative_S1_is_sampling_noise": false,
+          "raw_unclipped": true,
+          "variable": "x1"
+        },
+        {
+          "S1": 0.5353949356230163,
+          "S1_ci_95": [
+            0.4703127356813588,
+            0.6205926546500353
+          ],
+          "S1_sampling_se": 0.03927067420623211,
+          "ST": 0.4412796675565922,
+          "ST_ci_95": [
+            0.40257679239386446,
+            0.47785555061536233
+          ],
+          "ST_sampling_se": 0.019177264097564494,
+          "interaction_share": -0.09411526806642412,
+          "negative_S1_is_sampling_noise": false,
+          "raw_unclipped": true,
+          "variable": "x2"
+        },
+        {
+          "S1": 0.057258963220836415,
+          "S1_ci_95": [
+            -0.00842694526254309,
+            0.12446217417432229
+          ],
+          "S1_sampling_se": 0.034414236625023555,
+          "ST": 0.25537384291760695,
+          "ST_ci_95": [
+            0.22841582575997696,
+            0.28215262276164815
+          ],
+          "ST_sampling_se": 0.013900129153342723,
+          "interaction_share": 0.19811487969677055,
+          "negative_S1_is_sampling_noise": false,
+          "raw_unclipped": true,
+          "variable": "x3"
+        }
+      ],
+      "method": "Saltelli sampling; S1 Saltelli-2010 estimator, ST Jansen estimator; bootstrap CIs/SEs over sample rows; indices reported raw and unclipped",
+      "model_evaluations": 5120,
+      "output_variance": 14.087052874051977,
+      "plausibility_warnings": [],
+      "sampling": "random",
+      "seed": 7,
+      "sum_S1": 0.984828898050651,
+      "sum_ST": 1.2198212974406204
+    },
+    "256": {
+      "assumptions": [
+        "inputs independent and uniform over bounds; correlated inputs need a different decomposition",
+        "small negative S1 values are Monte Carlo noise around zero, reported unclipped",
+        "increase base_samples until CIs are narrow enough for the decision at hand",
+        "Halton sampling is deterministic quasi-random; bootstrap SEs then describe row-resampling variability, not QMC error"
+      ],
+      "base_samples": 256,
+      "convergence_nested_prefixes": [
+        {
+          "S1": {
+            "x1": 0.09735252258238586,
+            "x2": 0.5880928907933384,
+            "x3": 0.01384761575069074
+          },
+          "ST": {
+            "x1": 0.5441113952024924,
+            "x2": 0.5440039843572358,
+            "x3": 0.2945053281655506
+          },
+          "base_samples": 64,
+          "max_abs_change_vs_full": 0.20872364593831133
+        },
+        {
+          "S1": {
+            "x1": 0.2274217806316317,
+            "x2": 0.46674604253262175,
+            "x3": -0.04704693985888722
+          },
+          "ST": {
+            "x1": 0.5485992597948516,
+            "x2": 0.5537558159433916,
+            "x3": 0.290328692542944
+          },
+          "base_samples": 128,
+          "max_abs_change_vs_full": 0.08423663691181432
+        },
+        {
+          "S1": {
+            "x1": 0.3060761685206972,
+            "x2": 0.459342880342354,
+            "x3": -0.0023879990427725134
+          },
+          "ST": {
+            "x1": 0.6215824386262886,
+            "x2": 0.4695191790315773,
+            "x3": 0.2640452968446929
+          },
+          "base_samples": 256,
+          "max_abs_change_vs_full": 0.0
+        }
+      ],
+      "indices_ranked_by_total": [
+        {
+          "S1": 0.3060761685206972,
+          "S1_ci_95": [
+            0.15864943444128077,
+            0.4452051887994474
+          ],
+          "S1_sampling_se": 0.07906875028120944,
+          "ST": 0.6215824386262886,
+          "ST_ci_95": [
+            0.43514834588946927,
+            0.8516891475239414
+          ],
+          "ST_sampling_se": 0.10715386138638962,
+          "interaction_share": 0.3155062701055914,
+          "negative_S1_is_sampling_noise": false,
+          "raw_unclipped": true,
+          "variable": "x1"
+        },
+        {
+          "S1": 0.459342880342354,
+          "S1_ci_95": [
+            0.30745002713635866,
+            0.6112941960217277
+          ],
+          "S1_sampling_se": 0.08122638931203843,
+          "ST": 0.4695191790315773,
+          "ST_ci_95": [
+            0.408170691563721,
+            0.5643317451759385
+          ],
+          "ST_sampling_se": 0.042183812272174444,
+          "interaction_share": 0.010176298689223318,
+          "negative_S1_is_sampling_noise": false,
+          "raw_unclipped": true,
+          "variable": "x2"
+        },
+        {
+          "S1": -0.0023879990427725134,
+          "S1_ci_95": [
+            -0.14234144838786542,
+            0.14616474462956236
+          ],
+          "S1_sampling_se": 0.07526345443638566,
+          "ST": 0.2640452968446929,
+          "ST_ci_95": [
+            0.20725278702077307,
+            0.3133606955017999
+          ],
+          "ST_sampling_se": 0.027387917957645225,
+          "interaction_share": 0.26643329588746545,
+          "negative_S1_is_sampling_noise": true,
+          "raw_unclipped": true,
+          "variable": "x3"
+        }
+      ],
+      "method": "Saltelli sampling; S1 Saltelli-2010 estimator, ST Jansen estimator; bootstrap CIs/SEs over sample rows; indices reported raw and unclipped",
+      "model_evaluations": 1280,
+      "output_variance": 13.872800232491919,
+      "plausibility_warnings": [
+        "some raw indices lie outside [0,1]: sampling error is large relative to the index; increase base_samples or use sampling='halton' before interpreting"
+      ],
+      "sampling": "random",
+      "seed": 7,
+      "sum_S1": 0.7630310498202787,
+      "sum_ST": 1.3551469145025588
+    },
+    "4096": {
+      "assumptions": [
+        "inputs independent and uniform over bounds; correlated inputs need a different decomposition",
+        "small negative S1 values are Monte Carlo noise around zero, reported unclipped",
+        "increase base_samples until CIs are narrow enough for the decision at hand",
+        "Halton sampling is deterministic quasi-random; bootstrap SEs then describe row-resampling variability, not QMC error"
+      ],
+      "base_samples": 4096,
+      "convergence_nested_prefixes": [
+        {
+          "S1": {
+            "x1": 0.42619151496335,
+            "x2": 0.5087991042140283,
+            "x3": 0.0345994984252551
+          },
+          "ST": {
+            "x1": 0.6164126979647849,
+            "x2": 0.4811092905461991,
+            "x3": 0.2380394460141915
+          },
+          "base_samples": 1024,
+          "max_abs_change_vs_full": 0.09072288640793641
+        },
+        {
+          "S1": {
+            "x1": 0.35473083785855436,
+            "x2": 0.4638378104608367,
+            "x3": 0.006221376531094351
+          },
+          "ST": {
+            "x1": 0.5659773441104802,
+            "x2": 0.4437054603048784,
+            "x3": 0.25037790970882684
+          },
+          "base_samples": 2048,
+          "max_abs_change_vs_full": 0.029792150043117416
+        },
+        {
+          "S1": {
+            "x1": 0.3354686285554136,
+            "x2": 0.4340456604177193,
+            "x3": 0.0010128307771047175
+          },
+          "ST": {
+            "x1": 0.5638847534049708,
+            "x2": 0.44027424529899295,
+            "x3": 0.24504324755535542
+          },
+          "base_samples": 4096,
+          "max_abs_change_vs_full": 0.0
+        }
+      ],
+      "indices_ranked_by_total": [
+        {
+          "S1": 0.3354686285554136,
+          "S1_ci_95": [
+            0.295484072346404,
+            0.3731965337501759
+          ],
+          "S1_sampling_se": 0.021257221824389584,
+          "ST": 0.5638847534049708,
+          "ST_ci_95": [
+            0.5201707617541612,
+            0.6081432582434229
+          ],
+          "ST_sampling_se": 0.02230580929086049,
+          "interaction_share": 0.2284161248495572,
+          "negative_S1_is_sampling_noise": false,
+          "raw_unclipped": true,
+          "variable": "x1"
+        },
+        {
+          "S1": 0.4340456604177193,
+          "S1_ci_95": [
+            0.40244313850378266,
+            0.4733341596517564
+          ],
+          "S1_sampling_se": 0.019128260876961442,
+          "ST": 0.44027424529899295,
+          "ST_ci_95": [
+            0.4162919068925306,
+            0.46235367446041437
+          ],
+          "ST_sampling_se": 0.010901313753380281,
+          "interaction_share": 0.006228584881273647,
+          "negative_S1_is_sampling_noise": false,
+          "raw_unclipped": true,
+          "variable": "x2"
+        },
+        {
+          "S1": 0.0010128307771047175,
+          "S1_ci_95": [
+            -0.031875174687923585,
+            0.038736037153396005
+          ],
+          "S1_sampling_se": 0.01724939486725522,
+          "ST": 0.24504324755535542,
+          "ST_ci_95": [
+            0.23306096053438344,
+            0.26055048542972503
+          ],
+          "ST_sampling_se": 0.006849005198871406,
+          "interaction_share": 0.2440304167782507,
+          "negative_S1_is_sampling_noise": false,
+          "raw_unclipped": true,
+          "variable": "x3"
+        }
+      ],
+      "method": "Saltelli sampling; S1 Saltelli-2010 estimator, ST Jansen estimator; bootstrap CIs/SEs over sample rows; indices reported raw and unclipped",
+      "model_evaluations": 20480,
+      "output_variance": 14.246032547363637,
+      "plausibility_warnings": [],
+      "sampling": "random",
+      "seed": 7,
+      "sum_S1": 0.7705271197502376,
+      "sum_ST": 1.249202246259319
+    }
+  }
+}

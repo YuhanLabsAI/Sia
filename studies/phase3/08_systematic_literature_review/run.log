@@ -1,0 +1,5 @@
+n01 sia.literature.dedup ok — deduplicate frozen corpus (Cambridge PI paper appears twice, same DOI)
+n02 sia.literature.prisma ok — PRISMA 2020 flow counts (full-text stage BLOCKED, counted 0 with the block stated, not hidden)
+n03 sia.literature.chronology ok — chronology of included works with known year
+identified=13 kept=12 included=4 excluded=8
+n04 sia.evidence.graph_audit ok — structural audit of claim-evidence graph

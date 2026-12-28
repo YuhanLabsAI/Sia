@@ -1,0 +1,323 @@
+{
+  "A1_tools_causal": {
+    "analysis": {
+      "full": {
+        "alpha": 0.05,
+        "ci_high": -0.029457417383687734,
+        "ci_low": -0.06863058696644221,
+        "mean": -0.04904400217506497,
+        "method": "normal approximation",
+        "n": 10,
+        "sd": 0.031601713099488955
+      },
+      "largest_drop": "no_adjustment_tools_naive",
+      "method": "effect = variant mean - full mean; Welch normal-approx CI and Cohen's d when replicates exist (single scores give point effects only)",
+      "variants": [
+        {
+          "cohens_d": -13.187197905544478,
+          "effect_ci_high": -1.1972127096090297,
+          "effect_ci_low": -1.3676962768750918,
+          "effect_vs_full": -1.2824544932420607,
+          "full_mean": -0.04904400217506497,
+          "mean": -1.3314984954171256,
+          "n": 10,
+          "name": "no_adjustment_tools_naive",
+          "percent_change": -2614.9058730245474
+        },
+        {
+          "cohens_d": -5.784660213576879,
+          "effect_ci_high": -0.28325268209399346,
+          "effect_ci_low": -0.3844223627653135,
+          "effect_vs_full": -0.3338375224296535,
+          "full_mean": -0.04904400217506497,
+          "mean": -0.38288152460471847,
+          "n": 10,
+          "name": "no_dag_tool_mediator_adjustment",
+          "percent_change": -680.6898043067613
+        }
+      ]
+    },
+    "replicates": [
+      {
+        "full_aipw": -0.09344700894022773,
+        "no_adjustment_tools_naive": -1.0635596128844693,
+        "no_dag_tool_mediator": -0.4380841788357597
+      },
+      {
+        "full_aipw": -0.04861589263442845,
+        "no_adjustment_tools_naive": -1.2334365784544252,
+        "no_dag_tool_mediator": -0.37718569205417674
+      },
+      {
+        "full_aipw": -0.02049389387910172,
+        "no_adjustment_tools_naive": -1.4623516921140831,
+        "no_dag_tool_mediator": -0.3158238048400952
+      },
+      {
+        "full_aipw": -0.0775759736652728,
+        "no_adjustment_tools_naive": -1.5294883996531634,
+        "no_dag_tool_mediator": -0.2477627405678715
+      },
+      {
+        "full_aipw": -0.003433471316347081,
+        "no_adjustment_tools_naive": -1.2874327551827982,
+        "no_dag_tool_mediator": -0.5184098498643035
+      },
+      {
+        "full_aipw": -0.06638183138461673,
+        "no_adjustment_tools_naive": -1.366129397703291,
+        "no_dag_tool_mediator": -0.427198660181219
+      },
+      {
+        "full_aipw": -0.07751274261743757,
+        "no_adjustment_tools_naive": -1.3529973597987188,
+        "no_dag_tool_mediator": -0.35504909742336
+      },
+      {
+        "full_aipw": -0.008759518757621265,
+        "no_adjustment_tools_naive": -1.4538063366012326,
+        "no_dag_tool_mediator": -0.3520633432966733
+      },
+      {
+        "full_aipw": -0.06392219839559399,
+        "no_adjustment_tools_naive": -1.2936207173739416,
+        "no_dag_tool_mediator": -0.43451061902428534
+      },
+      {
+        "full_aipw": -0.030297490160002383,
+        "no_adjustment_tools_naive": -1.2721621044051339,
+        "no_dag_tool_mediator": -0.36272725995944066
+      }
+    ]
+  },
+  "A2_provenance": {
+    "invocations": 5,
+    "note": "Without recording, no params/result hashes exist to verify; score is structural, by construction.",
+    "reconstructable_with_provenance": 5,
+    "reconstructable_without_provenance": 0
+  },
+  "A3_evidence_audit": {
+    "audit": {
+      "claim_count": 3,
+      "claims_with_contradictory_evidence": [
+        {
+          "claim_id": "contradicted",
+          "contradicting": 1,
+          "supporting": 1
+        }
+      ],
+      "evidence_count": 4,
+      "healthy": false,
+      "note": "Structural audit of the supplied graph; it does not judge whether evidence is actually sound. Complements sia.evidence.claim_report / sia.contradiction.scan.",
+      "only_contradicted_claims": [],
+      "orphan_evidence": [
+        "e4"
+      ],
+      "retracted_claims_still_supported": [],
+      "support_cycles": [],
+      "unsupported_claims": [
+        "unsupported"
+      ]
+    },
+    "defects": {
+      "contradictory": [
+        {
+          "claim_id": "contradicted",
+          "contradicting": 1,
+          "supporting": 1
+        }
+      ],
+      "orphan": [
+        "e4"
+      ],
+      "unsupported": [
+        "unsupported"
+      ]
+    },
+    "detected_with_audit": 3,
+    "detected_without_audit": 0,
+    "planted_defect_classes": 3
+  },
+  "A4_sealed": {
+    "intact_passes_with_seal": true,
+    "note": "Without a seal there is nothing to verify against; detection is impossible by construction.",
+    "tamper_detected_with_seal": true,
+    "tamper_detected_without_seal": false
+  },
+  "A5_document_structure": {
+    "note": "Tool-level document ablation only. Whether section removal changes host-agent behaviour is agent-level: Not Yet Tested.",
+    "prompt_completeness_full": 1.0,
+    "prompt_completeness_no_output_contract": 0.8,
+    "prompts_n": 29,
+    "skill_completeness_full": 1.0,
+    "skill_completeness_no_verification_evidence": 0.7142857142857143,
+    "skill_completeness_no_when_not_to_use": 0.8571428571428571,
+    "skills_n": 37
+  },
+  "A6_graph_dependencies": {
+    "dependency_edges_recoverable_flat_list": 0,
+    "dependency_edges_recoverable_with_graph": 4,
+    "nodes": 5,
+    "note": "Flat invocation list loses order/dependency information by construction."
+  },
+  "A7_factorial": {
+    "cell_means": {
+      "(0, 0)": -1.3314984954171256,
+      "(0, 1)": -0.8314984954171256,
+      "(1, 0)": -0.04904400217506497,
+      "(1, 1)": 0.450955997824935
+    },
+    "factors": [
+      "tools",
+      "evidence_audit"
+    ],
+    "interactions": {
+      "toolsxevidence_audit": {
+        "cell_means": {
+          "tools=0,evidence_audit=0": -1.3314984954171256,
+          "tools=0,evidence_audit=1": -0.8314984954171256,
+          "tools=1,evidence_audit=0": -0.04904400217506497,
+          "tools=1,evidence_audit=1": 0.450955997824935
+        },
+        "coded_regression_coefficient": 0.0,
+        "difference_of_differences": 0.0
+      }
+    },
+    "levels": {
+      "evidence_audit": [
+        0,
+        1
+      ],
+      "tools": [
+        0,
+        1
+      ]
+    },
+    "main_effects": {
+      "evidence_audit": 0.49999999999999994,
+      "tools": 1.2824544932420605
+    },
+    "method": "main effect = mean(high)-mean(low) over cells; interaction = difference of differences (coded coefficient = DiD/4 for +-1 coding)"
+  },
+  "agent_level_placeholders": [
+    {
+      "component": "skills",
+      "design": "host agent with vs without component on matched research tasks, blinded scoring rubric, replicated seeds; no numbers until executed",
+      "owner": "behavioural track",
+      "status": "Not Yet Tested"
+    },
+    {
+      "component": "prompts",
+      "design": "host agent with vs without component on matched research tasks, blinded scoring rubric, replicated seeds; no numbers until executed",
+      "owner": "behavioural track",
+      "status": "Not Yet Tested"
+    },
+    {
+      "component": "tools",
+      "design": "host agent with vs without component on matched research tasks, blinded scoring rubric, replicated seeds; no numbers until executed",
+      "owner": "behavioural track",
+      "status": "Not Yet Tested"
+    },
+    {
+      "component": "provenance",
+      "design": "host agent with vs without component on matched research tasks, blinded scoring rubric, replicated seeds; no numbers until executed",
+      "owner": "behavioural track",
+      "status": "Not Yet Tested"
+    },
+    {
+      "component": "graphs",
+      "design": "host agent with vs without component on matched research tasks, blinded scoring rubric, replicated seeds; no numbers until executed",
+      "owner": "behavioural track",
+      "status": "Not Yet Tested"
+    },
+    {
+      "component": "evidence_audit",
+      "design": "host agent with vs without component on matched research tasks, blinded scoring rubric, replicated seeds; no numbers until executed",
+      "owner": "behavioural track",
+      "status": "Not Yet Tested"
+    },
+    {
+      "component": "sealed",
+      "design": "host agent with vs without component on matched research tasks, blinded scoring rubric, replicated seeds; no numbers until executed",
+      "owner": "behavioural track",
+      "status": "Not Yet Tested"
+    }
+  ],
+  "plan": {
+    "mode": "removal",
+    "note": "Plan only — the host agent executes runs and supplies measured scores to ablation_analyze.",
+    "plan_hash": "a43335b8d084b6eaf71ef9b077a7a6ff40c8ac64335e6ff884d7d6738abb94ac",
+    "run_count": 9,
+    "runs": [
+      {
+        "config": {},
+        "kind": "baseline",
+        "run_id": "full"
+      },
+      {
+        "changed": "adjustment_tools",
+        "config": {
+          "adjustment_tools": "removed"
+        },
+        "kind": "removal",
+        "run_id": "without-adjustment_tools"
+      },
+      {
+        "changed": "dag_tool",
+        "config": {
+          "dag_tool": "removed"
+        },
+        "kind": "removal",
+        "run_id": "without-dag_tool"
+      },
+      {
+        "changed": "provenance",
+        "config": {
+          "provenance": "removed"
+        },
+        "kind": "removal",
+        "run_id": "without-provenance"
+      },
+      {
+        "changed": "evidence_audit",
+        "config": {
+          "evidence_audit": "removed"
+        },
+        "kind": "removal",
+        "run_id": "without-evidence_audit"
+      },
+      {
+        "changed": "sealed",
+        "config": {
+          "sealed": "removed"
+        },
+        "kind": "removal",
+        "run_id": "without-sealed"
+      },
+      {
+        "changed": "skill_sections",
+        "config": {
+          "skill_sections": "removed"
+        },
+        "kind": "removal",
+        "run_id": "without-skill_sections"
+      },
+      {
+        "changed": "prompt_sections",
+        "config": {
+          "prompt_sections": "removed"
+        },
+        "kind": "removal",
+        "run_id": "without-prompt_sections"
+      },
+      {
+        "changed": "graph_dependencies",
+        "config": {
+          "graph_dependencies": "removed"
+        },
+        "kind": "removal",
+        "run_id": "without-graph_dependencies"
+      }
+    ]
+  }
+}

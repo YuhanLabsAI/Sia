@@ -1,0 +1,278 @@
+{
+  "activity": {
+    "sia:n01": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "bcd859a9e090d5ea41babcb47013bae2a2beec7c0b89ed6b3fcaa7b38190937d",
+      "sia:purpose": "ADF test on raw (trending, seasonal) series",
+      "sia:status": "ok",
+      "sia:tool": "sia.timeseries.stationarity"
+    },
+    "sia:n02": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "f6bf556a7a3ac43dbca55aa625e79bf5046f53c625257205aa6c650e1e01eb30",
+      "sia:purpose": "classical decomposition, period 12",
+      "sia:status": "ok",
+      "sia:tool": "sia.timeseries.decompose"
+    },
+    "sia:n03": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "45736726551f7268d731e3ddfb0a35abcb0914f84be3c1b3278aa01188ef6b6f",
+      "sia:purpose": "autocorrelation up to lag 24",
+      "sia:status": "ok",
+      "sia:tool": "sia.timeseries.autocorrelation"
+    },
+    "sia:n04": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "e09051453b327e7399f7090d6aa2b7f70102ca78b5e0c66dc048e9adc432295f",
+      "sia:purpose": "leakage probe: contemporaneous feature must be flagged",
+      "sia:status": "ok",
+      "sia:tool": "sia.timeseries.leakage_check"
+    },
+    "sia:n05": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "26cb0ea94b4402fcf2efec8c679716478702a711d6b176d7bb2247ae0cca6ed3",
+      "sia:purpose": "rolling-origin CV: naive",
+      "sia:status": "ok",
+      "sia:tool": "sia.timeseries.cross_validation"
+    },
+    "sia:n06": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "24a7412db3ab9bbf18dc219aac193003e182a082c587e759ca1b4fee20800412",
+      "sia:purpose": "12-step holdout forecast: naive",
+      "sia:status": "ok",
+      "sia:tool": "sia.timeseries.forecast"
+    },
+    "sia:n07": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "81729d201096fbbded8dddd5949d523c41e38e556c4cae2ca47d7d18cd8cbad7",
+      "sia:purpose": "rolling-origin CV: drift",
+      "sia:status": "ok",
+      "sia:tool": "sia.timeseries.cross_validation"
+    },
+    "sia:n08": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "baaef24a583af004c6f1ee085764f26fc91af8b317866ff69297aa524bd0fd59",
+      "sia:purpose": "12-step holdout forecast: drift",
+      "sia:status": "ok",
+      "sia:tool": "sia.timeseries.forecast"
+    },
+    "sia:n09": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "42398b202a651eb8b1a67998e5d28360afe3e1c625ae71dd470b3633bec9660e",
+      "sia:purpose": "rolling-origin CV: ses",
+      "sia:status": "ok",
+      "sia:tool": "sia.timeseries.cross_validation"
+    },
+    "sia:n10": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "b7476a97894f0d31b30efa2a0ccffc20ac2c768f549c5b64bc49b7ce1b2bb953",
+      "sia:purpose": "12-step holdout forecast: ses",
+      "sia:status": "ok",
+      "sia:tool": "sia.timeseries.forecast"
+    },
+    "sia:n11": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "0039842f282d1184051eddf6891740b9b94dd0ef4f601459dcadc80446c96731",
+      "sia:purpose": "rolling-origin CV: holt",
+      "sia:status": "ok",
+      "sia:tool": "sia.timeseries.cross_validation"
+    },
+    "sia:n12": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "34666cb79d53a5c28e2a05af625438eba3090e5cd0135d9159f29cbdb03d0d7b",
+      "sia:purpose": "12-step holdout forecast: holt",
+      "sia:status": "ok",
+      "sia:tool": "sia.timeseries.forecast"
+    },
+    "sia:n13": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "c8d475683cdd03a71bdf051467456402e7684eb5a58b53f4cf0646c465ca0ce7",
+      "sia:purpose": "rolling-origin CV: ar",
+      "sia:status": "ok",
+      "sia:tool": "sia.timeseries.cross_validation"
+    },
+    "sia:n14": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "495c937625d5636dba4235c888e11ae0436024b26cad1373f439c3f79908f2ea",
+      "sia:purpose": "12-step holdout forecast: ar",
+      "sia:status": "ok",
+      "sia:tool": "sia.timeseries.forecast"
+    },
+    "sia:n15": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "a87fb1ca58eb77647ae26f1ec71b5ba90d4a879a8c8ea5a14bd817fed7da84f4",
+      "sia:purpose": "probe: seasonal Holt-Winters (known absent)",
+      "sia:status": "failed",
+      "sia:tool": "sia.timeseries.forecast"
+    },
+    "sia:n16": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "90fec76104eb52636cf95001f7ffe226ad43bd252c9868e2c72f68ab2ce6fcc6",
+      "sia:purpose": "detect the planted +8 break at t=84",
+      "sia:status": "ok",
+      "sia:tool": "sia.timeseries.change_points"
+    },
+    "sia:n17": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "fff4cc629dded639e96746d23d4fc9418e35591c5b89f743ffc9d01815f892d3",
+      "sia:purpose": "forecast across the break (must fail badly)",
+      "sia:status": "ok",
+      "sia:tool": "sia.timeseries.forecast"
+    },
+    "sia:n18": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "cd04d05cf8f717d1342ac52dcfdbe48b85b50043193a2d2d0cb07ffa3910fd5d",
+      "sia:purpose": "structural audit of claim-evidence graph",
+      "sia:status": "ok",
+      "sia:tool": "sia.evidence.graph_audit"
+    }
+  },
+  "agent": {
+    "sia:host-agent": {
+      "prov:type": "prov:Agent",
+      "sia:role": "scientist (host agent); Sia is the laboratory"
+    },
+    "sia:laboratory": {
+      "prov:type": "prov:SoftwareAgent",
+      "sia:role": "Sia Research Lab instruments",
+      "sia:version": "0.2.0"
+    }
+  },
+  "entity": {
+    "sia:REPORT.md": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "f494cec6b1c5648fee82478775bebdaf8cb15e6e321a5f8b529c0b9e94067bc0"
+    },
+    "sia:config.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "e97b2c09ec9006971329323c80a06396953c9d19c62ead04fe173b928cbe9d93"
+    },
+    "sia:data/synthetic_series.csv": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "b210cd74fd8e50184d7b9995d3983ad96bb96edeb321380026be143d38ec026f"
+    },
+    "sia:environment.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "e3d3003a5f09b74c70f2ba7cc499ff363f758659bbf692338de8cc386804406f"
+    },
+    "sia:evidence.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "5b8c2961183305dd6999e192e8bb2197374847658b429fc6d89262549384acd5"
+    },
+    "sia:execution_graph.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "e72fa14ef7a543ded585c5f1b4bcb168f6635f6e466ac5608ae97c2054246be0"
+    },
+    "sia:figures/cv_rmse.svg": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "5cb205702ec802e386ce79375b748eb61beeefc3b859c627199ab0f7ffd02a66"
+    },
+    "sia:figures/series_forecast.svg": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "421d08953bd4d06148407053be715e9fb7c4c3ac5b1444cac600da1a250d7063"
+    },
+    "sia:reproducibility/package.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "cb1dbbf08398ec1921dad8ef563781b16c7e670d100ead3e0f0a6b65afd7e5a5"
+    },
+    "sia:results.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "fe6de4a80637eb3c840326fa435d02fd62b286de9d1a0288c9e9529c3094e734"
+    },
+    "sia:run.log": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "b5b1f9aa2834fe33f91b64444e65eeeb2ef65471cb68e999e31b38b83a4f1fe9"
+    },
+    "sia:run_study.py": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "dc70e02151e9dda43edcce4a0b322a0f8c0ffede1ee8beadd63273c7f8464873"
+    },
+    "sia:study_meta.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "5efcbd5db60115b6ebee9ec1f96bd58f6a74e5bf89b512fddc53cbb1da49a91c"
+    },
+    "sia:tables/methods.csv": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "0d770af26c07307587e3f6ad39c1dfc102d2a0ce785ac4ba6fc36ea05f0fa720"
+    }
+  },
+  "note": "PROV export of the executed study package. Activities are the tool invocations actually performed, including failures; entities are package files with SHA-256.",
+  "prefix": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "sia": "https://yuhanlabs.com/sia/phase3/"
+  },
+  "wasAssociatedWith": {
+    "_:assoc0": {
+      "prov:activity": "sia:n01",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc1": {
+      "prov:activity": "sia:n02",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc10": {
+      "prov:activity": "sia:n11",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc11": {
+      "prov:activity": "sia:n12",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc12": {
+      "prov:activity": "sia:n13",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc13": {
+      "prov:activity": "sia:n14",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc14": {
+      "prov:activity": "sia:n15",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc15": {
+      "prov:activity": "sia:n16",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc16": {
+      "prov:activity": "sia:n17",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc17": {
+      "prov:activity": "sia:n18",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc2": {
+      "prov:activity": "sia:n03",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc3": {
+      "prov:activity": "sia:n04",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc4": {
+      "prov:activity": "sia:n05",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc5": {
+      "prov:activity": "sia:n06",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc6": {
+      "prov:activity": "sia:n07",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc7": {
+      "prov:activity": "sia:n08",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc8": {
+      "prov:activity": "sia:n09",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc9": {
+      "prov:activity": "sia:n10",
+      "prov:agent": "sia:host-agent"
+    }
+  }
+}

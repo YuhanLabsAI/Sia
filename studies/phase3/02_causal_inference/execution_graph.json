@@ -1,0 +1,116 @@
+{
+  "failed_count": 0,
+  "nodes": [
+    {
+      "depends_on": [],
+      "id": "n01",
+      "params_sha256": "b7f71e4896634ac9af2531643165beea4c7c6bd370c5578cc4e464b9702493f1",
+      "purpose": "which set identifies the total effect?",
+      "result_sha256": "c37782c0b152dda4508d7ddbe6f51e28551e78f2f2699ccb4d008b3c3e52ab70",
+      "status": "ok",
+      "tool": "sia.causal.adjustment_set"
+    },
+    {
+      "depends_on": [
+        "n01"
+      ],
+      "id": "n02",
+      "params_sha256": "e0a8ad41ae1ecf1d76c9a0456283ddf9ccafdfdc385846e07599e7d23153c286",
+      "purpose": "is X1 d-separated from mediator given T?",
+      "result_sha256": "a9ce6ef45e6ba2f3a3f18af2d65ecd6bc5ea5ff6b93aa95088b500c5215b80c4",
+      "status": "ok",
+      "tool": "sia.causal.dag_d_separation"
+    },
+    {
+      "depends_on": [
+        "n02"
+      ],
+      "id": "n03",
+      "params_sha256": "ba67792fce4045c30dd022ea7d2cefb21dd0bc898ba99f23068bca07386cad3b",
+      "purpose": "naive (confounded) benchmark",
+      "result_sha256": "a53e1fb4a0d49181461686cebf7dca97cd932845728951e34cdb7a01ec0a2706",
+      "status": "ok",
+      "tool": "sia.causal.difference_in_means"
+    },
+    {
+      "depends_on": [
+        "n03"
+      ],
+      "id": "n04",
+      "params_sha256": "f072195ee9f368fc737a982be85305a540b90e485619235e9decf8f69a6152c6",
+      "purpose": "propensity matching (ATT) + IPW (ATE)",
+      "result_sha256": "ddf35210e45ab4763f631683657dab2de9e39adc1961f66cc85c2a15a9e89e5f",
+      "status": "ok",
+      "tool": "sia.causal.propensity"
+    },
+    {
+      "depends_on": [
+        "n04"
+      ],
+      "id": "n05",
+      "params_sha256": "658573670999c008bbd7eb43d058cb906c776e21e7b6b747dab665d8a40eb5c7",
+      "purpose": "cross-fitted doubly-robust AIPW (ATE)",
+      "result_sha256": "220ebf51ed6e96bd42e916b051bdd11e0997332e2273a60f61cb4cbba1ea8462",
+      "status": "ok",
+      "tool": "sia.causal.aipw"
+    },
+    {
+      "depends_on": [
+        "n05"
+      ],
+      "id": "n06",
+      "params_sha256": "755f0b36cf35f5e7e9ecd7d0b515c191bf77d85f3fcff3f98507cd9dbd5cce26",
+      "purpose": "NEGATIVE CONTROL: wrongly adjusting for mediator M",
+      "result_sha256": "aa8b7263d1f65b7d47e1cee23a656aa7e8baf6982e0d70ce4bdc73729d6146b1",
+      "status": "ok",
+      "tool": "sia.causal.aipw"
+    },
+    {
+      "depends_on": [
+        "n06"
+      ],
+      "id": "n07",
+      "params_sha256": "7e65d8e5682e601cf839dd3b4be4121a809865d792e6e34fef586dd4dd695afe",
+      "purpose": "IV arm: unmeasured confounding, true effect 1.5",
+      "result_sha256": "f87668c814e261ce4ac7f76d3b97f8f25a184e3d80940ef4983a66407dd97b21",
+      "status": "ok",
+      "tool": "sia.causal.instrumental_variable"
+    },
+    {
+      "depends_on": [
+        "n07"
+      ],
+      "id": "n08",
+      "params_sha256": "76d6350af7da17f338d8a115fb3ce95016d93ce537abde84bc3b127f0951cb27",
+      "purpose": "DiD arm: true ATT 2.5, parallel trends by design",
+      "result_sha256": "21901ec7e14b67ad7ca0d1421034b6982e4787d1176b29820bdd28ee76fdff04",
+      "status": "ok",
+      "tool": "sia.causal.difference_in_differences"
+    },
+    {
+      "depends_on": [
+        "n08"
+      ],
+      "id": "n09",
+      "params_sha256": "4764684c60666d7f061c3cdc8fec53bfe6fe75c8f48913adff1e12ec5a386f7d",
+      "purpose": "E-value for a stated hypothetical RR=0.55",
+      "result_sha256": "54a460b1a0ac79e13341b12b7721315ba8b8437b0c631fd9e0a65a242a391c28",
+      "status": "ok",
+      "tool": "sia.causal.sensitivity_bounds"
+    },
+    {
+      "depends_on": [
+        "n09"
+      ],
+      "id": "n10",
+      "params_sha256": "0b3b1936df00a76ef634f3744252dc16cd6cb22740ba3625e250ce456669f754",
+      "purpose": "structural audit of claim-evidence graph",
+      "result_sha256": "d9f56e2b3183a1dd627d45e8654e6618a591afecc77d084ce8b7a9dbe290e05f",
+      "status": "ok",
+      "tool": "sia.evidence.graph_audit"
+    }
+  ],
+  "note": "Tools were chosen freely by the host agent (the scientist); Sia supplied the instruments. This graph records what was actually executed, in order, including failures. It is not a mandatory pipeline.",
+  "study_id": "phase3-02-causal-inference",
+  "tool_count": 10
+}

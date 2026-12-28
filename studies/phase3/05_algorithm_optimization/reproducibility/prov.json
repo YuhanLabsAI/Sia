@@ -1,0 +1,212 @@
+{
+  "activity": {
+    "sia:n01": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "4536b5432679a85ef424ec9edd00fd01f72883fb08057cf71b14fa11383a9a31",
+      "sia:purpose": "evolutionary search on rosenbrock",
+      "sia:status": "ok",
+      "sia:tool": "sia.optimize.evolutionary"
+    },
+    "sia:n02": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "334263398caea4fa5c8c81f29bb4b56fc225acf8d98733c44acfbdd4a6d59403",
+      "sia:purpose": "Nelder-Mead on rosenbrock from a stated start",
+      "sia:status": "ok",
+      "sia:tool": "sia.optimize.nelder_mead"
+    },
+    "sia:n03": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "21a4459f5c851ef8bad54683383dce1dbe3f5fb8b801e9ef67f7c7fa5c5f17c5",
+      "sia:purpose": "40x40 grid on rosenbrock (1600 evaluations; optimum deliberately off-grid)",
+      "sia:status": "ok",
+      "sia:tool": "sia.optimize.grid_search"
+    },
+    "sia:n04": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "96c5a6d59f5aa4272fcaf0c4e6eab1318a6517e897415f1acf7280128e6f404f",
+      "sia:purpose": "evolutionary search on ackley",
+      "sia:status": "ok",
+      "sia:tool": "sia.optimize.evolutionary"
+    },
+    "sia:n05": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "2cd1bcc8e9ea0b7f1648ffd9a7e039f2f4c7b17595ebc62cb1b500a76a520fb4",
+      "sia:purpose": "Nelder-Mead on ackley from a stated start",
+      "sia:status": "ok",
+      "sia:tool": "sia.optimize.nelder_mead"
+    },
+    "sia:n06": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "6994cdc4b91038345203c5cd8ae05599d7919d54ee22430bd0ddc757730e8067",
+      "sia:purpose": "40x40 grid on ackley (1600 evaluations; optimum deliberately off-grid)",
+      "sia:status": "ok",
+      "sia:tool": "sia.optimize.grid_search"
+    },
+    "sia:n07": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "22a3cca641e08146382953174eac965abfa255ce93179bbc7bb6fa76766e3f3b",
+      "sia:purpose": "Sia benchmark instrument sanity (n*n expression)",
+      "sia:status": "ok",
+      "sia:tool": "sia.benchmark.run"
+    },
+    "sia:n08": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "e101ac377dca9e6f245da617fd3b9ccf44d53dcab4382b921b66fa3dab028ba5",
+      "sia:purpose": "fit exponent: bubble sort timings",
+      "sia:status": "ok",
+      "sia:tool": "sia.algorithm.complexity_fit"
+    },
+    "sia:n09": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "8f448ff1d1dc7a3bda25483000732e5cc46af6e9be30907114692ea77c03683d",
+      "sia:purpose": "fit exponent: built-in sort timings",
+      "sia:status": "ok",
+      "sia:tool": "sia.algorithm.complexity_fit"
+    },
+    "sia:n10": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "7697e91bda4bca7886681ff697befdf472e16d8feebf557f184bdd7e46750c61",
+      "sia:purpose": "fit exponent: bubble comparison counts (exact)",
+      "sia:status": "ok",
+      "sia:tool": "sia.algorithm.complexity_fit"
+    },
+    "sia:n11": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "8aafab92e49e9d6e3bf11c8fae47f38572d99b027af128c233c42ae337a03a3b",
+      "sia:purpose": "Pareto front: Rosenbrock value vs evaluation budget (order: evolutionary, nelder_mead, grid)",
+      "sia:status": "ok",
+      "sia:tool": "sia.design_space.pareto"
+    },
+    "sia:n12": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "3a1b1f5c85fb0e25336e4fd18d1ead6fe474846f3397f9f08b5d48f8d28a0226",
+      "sia:purpose": "structural audit of claim-evidence graph",
+      "sia:status": "ok",
+      "sia:tool": "sia.evidence.graph_audit"
+    }
+  },
+  "agent": {
+    "sia:host-agent": {
+      "prov:type": "prov:Agent",
+      "sia:role": "scientist (host agent); Sia is the laboratory"
+    },
+    "sia:laboratory": {
+      "prov:type": "prov:SoftwareAgent",
+      "sia:role": "Sia Research Lab instruments",
+      "sia:version": "0.2.0"
+    }
+  },
+  "entity": {
+    "sia:REPORT.md": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "9dad06f7529d3a8b00b220797cabc73e35f3c76fef21723363742f838504cde8"
+    },
+    "sia:config.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "e8eaeed78368fa027f3b54105c2ae68b7b57d73e0156ecac1fff450e4eb7c82f"
+    },
+    "sia:data/benchmark_functions.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "b94991829fb9b820926a0dea2eae11c4d6558b61526a0754d55ec266445dd1cb"
+    },
+    "sia:environment.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "e3d3003a5f09b74c70f2ba7cc499ff363f758659bbf692338de8cc386804406f"
+    },
+    "sia:evidence.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "6a0bace26cd1818d2a7634bd5370b8867d241659c5031972bdaeb5ae5cde2634"
+    },
+    "sia:execution_graph.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "428e5434cb6f65f49115996b2a80c5e6f05c337d9d897b647ac712056de53940"
+    },
+    "sia:figures/optimizers.svg": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "461c88059596a27af2f8fd45ab9be10124f50731e727d850e380e290b24ab9c4"
+    },
+    "sia:figures/scaling.svg": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "5671ec506594bb0df410261b7ed8d2c5e4a5747bf7f91d84810a7b224af0c8cd"
+    },
+    "sia:reproducibility/package.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "76989daa7061b3cbd9945dfdb90464b1992e720ce4638abba9f7ebb02d27f6b9"
+    },
+    "sia:results.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "ffa6473f2b6e9018fa0086dc3e8f881786c68d2c5886636f6c2b3ff4c9273987"
+    },
+    "sia:run.log": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "a29f6f12c43b70de7d8b0dc02bdfcb78bf0a594df86a2e3353f1a1518e200a67"
+    },
+    "sia:run_study.py": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "2b529e2bafd80ed22ce7e59d2b6d0cbc7c338ff48ec8436fb1984bf52ffce35c"
+    },
+    "sia:study_meta.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "6148711b6b668c6a036d3fe45cf7bc5186c22ef022af2bbf433cd85d744e69c3"
+    },
+    "sia:tables/runs.csv": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "7e17bdbd6eed07949a1dc39804aada8375811ffc574dc58b2a392ff171b372f8"
+    }
+  },
+  "note": "PROV export of the executed study package. Activities are the tool invocations actually performed, including failures; entities are package files with SHA-256.",
+  "prefix": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "sia": "https://yuhanlabs.com/sia/phase3/"
+  },
+  "wasAssociatedWith": {
+    "_:assoc0": {
+      "prov:activity": "sia:n01",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc1": {
+      "prov:activity": "sia:n02",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc10": {
+      "prov:activity": "sia:n11",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc11": {
+      "prov:activity": "sia:n12",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc2": {
+      "prov:activity": "sia:n03",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc3": {
+      "prov:activity": "sia:n04",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc4": {
+      "prov:activity": "sia:n05",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc5": {
+      "prov:activity": "sia:n06",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc6": {
+      "prov:activity": "sia:n07",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc7": {
+      "prov:activity": "sia:n08",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc8": {
+      "prov:activity": "sia:n09",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc9": {
+      "prov:activity": "sia:n10",
+      "prov:agent": "sia:host-agent"
+    }
+  }
+}

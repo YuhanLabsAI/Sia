@@ -1,0 +1,58 @@
+{
+ "references": [
+  {
+   "authors": "Smith J, Lee K",
+   "year": 2021,
+   "title": "Exercise and cognition",
+   "journal": "J Aging Health",
+   "volume": 33,
+   "pages": "210-225",
+   "doi": "10.1177/08982643211012345"
+  },
+  {
+   "authors": "Garcia M",
+   "year": 2019,
+   "title": "Sleep and memory",
+   "journal": "Sleep Med Rev",
+   "volume": 48,
+   "pages": "101-110",
+   "doi": "10.1016/j.smrv.2019.101110"
+  },
+  {
+   "authors": "Chen L",
+   "year": 2024,
+   "title": "Music therapy in dementia",
+   "journal": "Lancet Neurol",
+   "volume": 5,
+   "pages": "1-2",
+   "doi": "10.1016/S1474-4422(24)00001-2"
+  },
+  {
+   "authors": "Osei A",
+   "year": 2023,
+   "title": "Hydration and delirium",
+   "journal": "Age Ageing",
+   "volume": 52,
+   "pages": "afad001",
+   "doi": "10.1177/08982643211012345"
+  },
+  {
+   "authors": "Novak P",
+   "year": 2015,
+   "title": "Quantum cognition in plants",
+   "journal": "Nature",
+   "volume": 9999,
+   "pages": "1-999",
+   "doi": "10.1038/nature99999"
+  },
+  {
+   "authors": "Kim S",
+   "year": 2022,
+   "title": "Diet and cognition",
+   "journal": "Nutrients",
+   "volume": 14,
+   "pages": "1234",
+   "doi": "doi.org/10.3390/nu14061234"
+  }
+ ]
+}

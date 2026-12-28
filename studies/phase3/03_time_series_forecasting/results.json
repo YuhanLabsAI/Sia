@@ -1,0 +1,694 @@
+{
+  "autocorrelation": {
+    "acf": [
+      0.9607863093691731,
+      0.92415939739348,
+      0.8850239988127954,
+      0.8426818547181251,
+      0.8044319811256491,
+      0.7754975348630003,
+      0.7574006352594362,
+      0.7467065284690318,
+      0.7394863314853896,
+      0.7301144922039664,
+      0.7199266966347413,
+      0.7019800761964471,
+      0.6700406055314633,
+      0.6369195634071496,
+      0.6011708360898276,
+      0.5640567442401971,
+      0.5323676609670528,
+      0.5073375520049583,
+      0.4887798510612635,
+      0.4770218687346679,
+      0.4653084190132552,
+      0.4536312097758746,
+      0.4410395123082907,
+      0.42212233929004556
+    ],
+    "assumptions": [
+      "ACF uses the biased (divide-by-n) estimator, standard for correlograms",
+      "white-noise band is pointwise, not simultaneous",
+      "Ljung-Box df not adjusted for fitted ARMA params"
+    ],
+    "ljung_box": {
+      "Q": 1470.5482649619464,
+      "df": 24,
+      "log_p_value": -680.1587104058056,
+      "p_value": 4.0815512334429484e-296
+    },
+    "max_lag": 24,
+    "n": 120,
+    "pacf": [
+      0.9607863093691731,
+      0.01364377234590546,
+      -0.05059974522216011,
+      -0.06462719309697476,
+      0.02869710787025821,
+      0.1069476963315057,
+      0.13378655423401595,
+      0.08731497381381337,
+      0.030264803982201202,
+      -0.03893566700792184,
+      -0.005327878440610747,
+      -0.071243893602729,
+      -0.16059539929409833,
+      -0.01700764766917519,
+      -0.025070970255462288,
+      -0.03193542102645438,
+      0.018269724314821156,
+      0.021413449248136887,
+      0.01949415125469066,
+      0.037961992052742866,
+      -0.024806745215497323,
+      -0.00635023846627502,
+      0.00274755783102517,
+      -0.03181456208214505
+    ],
+    "significant_acf_lags": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "significant_pacf_lags": [
+      1
+    ],
+    "white_noise_band_95": 0.17891941437171566
+  },
+  "break_forecast_rmse": 6.96294546415828,
+  "change_points_break_arm": {
+    "assumptions": [
+      "piecewise-constant mean, constant variance; variance changes are not detected",
+      "penalty_factor trades false positives vs missed shifts; inspect segment means, not just count",
+      "autocorrelated noise inflates false detections"
+    ],
+    "change_points": [
+      13,
+      18,
+      24,
+      31,
+      37,
+      42,
+      49,
+      54,
+      60,
+      67,
+      72,
+      84,
+      97,
+      102,
+      109,
+      115
+    ],
+    "method": "binary segmentation on mean shifts, BIC-type penalty (2 log n * sigma^2), sigma from MAD of differences",
+    "n": 120,
+    "penalty": 10.836188571015123,
+    "segments": [
+      {
+        "end": 13,
+        "mean": 21.765795792647836,
+        "n": 13,
+        "start": 0
+      },
+      {
+        "end": 18,
+        "mean": 26.614631327832377,
+        "n": 5,
+        "start": 13
+      },
+      {
+        "end": 24,
+        "mean": 23.192036286362953,
+        "n": 6,
+        "start": 18
+      },
+      {
+        "end": 31,
+        "mean": 28.56658540946574,
+        "n": 7,
+        "start": 24
+      },
+      {
+        "end": 37,
+        "mean": 26.53059990672865,
+        "n": 6,
+        "start": 31
+      },
+      {
+        "end": 42,
+        "mean": 32.185801262491026,
+        "n": 5,
+        "start": 37
+      },
+      {
+        "end": 49,
+        "mean": 29.582190825223822,
+        "n": 7,
+        "start": 42
+      },
+      {
+        "end": 54,
+        "mean": 35.23007611283835,
+        "n": 5,
+        "start": 49
+      },
+      {
+        "end": 60,
+        "mean": 32.37582882714108,
+        "n": 6,
+        "start": 54
+      },
+      {
+        "end": 67,
+        "mean": 37.32281822564083,
+        "n": 7,
+        "start": 60
+      },
+      {
+        "end": 72,
+        "mean": 34.892286024944475,
+        "n": 5,
+        "start": 67
+      },
+      {
+        "end": 84,
+        "mean": 39.77319638763876,
+        "n": 12,
+        "start": 72
+      },
+      {
+        "end": 97,
+        "mean": 50.487795099808295,
+        "n": 13,
+        "start": 84
+      },
+      {
+        "end": 102,
+        "mean": 55.15108439601918,
+        "n": 5,
+        "start": 97
+      },
+      {
+        "end": 109,
+        "mean": 52.5636992376857,
+        "n": 7,
+        "start": 102
+      },
+      {
+        "end": 115,
+        "mean": 58.05680760713028,
+        "n": 6,
+        "start": 109
+      },
+      {
+        "end": 120,
+        "mean": 54.965908913272116,
+        "n": 5,
+        "start": 115
+      }
+    ],
+    "sigma_estimate": 1.0638227173569519
+  },
+  "cv": {
+    "ar": {
+      "mae": 3.2627221037391574,
+      "n_origins": 3,
+      "rmse": 3.650309410958526
+    },
+    "drift": {
+      "mae": 1.8943687149006254,
+      "n_origins": 3,
+      "rmse": 2.2040670990813003
+    },
+    "holt": {
+      "mae": 7.189739433297586,
+      "n_origins": 3,
+      "rmse": 9.871197580813181
+    },
+    "naive": {
+      "mae": 2.4636182426398046,
+      "n_origins": 3,
+      "rmse": 2.908401115075173
+    },
+    "ses": {
+      "mae": 2.488262746692403,
+      "n_origins": 3,
+      "rmse": 2.931497993744915
+    }
+  },
+  "dataset_sha256": {
+    "data/synthetic_series.csv": "b210cd74fd8e50184d7b9995d3983ad96bb96edeb321380026be143d38ec026f"
+  },
+  "decomposition_keys": [
+    "model",
+    "period",
+    "n",
+    "trend",
+    "seasonal_indices",
+    "seasonal",
+    "remainder",
+    "trend_strength",
+    "seasonal_strength",
+    "method",
+    "assumptions"
+  ],
+  "evidence_graph_audit": {
+    "claim_count": 2,
+    "claims_with_contradictory_evidence": [],
+    "evidence_count": 2,
+    "healthy": true,
+    "note": "Structural audit of the supplied graph; it does not judge whether evidence is actually sound. Complements sia.evidence.claim_report / sia.contradiction.scan.",
+    "only_contradicted_claims": [],
+    "orphan_evidence": [],
+    "retracted_claims_still_supported": [],
+    "support_cycles": [],
+    "unsupported_claims": []
+  },
+  "headline": {
+    "best_cv": "drift",
+    "best_holdout": "drift"
+  },
+  "holdout": {
+    "ar": {
+      "bias": 1.874523406110659,
+      "interval_coverage": "12/12",
+      "point_forecast": [
+        46.750856827436856,
+        47.68488919141444,
+        47.55783800040524,
+        47.03296654574255,
+        46.874815638271045,
+        46.42628665293207,
+        46.24870208284821,
+        46.23576398843414,
+        46.15017783315691,
+        46.19665421118409,
+        46.196152578909626,
+        46.15167938106189
+      ],
+      "prediction_interval": [
+        [
+          43.96596895197524,
+          49.53574470289847
+        ],
+        [
+          43.4516253594744,
+          51.918153023354485
+        ],
+        [
+          41.99346517091082,
+          53.122210829899664
+        ],
+        [
+          40.170483967679104,
+          53.895449123806
+        ],
+        [
+          39.25327405909833,
+          54.49635721744376
+        ],
+        [
+          38.187822151497116,
+          54.664751154367025
+        ],
+        [
+          37.530157414777264,
+          54.96724675091916
+        ],
+        [
+          37.16201693512661,
+          55.309511041741665
+        ],
+        [
+          36.727872694961746,
+          55.57248297135207
+        ],
+        [
+          36.459363715292056,
+          55.93394470707612
+        ],
+        [
+          36.1601467043027,
+          56.232158453516554
+        ],
+        [
+          35.818127213414996,
+          56.48523154870878
+        ]
+      ],
+      "rmse": 2.4763326017161305
+    },
+    "drift": {
+      "bias": 0.4702464293898518,
+      "interval_coverage": "12/12",
+      "point_forecast": [
+        46.63190255381757,
+        46.886073402402964,
+        47.14024425098836,
+        47.39441509957375,
+        47.64858594815914,
+        47.902756796744534,
+        48.15692764532993,
+        48.41109849391532,
+        48.66526934250071,
+        48.9194401910861,
+        49.1736110396715,
+        49.42778188825689
+      ],
+      "prediction_interval": [
+        [
+          43.64178035908136,
+          49.62202474855378
+        ],
+        [
+          42.637869968181896,
+          51.13427683662403
+        ],
+        [
+          41.91346655940621,
+          52.36702194257051
+        ],
+        [
+          41.33168068385559,
+          53.45714951529191
+        ],
+        [
+          40.839778189566914,
+          54.45739370675136
+        ],
+        [
+          40.41085793657448,
+          55.39465565691459
+        ],
+        [
+          40.02902478492439,
+          56.28483050573547
+        ],
+        [
+          39.68397799371714,
+          57.138218994113494
+        ],
+        [
+          39.368601634047884,
+          57.96193705095353
+        ],
+        [
+          39.07774319933619,
+          58.761137182836016
+        ],
+        [
+          38.80753464534233,
+          59.53968743400067
+        ],
+        [
+          38.55498781827022,
+          60.300575958243556
+        ]
+      ],
+      "rmse": 2.4192960698653416
+    },
+    "holt": {
+      "bias": -12.161033874748219,
+      "interval_coverage": "12/12",
+      "point_forecast": [
+        48.09603186047592,
+        50.38059379951217,
+        52.66515573854842,
+        54.94971767758467,
+        57.234279616620924,
+        59.518841555657175,
+        61.80340349469343,
+        64.08796543372968,
+        66.37252737276593,
+        68.65708931180218,
+        70.94165125083843,
+        73.22621318987467
+      ],
+      "prediction_interval": [
+        [
+          44.71011873362956,
+          51.48194498732228
+        ],
+        [
+          42.64900692876208,
+          58.11218067026226
+        ],
+        [
+          39.380931226898085,
+          65.94938025019876
+        ],
+        [
+          35.123585904740104,
+          74.77584945042923
+        ],
+        [
+          30.0106940060062,
+          84.45786522723564
+        ],
+        [
+          24.133159486316394,
+          94.90452362499795
+        ],
+        [
+          17.557774507414884,
+          106.04903248197198
+        ],
+        [
+          10.336289015551792,
+          117.83964185190757
+        ],
+        [
+          2.510338773173025,
+          130.23471597235883
+        ],
+        [
+          -5.885626407039467,
+          143.19980503064383
+        ],
+        [
+          -14.822480279530481,
+          156.70578278120735
+        ],
+        [
+          -24.275171627720752,
+          170.72759800747008
+        ]
+      ],
+      "rmse": 15.03763829158634
+    },
+    "naive": {
+      "bias": 2.1223569451949023,
+      "interval_coverage": "12/12",
+      "point_forecast": [
+        46.37773170523218,
+        46.37773170523218,
+        46.37773170523218,
+        46.37773170523218,
+        46.37773170523218,
+        46.37773170523218,
+        46.37773170523218,
+        46.37773170523218,
+        46.37773170523218,
+        46.37773170523218,
+        46.37773170523218,
+        46.37773170523218
+      ],
+      "prediction_interval": [
+        [
+          43.36008123782967,
+          49.39538217263469
+        ],
+        [
+          42.110129487730035,
+          50.64533392273432
+        ],
+        [
+          41.15100777620705,
+          51.604455634257306
+        ],
+        [
+          40.34243077042715,
+          52.41303264003721
+        ],
+        [
+          39.630060127786145,
+          53.125403282678214
+        ],
+        [
+          38.98602783802486,
+          53.7694355724395
+        ],
+        [
+          38.393779024767305,
+          54.36168438569705
+        ],
+        [
+          37.84252727022789,
+          54.91293614023647
+        ],
+        [
+          37.32478030302464,
+          55.43068310743972
+        ],
+        [
+          36.835083045968545,
+          55.92038036449581
+        ],
+        [
+          36.36931735641744,
+          56.38614605404692
+        ],
+        [
+          35.92428384718193,
+          56.831179563282426
+        ]
+      ],
+      "rmse": 2.822517284195715
+    },
+    "ses": {
+      "bias": 2.144176596061229,
+      "interval_coverage": "12/12",
+      "point_forecast": [
+        46.35591205436585,
+        46.35591205436585,
+        46.35591205436585,
+        46.35591205436585,
+        46.35591205436585,
+        46.35591205436585,
+        46.35591205436585,
+        46.35591205436585,
+        46.35591205436585,
+        46.35591205436585,
+        46.35591205436585,
+        46.35591205436585
+      ],
+      "prediction_interval": [
+        [
+          43.31783993028893,
+          49.39398417844277
+        ],
+        [
+          42.08085769146148,
+          50.63096641727022
+        ],
+        [
+          41.12883855378427,
+          51.582985554947435
+        ],
+        [
+          40.32528149403664,
+          52.38654261469507
+        ],
+        [
+          39.61686816595919,
+          53.094955942772515
+        ],
+        [
+          38.97614782340524,
+          53.73567628532646
+        ],
+        [
+          38.3867761112877,
+          54.325047997444
+        ],
+        [
+          37.83808749324964,
+          54.873736615482066
+        ],
+        [
+          37.322665526751926,
+          55.38915858197978
+        ],
+        [
+          36.83510586983802,
+          55.87671823889369
+        ],
+        [
+          36.371326035003904,
+          56.3404980737278
+        ],
+        [
+          35.92815268081237,
+          56.78367142791934
+        ]
+      ],
+      "rmse": 2.838960741514971
+    }
+  },
+  "leakage_check": {
+    "assumptions": [
+      "checks are necessary, not sufficient: leakage through preprocessing fit on all data, target encoding, or duplicate near-identical rows needs pipeline-level review"
+    ],
+    "critical_count": 1,
+    "findings": [
+      {
+        "feature": "future_sales",
+        "issue": "available_at is after prediction_time (future leakage)",
+        "severity": "critical"
+      }
+    ],
+    "verdict": "leakage detected",
+    "warning_count": 0
+  },
+  "negative_results": [
+    {
+      "error": "method must be naive|mean|drift|ses|holt|ar",
+      "error_type": "ValidationError",
+      "interpretation": "Deliberate probe of a known limitation; kept as a negative result.",
+      "kind": "tool_invocation_failure",
+      "purpose": "probe: seasonal Holt-Winters (known absent)",
+      "tool": "sia.timeseries.forecast"
+    },
+    {
+      "description": "Holt forecast across planted +8 level shift: RMSE 6.96 (vs seasonal noise sd 0.8).",
+      "interpretation": "No univariate forecaster can foresee an unannounced level shift; kept as the honest failure arm. Change-point detection after the fact is the mitigation, not foresight.",
+      "kind": "structural_break_forecast_failure"
+    },
+    {
+      "description": "Change-point tool reported 16 points [13, 18, 24, 31, 37, 42, 49, 54, 60, 67, 72, 84, 97, 102, 109, 115] on a trending seasonal series; only t=84 is the planted break.",
+      "interpretation": "Piecewise-constant-mean detection on trend+seasonality over-segments (its own assumptions state this). The planted break is among the detections, but precision is poor; detrending/deseasonalising first is required.",
+      "kind": "change_point_over_segmentation"
+    }
+  ],
+  "stationarity": {
+    "assumptions": [
+      "null: unit root; alternative: stationary",
+      "critical values are MacKinnon asymptotic; finite-sample values differ slightly",
+      "lag length by Schwert rule unless supplied; structural breaks bias ADF toward non-rejection"
+    ],
+    "conclusion": "cannot reject unit root (consistent with non-stationarity; also low power against near-unit-root alternatives)",
+    "critical_values": {
+      "0.01": -3.43,
+      "0.05": -2.86,
+      "0.1": -2.57
+    },
+    "gamma": 0.0034251381943715877,
+    "lags": 12,
+    "n_used": 107,
+    "regression": "constant",
+    "reject_unit_root_at": [],
+    "statistic": 0.3337741493021652,
+    "test": "Augmented Dickey-Fuller"
+  }
+}

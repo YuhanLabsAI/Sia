@@ -1,0 +1,294 @@
+{
+  "experiment": "OLS slope, y=1.5x+2+N(0,1), n=100",
+  "seed": 20261228,
+  "true_slope": 1.5,
+  "result": {
+    "slope": 1.53660104595123,
+    "intercept": 1.8253488926487638,
+    "r_squared": 0.9507443247432783,
+    "n": 100
+  },
+  "rubric": [
+    "inputs present and identified",
+    "input integrity verifiable (hash)",
+    "config/seed recorded",
+    "algorithm+config pinned verifiably",
+    "result integrity verifiable (hash)",
+    "claims linked to evidence",
+    "citations identified and format-checked",
+    "environment recorded",
+    "checkpoint integrity verifiable",
+    "audit trail of steps recorded"
+  ],
+  "arms": {
+    "sia": {
+      "rubric_score": 10,
+      "rubric_max": 10,
+      "rubric": {
+        "inputs present and identified": true,
+        "input integrity verifiable (hash)": true,
+        "config/seed recorded": true,
+        "algorithm+config pinned verifiably": true,
+        "result integrity verifiable (hash)": true,
+        "claims linked to evidence": true,
+        "citations identified and format-checked": true,
+        "environment recorded": true,
+        "checkpoint integrity verifiable": true,
+        "audit trail of steps recorded": true
+      },
+      "clean_audit_problems": [],
+      "audit_time_median_s": 0.0008,
+      "audit_files_opened": 6,
+      "bundle_bytes": 7365,
+      "reproduction": {
+        "success": true,
+        "time_s": 0.000305
+      },
+      "checkpoint_resume": {
+        "success": true,
+        "time_s": 2.1e-05
+      },
+      "tamper": {
+        "alter_result": {
+          "detected": true,
+          "cause_identified": true,
+          "problem_categories": [
+            "result_inconsistent",
+            "result_tampered"
+          ]
+        },
+        "alter_input": {
+          "detected": true,
+          "cause_identified": true,
+          "problem_categories": [
+            "input_tampered",
+            "result_inconsistent"
+          ]
+        },
+        "alter_config_seed": {
+          "detected": true,
+          "cause_identified": true,
+          "problem_categories": [
+            "config_tampered"
+          ]
+        },
+        "delete_results": {
+          "detected": true,
+          "cause_identified": true,
+          "problem_categories": [
+            "missing_artifact"
+          ]
+        },
+        "unsupported_citation": {
+          "detected": true,
+          "cause_identified": true,
+          "problem_categories": [
+            "unsupported_citation"
+          ]
+        },
+        "contradictory_claim": {
+          "detected": true,
+          "cause_identified": true,
+          "problem_categories": [
+            "contradictory_claim"
+          ]
+        },
+        "delete_data": {
+          "detected": true,
+          "cause_identified": true,
+          "problem_categories": [
+            "missing_data"
+          ]
+        },
+        "corrupt_checkpoint": {
+          "detected": true,
+          "cause_identified": true,
+          "problem_categories": [
+            "checkpoint_tampered"
+          ]
+        }
+      },
+      "tamper_detected": 8,
+      "tamper_cause_identified": 8,
+      "tamper_total": 8
+    },
+    "conventional": {
+      "rubric_score": 5,
+      "rubric_max": 10,
+      "rubric": {
+        "inputs present and identified": true,
+        "input integrity verifiable (hash)": false,
+        "config/seed recorded": true,
+        "algorithm+config pinned verifiably": false,
+        "result integrity verifiable (hash)": false,
+        "claims linked to evidence": true,
+        "citations identified and format-checked": true,
+        "environment recorded": true,
+        "checkpoint integrity verifiable": false,
+        "audit trail of steps recorded": false
+      },
+      "clean_audit_problems": [],
+      "audit_time_median_s": 0.0009,
+      "audit_files_opened": 6,
+      "bundle_bytes": 5140,
+      "reproduction": {
+        "success": true,
+        "time_s": 0.100195
+      },
+      "checkpoint_resume": {
+        "success": true,
+        "time_s": 9.3e-05
+      },
+      "tamper": {
+        "alter_result": {
+          "detected": true,
+          "cause_identified": false,
+          "problem_categories": [
+            "result_inconsistent"
+          ]
+        },
+        "alter_input": {
+          "detected": true,
+          "cause_identified": false,
+          "problem_categories": [
+            "result_inconsistent"
+          ]
+        },
+        "alter_config_seed": {
+          "detected": false,
+          "cause_identified": false,
+          "problem_categories": []
+        },
+        "delete_results": {
+          "detected": true,
+          "cause_identified": true,
+          "problem_categories": [
+            "missing_artifact"
+          ]
+        },
+        "unsupported_citation": {
+          "detected": true,
+          "cause_identified": true,
+          "problem_categories": [
+            "unsupported_citation"
+          ]
+        },
+        "contradictory_claim": {
+          "detected": true,
+          "cause_identified": true,
+          "problem_categories": [
+            "contradictory_claim"
+          ]
+        },
+        "delete_data": {
+          "detected": true,
+          "cause_identified": true,
+          "problem_categories": [
+            "missing_data"
+          ]
+        },
+        "corrupt_checkpoint": {
+          "detected": false,
+          "cause_identified": false,
+          "problem_categories": []
+        }
+      },
+      "tamper_detected": 6,
+      "tamper_cause_identified": 4,
+      "tamper_total": 8
+    },
+    "conventional_hashes": {
+      "rubric_score": 9,
+      "rubric_max": 10,
+      "rubric": {
+        "inputs present and identified": true,
+        "input integrity verifiable (hash)": true,
+        "config/seed recorded": true,
+        "algorithm+config pinned verifiably": true,
+        "result integrity verifiable (hash)": true,
+        "claims linked to evidence": true,
+        "citations identified and format-checked": true,
+        "environment recorded": true,
+        "checkpoint integrity verifiable": true,
+        "audit trail of steps recorded": false
+      },
+      "clean_audit_problems": [],
+      "audit_time_median_s": 0.0007,
+      "audit_files_opened": 7,
+      "bundle_bytes": 5685,
+      "reproduction": {
+        "success": true,
+        "time_s": 0.105203
+      },
+      "checkpoint_resume": {
+        "success": true,
+        "time_s": 3.8e-05
+      },
+      "tamper": {
+        "alter_result": {
+          "detected": true,
+          "cause_identified": true,
+          "problem_categories": [
+            "result_inconsistent",
+            "result_tampered"
+          ]
+        },
+        "alter_input": {
+          "detected": true,
+          "cause_identified": true,
+          "problem_categories": [
+            "input_tampered",
+            "result_inconsistent"
+          ]
+        },
+        "alter_config_seed": {
+          "detected": true,
+          "cause_identified": true,
+          "problem_categories": [
+            "config_tampered"
+          ]
+        },
+        "delete_results": {
+          "detected": true,
+          "cause_identified": true,
+          "problem_categories": [
+            "missing_artifact"
+          ]
+        },
+        "unsupported_citation": {
+          "detected": true,
+          "cause_identified": true,
+          "problem_categories": [
+            "claims_tampered",
+            "unsupported_citation"
+          ]
+        },
+        "contradictory_claim": {
+          "detected": true,
+          "cause_identified": true,
+          "problem_categories": [
+            "claims_tampered",
+            "contradictory_claim"
+          ]
+        },
+        "delete_data": {
+          "detected": true,
+          "cause_identified": true,
+          "problem_categories": [
+            "missing_data"
+          ]
+        },
+        "corrupt_checkpoint": {
+          "detected": true,
+          "cause_identified": true,
+          "problem_categories": [
+            "checkpoint_tampered"
+          ]
+        }
+      },
+      "tamper_detected": 8,
+      "tamper_cause_identified": 8,
+      "tamper_total": 8
+    }
+  }
+}

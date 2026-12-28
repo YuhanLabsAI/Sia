@@ -104,3 +104,58 @@ tracks added tests. The count above is the measured one at report time.)
 - Performance at scale: timings are single-machine medians on small
   fixtures (Sobol is the slowest at
   1.73s median).
+
+---
+
+# Phase III — Core Science Track (2026-12-28, appended; Phase II text above preserved)
+
+## What changed
+- `src/sia/numerics.py` (new): log-space survival functions
+  (normal/t/chi-square/F, incomplete beta/gamma). Fixes the
+  p-value = 0.0 cancellation defect; tools return `log_p_value`.
+  Detail: `NUMERICAL_STABILITY_REPORT.md`.
+- `src/sia/meta_analysis.py` (new): FE/DL/Paule-Mandel/ML/REML τ²,
+  Hartung-Knapp (+adhoc), prediction intervals (z / t_{k-p} /
+  Higgins-Thompson-Spiegelhalter, labelled), meta-regression with
+  QM/QE/R², influence diagnostics, publication-bias suite
+  (Egger/Begg/trim-and-fill/fail-safe N/PET-PEESE), three-level
+  multilevel model. Wired into the existing meta tools (tool count
+  unchanged at 202; default estimator now REML, all estimators
+  reported side by side).
+- Sobol: raw unclipped indices (already), plus sampling SEs,
+  nested-prefix convergence, optional second-order indices,
+  Halton quasi-random sampling, plausibility warnings.
+- Edge defects fixed across estimators (zero-variance crash, NaN
+  propagation, improper prior, endpoint-singular integrals, kink
+  derivative, stiff ODE, separation warning, constant series).
+
+## Validation numbers (measured)
+- Meta-analysis BCG vs published metafor: REML τ²=0.3132,
+  estimate -0.7145 (SE 0.1798), I²=92.22%, Q=152.2330; DL and
+  ablat meta-regression likewise match printed digits
+  (`INDEPENDENT_ALGORITHM_VERIFICATION.md`).
+- Sobol Ishigami Halton N=8192: S1=(0.314,0.444,0.002),
+  ST=(0.553,0.442,0.246), S13=0.242 vs analytic
+  (0.3139,0.4424,0)/(0.5576,0.4424,0.2437)/0.2437.
+- Log tails vs scipy: max error 4.8e-13 (154 finite comparisons);
+  scipy `-inf` where Sia is finite in 1 extreme case (preserved).
+- Capability matrix: `CAPABILITY_VALIDATION_MATRIX.csv`, all 202
+  tools classified (3 Independently Validated, 16 Numerically
+  Verified, 176 Implemented, 1 Partially Implemented,
+  1 Experimental, 4 Adapter Only, 1 Not Yet Tested).
+
+## Tests
+- New: `tests/test_phase3_core_science.py` — 25 tests, all passing.
+- Full suite at track end: 168 tests, 1 skipped, **1 failure in
+  `test_sia.TestResearch.test_literature_tools`** (dedup kept_count
+  3 != 2) — in `research.py`, concurrently modified by another
+  track during this run; not in core-science files. Flagged for
+  the parent/other track, not silently fixed here.
+
+## Blocked / negative results
+- R/metafor and SALib not installed → direct runs **Blocked**;
+  published metafor values + analytic Sobol indices used instead.
+- Naive Halton offset sampling collapsed an Ishigami index to 0;
+  caught, fixed, regression-tested (preserved in reports).
+- Tanh-sinh level cap on ∫₀¹dx/√(1-x²): error 1.5e-8,
+  error estimate reported as unavailable, not invented.

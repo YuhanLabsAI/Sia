@@ -40,7 +40,7 @@ external processes, never bundled, unless a legal review says otherwise.
 (Historical: this section originally cited the then-pending licence.)
 
 ## Evaluated upstream (Phase II)
-Sia's discovery instruments (`agentic-scientist` 0.1.0, Apache-2.0, commit
+the prior system (`prior-autonomous-system` 0.1.0, Apache-2.0, commit
 ``) was audited as a source of
 instrument concepts, not as a dependency: autonomous pipeline, yolo
 agent launching, internal LLM, mandatory Docker/Slurm/Hydra rejected;

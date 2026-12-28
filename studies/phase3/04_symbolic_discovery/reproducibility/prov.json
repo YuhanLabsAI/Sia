@@ -1,0 +1,150 @@
+{
+  "activity": {
+    "sia:n01": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "dc2dbc8c5ae438bf188bd49ff83baa4c38fc2ea2141bb2bfa3bb2e8549963627",
+      "sia:purpose": "symbolic regression: quadratic_noiseless (truth 2*x**2 + 3*x + 1)",
+      "sia:status": "ok",
+      "sia:tool": "sia.algorithm_discovery.symbolic_regression"
+    },
+    "sia:n02": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "58d352eb751a1dfdb6b99b563ce91a957ac6f73abe8873bb81120c59a6bbfa44",
+      "sia:purpose": "symbolic regression: kepler_noisy (truth x**1.5)",
+      "sia:status": "ok",
+      "sia:tool": "sia.algorithm_discovery.symbolic_regression"
+    },
+    "sia:n03": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "11189db6888fbf4941b2d784a329764d23eba02c5933a5ffede8638fe1802d23",
+      "sia:purpose": "symbolic regression: sin_out_of_grammar (truth sin(x) + x/2)",
+      "sia:status": "ok",
+      "sia:tool": "sia.algorithm_discovery.symbolic_regression"
+    },
+    "sia:n04": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "c5a0cff6de986e52b8531911039bc2a10f6253fa07e9854a07022f7414d5c3d7",
+      "sia:purpose": "exact check: discovered minus truth simplifies to 0?",
+      "sia:status": "ok",
+      "sia:tool": "sia.symbolic.compute"
+    },
+    "sia:n05": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "23035d7cf2e31f4d2de49262d9b574349334416e6b08f0744482d6366718baeb",
+      "sia:purpose": "exact derivative of the truth (sanity of symbolic engine)",
+      "sia:status": "ok",
+      "sia:tool": "sia.symbolic.compute"
+    },
+    "sia:n06": {
+      "prov:type": "sia:ToolInvocation",
+      "sia:params_sha256": "716604640215a61b1844c5efe4f27676d3466a08abf25024d1497e1822eb8dc4",
+      "sia:purpose": "structural audit of claim-evidence graph",
+      "sia:status": "ok",
+      "sia:tool": "sia.evidence.graph_audit"
+    }
+  },
+  "agent": {
+    "sia:host-agent": {
+      "prov:type": "prov:Agent",
+      "sia:role": "scientist (host agent); Sia is the laboratory"
+    },
+    "sia:laboratory": {
+      "prov:type": "prov:SoftwareAgent",
+      "sia:role": "Sia Research Lab instruments",
+      "sia:version": "0.2.0"
+    }
+  },
+  "entity": {
+    "sia:REPORT.md": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "6528ce89601ad371a39843fd579b77864e0284087a5bfd8d1f2f0a282a1a1394"
+    },
+    "sia:config.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "38e745d5a27fac4e1d2793dfe89ec9617e7d67cb9294d9dc1694b5bde9e30e85"
+    },
+    "sia:data/kepler_noisy.csv": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "525665db247e58af63f5434c212e30776f005971ae6c9034f902de4218748aab"
+    },
+    "sia:data/quadratic_noiseless.csv": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "3c83b3ae92ea8bab941475b4af52b6120230b7c94775dde4697695c7fe52d799"
+    },
+    "sia:data/sin_out_of_grammar.csv": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "eb5b2802d86ee2dc3572e68d14eca24397ba953156d71236d5b79f2785f325a6"
+    },
+    "sia:environment.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "e3d3003a5f09b74c70f2ba7cc499ff363f758659bbf692338de8cc386804406f"
+    },
+    "sia:evidence.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "014942586cf2b185d1c8535abc57b47d91bcfc18b922b1c735616cd70bb016aa"
+    },
+    "sia:execution_graph.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "728aba6ab5772b84678a5955848472dabbbe03edfb97aa709149a31a09ba4203"
+    },
+    "sia:figures/quadratic_samples.svg": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "c879d31d2c75f239a721f3879940dcf6a659dc362cdd9c5cb14321993ea7c248"
+    },
+    "sia:reproducibility/package.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "ffa1c228f0976b85ab291fcd37a0c03aac276b2432a24f9dd180b50bf7b42a32"
+    },
+    "sia:results.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "79471694651a640294f3b1dd8a3d84727667163434b637720cd19734bf88e5bb"
+    },
+    "sia:run.log": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "c413848c05ab6c8098df12302f933701d503a6af28ba4358101b4cfa4459f6e3"
+    },
+    "sia:run_study.py": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "ffb8710060d7e6d873caaea45df70a95b3bd56013ba645f31154044f48c4868e"
+    },
+    "sia:study_meta.json": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "58a9869e3da7ed240a69b8c373071c4689a973b8358a488795b0f49a5e1514fc"
+    },
+    "sia:tables/arms.csv": {
+      "prov:type": "prov:Entity",
+      "sia:sha256": "ad204b5657c30fae4fd5a92cfd6dcebc3dbd336d14795a4e529e8e8ff665ba5a"
+    }
+  },
+  "note": "PROV export of the executed study package. Activities are the tool invocations actually performed, including failures; entities are package files with SHA-256.",
+  "prefix": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "sia": "https://yuhanlabs.com/sia/phase3/"
+  },
+  "wasAssociatedWith": {
+    "_:assoc0": {
+      "prov:activity": "sia:n01",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc1": {
+      "prov:activity": "sia:n02",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc2": {
+      "prov:activity": "sia:n03",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc3": {
+      "prov:activity": "sia:n04",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc4": {
+      "prov:activity": "sia:n05",
+      "prov:agent": "sia:host-agent"
+    },
+    "_:assoc5": {
+      "prov:activity": "sia:n06",
+      "prov:agent": "sia:host-agent"
+    }
+  }
+}

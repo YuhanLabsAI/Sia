@@ -1,0 +1,17 @@
+{
+  "commit_sha": "COMMIT_SHA_PLACEHOLDER: this checkout has no local .git directory; replace with the real commit SHA when the study is committed. Do not treat this placeholder as a verified revision.",
+  "data_provenance": "REAL search records frozen 2026-12-28 from three stated web-search queries (titles/URLs verbatim in data/search_corpus.json). Pilot only — see BLOCKED items.",
+  "domain": "systematic literature review",
+  "limitations": [
+    "BLOCKED (definitive SLR): general web search is not a bibliographic database (no PubMed/Scopus/Web of Science coverage, no controlled vocabulary, ranking opaque).",
+    "BLOCKED (full-text stage): no full texts retrieved; screening/synthesis rest on titles + search snippets only.",
+    "Single agent screener; no dual independent screening or inter-rater agreement; no risk-of-bias assessment possible from snippets.",
+    "Future-dated/SEO content appeared in results; eligibility rules excluded non-peer-reviewed sources, which is itself reported as a finding about the search route."
+  ],
+  "question": "What do methodological studies conclude about DL vs REML tau2, Hartung-Knapp intervals, and prediction intervals in random-effects meta-analysis?",
+  "sia_version": "0.2.0",
+  "study_date": "2026-12-28",
+  "study_dir": "08_systematic_literature_review",
+  "study_id": "phase3-08-systematic-literature-review",
+  "title": "Pilot systematic literature review: tau2 estimators, Hartung-Knapp and prediction intervals"
+}

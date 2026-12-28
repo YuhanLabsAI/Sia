@@ -22,7 +22,7 @@ from .registry import Context, ToolSpec
 from .research import KnowledgeStore
 from .workspace import Workspace
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 PROTOCOL_VERSION = "1.0"
 
 

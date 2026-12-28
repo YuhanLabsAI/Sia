@@ -1,0 +1,8 @@
+k=13 trials; recomputed log-OR vs file yi column max |diff| = 0.00e+00 (transcription check)
+n01 sia.meta.pool ok — fixed + DL random-effects pooling, HK CI, PI
+n02 sia.meta.meta_regression ok — does latitude explain heterogeneity?
+n03 sia.meta.subgroup ok — exploratory subgroup by allocation method
+n04 sia.meta.leave_one_out ok — influence of each single trial
+n05 sia.meta.forest_plot ok — forest plot figure
+n06 sia.meta.funnel_plot ok — small-study-effect figure
+n07 sia.evidence.graph_audit ok — structural audit of this study's claim-evidence graph

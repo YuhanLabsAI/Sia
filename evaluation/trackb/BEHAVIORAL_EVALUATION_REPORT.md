@@ -101,5 +101,5 @@ tasks, randomised baseline order, and pre-registered scoring. The harness
 accepts real agent solvers unchanged (`run_evaluation(solvers=...)`), and
 this run's task-generation/locking/scoring scripts
 (`behavioral/generate_tasks.py`, `solve_*.py`, `score_behavioral.py`) are
-the reusable template. Baseline D (external autonomous-system comparison) remains BLOCKED
+the reusable template. Baseline D (a prior autonomous research system) remains BLOCKED
 (Docker + coding-agent CLIs + paid keys; zero-spend constraint).

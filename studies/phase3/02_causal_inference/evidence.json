@@ -1,0 +1,35 @@
+{
+  "records": [
+    {
+      "claim_id": "c1-aipw-recovers",
+      "description": "AIPW 1.8090 CI [1.6716323662146069, 1.9464156522148666] vs truth 1.76",
+      "id": "ev01",
+      "limitations": [],
+      "locator": "results.json:aipw",
+      "recorded": "2026-12-28",
+      "source_id": "sia.causal.aipw",
+      "stance": "supports"
+    },
+    {
+      "claim_id": "c2-naive-biased",
+      "description": "naive 3.2361 vs truth 1.76",
+      "id": "ev02",
+      "limitations": [],
+      "locator": "results.json:naive",
+      "recorded": "2026-12-28",
+      "source_id": "sia.causal.difference_in_means",
+      "stance": "supports"
+    },
+    {
+      "claim_id": "c3-adjustment-set",
+      "description": "minimal suggested sets [['X1', 'X2']] (mediator excluded)",
+      "id": "ev03",
+      "limitations": [],
+      "locator": "results.json:adjustment",
+      "recorded": "2026-12-28",
+      "source_id": "sia.causal.adjustment_set",
+      "stance": "supports"
+    }
+  ],
+  "study_id": "phase3-02-causal-inference"
+}

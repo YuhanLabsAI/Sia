@@ -1,0 +1,15 @@
+n01 sia.causal.adjustment_set ok — which set identifies the total effect?
+n02 sia.causal.dag_d_separation ok — is X1 d-separated from mediator given T?
+n03 sia.causal.difference_in_means ok — naive (confounded) benchmark
+n04 sia.causal.propensity ok — propensity matching (ATT) + IPW (ATE)
+n05 sia.causal.aipw ok — cross-fitted doubly-robust AIPW (ATE)
+n06 sia.causal.aipw ok — NEGATIVE CONTROL: wrongly adjusting for mediator M
+n07 sia.causal.instrumental_variable ok — IV arm: unmeasured confounding, true effect 1.5
+n08 sia.causal.difference_in_differences ok — DiD arm: true ATT 2.5, parallel trends by design
+n09 sia.causal.sensitivity_bounds ok — E-value for a stated hypothetical RR=0.55
+naive: 3.2361 (truth 1.76, bias +1.4761)
+matching ATT: 1.8260 (truth 1.76, bias +0.0660)
+IPW ATE: 1.8826 (truth 1.76, bias +0.1226)
+AIPW ATE: 1.8090 (truth 1.76, bias +0.0490)
+AIPW +mediator (wrong): 1.4374 (truth 1.76, bias -0.3226)
+n10 sia.evidence.graph_audit ok — structural audit of claim-evidence graph

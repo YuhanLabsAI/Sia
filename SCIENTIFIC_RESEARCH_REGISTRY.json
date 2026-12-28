@@ -10,7 +10,7 @@
  },
  "entries": [
   {
-   "title": "An autonomous research system: Towards Fully Automated Open-Ended Scientific Discovery",
+   "title": "A prior autonomous research system: Towards Fully Automated Open-Ended Scientific Discovery",
    "authors": "Lu, Lu, Lange, Foerster, Clune, Ha",
    "year": 2024,
    "venue": "arXiv preprint",
@@ -22,8 +22,8 @@
    "verification": "Title/identifier checked via web search against publisher/arXiv/official pages in this pass; entries marked 'verify before citing in print' need a second check"
   },
   {
-   "title": "An autonomous research system (v2) (workshop peer-review experiment)",
-   "authors": "et al.",
+   "title": "A prior autonomous research system (v2) (workshop peer-review experiment)",
+   "authors": "prior work et al.",
    "year": 2025,
    "venue": "arXiv preprint",
    "identifier": "arXiv:2504.08066",
@@ -35,7 +35,7 @@
   },
   {
    "title": "Towards End-to-End Automation of AI Research",
-   "authors": "UBC, Vector Institute, Oxford collaborators",
+   "authors": "prior work, UBC, Vector Institute, Oxford collaborators",
    "year": 2026,
    "venue": "Nature",
    "identifier": "doi:10.1038/s41586-026-10265-5",
@@ -274,14 +274,14 @@
    "verification": "Title/identifier checked via web search against publisher/arXiv/official pages in this pass; entries marked 'verify before citing in print' need a second check"
   },
   {
-   "title": "Prior autonomous research systems",
+   "title": "a prior autonomous research system: Orchestrating Coding Agents for Automated Scientific (Co-)Discovery",
    "authors": "Lange, Grillotti, Yamada, Charakorn, Ha",
    "year": 2026,
    "venue": "arXiv preprint",
    "identifier": "prior published work",
    "doi": "",
    "url": "",
-   "repository": "Sia discovery instruments",
+   "repository": "the audited upstream repository (see NOTICE)",
    "repository_commit_audited": "",
    "license": "Code Apache-2.0 (verified); paper CC BY 4.0 as displayed on arXiv",
    "lesson_for_sia": "Task contracts with sealed evaluators/typed rubrics, evaluation-evidence schemas separating verified from candidate-supplied fields, idea/variant/final-eval ledgers, no-winner selection provenance and claims-grounding audits are transferable instruments; its autonomous pipeline, full-permission agent launching and internal LLM are rejected — Sia stays agent-operated",

@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "claim_id": "c1-quadratic-exact",
+      "description": "discovered ((x + (x * ((x + 2.0) + x))) + 1.0); exact difference simplifies to 0",
+      "id": "ev01",
+      "limitations": [],
+      "locator": "results.json:arms",
+      "recorded": "2026-12-28",
+      "source_id": "sia.algorithm_discovery.symbolic_regression + sia.symbolic.compute",
+      "stance": "supports"
+    },
+    {
+      "claim_id": "c2-grammar-bound",
+      "description": "sin arm R2=0.9750244702277575",
+      "id": "ev02",
+      "limitations": [],
+      "locator": "results.json:arms.sin_out_of_grammar",
+      "recorded": "2026-12-28",
+      "source_id": "sia.algorithm_discovery.symbolic_regression",
+      "stance": "supports"
+    }
+  ],
+  "study_id": "phase3-04-symbolic-discovery"
+}

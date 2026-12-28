@@ -1,0 +1,138 @@
+{
+  "failed_count": 0,
+  "nodes": [
+    {
+      "depends_on": [],
+      "id": "n01",
+      "params_sha256": "4536b5432679a85ef424ec9edd00fd01f72883fb08057cf71b14fa11383a9a31",
+      "purpose": "evolutionary search on rosenbrock",
+      "result_sha256": "ef14441d8262584ce391522ca0a9e3baca4ed5e67929ec2bc2d8d321c3ac9c57",
+      "status": "ok",
+      "tool": "sia.optimize.evolutionary"
+    },
+    {
+      "depends_on": [
+        "n01"
+      ],
+      "id": "n02",
+      "params_sha256": "334263398caea4fa5c8c81f29bb4b56fc225acf8d98733c44acfbdd4a6d59403",
+      "purpose": "Nelder-Mead on rosenbrock from a stated start",
+      "result_sha256": "d5610ec26487fcd338bde43c061336b569c573dfbb03c3b1921403c001fbdcc0",
+      "status": "ok",
+      "tool": "sia.optimize.nelder_mead"
+    },
+    {
+      "depends_on": [
+        "n02"
+      ],
+      "id": "n03",
+      "params_sha256": "21a4459f5c851ef8bad54683383dce1dbe3f5fb8b801e9ef67f7c7fa5c5f17c5",
+      "purpose": "40x40 grid on rosenbrock (1600 evaluations; optimum deliberately off-grid)",
+      "result_sha256": "0aa666908432714eee88b264a66c7f654096948b9a6ec6e73615d2796636b64c",
+      "status": "ok",
+      "tool": "sia.optimize.grid_search"
+    },
+    {
+      "depends_on": [
+        "n03"
+      ],
+      "id": "n04",
+      "params_sha256": "96c5a6d59f5aa4272fcaf0c4e6eab1318a6517e897415f1acf7280128e6f404f",
+      "purpose": "evolutionary search on ackley",
+      "result_sha256": "08177b98cd34745eda329df710d67298896629f6474ab766608e0ef2a6920d15",
+      "status": "ok",
+      "tool": "sia.optimize.evolutionary"
+    },
+    {
+      "depends_on": [
+        "n04"
+      ],
+      "id": "n05",
+      "params_sha256": "2cd1bcc8e9ea0b7f1648ffd9a7e039f2f4c7b17595ebc62cb1b500a76a520fb4",
+      "purpose": "Nelder-Mead on ackley from a stated start",
+      "result_sha256": "9c12308fb80f9db12c2e2e5f3e64f0af7cee9b7a81471e632e185f0891981f7a",
+      "status": "ok",
+      "tool": "sia.optimize.nelder_mead"
+    },
+    {
+      "depends_on": [
+        "n05"
+      ],
+      "id": "n06",
+      "params_sha256": "6994cdc4b91038345203c5cd8ae05599d7919d54ee22430bd0ddc757730e8067",
+      "purpose": "40x40 grid on ackley (1600 evaluations; optimum deliberately off-grid)",
+      "result_sha256": "759280fc29429c98cbb72d1f64164633b9ab813670dab4092bfddfeebb8b30dc",
+      "status": "ok",
+      "tool": "sia.optimize.grid_search"
+    },
+    {
+      "depends_on": [
+        "n06"
+      ],
+      "id": "n07",
+      "params_sha256": "22a3cca641e08146382953174eac965abfa255ce93179bbc7bb6fa76766e3f3b",
+      "purpose": "Sia benchmark instrument sanity (n*n expression)",
+      "result_sha256": "5253df69ac33f0506ad7086cc9fdadc1996737b76d0724dddaf0c8e73d5ec583",
+      "status": "ok",
+      "tool": "sia.benchmark.run"
+    },
+    {
+      "depends_on": [
+        "n07"
+      ],
+      "id": "n08",
+      "params_sha256": "e101ac377dca9e6f245da617fd3b9ccf44d53dcab4382b921b66fa3dab028ba5",
+      "purpose": "fit exponent: bubble sort timings",
+      "result_sha256": "035ac6f0d97473020299cd0cf56ef150e3cccf0c975110073d23cb8333970b5f",
+      "status": "ok",
+      "tool": "sia.algorithm.complexity_fit"
+    },
+    {
+      "depends_on": [
+        "n08"
+      ],
+      "id": "n09",
+      "params_sha256": "8f448ff1d1dc7a3bda25483000732e5cc46af6e9be30907114692ea77c03683d",
+      "purpose": "fit exponent: built-in sort timings",
+      "result_sha256": "bd08afb77a3a416e813a712de0283d8d6308a71b43bed700cf55fa522258c361",
+      "status": "ok",
+      "tool": "sia.algorithm.complexity_fit"
+    },
+    {
+      "depends_on": [
+        "n09"
+      ],
+      "id": "n10",
+      "params_sha256": "7697e91bda4bca7886681ff697befdf472e16d8feebf557f184bdd7e46750c61",
+      "purpose": "fit exponent: bubble comparison counts (exact)",
+      "result_sha256": "2b3ed0984d7a7011ea86f42532630e96b39cb5a6a340178e6925dff5ba1aef1b",
+      "status": "ok",
+      "tool": "sia.algorithm.complexity_fit"
+    },
+    {
+      "depends_on": [
+        "n10"
+      ],
+      "id": "n11",
+      "params_sha256": "8aafab92e49e9d6e3bf11c8fae47f38572d99b027af128c233c42ae337a03a3b",
+      "purpose": "Pareto front: Rosenbrock value vs evaluation budget (order: evolutionary, nelder_mead, grid)",
+      "result_sha256": "ce575284c30f4e87c69f846fb695d0dec7e6f36ef1780464f85c72f4714d5ade",
+      "status": "ok",
+      "tool": "sia.design_space.pareto"
+    },
+    {
+      "depends_on": [
+        "n11"
+      ],
+      "id": "n12",
+      "params_sha256": "3a1b1f5c85fb0e25336e4fd18d1ead6fe474846f3397f9f08b5d48f8d28a0226",
+      "purpose": "structural audit of claim-evidence graph",
+      "result_sha256": "6e88af5c08b93b2429088e739f640ad1f0d4e48e37d03f0043d765fde9746061",
+      "status": "ok",
+      "tool": "sia.evidence.graph_audit"
+    }
+  ],
+  "note": "Tools were chosen freely by the host agent (the scientist); Sia supplied the instruments. This graph records what was actually executed, in order, including failures. It is not a mandatory pipeline.",
+  "study_id": "phase3-05-algorithm-optimization",
+  "tool_count": 12
+}

@@ -1278,7 +1278,7 @@
   "srp_operations": 23,
   "protocol_version": "1.0",
   "backward_compatible_with": "0.1.0",
-  "attribution": "Independent reimplementation inspired by Sia discovery instruments (Apache-2.0, prior published work); no copied code; see NOTICE.",
+  "attribution": "Independent reimplementation inspired by prior work a prior autonomous research system (Apache-2.0, prior published work); no copied code; see NOTICE.",
   "evidence_files": [
    "LIVE_NETWORK_VALIDATION.json",
    "SECURITY_VALIDATION_REPORT.md",

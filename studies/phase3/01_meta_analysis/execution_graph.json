@@ -1,0 +1,83 @@
+{
+  "failed_count": 0,
+  "nodes": [
+    {
+      "depends_on": [],
+      "id": "n01",
+      "params_sha256": "2361fa947c947bae2a8edea528d3e3af986cdbffb1408225979b7043ad8d8e9d",
+      "purpose": "fixed + DL random-effects pooling, HK CI, PI",
+      "result_sha256": "2e4ba599482d614e15c85b7932dc129dddbfca864659157d98c8aa6ff7ac0619",
+      "status": "ok",
+      "tool": "sia.meta.pool"
+    },
+    {
+      "depends_on": [
+        "n01"
+      ],
+      "id": "n02",
+      "params_sha256": "8758db127cda8956621432e0ad16854d91faaa6c324ed3c58d3628ef16741862",
+      "purpose": "does latitude explain heterogeneity?",
+      "result_sha256": "2b28e846b780cf8a58be896b3a8e782a3b49ae91b9162cff4a0e4846888e41d0",
+      "status": "ok",
+      "tool": "sia.meta.meta_regression"
+    },
+    {
+      "depends_on": [
+        "n02"
+      ],
+      "id": "n03",
+      "params_sha256": "e144b7b46b04ee392a6597a26360e39d695a51934686a636ffff52737f62df14",
+      "purpose": "exploratory subgroup by allocation method",
+      "result_sha256": "c19870bbf04b8ceed98542e9122049dc7a4964234c4d56bebbdbbc76127581d1",
+      "status": "ok",
+      "tool": "sia.meta.subgroup"
+    },
+    {
+      "depends_on": [
+        "n03"
+      ],
+      "id": "n04",
+      "params_sha256": "2361fa947c947bae2a8edea528d3e3af986cdbffb1408225979b7043ad8d8e9d",
+      "purpose": "influence of each single trial",
+      "result_sha256": "75909a00e54e57785270e49ddb679d85dfe755b74fa7e5028211a600b783d584",
+      "status": "ok",
+      "tool": "sia.meta.leave_one_out"
+    },
+    {
+      "depends_on": [
+        "n04"
+      ],
+      "id": "n05",
+      "params_sha256": "271ea0cd1ee27f3c9b7a82449d8a145a299f4bf8e077fe4b0ad93bcfeab49fac",
+      "purpose": "forest plot figure",
+      "result_sha256": "b11d266c804fef0e83521e7334c58bfbe335d4bba5c33b06dfcb60091d858887",
+      "status": "ok",
+      "tool": "sia.meta.forest_plot"
+    },
+    {
+      "depends_on": [
+        "n05"
+      ],
+      "id": "n06",
+      "params_sha256": "275048a8f21df20f4c3b17639ad7fdd9935cfb5eb1f8137076890fb7e9de1f54",
+      "purpose": "small-study-effect figure",
+      "result_sha256": "9c547d1019f3bdb6a5a6ab493f8edd319b4b28c4ca5186a5ca5b27d9efbed5f1",
+      "status": "ok",
+      "tool": "sia.meta.funnel_plot"
+    },
+    {
+      "depends_on": [
+        "n06"
+      ],
+      "id": "n07",
+      "params_sha256": "680b4cbeed86d7d6596a5237881078c6e5d091014be9c36cb63ebdc3289b4a5f",
+      "purpose": "structural audit of this study's claim-evidence graph",
+      "result_sha256": "d9f56e2b3183a1dd627d45e8654e6618a591afecc77d084ce8b7a9dbe290e05f",
+      "status": "ok",
+      "tool": "sia.evidence.graph_audit"
+    }
+  ],
+  "note": "Tools were chosen freely by the host agent (the scientist); Sia supplied the instruments. This graph records what was actually executed, in order, including failures. It is not a mandatory pipeline.",
+  "study_id": "phase3-01-meta-analysis",
+  "tool_count": 7
+}

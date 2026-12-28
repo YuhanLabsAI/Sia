@@ -1,0 +1,167 @@
+{
+  "generated_at_iso": "2026-12-28T13:28:25Z",
+  "checks": [
+    {
+      "check": "bcg_result_identical_all_interfaces",
+      "passed": true,
+      "detail": {
+        "sdk": "2e4ba599482d614e15c85b7932dc129dddbfca864659157d98c8aa6ff7ac0619",
+        "cli": "2e4ba599482d614e15c85b7932dc129dddbfca864659157d98c8aa6ff7ac0619",
+        "mcp": "2e4ba599482d614e15c85b7932dc129dddbfca864659157d98c8aa6ff7ac0619",
+        "rest": "2e4ba599482d614e15c85b7932dc129dddbfca864659157d98c8aa6ff7ac0619",
+        "srp_rest": "2e4ba599482d614e15c85b7932dc129dddbfca864659157d98c8aa6ff7ac0619"
+      }
+    },
+    {
+      "check": "bcg_provenance_hash_identical",
+      "passed": true,
+      "detail": "params_sha256 and result_sha256 equal on SDK/CLI/MCP/REST"
+    },
+    {
+      "check": "envelope_schema_identical",
+      "passed": true,
+      "detail": "envelope keys ['duration_s', 'engine', 'execution_id', 'provenance', 'result', 'started_at', 'tool', 'tool_version']"
+    },
+    {
+      "check": "tool_catalogue_identical",
+      "passed": true,
+      "detail": "202 tools via MCP and REST"
+    },
+    {
+      "check": "mcp_schema_matches_registry",
+      "passed": true,
+      "detail": "every MCP inputSchema equals the registry input_schema"
+    },
+    {
+      "check": "error_code_equivalent",
+      "passed": true,
+      "detail": {
+        "sdk": "validation_error",
+        "cli": "validation_error",
+        "mcp": "validation_error",
+        "rest": "validation_error",
+        "cli_exit": 1,
+        "rest_http": 400
+      }
+    },
+    {
+      "check": "unknown_tool_mcp_structured_error",
+      "passed": true,
+      "detail": {
+        "error": {
+          "code": "not_found",
+          "message": "tool sia.nope.nope not found",
+          "details": {}
+        }
+      }
+    },
+    {
+      "check": "rest_unknown_route_404",
+      "passed": true,
+      "detail": 404
+    },
+    {
+      "check": "rest_oversized_body_413",
+      "passed": true,
+      "detail": {
+        "error": {
+          "code": "payload_too_large",
+          "message": "body exceeds 10485760 bytes"
+        }
+      }
+    },
+    {
+      "check": "rest_token_auth_when_configured",
+      "passed": true,
+      "detail": {
+        "no_token": 401,
+        "with_token": 200
+      }
+    },
+    {
+      "check": "srp_version_1_accepted_2_rejected",
+      "passed": true,
+      "detail": {
+        "1.0": true,
+        "2.0": "version_mismatch"
+      }
+    },
+    {
+      "check": "mcp_unknown_version_negotiated_down",
+      "passed": true,
+      "detail": "2024-11-05"
+    },
+    {
+      "check": "cli_srp_version_mismatch_exit_1",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "check": "network_permission_denied_equivalent",
+      "passed": true,
+      "detail": {
+        "sdk": "permission_denied",
+        "srp": "permission_denied"
+      }
+    },
+    {
+      "check": "artifact_export_ro_crate",
+      "passed": true,
+      "detail": [
+        "ro-crate-metadata.json",
+        "./",
+        "artifacts/bcg.json"
+      ]
+    },
+    {
+      "check": "artifact_export_zip_with_hash",
+      "passed": true,
+      "detail": {
+        "path": "/tmp/sia-phase3-970qwgml/ws.zip",
+        "sha256": "ca0f9a45b47d18de53264bb441f93fe505adbf3e1641c6671236b839bfdb4847",
+        "artifacts": 1,
+        "skipped_symlinks": []
+      }
+    },
+    {
+      "check": "cancel_operation",
+      "passed": true,
+      "detail": {
+        "graph_id": "c22ef90b8e5e4e60a4d9a45f44037ba1",
+        "status": "created"
+      }
+    },
+    {
+      "check": "resume_from_checkpoint_no_rerun_completed",
+      "passed": true,
+      "detail": "completed"
+    },
+    {
+      "check": "resumed_result_identical",
+      "passed": true,
+      "detail": "checkpoint round-trip preserves results byte-identically"
+    }
+  ],
+  "bcg_result_sha256_by_interface": {
+    "sdk": "2e4ba599482d614e15c85b7932dc129dddbfca864659157d98c8aa6ff7ac0619",
+    "cli": "2e4ba599482d614e15c85b7932dc129dddbfca864659157d98c8aa6ff7ac0619",
+    "mcp": "2e4ba599482d614e15c85b7932dc129dddbfca864659157d98c8aa6ff7ac0619",
+    "rest": "2e4ba599482d614e15c85b7932dc129dddbfca864659157d98c8aa6ff7ac0619",
+    "srp_rest": "2e4ba599482d614e15c85b7932dc129dddbfca864659157d98c8aa6ff7ac0619"
+  },
+  "bcg_fixed_effect_estimate": -0.43613907613641006,
+  "bcg_random_effects_dl_estimate": -0.7473923497321373,
+  "latency_s": {
+    "sdk": 0.049054301000069245,
+    "cli_subprocess": 1.192888794000055,
+    "mcp_subprocess_7_msgs": 2.0789633090000734,
+    "rest": 0.2686011900000267
+  },
+  "passed": 19,
+  "total": 19,
+  "limitations": [
+    "REST/MCP/CLI/SDK share one in-process registry; equivalence is therefore about transport/schema/error mapping, not independent implementations.",
+    "Cancellation is cooperative: checked between graph batches; a running node is not interrupted (measured in PERFORMANCE).",
+    "Permissions are caller-asserted in-process; only the optional REST token authenticates a caller. CLI/MCP inherit OS user privileges."
+  ]
+}

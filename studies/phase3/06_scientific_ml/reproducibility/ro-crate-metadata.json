@@ -1,0 +1,168 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.1"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "datePublished": "2026-12-28",
+      "description": "Does sqrt(L) physics feature beat raw features for pendulum period prediction, is irrelevant mass ignored, and does the winner hold sealed?",
+      "hasPart": [
+        {
+          "@id": "REPORT.md"
+        },
+        {
+          "@id": "config.json"
+        },
+        {
+          "@id": "data/pendulum_synthetic.csv"
+        },
+        {
+          "@id": "environment.json"
+        },
+        {
+          "@id": "evidence.json"
+        },
+        {
+          "@id": "execution_graph.json"
+        },
+        {
+          "@id": "figures/cv_rmse.svg"
+        },
+        {
+          "@id": "reproducibility/package.json"
+        },
+        {
+          "@id": "results.json"
+        },
+        {
+          "@id": "run.log"
+        },
+        {
+          "@id": "run_study.py"
+        },
+        {
+          "@id": "study_meta.json"
+        },
+        {
+          "@id": "tables/feature_sets.csv"
+        }
+      ],
+      "license": "Apache-2.0",
+      "name": "Scientific ML: physics-informed features for pendulum period, with sealed final evaluation"
+    },
+    {
+      "@id": "REPORT.md",
+      "@type": "File",
+      "contentSize": "4370",
+      "encodingFormat": "text/markdown",
+      "name": "REPORT.md",
+      "sha256": "60f6b8d88df955a8073e7b5a2797808ef549e1a4316178da07d3ef90a63f54bc"
+    },
+    {
+      "@id": "config.json",
+      "@type": "File",
+      "contentSize": "381",
+      "encodingFormat": "application/json",
+      "name": "config.json",
+      "sha256": "654703e1917cdf6bf5deface21999f80242f25799c618c9222b3ea7e1fb84168"
+    },
+    {
+      "@id": "data/pendulum_synthetic.csv",
+      "@type": "File",
+      "contentSize": "12632",
+      "encodingFormat": "text/csv",
+      "name": "pendulum_synthetic.csv",
+      "sha256": "8a5464e76f5bd1cf216f8813342f79e3d88201cb68bc1088982a97b82367e53c"
+    },
+    {
+      "@id": "environment.json",
+      "@type": "File",
+      "contentSize": "755",
+      "encodingFormat": "application/json",
+      "name": "environment.json",
+      "sha256": "e3d3003a5f09b74c70f2ba7cc499ff363f758659bbf692338de8cc386804406f"
+    },
+    {
+      "@id": "evidence.json",
+      "@type": "File",
+      "contentSize": "783",
+      "encodingFormat": "application/json",
+      "name": "evidence.json",
+      "sha256": "0a0ced51cb7ddf9b31a633dc14631ea444a7e6be9c22a5746b69ab5908395ea9"
+    },
+    {
+      "@id": "execution_graph.json",
+      "@type": "File",
+      "contentSize": "4890",
+      "encodingFormat": "application/json",
+      "name": "execution_graph.json",
+      "sha256": "1c51de97797ee69caf9f59ee15614643a47d4f4d3987d1cfaa368174f57aa8a2"
+    },
+    {
+      "@id": "figures/cv_rmse.svg",
+      "@type": "File",
+      "contentSize": "2256",
+      "encodingFormat": "image/svg+xml",
+      "name": "cv_rmse.svg",
+      "sha256": "8d26d737a701e6c1f7b2061bd23ce063c30d32fd301500533db5492e37387beb"
+    },
+    {
+      "@id": "reproducibility/package.json",
+      "@type": "File",
+      "contentSize": "1463",
+      "encodingFormat": "application/json",
+      "name": "package.json",
+      "sha256": "bda2440c03e1e00de0bcc50bd848c2de0e656d9d9aeca0bd8061871a2ad04d15"
+    },
+    {
+      "@id": "results.json",
+      "@type": "File",
+      "contentSize": "12350",
+      "encodingFormat": "application/json",
+      "name": "results.json",
+      "sha256": "ca276e9b620ad1a41151cad0ecdbb32319e44766312f5ccb025e5a26780831dd"
+    },
+    {
+      "@id": "run.log",
+      "@type": "File",
+      "contentSize": "1212",
+      "encodingFormat": "text/plain",
+      "name": "run.log",
+      "sha256": "1079f59832fe5e8f0ee709ea9c2fb99e2d030c9d58586f6d4894a961abb3507d"
+    },
+    {
+      "@id": "run_study.py",
+      "@type": "File",
+      "contentSize": "13551",
+      "encodingFormat": "text/plain",
+      "name": "run_study.py",
+      "sha256": "a9d7031e2f7e115f8f1bfbb838bfe052456bd3c4fb4f4c4fdc807c3c14229d26"
+    },
+    {
+      "@id": "study_meta.json",
+      "@type": "File",
+      "contentSize": "1146",
+      "encodingFormat": "application/json",
+      "name": "study_meta.json",
+      "sha256": "6fc9e4b4bd7cd8d7bfe3af7df1c788ff3b9ec3f4a7329cbbc2665b6a9a529070"
+    },
+    {
+      "@id": "tables/feature_sets.csv",
+      "@type": "File",
+      "contentSize": "169",
+      "encodingFormat": "text/csv",
+      "name": "feature_sets.csv",
+      "sha256": "a4fb920cb03a1ca3020338d7b3639560902ba226e3ad349e3ce198734bd0dd2a"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "claim_id": "c1-optimizer-ranking",
+      "description": "rosenbrock_evolutionary=0.000109; rosenbrock_nelder_mead=2.86e-10; rosenbrock_grid=0.0249; ackley_evolutionary=0.000651; ackley_nelder_mead=6.56; ackley_grid=1.23",
+      "id": "ev01",
+      "limitations": [],
+      "locator": "results.json:runs",
+      "recorded": "2026-12-28",
+      "source_id": "sia.optimize.*",
+      "stance": "supports"
+    },
+    {
+      "claim_id": "c2-scaling",
+      "description": "bubble exponent (counts) 2.002, (timings) 2.202; built-in (timings) 1.247",
+      "id": "ev02",
+      "limitations": [],
+      "locator": "results.json:scaling",
+      "recorded": "2026-12-28",
+      "source_id": "sia.algorithm.complexity_fit",
+      "stance": "supports"
+    }
+  ],
+  "study_id": "phase3-05-algorithm-optimization"
+}

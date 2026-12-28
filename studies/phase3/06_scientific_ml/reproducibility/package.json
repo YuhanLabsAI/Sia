@@ -1,0 +1,30 @@
+{
+  "commit_sha": "COMMIT_SHA_PLACEHOLDER: this checkout has no local .git directory; replace with the real commit SHA when the study is committed. Do not treat this placeholder as a verified revision.",
+  "config_file": "../config.json",
+  "dataset_sha256": {
+    "data/pendulum_synthetic.csv": "8a5464e76f5bd1cf216f8813342f79e3d88201cb68bc1088982a97b82367e53c"
+  },
+  "environment_file": "../environment.json",
+  "evaluation_script": "../run_study.py",
+  "evidence": "../evidence.json",
+  "execution_graph": "../execution_graph.json",
+  "limitations": [
+    "Sia CV instrument: mean|linear|ridge only; no tree/kernel/NN models — scientific-ML conclusions are bounded by that.",
+    "Synthetic noise is homoscedastic Gaussian; real timing error is not.",
+    "Sealing detects tampering; it cannot stop reading data the agent already holds (tool's own documented limit)."
+  ],
+  "negative_results": "embedded in ../results.json and REPORT.md",
+  "raw_results": "../results.json",
+  "report": "../REPORT.md",
+  "rerun_command": "cd <repo-root> && PYTHONPATH=src python3 studies/phase3/06_scientific_ml/run_study.py",
+  "ro_crate": "ro-crate-metadata.json",
+  "seeds": {
+    "cv": 7,
+    "data": 20261228,
+    "sealed_bootstrap": 42
+  },
+  "sha256_manifest": "manifest.sha256",
+  "study_id": "phase3-06-scientific-ml",
+  "verify_command": "cd <repo-root> && PYTHONPATH=src python3 studies/phase3/reproducibility/validate_packages.py",
+  "w3c_prov": "prov.json"
+}

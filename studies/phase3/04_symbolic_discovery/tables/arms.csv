@@ -1,0 +1,4 @@
+arm,truth,discovered,mse,r_squared
+quadratic_noiseless,2*x**2 + 3*x + 1,"((x + (x * ((x + 2.0) + x))) + 1.0)",3.1205701967203134e-31,1.0
+kepler_noisy,x**1.5,"(x * sqrtabs(x))",0.002646302952586063,0.9996276001791451
+sin_out_of_grammar,sin(x) + x/2,"(((x / (sqrtabs(x) - sin(3.0))) / sqrtabs((x / x))) / cos(0.5))",0.05796667217879175,0.9750244702277575

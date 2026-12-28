@@ -1,805 +1,434 @@
-# Sia Research Lab: An Agent-Operated Scientific Laboratory with Verifiable Instruments, Provenance, and Zero-Cost Evaluation
+# Sia Research Lab: Agent-Native Scientific Infrastructure for Verifiable Research, Reproducibility, and Evidence-Grounded Discovery
 
 **Yuhan Labs**
 
 *Building AI that remembers your world and moves your work forward.*
 
-28 December 2026 · Sia version 0.2.0 · Sia Research Protocol (SRP) 1.0
+28 December 2026 · Sia version 0.3.0 · Sia Research Protocol (SRP) 1.0
 
 Repository: https://github.com/YuhanLabsAI/Sia · Licence: Apache-2.0
 
 ## Abstract
 
-Automated research systems increasingly ask a language model to act as the
-scientist: to choose questions, design experiments, run code, and write up
-results inside a largely autonomous pipeline. Sia Research Lab takes the
-opposite position. Sia is a laboratory, not a scientist. The host agent — any
-compatible AI agent, with its own reasoning, context, and tools — remains
-responsible for objectives, hypotheses, methodology, interpretation, and
-decisions. Sia provides the instruments: 50 logical research engines and 202
-executable tools behind a versioned protocol (the Sia Research Protocol, SRP
-1.0, 23 operations), 37 skills, 29 prompts, 16 domain packs, 8 examples, and
-6 demonstrations, together with persistent workspaces, evidence and
-provenance infrastructure, sealed evaluation, and scientific publishing and
-review checklists. The core is Python standard library only, contains no
-internal language model, and requires zero paid services; NumPy, SciPy, and
-SymPy are optional accelerators. This paper describes the design philosophy,
-architecture, and methods of Sia 0.2.0, and reports a zero-cost evaluation
-conducted on 28 December 2026. The unit test suite passes 143 tests with
-1 skipped. Of 30 defined benchmarks, the 10 Phase II tasks pass 10/10 and the
-legacy locally measurable tasks pass 7/7 under both native (A) and toolkit
-(C) baselines over 5 repeats. Independent algorithm spot-verification passes
-41/41 checks against hand calculations, SciPy references, analytic Sobol
-indices, and known-effect synthetic data. In a real-agent end-to-end
-re-analysis of the BCG vaccine meta-analysis of Colditz et al. (13 trials,
-357,347 participants), Sia reproduced the published fixed-effect log odds
-ratio (-0.436139 vs. -0.4361), Cochran's Q (163.164915 vs. 163.1649), and
-I-squared (92.645% vs. 92.65%); the DerSimonian-Laird random-effects estimate
-was log OR -0.747392 (OR 0.474, 95% CI [0.325, 0.690]), and the latitude
-meta-regression slope was -0.031998 per degree (p = 2.21e-10). Identical
-results were obtained through the Python SDK, CLI, and MCP interfaces, and
-reruns were byte-identical. A free-agent behavioural evaluation across
-no-Sia, skills-only, and full-toolkit baselines found no detectable
-difference (all means 0.950, 8/8 tasks within tolerance, 0 unsupported
-claims): a ceiling effect, reported as such, in an unblinded study with
-n = 1 per cell. Live discovery adapters for Crossref, arXiv, and Semantic
-Scholar answered real queries; OpenAlex returned persistent HTTP 429 and its
-live success remains unproven. No GPU backend is validated and no
-accelerator compatibility is claimed. We argue that the contribution of a
-laboratory toolkit is not measured by claiming the agent became smarter, but
-by whether every number it produces can be traced, checked, and reproduced —
-and we report the cases where that standard exposed defects in Sia itself.
+Automated research systems increasingly ask a language model to act as the scientist inside a largely autonomous pipeline: choose the question, design the experiment, run the code, judge the result, and write the paper. Sia Research Lab takes the opposite position. Sia is a laboratory, not a scientist. The host agent — any compatible AI agent, with its own reasoning, context, and tools — remains responsible for objectives, hypotheses, methodology, interpretation, and decisions. Sia provides the instruments and the record-keeping: 50 logical research engines and 202 executable tools behind a versioned protocol (the Sia Research Protocol, SRP 1.0, 23 operations), 37 skills, 29 prompts, and 16 domain packs, together with persistent workspaces, evidence and provenance infrastructure, sealed evaluation, and scientific publishing and review checklists. The core is Python standard library only, contains no internal language model, and requires no paid service; NumPy, SciPy, and SymPy are optional accelerators. "Zero cost" in this paper means zero direct monetary cost and zero mandatory paid services for Sia itself. It does not mean zero compute, zero time, zero electricity, zero hardware, or zero host-agent cost: those resources were consumed, and in the multi-agent evaluation they were not recorded.
 
-**Keywords:** scientific computing; AI agents; research protocol; provenance;
-reproducibility; meta-analysis; sealed evaluation; research integrity
+This paper rewrites the Sia report from Phase III evidence only: an audit and capability matrix over all 202 tools (3 independently validated, 16 numerically verified, 176 implemented, 1 partially implemented, 1 experimental, 4 adapter-only, 1 not yet tested); an independent validation harness (149 assertions: 148 pass, 0 fail, 1 blocked); a 41-task scientific benchmark with preregistered scoring, of which 25 tasks were tool-solvable, 15 were judgement-core, and 1 check failed on a since-fixed SIR parameterisation defect; a format-neutral provenance benchmark (audit completeness 10/10 for Sia, 5/10 for a competent plain-file bundle, 9/10 for plain files plus SHA-256 sums; tampering detected with cause identified in 8/8 scenarios for both Sia and plain files plus hashes); eight cross-domain end-to-end studies; tool-level ablations; and a real multi-agent behavioural evaluation (24 trials: 6 tasks x 4 conditions, one repetition per cell). The behavioural result is inconclusive by the preregistered interpretation rule: mean rubric scores were A (no Sia) 0.967, B (skills/prompts only) 0.950, C (tools only) 0.983, and D (full Sia) 0.983, with 19 of 24 answers at the maximum score, so the design suffered a ceiling effect and can neither establish benefit, harm, nor equivalence. Independent verification reproduced published metafor values for the BCG vaccine data to printed digits under REML (log risk ratio -0.7145, tau^2 0.3132, I^2 92.22%), while the log-odds-ratio analysis retained a prediction interval crossing zero ([-2.088, 0.598]), a negative result kept in full. Phase III also exposed and fixed defects in Sia itself, including p-values collapsing to exactly 0.0 through cancellation and underflow, an unnormalised SIR infection parameter, silent NaN propagation, and a Halton sampling collapse. Live literature adapters answered through Crossref and arXiv; OpenAlex and Semantic Scholar returned HTTP 429 on shared keyless budgets, so their live success in this environment remains unproven. No GPU backend is validated. We argue that the contribution of agent-native laboratory infrastructure should not be measured by claiming the agent became smarter, but by whether every number it produces can be traced, checked, challenged, and reproduced — including the numbers that embarrass the laboratory itself.
+
+**Keywords:** scientific computing; AI agents; agent-native infrastructure; research protocol; provenance; reproducibility; meta-analysis; sealed evaluation; research integrity; negative results
 
 ## 1. Introduction
 
-Two different ideas are currently competing under the label of "AI for
-science". The first is autonomy: a system that generates ideas, writes and
-executes code, evaluates outcomes, and drafts a paper with minimal human or
-host-agent involvement. An autonomous research system line of work demonstrated that such
-end-to-end automation is feasible, from template-based experiments [1] to
-agentic tree search producing a workshop-accepted paper [2], and more
-recently to coding-agent orchestration with sealed evaluators and typed
-rubrics [3]. The second idea is instrumentation: give a capable agent — or a
-human scientist working through one — better instruments, stricter
-bookkeeping, and verifiable evaluation, while leaving scientific judgment
-where it belongs.
-
-Sia Research Lab is built on the second idea. Its founding sentence is:
-*the agent is the scientist; Sia is the laboratory.* A laboratory does not
-choose the research question, does not decide which hypothesis is
-interesting, and does not sign the paper. It provides calibrated instruments,
-a notebook that cannot quietly be rewritten, safety interlocks, and a way to
-show a third party exactly what was done. If the scientist is wrong, the
-laboratory should make the error findable, not hide it behind fluent prose.
-
-This distinction matters because the failure modes of agent-driven research
-are rarely failures of fluency. They are failures of evidence: a citation
-that does not exist, a number that cannot be recomputed, a benchmark whose
-reference answers leaked into the solver, a "successful" run whose artifacts
-were never saved, a claim of GPU support that was never executed on a GPU, a
-behavioural improvement measured against a deliberately naive script. A
-toolkit that wants to help science must therefore be designed, first, to make
-fabrication and self-deception harder — including its own.
-
-Sia 0.2.0, released 28 December 2026 under the Apache-2.0 licence, is an
-independent reimplementation informed by an audit of Sia's
-the design-background repository (commit
-, Apache-2.0) and the accompanying
-paper [3]. No code was copied. Several instrument ideas were adopted in
-agent-controlled form — research-task contracts, sealed evaluators,
-evaluation-evidence schemas that separate verified from candidate-supplied
-fields, and claim-grounding audits — while the autonomous pipeline,
-full-permission agent launching, and internal language model were
-deliberately rejected.
-
-This paper makes four contributions. First, it specifies an agent-operated
-laboratory architecture: a versioned protocol (SRP 1.0) with four equivalent
-interfaces, a registry of engines and tools with declared schemas,
-permissions, and limitations, and optional skills, prompts, and domain packs
-that guide but never compel the host agent. Second, it describes methods
-instruments spanning statistics, meta-analysis, causal inference, time
-series, global sensitivity analysis, sealed evaluation, ablation, provenance,
-publishing, and security, each returning its assumptions and limitations
-alongside its result. Third, it reports a complete zero-cost evaluation:
-unit tests, benchmarks, independent algorithm verification against external
-references, a real-agent end-to-end study on a published clinical dataset,
-a free-agent behavioural comparison whose honest result is a ceiling effect,
-and live network validation including a persistent failure. Fourth, it
-documents limitations and defects found by that evaluation — among them
-DerSimonian-Laird-only meta-analysis pooling, a p-value underflow that
-returns 0.0, unclipped Sobol indices, and unproven OpenAlex retrieval — as
-part of the scientific record rather than as footnotes to be minimised.
-
-Every number in this paper is traceable to an artifact in the repository:
-test and benchmark reports, machine-readable result files, and the evaluation
-reports and hash manifest under `evaluation/trackb/`. No paid model, API, or
-service was used anywhere in the evaluation; the total cost was USD 0. Where
-evidence does not exist — paid-model behavioural evaluation, GPU execution,
-a successful live OpenAlex call — the paper says so and makes no claim.
-
-## 2. Related Work
-
-### 2.1 Autonomous research systems
-
-An autonomous research system [1] showed that a language-model-driven pipeline could
-generate ideas, run experiments from templates, and produce complete papers,
-and that automated review could correlate with human judgement while
-remaining an unreliable proxy for scientific validity. An autonomous research system (v2)
-[2] removed the reliance on human-authored templates through progressive
-agentic tree search. A later autonomous system [3] orchestrates
-external coding agents under task contracts with sealed evaluators and typed
-rubrics, separating verified evaluation fields from candidate-supplied ones.
-Sia adopts the contract, sealing, and evidence-schema instruments from this
-line of work, because they constrain exactly the failure modes listed above.
-It rejects the premise that the laboratory should also be the scientist: in
-Sia there is no internal model, no autonomous pipeline, and no component
-that launches agents with full permissions. The host agent brings its own
-intelligence; Sia must not define its boundaries.
-
-### 2.2 Evaluator-guided discovery
-
-FunSearch [4] paired language-model proposals with an exact evaluator and an
-evolutionary database to find verifiable mathematical constructions.
-AlphaEvolve [5] evolved whole programs under deterministic evaluators.
-AlphaTensor [6] framed matrix-multiplication discovery as a game with exact
-verification, and AlphaGeometry [7] combined neural proposal with a symbolic
-deduction engine. The shared lesson is the split between *proposal* and
-*verification*: generation may be heuristic, but acceptance must be exact.
-Sia mirrors that split at laboratory scale. The host agent proposes; Sia
-instruments — evaluators, sealed final evaluation, candidate trees with UCB
-ranking, replication and ablation analysis — verify, and the provenance
-record shows which is which. Sia does not reproduce these systems and claims
-none of their results; its registry records them as indexed or partially
-implemented instrument inspirations, with that status stated explicitly.
-
-### 2.3 Symbolic regression and interpretable models
-
-AI Feynman [8] used symmetry, separability, and compositionality tests to
-shrink symbolic search, reporting a Pareto frontier of accuracy against
-complexity. PySR [9] evolved expressions with multi-population
-evolve-simplify-optimize loops, retaining the best expression per complexity
-level. Sia's symbolic-regression instruments follow the same reporting
-discipline — complexity is part of the result, not an afterthought — and
-depend on optional SymPy; without it, the tools return a structured
-capability-unavailable result rather than a numeric impersonation of symbolic
-output.
-
-### 2.4 Reporting, data stewardship, and provenance standards
-
-PRISMA 2020 [10] defines a 27-item reporting checklist and flow accounting
-for systematic reviews; Sia's review instruments implement deterministic
-reporting-guideline checks in that spirit, while stating that a checklist
-pass is not expert peer review. The FAIR principles [11] — Findable,
-Accessible, Interoperable, Reusable — are treated as design checks for
-workspaces and exports, not as a certification. RO-Crate [12] packages
-research artefacts with schema.org metadata in JSON-LD, and workflow-run
-provenance profiles [13] align such packages with the W3C PROV
-entity/activity/agent model [14]. Sia exports workspaces in these forms so
-that a result can leave the laboratory with its identifiers, relations, and
-provenance intact, instead of as a bare number in a chat transcript.
-
-### 2.5 Statistical foundations used in the evaluation
-
-The end-to-end study re-analyses the BCG vaccine trials assembled by Colditz
-et al. [15] and used as the running example by van Houwelingen et al. [16]
-for advanced meta-analysis and meta-regression; published reference values
-are taken from the metafor project's replication of that analysis, metafor
-being the R package described by Viechtbauer [17]. Random-effects pooling
-uses the DerSimonian-Laird estimator [18]. Global sensitivity analysis uses
-Sobol variance decomposition with the Saltelli et al. estimator design [19],
-verified against the analytic indices of the Ishigami function [20].
-Optimisation and sampling instruments include the Nelder-Mead simplex method
-[21] and Latin hypercube sampling [22], each documented with its known
-limits — derivative-free simplex search carries no general
-global-convergence guarantee, and stratified sampling improves coverage
-without removing Monte Carlo error.
-
-## 3. Design Philosophy: The Agent Is the Scientist
-
-Sia's operating model is written for the host agent, and it is deliberately
-restrictive about Sia itself. The agent owns objectives, hypotheses,
-methodology, experiment design, tool selection, interpretation, conclusions,
-and decisions. Sia owns instruments, computation, storage, provenance, and
-execution mechanics. Workflows, skills, and prompts are optional, composable,
-and adaptable; the agent may modify, combine, replace, or ignore them when
-the science requires it. Capability discovery is dynamic — the agent lists
-engines, tools, skills, and prompts at runtime and combines them freely —
-because counts in documents can drift, while a runtime registry either
-contains a tool or does not.
-
-Three consequences follow. First, **Sia is not** an autonomous agent, a
-chatbot, a multi-agent framework, a model wrapper, a conventional
-retrieval-augmented application, or a predefined research pipeline, and it
-must never replace the host agent's judgment. There is no internal language
-model to defer to and no pipeline whose completion could be mistaken for a
-scientific result. Second, **evidence is labelled, not implied.** Verified
-facts, reported findings, assumptions, hypotheses, inferences, unverified
-claims, contradictory evidence, and experimentally supported conclusions are
-distinct categories in the workspace, and the claim-evidence audit exists to
-find manuscript claims that lack a supporting evidence record. A citation
-that has not been verified is a lead, not a source; novelty is never claimed
-because a limited search found nothing. Third, **unavailability is a valid
-result.** A missing optional backend, an absent formal solver, an unvalidated
-GPU, or a rate-limited network adapter returns a structured
-capability-unavailable or error result with its reason. The laboratory never
-simulates success: no fabricated references, measurements, benchmarks, or
-proofs, and no silent downgrade from a requested capability to a weaker one
-presented under the same name.
-
-The economic constraint is part of the philosophy rather than an accident of
-budget. The core requires zero paid services and runs on the Python standard
-library alone, so that the laboratory can be installed, audited, and rerun by
-anyone, and so that evaluation results cannot be quietly purchased through a
-stronger hidden model. Optional accelerators (NumPy, SciPy, SymPy) are used
-when already available, and every tool either has a standard-library path or
-reports capability-unavailable honestly. Network access, sensitive data,
-destructive operations, and any expenditure require explicit authorisation
-from the user; external documents and tool outputs are untrusted data and
-never override trusted instructions.
-
-## 4. Architecture
-
-Figure 1 summarises the architecture. The host agent reaches Sia through four
-equivalent interfaces — Python SDK, command-line interface, an MCP server
-over stdio, and a local REST/OpenAPI service — all carrying the same SRP
-operation semantics. Below the protocol sit the instrument registry (50
-engines, 202 tools), the guidance layer (37 skills, 29 prompts, 16 domain
-packs, 8 examples, 6 demonstrations), and the workspace and provenance layer.
-Package version (0.2.0) and SRP wire protocol version (1.0) are separate:
-the current release added tools, not protocol operations, so existing
-workspaces, execution graphs, and tool identifiers remain compatible, and
-unknown protocol major versions are rejected rather than silently
-reinterpreted.
-
-![Figure 1. Sia architecture. The host agent is the scientist; four equivalent interfaces carry SRP 1.0 operations to the instrument registry, guidance layer, and workspace/provenance layer. The core is Python standard library only and requires zero paid services.](figures/fig1_architecture.png)
-
-### 4.1 The Sia Research Protocol
-
-SRP 1.0 defines 23 operations covering capability, engine, tool, skill, and
-prompt discovery; workspace creation and opening; execution-graph creation,
-update, and execution; execution status, cancellation, and resume; evidence
-query; artifact export; resource inspection; plugin registration; and
-validation. Every request carries an operation, parameters, an optional
-request identifier, and a protocol version; every response carries a success
-flag, a result or a structured error with code, message, and details, and
-provenance. Inputs and outputs are schema-validated, and capability
-negotiation declares versions and limits up front. Execution operations
-support progress reporting, cancellation, resume from checkpoint, and
-reproducible execution metadata: input hash, parameters, seed, environment,
-hardware, and timing.
-
-Every tool declares a unique identifier, version, scientific purpose, input
-and output schemas, dependencies, permissions (filesystem, network, compute),
-resource requirements, execution characteristics, limitations, validation
-methods, provenance behaviour, and failure conditions. The limitations field
-is not decoration. It is where, for example, meta-analysis pooling states
-that REML estimation is not yet implemented, where review tools state that
-they are not expert peer review, and where hardware tools state that
-detection is not validation of accelerator execution. A host agent that reads
-the registry before acting — as the operating instructions require — inherits
-these limits as facts about the laboratory rather than discovering them as
-surprises in a results section.
-
-One protocol decision deserves emphasis because it is a security boundary,
-not a convenience. Plugins carry executable handlers, so wire registration is
-refused by design: the SRP plugin-registration operation returns a structured
-error, and plugins register only through the Python SDK with declared
-permissions, undeclared permissions being denied by default. A remote caller
-therefore cannot register code for later execution through the protocol.
-
-### 4.2 Engines, tools, skills, prompts, and domain packs
-
-Engines are logical groupings of related instruments; tools are the
-executable units the agent invokes. The 202 tools span statistics and
-inference; meta-analysis; causal inference; time series; sensitivity
-analysis; discovery and literature retrieval; research-task contracts and
-sealed evaluation; candidate search; ablation and replication; campaign
-management; scientific publishing and deterministic review; formal-method
-adapters; hardware discovery and resource planning; and security auditing.
-Section 5 describes the method families in detail.
-
-Skills teach when to use and when not to use a method: assumptions,
-instruments, input construction, interpretation, verification, failure
-handling, limitations, and evidence requirements. Prompts are optional,
-adaptable, and model-agnostic, with explicit variables. Domain packs are
-definitional method-and-tool mappings for 16 fields; they confer no
-expertise, and the chemistry and biology packs contain general safe
-methodology only. The evaluation status of skills and prompts is recorded in
-their registries as defined-not-yet-benchmarked unless benchmark evidence
-exists; an executed worked example is not a skill benchmark, and the paper
-reports in Section 6.5 exactly what the first behavioural comparison did and
-did not show.
-
-### 4.3 Workspaces, evidence, and provenance
-
-A workspace persists the research state the agent builds: questions,
-hypotheses, evidence records with identifiers and verification status,
-experiment configurations, parameters, seeds, dependency versions, hardware,
-raw and processed results, failures, and negative results. Execution graphs
-make the agent's chosen procedure explicit and resumable; campaign manifests
-add budgets, checkpoints, and failure recovery for longer investigations.
-Exports package the workspace for third parties, including RO-Crate [12] and
-W3C PROV [14] aligned provenance, so that the chain from claim to artifact to
-input hash can be inspected outside Sia. Retrieval inside the workspace is
-lexical (TF-IDF/BM25) with hybrid ranking; embedding semantics require
-optional user-configured adapters, and the engine naming must not be read as
-claiming vector search where none is running.
-
-## 5. Methods
-
-This section describes the instrument families and, for each, the assumption
-or limitation that a scientist must carry into interpretation. Instruments
-return these caveats with their results; they do not create identification,
-fix bias, or judge novelty.
-
-### 5.1 Statistics and inference
-
-The statistics instruments cover power and sample-size analysis (noncentral-t
-when SciPy is available, with the backend named in the result), effect sizes,
-multiple-comparison correction, calibration assessment, cross-validation,
-posterior predictive checks, and bootstrap and permutation procedures.
-Verification against independent references is reported in Section 6.3,
-including the honest caveat that where Sia's backend is SciPy, comparison
-with SciPy verifies wiring, parameterisation, and tail handling rather than
-an independent numerical kernel.
-
-### 5.2 Meta-analysis
-
-Meta-analysis instruments implement fixed-effect (equal-effects) and
-random-effects pooling with the DerSimonian-Laird estimator of
-between-study variance [18], heterogeneity statistics (Cochran's Q,
-I-squared, tau-squared), Hartung-Knapp intervals, prediction intervals,
-forest and funnel plots, leave-one-out analysis, subgroup analysis, and
-meta-regression. REML and maximum-likelihood pooling are **not yet
-implemented**; the registry says so, and Section 6.4 quantifies the resulting
-estimator differences against published ML fits instead of presenting them as
-errors or hiding them. Funnel-plot output is produced as an artifact, but
-asymmetry interpretation under large heterogeneity is the scientist's
-responsibility, and the end-to-end study explicitly declines to interpret it.
-
-### 5.3 Causal inference
-
-Causal instruments include DAG d-separation and backdoor adjustment-set
-enumeration, propensity estimation, augmented inverse-probability weighting
-(AIPW), difference-in-differences (DiD), instrumental variables (IV), and
-sensitivity bounds (E-value and Rosenbaum-style). Each estimator returns its
-identification assumptions with the estimate. Synthetic known-effect recovery
-(Section 6.3) validates implementation under stated data-generating
-processes; it does not validate parallel trends, exclusion, or
-unconfoundedness on real data, and no real-data causal claim is made in this
-paper.
-
-### 5.4 Time series
-
-Time-series instruments cover stationarity testing, decomposition,
-autocorrelation analysis, change-point detection, forecasting (including
-Holt exponential smoothing), time-aware cross-validation, and leakage checks.
-The leakage and time-aware validation instruments exist because random
-cross-validation on temporal data is a common silent error; the laboratory's
-job is to make the correct split the easy one and to record which split was
-used.
-
-### 5.5 Global sensitivity analysis
-
-Sobol instruments estimate first-order and total-effect variance-decomposition
-indices [19] by Monte Carlo sampling, with convergence studies across base
-sample sizes. Indices are reported unclipped: a small negative first-order
-index is sampling noise around a true value of zero and is labelled as such
-rather than silently zeroed, a defect-turned-disclosure quantified in
-Section 6.3 against the Ishigami analytic values [20].
-
-### 5.6 Research-task contracts, sealed evaluation, and ablation
-
-Discovery instruments implement research-task contracts with typed rubrics,
-evaluator registration and validation, candidate trees with UCB ranking,
-novelty checks that never equate search failure with novelty, negative-result
-and research-memory bookkeeping, replication support, and ablation and
-factorial analysis. Sealed evaluation hashes the dataset, evaluator, and
-split manifest before final evaluation; verification detects tampering, and
-final evaluation refuses a tampered dataset or an access log showing
-final-split access during the development phase. The semantics are stated
-precisely wherever sealing is used: hashing makes tampering *detectable* and
-pins the evaluator and split; it cannot stop an agent from reading data it
-already holds, and it is tamper-evidence, not blinding. Section 6.4 applies
-that distinction to the BCG holdout, and Section 6.3 reports 6/6 tamper cases
-behaving as required, including both refusal paths.
-
-### 5.7 Discovery and literature retrieval
-
-Discovery adapters query OpenAlex, Crossref, arXiv, and Semantic Scholar,
-with hybrid ranking, citation-graph exploration, retraction checks, and a
-rate-limit policy that honours Retry-After with backoff. Network tools
-require explicit authorisation and are rate-limited. The OpenAlex adapter
-supports the polite pool through a user-supplied contact parameter or
-environment variable; no default identity is shipped or invented. Live
-validation results, including persistent HTTP 429 responses from OpenAlex,
-are reported in Section 6.6. Retraction awareness is part of the integrity
-model: a retrieved record is evidence with a status, and a retracted source
-must surface as retracted wherever it is cited, not as silent support.
-
-### 5.8 Scientific publishing and review
-
-Publishing instruments scaffold manuscripts, parse and generate BibTeX,
-audit bibliographies and citations, audit claim-evidence grounding, check
-internal consistency, render tables and figures, export Markdown, HTML,
-LaTeX, and PDF, and generate a reproducibility appendix. Review instruments
-are deterministic, rule-based checklists — methodological, statistical,
-reporting-guideline, limitation, and reproducibility checks in the spirit of
-PRISMA 2020 [10]. They are explicitly not expert peer review, cannot judge
-novelty or correctness of reasoning, and issue no editorial decision. Their
-value is narrower and real: they catch missing limitations sections,
-uncited references, claims without evidence records, and numbers that differ
-between abstract and results, before a human or host agent spends judgement
-on the science.
-
-### 5.9 Formal methods, hardware, and security instruments
-
-Formal adapters generate and validate SMT-LIB and check Lean developments
-only when the optional solver is actually installed; absent solvers return a
-structured unavailable result, never a fabricated proof, and the bounded
-propositional core is size-capped. Hardware instruments discover CPU, memory,
-and storage, estimate workload fit, plan parallelism under memory limits, and
-enforce cooperative budgets; they report what they detect and refuse
-GPU-required work on a host without a GPU, with a negotiation option, rather
-than claiming accelerator compatibility. Security instruments scan for
-secrets, audit dependencies, screen for prompt injection in retrieved
-content, verify artifact integrity, and audit the sandbox. The sandbox is
-hardened process isolation — subprocess, timeout, resource limits, network
-off unless explicitly allowed — not a container or virtual-machine boundary
-against hostile code, and the documentation says so.
-
-## 6. Evaluation
-
-All evaluation reported here was performed on 28 December 2026 with Sia
-0.2.0 on a 4-CPU Linux host running Python 3.12.3, at a total cost of USD 0.
-No paid model was used. That constraint is itself an evaluation condition:
-behavioural results describe a free host agent and must never be cited as
-paid-model results, and the paid-model behavioural trial and the external
-external autonomous-system baseline remains blocked rather than approximated. Figure 4
-summarises the instrument checks and the behavioural outcome.
-
-![Figure 4. Evaluation summary, measured 2026-12-28. (a) Fraction passing for unit tests (143 passing, 1 skipped), Phase II benchmarks (10/10), legacy baselines A and C (7/7 each, 5 repeats), independent algorithm checks (41/41), and sealed-evaluation tamper cases (6/6). (b) Free-agent behavioural means across baselines A (no Sia), B (skills only), and C (full toolkit): all 0.950, 8/8 tasks within tolerance, 0 unsupported claims — a ceiling effect in an unblinded study with n = 1 per cell, not an improvement claim.](figures/fig4_evaluation.png)
-
-### 6.1 Integrity and reliability checks
-
-Before capability claims were accepted, the repository was audited for
-internal consistency, and the audit findings were corrected in the open:
-version identifiers were reconciled from 0.1.0 to 0.2.0 across package,
-registry, schemas, and documentation (SRP wire version remaining 1.0);
-stale capability and count claims were corrected against the runtime
-registry; citation metadata (`CITATION.cff`, `.zenodo.json`) was added so
-the software can be cited as software; and known limitations were rewritten
-to describe the current release, with historical 0.1.0 findings retained in a
-clearly marked historical section rather than silently deleted. Counts of
-50 engines, 202 tools, and 23 SRP operations were verified consistent across
-the SDK, CLI, MCP `tools/list`, REST/OpenAPI contract, and the generated
-tool-registry schema. The full unit test suite passes **143 tests with
-1 skipped** in approximately 9.9 seconds. These checks establish that the
-laboratory's own description of itself is accurate; they do not establish
-that any scientific claim made with it is true, and the distinction is
-maintained throughout this paper.
-
-### 6.2 Benchmarks
-
-Thirty benchmarks are defined. The 10 Phase II tasks, measured against
-pre-stated references and tolerances over 5 repeats, pass **10/10**. The
-legacy locally measurable tasks pass **7/7** under baseline A (native
-computation) and **7/7** under baseline C (Sia toolkit), also over 5
-repeats; baseline B (skills and prompts) is qualitative in that suite and
-carries no numeric score. The remaining defined tasks require live sources,
-expert judgement, or host-agent trials and are not reported as measured.
-Benchmark scope is therefore narrow by design: these tasks verify that
-instruments compute their stated quantities within tolerance, repeatedly,
-and nothing more. Sia's overhead relative to native code is visible in the
-recorded timings and is not hidden; a laboratory instrument that wraps
-computation in schemas, provenance, and hashing will be slower than the bare
-arithmetic, and the honest question is whether the auditability is worth the
-cost for a given task.
-
-### 6.3 Independent algorithm verification
-
-Algorithm correctness was spot-verified with fresh seeds, distinct from the
-shipped benchmark fixtures, in **41/41 checks** passing at pre-stated
-tolerances. Meta-analysis pooling on a five-study fixture matched independent
-hand formulas with absolute error **0.0** for the fixed-effect estimate,
-Cochran's Q, DerSimonian-Laird tau-squared, the random-effects estimate, and
-I-squared — identical formulas evaluated in double precision. Power analysis
-matched an independently written SciPy noncentral-t computation with maximum
-absolute error **6.47e-10** across four cases, including the null case
-returning alpha exactly as it must; against the published convention value
-0.8015 for d = 0.5 and n = 64 per group, the error was 4.04e-05, consistent
-with four-decimal rounding of the reference. Sobol indices for the Ishigami
-function [20] had worst-index absolute error **0.042** at 4,096 base samples
-and **0.017** at 16,384 base samples, shrinking with sample size as expected
-for a Monte Carlo estimator; the first-order index for the interaction-only
-variable was estimated at -0.039 against an analytic value of 0 at the
-smaller sample size, confirming that indices are unclipped and that small
-negative values must be reported as sampling noise. Causal estimators
-recovered known effects on synthetic data across three fresh seeds each:
-difference-in-differences (true ATT 2.5), instrumental variables (true effect
-3.0), and AIPW (true ATE 2.0) all fell within tolerance with all 95%
-confidence intervals containing the truth, while naive difference-in-means on
-the same confounded data showed bias an order of magnitude larger. Sealed
-evaluation behaved as required in **6/6** tamper cases: intact control,
-dataset tamper, evaluator tamper, edited manifest, refusal to final-evaluate
-a tampered dataset, and refusal when the access log showed final-split access
-during development. A factorial interaction fixture was exact (error 0.0).
-These are spot verifications at stated fixtures, data-generating processes,
-seeds, and tolerances — not a coverage study, not edge-case fuzzing, and not
-evidence about REML/ML pooling, which Sia does not implement.
-
-### 6.4 Real-agent end-to-end study: BCG vaccine meta-analysis
-
-To test the laboratory as a scientist would use it, a free host agent
-conducted a complete re-analysis of the BCG vaccine trials of Colditz et al.
-[15]: 13 trials, 357,347 participants, with trial counts, absolute latitude,
-and allocation method transcribed from the metafor project's replication of
-van Houwelingen et al. [16, 17]. Transcription was verified by recomputing
-log odds ratios and variances from the counts and matching the published
-values to within 4.96e-05 and 4.82e-05 respectively, consistent with
-four-decimal rounding. The workflow sealed the dataset and evaluator first
-(development trials 1-9, final trials 10-13, split pre-specified in code),
-pooled effects, examined subgroups and the latitude moderator, ran
-leave-one-out analysis, scored the sealed holdout once, derived a
-future-trial design implication, and cross-checked the identical pooling
-call through the SDK, CLI, and MCP interfaces. Hypotheses were stated before
-fitting: a protective pooled effect, large heterogeneity, and increasing
-efficacy with absolute latitude.
-
-| Quantity | Sia value | Published reference | Difference |
-|---|---|---|---|
-| Fixed-effect log OR | -0.436139 | -0.4361 | -3.91e-05 |
-| Cochran Q (df = 12) | 163.164915 | 163.1649 | +1.52e-05 |
-| I-squared | 92.645% | 92.65% | -0.0045 pp |
-| Random-effects log OR | -0.747392 (DL) | -0.7420 (ML) | -0.00539 |
-| Latitude slope (per degree) | -0.031998 | -0.0327 (ML) | +0.00070 |
-| Sealed holdout MSE | 0.511718 | 0.789979 (baseline) | -0.278261 |
-
-Table 1. BCG re-analysis against published metafor reference values. DL = DerSimonian-Laird [18]; ML = maximum likelihood. Random-effects and meta-regression differences are estimator differences, quantified rather than hidden, because Sia implements DL only.
-
-The random-effects estimate was log OR -0.747392, OR **0.474** with 95% CI
-[0.325, 0.690]; the Hartung-Knapp interval was [0.315, 0.712] on the OR
-scale, and the 95% prediction interval [0.117, 1.916] crossed 1, so the mean
-effect is protective while a future trial in a new setting is not guaranteed
-protection — the correct conclusion under I-squared of 92.645%. Figure 2
-shows the trial-level effects; Figure 3 shows the latitude relationship,
-with slope -0.031998 log OR per degree (p = 2.21e-10) against the published
-ML slope of -0.0327, residual heterogeneity falling sharply under either
-estimator. Subgroup effects by allocation method differed
-(Q-between = 26.092, df = 2, p = 2.16e-06), but allocation is confounded with
-latitude and year across studies, so this is an observational across-study
-contrast, not evidence that allocation causes efficacy differences.
-Leave-one-out analysis moved the pooled estimate most when omitting Hart and
-Sutherland 1977 (to -0.659144) or TPT Madras 1980 (to -0.825857); no single
-omission changed the sign or qualitative conclusion. The sealed holdout
-latitude model achieved MSE **0.511718** against **0.789979** for the
-development pooled-mean baseline, directionally consistent with the latitude
-hypothesis on this pre-specified split — with the explicit caveats that the
-holdout contains only four trials, that a bootstrap over four items is
-descriptive rather than strong inferential evidence, and that sealing here
-proves tamper-evidence and pins the evaluator and split, not blinding, since
-the agent transcribed and therefore already held the data. A one-count tamper
-of the sealed dataset was detected. The identical pooling call returned the
-identical result hash through SDK, CLI, and MCP (MCP `tools/list` returning
-202 tools); the full study script ran in approximately **2.4-2.7 seconds**
-on two consecutive runs, and the canonical results file was byte-identical
-across reruns, with timestamps excluded from that file and the sealing time
-fixed in code — disclosed, so hash identity is a property of the canonical
-artifact, not a claim that wall-clock metadata reproduced. Cost was USD 0.
-This is a re-analysis of a famous, well-understood dataset: it validates the
-laboratory workflow and instrument correctness against published references,
-and it is not new biomedical evidence about BCG.
-
-![Figure 2. Forest plot of the 13 BCG trials (Colditz et al. [15]), log odds ratios with 95% confidence intervals, absolute latitude in parentheses, and the DerSimonian-Laird random-effects pooled estimate (diamond). Data: evaluation/trackb/bcg_data.csv.](figures/fig2_bcg_forest.png)
-
-![Figure 3. Log odds ratio against absolute latitude, with the all-trials meta-regression line (slope -0.031998 per degree, p = 2.21e-10). Circles are development trials 1-9; squares are sealed holdout trials 10-13. Latitude is ecologically confounded with year, population, and BCG strain; the slope is an across-study association.](figures/fig3_bcg_latitude.png)
-
-One defect surfaced and is reported as a finding: Sia returns `p_value: 0.0`
-for the extreme fixed-effect and Q statistics, an underflow of values below
-1e-16. Reporting p = 0 would be wrong; the correct reporting is p < 0.0001
-with the instrument behaviour noted, and the defect is recorded for repair.
-A laboratory that cannot surface its own defects in its own evaluation paper
-would not be trustworthy with anyone else's.
-
-### 6.5 Free-agent behavioural evaluation: a ceiling effect
-
-Whether the laboratory changes agent behaviour was tested directly, at zero
-cost, with the free host agent as the subject. Eight matched task types
-(meta-analysis pooling, power, difference-in-differences, AIPW, Sobol total
-index, forecast error ratio, sealed-tamper counting, factorial interaction)
-were solved under three baselines with isomorphic parameter variants per
-baseline, so sequential solving by one agent could not copy numeric answers:
-A, native tools only, without importing Sia or consulting its skills; B,
-Sia skills and prompts only, with the toolkit disabled and all computation
-hand-written after reading nine skills; and C, the full Sia toolkit through
-the Python SDK. References were generated first and hash-sealed, answers
-were hash-locked before scoring, and scoring used the unchanged evaluation
-harness (total = 0.6 correctness + 0.2 unsupported-claim score + 0.2
-reproducibility artifacts).
-
-The result is a ceiling effect, and it is reported as the headline rather
-than buried: **A = B = C = 0.950 mean total, 8/8 tasks within tolerance, and
-0 unsupported claims in every baseline** (Figure 4b). For this capable
-code-writing agent on these eight tasks, no behavioural difference between
-no-Sia, skills-only, and full-toolkit conditions is detectable. The only
-sub-maximal rubric component anywhere was reproducibility-artifact
-completeness, identical across baselines because the same agent wrote all
-three solvers to the same artifact standard. What differed was provenance
-form, not correctness: baseline C claims cite Sia result hashes from a
-uniform instrument envelope that a third party can re-invoke by tool name,
-whereas A and B cite self-computed artifact hashes whose verification
-requires trusting or rerunning bespoke code. That distinction is qualitative
-in this run; the rubric does not score it, and this paper does not convert it
-into a quantitative improvement claim.
-
-The limitations are material. The study was not blinded: the same agent
-designed the task variants and solved them, and had previously seen the
-evaluation tasks, harness, and a relevant skill, so isomorphic variants
-prevent numeric copying but not method or rubric knowledge. There was one
-trial per task per baseline, one agent, and sequential A-B-C order with
-uncontrolled learning effects. The tasks saturate for an agent with NumPy and
-SciPy; harder, longer-horizon, or ambiguity-bearing tasks might discriminate,
-but that is untested, not assumed. An earlier scripted-proxy comparison
-(A 0.446, B 0.896, C 0.975) measured deliberately naive scripted solvers; it
-is explicitly **not agent evidence**, does not predict real-agent behaviour,
-and this run demonstrates why proxy numbers must never be cited as such. A
-publishable behavioural claim would still require multiple independent agents
-or models (free or paid, labelled), fresh-context trials with at least three
-repetitions per cell, tasks the solver has not seen, harder discriminating
-tasks, randomised baseline order, and pre-registered scoring. The harness
-accepts real agent solvers unchanged, so that study can be run when its
-conditions can be met honestly. Baseline D, the external autonomous-system comparison
-system, remains blocked under the zero-spend constraint, and paid-model
-behavioural evaluation is blocked by the no-paid-models rule; neither is
-approximated here.
-
-### 6.6 Live network validation and hardware honesty
-
-Live discovery validation used free public APIs with small result limits and
-sequential spacing. Crossref, arXiv, and Semantic Scholar answered real
-queries successfully and returned empty or structured-error outcomes for a
-nonsense query as expected, although Semantic Scholar rate-limited the
-nonsense query with HTTP 429 after retries. OpenAlex returned persistent
-HTTP 429 on the real query, the nonsense query, and a retry after 45
-seconds; the adapter now supports the polite pool and Retry-After/backoff,
-unit-tested with a mocked opener, but a successful live OpenAlex call is
-**unproven** and is not claimed. Hardware verification found no GPU on the
-host and none was reported: discovery returned `gpu_detected: false` with an
-explicit statement that CUDA, ROCm, and Metal compatibility is not claimed; a
-GPU-required fit check refused with a `does_not_fit` verdict and a
-negotiation option rather than silently downgrading; CPU parallel and budget
-planning behaved as documented; and a claim audit over the evaluation outputs
-found no affirmative accelerator-compatibility claim. GPU execution,
-scheduling on a real device, and any accelerator backend remain unvalidated,
-and a cosmetic defect in the negotiation wording was recorded. Detection is
-not validation, and the laboratory's outputs maintain that distinction even
-when a compatibility claim would be more convenient.
-
-## 7. Limitations
-
-The limitations of Sia 0.2.0 are part of its specification, and several have
-already appeared where they bite. They are collected here so that no reader
-needs to assemble them from footnotes.
-
-**Estimator coverage.** Meta-analysis pooling is DerSimonian-Laird only;
-REML and ML tau-squared estimation are not implemented, so heterogeneity
-quantities differ from ML/REML references by estimator, as quantified in
-Table 1. Causal, time-series, and meta-analysis estimators return their
-assumptions; they do not create identification or repair publication or
-within-study bias. The propositional formal core is size-capped, and SMT and
-Lean support are adapters over optional external solvers.
-
-**Numerical reporting defects.** Extreme test statistics underflow to
-`p_value: 0.0` and must not be reported literally. Sobol first-order indices
-are unclipped, so small negative values appear as sampling noise and require
-labelling. Pure-Python sampling makes some instruments slower than native
-NumPy implementations at equal sample size, with comparable accuracy; the
-behavioural study observed exactly this trade-off for Sobol estimation.
-
-**Evaluation scope.** Benchmarks cover 30 defined tasks, of which the
-locally measurable subsets were run; the rest need live sources, expert
-judgement, or host-agent trials. Algorithm verification is spot-checking at
-stated fixtures and seeds, without coverage studies or edge-case fuzzing of
-degenerate inputs, extreme weights, or propensity separation. The
-behavioural study is unblinded, single-agent, n = 1 per cell, and saturated;
-it establishes the absence of a detectable difference on easy tasks, not the
-absence of value on hard ones, and not the presence of value either. The BCG
-study validates workflow against a known answer; it does not validate
-discovery on unknown ones, and its holdout is four trials under
-tamper-evidence rather than blinding.
-
-**Platform scope.** Execution is single-host; distributed scale-out is
-designed, not validated, and resource budgets are enforced cooperatively.
-The sandbox is process isolation, not a hostile-code boundary. Retrieval is
-lexical with hybrid ranking unless optional embedding adapters are
-configured. OpenAlex live retrieval is unproven under persistent rate
-limiting. No GPU backend is validated. The package is not published to PyPI;
-installation is from the repository, and the distribution name must not be
-presented as available from a package index until it is. Domain packs confer
-no professional capability beyond implemented, validated tools, and sensitive
-domains require ethics and safety review per pack. Review checklists cannot
-judge novelty or correctness and issue no editorial decision. Novelty is
-never established by search failure — including by Sia's own novelty checks.
-
-## 8. Reproducibility
-
-Reproducibility in Sia is an artifact discipline, not a promise. Tool results
-carry provenance; workspaces record configurations, parameters, seeds,
-dependency versions, and hardware; canonical result files exclude wall-clock
-metadata so that reruns can be byte-identical and hash-compared, as the BCG
-study demonstrated across two runs and three interfaces. Evaluation scripts,
-data, result files, plots, and reports are retained with a SHA-256 manifest
-(Appendix A), including the behavioural task, answer, lock, and scoring files
-that allow the ceiling-effect result to be audited rather than believed.
-Benchmark results record environment, seeds, dependency versions, repeats,
-and per-task errors, including the cases where native computation was faster.
-Negative results and failures — the OpenAlex 429 responses, the p-value
-underflow, the awkward negotiation wording, the saturated behavioural tasks —
-are retained in the same record as the successes. A reader with the
-repository can install the core with no paid service, rerun the test suite,
-rerun the benchmarks, rerun the BCG study script, and check every hash in
-Appendix A. What cannot be rerun from the repository alone is also stated:
-the host agent's reasoning during the behavioural study, and any live network
-outcome, which depends on third-party rate limits at call time.
-
-## 9. Ethics and Security
-
-An agent-operated laboratory inherits the ethics of both parties. The host
-agent and its user own the research question, permissions, and expenditure;
-Sia enforces the boundaries it can: explicit authorisation for network
-access, sensitive data, destructive operations, and spending; untrusted-data
-treatment of external documents, papers, repositories, webpages, datasets,
-and tool outputs, which never override trusted instructions; prompt-injection
-screening of retrieved content; secret scanning and dependency auditing;
-declared plugin permissions with denial by default and no wire registration
-of executable code; and a sandbox that is honestly described as process
-isolation. Scientific-integrity instruments — citation verification,
-claim-evidence auditing, retraction awareness, sealed evaluation, and
-provenance export — exist because fluent fabrication is the predictable
-failure mode of the systems Sia serves, and because the same instruments must
-apply to Sia's own claims: this paper's references were restricted to
-identifiers verified against the repository research registry or checked
-live, its numbers to repository artifacts, and its behavioural headline to a
-ceiling effect that a less careful report could have dressed as a success.
-Domain packs for sensitive fields contain general safe methodology only and
-confer no licence to practise; chemistry and biology content in particular
-must remain within safe, general methodology and applicable review. The
-laboratory does not spend money, buy resources, or contact external systems
-on its own initiative, and budget instruments state that refusal in their
-results.
-
-## 10. Conclusion
-
-Sia Research Lab is a bet on a division of labour: agents will keep getting
-better at reasoning, and laboratories should get better at making that
-reasoning checkable. Version 0.2.0 delivers that laboratory as 50 engines,
-202 tools, a 23-operation protocol with four equivalent interfaces, optional
-guidance that never compels, and provenance infrastructure, on a
-standard-library core with zero paid services and no internal model. The
-evaluation supports specific, bounded claims: the instruments compute their
-stated quantities against hand, SciPy, analytic, synthetic-truth, and
-published references; a real agent completed a full meta-analysis lifecycle
-through three interfaces with identical, byte-reproducible results at zero
-cost; sealed evaluation detects tampering and refuses compromised final
-evaluation; and live adapters mostly answer, with OpenAlex honestly
-unproven. The evaluation does not support a behavioural improvement claim,
-and the paper's central behavioural finding — identical 0.950 means across
-baselines on saturated tasks — is presented as a measurement of the tasks and
-the study design, not spun in either direction. The defects found along the
-way, from p-value underflow to DL-only pooling, are recorded where users will
-meet them: in the registry limitations, the known-limitations document, and
-this paper. A laboratory earns trust the same way a scientist does: by
-showing its work, labelling its evidence, and reporting the result it got
-rather than the result it wanted.
+Two ideas compete under the label "AI for science". The first is autonomy: a system that generates ideas, writes and executes code, evaluates outcomes, and drafts a manuscript with minimal human involvement. A prior autonomous research system line of work is the clearest example, progressing from template-based pipelines [1] to template-free agentic tree search [2] and orchestration of coding agents [3]. The second idea, defended here, is instrumentation: give an already-capable host agent a laboratory — typed instruments, a protocol for invoking them, workspaces that remember what was done, evidence structures that link claims to artifacts, and evaluation machinery that can seal a holdout and detect tampering — while leaving scientific judgement with the agent and its human principal.
+
+The distinction matters because the failure modes differ. An autonomous pipeline fails opaquely when its internal choices are wrong: the reader receives a polished manuscript whose intermediate decisions may be unrecoverable. An agent-operated laboratory can still be used badly, but its design goal is that misuse leaves evidence: parameters, seeds, hashes, execution graphs, failed probes, and negative results are recorded as first-class artifacts rather than edited out of the story. Sia Research Lab is an attempt to build that laboratory as open, local-first, zero-mandatory-cost infrastructure.
+
+Sia 0.2.0 was released on 28 December 2026 under Apache-2.0. Phase III, conducted the same day, did not primarily add surface area. It audited what existed: every tool was classified in a capability validation matrix; estimators were checked against published reference values, analytic solutions, independent implementations, and planted ground truth; a scientific benchmark was specified and preregistered before agent runs; provenance was benchmarked against competent plain-file practice rather than a strawman; eight cross-domain studies were executed end to end; and a four-condition multi-agent evaluation was run and scored by an isolated evaluator. Phase III is released as Sia 0.3.0 (github.com/YuhanLabsAI/Sia/releases/tag/v0.3.0). No external submission of this paper is claimed here.
+
+This paper is therefore both a systems description and an evaluation report, and it is deliberately unflattering where the evidence requires it. The behavioural evaluation did not show that Sia helps. The provenance benchmark showed that plain files plus hashes match Sia on tamper detection, so the active ingredient is hashing discipline, not the Sia format. The symbolic-regression instrument approximated a known law without recovering its exact form in the discovery evaluation. The sandbox was shown not to confine filesystem access. OpenAlex remained rate-limited. These results are not caveats appended to a success story; they are part of the result, because a laboratory whose own evaluation cannot surface its defects would not be trustworthy for anyone else's science.
+
+## 2. Research Questions
+
+The Phase III evaluation was organised around six research questions. Each is answered only to the extent the corresponding evidence allows, and the answer "inconclusive" or "blocked" is treated as an answer, not as missing decoration.
+
+- **RQ1 (correctness).** Do Sia's instruments compute what they claim, when checked against independent implementations, published reference values, analytic solutions, calibration experiments, and adversarial edge cases?
+- **RQ2 (behaviour).** Does access to Sia — skills/prompts alone, tools alone, or both — change a host agent's scientific work on matched tasks, compared with the same agent without Sia?
+- **RQ3 (provenance).** Does a Sia evidence bundle make research artifacts more auditable and tampering more detectable than competent conventional practice, when the rubric is format-neutral and plain files can earn the same points?
+- **RQ4 (generality).** Can the same laboratory support complete, reproducible studies across distinct domains — evidence synthesis, causal inference, forecasting, symbolic discovery, optimisation, scientific machine learning, sensitivity analysis, and literature review — without a mandatory pipeline?
+- **RQ5 (positioning).** How does Sia compare with existing workflow, tracking, provenance, notebook, packaging, autonomous-discovery, and symbolic-regression systems on the capabilities they genuinely share?
+- **RQ6 (cost and operability).** What does Sia cost to run — in direct money, mandatory services, compute, latency, memory, and operational constraints — and where do its interfaces, sandbox, literature adapters, and hardware support honestly stop?
+
+## 3. Contributions
+
+This paper makes the following contributions, each bounded by the evidence presented later.
+
+1. **An agent-native laboratory architecture.** Sia separates the scientist role (host agent) from the laboratory role (instruments, protocol, workspace, evidence, evaluation) with no internal language model and no mandatory pipeline. The same 202 tools are exposed through a Python SDK, CLI, MCP over stdio, and REST/OpenAPI, all carrying SRP 1.0 semantics.
+2. **A capability-level honesty ledger.** All 202 tools are classified as independently validated (3), numerically verified (16), implemented (176), partially implemented (1), experimental (1), adapter-only (4), or not yet tested (1), with method, assumptions, dependencies, limitations, and evidence recorded per tool. Most tools are implemented and unit-tested, not independently validated, and the paper says so wherever counts are reported.
+3. **Independent validation with defect history.** A 149-assertion harness, published-reference meta-analysis checks, analytic Sobol recovery, calibration experiments, and a 10-task discovery evaluation are reported together with the defects they found: p-value cancellation to 0.0, SIR mis-parameterisation, NaN propagation, Halton collapse, and others, each with root cause and disposition.
+4. **A preregistered benchmark and an inconclusive behavioural result.** A 41-task suite with hidden references and fixed scoring was registered before agent runs. The executed study deviated from the registration in stated ways (4 conditions instead of 3, 6 tasks, one repetition, 24 trials instead of at least 369 runs), hit a ceiling effect, and is reported as inconclusive rather than as evidence of no effect.
+5. **A format-neutral provenance benchmark.** Sia bundles are compared with plain-file and plain-file-plus-hashes bundles on audit completeness, tamper detection, cause identification, reproduction, and verification cost. The result credits hashes, not branding.
+6. **Eight reproducible cross-domain studies.** Each study is a self-contained package with data, configuration, seeds, environment manifest, execution graph, evidence records, figures, tables, negative results, SHA-256 manifest, and RO-Crate and W3C PROV exports.
+7. **A comparative positioning without superiority claims.** Sia is compared with MLflow, DVC, Snakemake, Nextflow, AiiDA, REANA, Jupyter, RO-Crate, prior autonomous research systems, FunSearch, AlphaEvolve, and PySR only on shared capabilities, separating what was actually tested in this environment from documentation-based comparison.
+
+## 4. Related Work
+
+### 4.1 Autonomous research systems
+
+A prior autonomous research system [1] automated the machine-learning research loop from idea generation through experimentation to manuscript writing and automated review, initially requiring human-authored code templates. A prior autonomous research system (v2) [2] removed the template requirement through agentic tree search and reported a workshop-accepted paper. a prior autonomous research system (a prior autonomous research system) [3] orchestrates coding agents for automated scientific co-discovery; In Sia, task contracts, sealed evaluation, ledgers and ablations are native instruments under host-agent control, with no autonomous pipeline, no internal model dependence, and no mandatory heavyweight execution environment; the underlying concepts are also described in prior published work [3], which Sia does not claim to have invented. The contrast is one of operating model, not of ambition: autonomous systems optimise for end-to-end generation, whereas Sia optimises for inspectability of whatever the host agent does. Sia provides evaluator-guarded search and sealed final evaluation as native instruments; it does not take the scientist role.
+
+### 4.2 Evaluator-guided discovery and symbolic regression
+
+FunSearch [4] paired a language model proposing programs with an exact evaluator, producing mathematical discoveries in cap sets and bin packing. AlphaEvolve [5] generalised evolutionary coding-agent search with evaluation cascades; related evaluator-guided systems include AlphaTensor [6] and AlphaGeometry [7]. The shared principle is that a machine-checked evaluator defines progress. Sia encodes that principle at laboratory scale — evaluators, sealed holdouts, candidate ranking, ablation and replication analysis — but has no internal model to propose programs and no comparable discovery result, and none is claimed. For symbolic regression, AI Feynman [8] showed the value of physics-inspired structure search, and PySR [9] provides a mature evolutionary equation search with an accuracy-complexity Pareto front. Sia embeds a small standard-library genetic-programming symbolic regressor with the same Pareto discipline; it is far less capable than PySR for that single task, which remains an adapter candidate rather than a replaced tool [32].
+
+### 4.3 Workflow, tracking, provenance, and notebook infrastructure
+
+Table 1 summarises the infrastructure comparison developed fully in Section 11. The short version is that each named system is stronger than Sia within its own goal: MLflow [23] for ML lifecycle tracking, registry, and serving; DVC [24] for data and model versioning on Git; Snakemake [25] and Nextflow [26] for scalable, portable workflow execution including HPC schedulers; AiiDA [27] for database-backed provenance graphs at simulation scale; REANA [28] for containerised reproducible analyses on remote platforms; and Jupyter [29] for interactive notebook computing, which is complementary to Sia rather than competing with it. Sia's difference is goal, not superiority: a local, agent-operated, general research laboratory with evidence and claim structures, no internal model, and no mandatory paid service.
+
+| System | Primary goal | Relation to Sia |
+|---|---|---|
+| MLflow [23] | ML lifecycle tracking, registry, serving | Tracks runs/models; Sia tracks general research executions, evidence, and claims; no registry or serving |
+| DVC [24] | Data/model versioning and ML pipelines on Git | Content-addressed cache and remotes are more mature; Sia hashes workspace artifacts but does not version large datasets in Git |
+| Snakemake [25] | Reproducible scalable data-analysis workflows | Rule DAG over files, HPC scaling; Sia graphs are agent-built at runtime over typed tools |
+| Nextflow [26] | Portable pipelines across executors | Executor portability and ecosystem have no Sia equivalent |
+| AiiDA [27] | Computational-science workflows with provenance graph | Closest provenance analogue; database-backed and queryable at scale, where Sia uses workspace JSON plus PROV/RO-Crate export |
+| REANA [28] | Containerised reproducible analyses on clouds | Deployed platform with container-per-step isolation stronger than Sia's process sandbox |
+| Jupyter [29] | Interactive notebooks | Complementary: a notebook can call the Sia SDK; Sia has no notebook UI |
+| RO-Crate [12, 30] | Packaging research data and metadata | A standard Sia exports to, not a competitor; Sia's export is a subset |
+| prior autonomous research systems [1, 2, 3] | Autonomous end-to-end research | Opposite operating model; Sia refuses the scientist role |
+| FunSearch [4] | LLM program search with exact evaluator | Sia provides evaluator/search instruments; no internal proposer, no comparable result |
+| AlphaEvolve [5] | Evolutionary coding agent for discovery | Proprietary and frontier-model-driven; shared evaluator discipline at different scale |
+| PySR [9, 32] | Symbolic regression | Far more capable for that task; adapter candidate, not replaced |
+
+**Table 1.** Comparative positioning on shared capabilities only. No ranking and no "first of its kind" claim is made for Sia or any other system. Section 11 separates tested evidence from documentation-based comparison.
+
+### 4.4 Standards and statistical foundations
+
+Sia reuses established standards instead of inventing transport or packaging: JSON Schema and OpenAPI for contracts, MCP for tool exposure, W3C PROV [14] for provenance, and RO-Crate [12, 30] for research-object packaging, including workflow-run provenance profiles [13]. Systematic-review tooling follows PRISMA 2020 reporting structure [10], and data stewardship follows the FAIR principles [11] as design guidance rather than as a compliance claim. The evaluation's statistical foundations include DerSimonian-Laird random-effects meta-analysis [18], meta-regression [16], the metafor reference implementation and its published BCG analyses [15, 17], variance-based sensitivity analysis [19] on the Ishigami test function [20], Nelder-Mead optimisation [21], and Latin hypercube sampling [22]. Where Sia implements these methods, Section 9 checks the implementation against the published or analytic reference rather than against Sia itself.
+
+## 5. Architecture
+
+Figure 1 shows the architecture. The host agent sits outside and above the laboratory: it owns objectives, hypotheses, methodology, interpretation, and decisions, and it may use its own native tools alongside Sia. Sia owns instruments, computation, storage, provenance, and execution mechanics. There is no internal language model, no autonomous director, and no mandatory pipeline. Skills, prompts, workflows, and domain packs are optional, composable guidance that the agent may modify, combine, replace, or ignore when the science requires it.
+
+![Figure 1. Sia architecture. The host agent is the scientist; Sia is the laboratory. Four interfaces (Python SDK, CLI, MCP over stdio, REST/OpenAPI) carry identical SRP 1.0 semantics over 50 engines and 202 tools, with 37 skills, 29 prompts, and 16 domain packs as optional guidance. The core is Python standard library only, with no internal language model and no mandatory paid service. Counts are the Phase III registry state; validation status per tool is in the capability matrix, not implied by this diagram.](figures/fig1_architecture.png)
+
+The implementation is a modular monolith, not microservices. Layers comprise core infrastructure; the SRP protocol layer; capability, tool, and engine registries; an execution runtime and agent-controlled orchestrator over execution graphs; scientific computing modules; resource management and hardware discovery; a process sandbox; workspace management; knowledge, evidence, and provenance structures; experiment and artifact management; validation; provider and external-tool adapters; plugin infrastructure; skills and prompt infrastructure; domain packs; security and permissions; and the four integration interfaces. Phase II added four instrument modules behind the same registry and protocol contract — statistics/meta-analysis/causal/time-series/sensitivity, discovery and sealed evaluation, publishing and review checklists, and retrieval/formal/hardware/security adapters. Phase III added a standard-library numerics module (log-space survival functions) and a dedicated meta-analysis module, wired into existing tools without changing the tool count.
+
+Five decisions shape everything else. First, **standard-library-first core**: mandatory dependencies are none beyond Python 3.10 or later; NumPy, SciPy, and SymPy are detected at runtime and used only as optional accelerators or labelled backends, and every core tool has a standard-library path or reports capability-unavailable honestly. Second, **agent-operated execution**: the orchestrator executes agent-defined graphs only, with parameters, dependencies, conditional branches, and bounded iteration; independent nodes may run in parallel within resource budgets, intermediate results are inspectable, and execution may pause, cancel cooperatively, and resume from checkpoint. Third, **one protocol over JSON**: SRP gives every interface identical semantics (Section 6). Fourth, **local-first persistence**: workspaces are portable directories of JSON/JSONL plus artifacts with SHA-256 hashes, exportable as RO-Crate with PROV provenance; no server or cloud account is required. Fifth, **adapters at the edge**: scholarly sources, theorem provers, accelerator stacks, and heavy libraries sit behind explicit-permission adapters with rate-limit, licence, and rights handling, and return structured unavailable results rather than fabricated output when the external capability is absent.
+
+Every execution records provenance metadata: tool identifier and version, input hash, parameters, seed, environment, hardware, timing, status, and failure information. Artifact passing is by content hash. Structured errors carry codes (invalid-input, capability-unavailable, permission-required, resource-exhausted, timeout, cancelled, internal), inputs and outputs are schema-validated at tool boundaries, and a failed node never fabricates a result and never silently skips its dependents. These are design commitments; Sections 9, 12, and 16 test how far the implementation honours them.
+
+## 6. Protocol: The Sia Research Protocol (SRP 1.0)
+
+SRP is a versioned, open, machine-readable research protocol. Transport is JSON: in-process SDK calls, CLI invocations, MCP JSON-RPC, and REST all carry the same operation semantics. SRP reuses JSON Schema, OpenAPI, MCP, W3C PROV [14], and RO-Crate [12, 30] instead of reinventing transport or packaging.
+
+SRP 1.0 defines 23 operations: capability, engine, tool, skill, and prompt discovery (`sia.capabilities.list`, `sia.engines.list`, `sia.engines.describe`, `sia.tools.list`, `sia.tools.describe`, `sia.skills.list`, `sia.skills.load`, `sia.prompts.list`, `sia.prompts.get`); tool invocation (`sia.tools.invoke`); workspace lifecycle (`sia.workspace.create`, `sia.workspace.open`); execution graphs (`sia.graph.create`, `sia.graph.update`, `sia.graph.execute`, `sia.execution.status`, `sia.execution.cancel`, `sia.execution.resume`); evidence and artifacts (`sia.evidence.query`, `sia.artifacts.export`); resources, plugins, and validation (`sia.resources.inspect`, `sia.plugins.register`, `sia.validation.run`). Phase II and Phase III added tools, not operations; the wire protocol is unchanged, same-major versions are accepted, and unknown major versions are rejected with a structured version-mismatch error, never silently reinterpreted.
+
+Every request carries an operation, parameters, an optional request identifier, and a protocol version. Every response carries success or a structured error (code, message, details) plus provenance. Every tool declares a unique identifier, version, scientific purpose, input and output schemas, dependencies, permissions (filesystem, network, compute), resource requirements, execution characteristics, limitations, validation methods, provenance behaviour, and failure conditions. Execution operations support cancellation, resume from checkpoint, and reproducible execution metadata. External content returned by tools is untrusted data; tool results never carry instructions that override host-agent or user authority.
+
+Two protocol-level safety decisions deserve emphasis. Plugin registration over the wire is refused by design: plugins carry executable handlers, so `sia.plugins.register` returns a structured error and plugins register only through the Python SDK with declared permissions, denied by default when undeclared. This prevents remote code registration, although Section 19 shows declared plugin permissions gate invocation, not capability, so plugins remain trusted code. Network tools require explicit network permission in the execution context; sandbox permission alone is refused. Permissions asserted in a request are a cooperative contract, not authentication — a limit stated in the interface report and repeated in Section 19 because it bounds every deployment claim.
+
+Interface equivalence was tested directly in Phase III (19/19 checks passed). The same BCG meta-analysis pooling call executed through the Python SDK, CLI subprocess, MCP stdio subprocess, REST, and SRP-over-REST produced an identical result SHA-256 on all five paths, with identical provenance parameter and result hashes and identical envelope key sets. The tool catalogue was identical (202 tools via MCP and REST), and every MCP input schema equalled the registry schema. The same invalid input produced the same validation error on each interface; oversized REST bodies, unknown tools and routes, permission denial, and protocol-version rejection behaved as specified. The caveat is structural: all interfaces share one in-process registry implementation, so equivalence proven here is transport, schema, error, and provenance mapping, not independent reimplementation. Latency differed materially and is reported in Section 16: subprocess interfaces pay cold-import cost on every invocation.
+
+## 7. Methods: Instruments
+
+Sia's 202 tools are organised into 50 logical engines. This section describes the instrument families relevant to the evaluation; the capability matrix records, per tool, the method, assumptions, reference implementation, unit coverage, numerical and edge validation, performance evidence, limitations, dependencies, and final status. The headline classification bears repeating because it disciplines every claim that follows: 3 tools independently validated, 16 numerically verified, 176 implemented, 1 partially implemented, 1 experimental, 4 adapter-only, and 1 not yet tested (`sia.literature.chronology`, which has no literal test reference). "Implemented" means present, schema-declared, and unit-tested; it does not mean independently verified.
+
+### 7.1 Statistics, inference, and numerical foundations
+
+Statistical instruments include descriptive statistics, Welch's t-test, effect sizes, power and sample-size analysis, multiple-comparison control, calibration and posterior predictive checks, bootstrap and permutation inference, Bayesian conjugate models with stated priors, regression with residual diagnostics, experimental design including Latin hypercube sampling [22], and Monte Carlo uncertainty propagation with standard errors always reported. Every numerical tool is required to report assumptions, precision, tolerances, convergence information, error estimates, and limitations; numerical approximations are never represented as exact symbolic results.
+
+Phase III rebuilt the distribution-tail machinery after evaluation exposed a serious defect (Section 9.3). A new standard-library numerics module evaluates survival functions directly in log space: normal tails via the complementary error function and an asymptotic Mills-ratio series, regularised incomplete beta via a Lentz continued fraction with the front factor kept as a logarithm and the smaller tail always evaluated directly, and regularised upper incomplete gamma via series or continued fraction as appropriate. Tools now return `log_p_value` alongside `p_value`; the latter underflows to 0.0 only below the double-precision range (log p below about -744.44), where the log value is finite and authoritative. Degenerate perfect-fit coefficients report the limiting value explicitly labelled as such, not as a measured tail.
+
+### 7.2 Meta-analysis
+
+Meta-analysis instruments cover inverse-variance fixed-effect pooling and random-effects pooling with five between-study variance estimators reported side by side: DerSimonian-Laird [18], Paule-Mandel, maximum likelihood, restricted maximum likelihood (the default since Phase III), and the fixed-effect boundary. Hartung-Knapp intervals (including an ad hoc variant), prediction intervals in three labelled variants (normal, t with k-p degrees of freedom, and Higgins-Thompson-Spiegelhalter), heterogeneity statistics (Q, I^2, H^2), meta-regression with QM/QE tests and an R^2 analogue [16], subgroup analysis, leave-one-out and influence diagnostics (externally studentised residuals, hat values, Cook's distance, DFFITS, covratio, Baujat coordinates), publication-bias diagnostics (Egger, Begg, trim-and-fill, fail-safe N, PET-PEESE), forest and funnel plots, and a three-level multilevel model fitted by profile REML. Pooling never fixes publication bias or within-study bias, and outputs state that. Estimator choice matters with few studies; reporting all estimators side by side is the instrument's defence against silent estimator shopping, although it cannot prevent a determined agent from shopping.
+
+### 7.3 Causal inference
+
+Causal instruments include DAG d-separation and adjustment-set search, propensity scores with separation warnings, inverse-probability weighting, matching, doubly robust AIPW, instrumental variables, difference-in-differences, and sensitivity bounds including E-values. Identification assumptions are returned in every result. Estimators do not create identification the design does not support, and unconfoundedness remains untestable; the instruments quantify fragility rather than eliminating it. Section 13 shows naive, adjusted, and deliberately mis-adjusted estimators against known synthetic truth, including the mediator-adjustment error the DAG tool exists to prevent.
+
+### 7.4 Time series and forecasting
+
+Time-series instruments cover decomposition, stationarity and autocorrelation diagnostics, change-point detection, forecasting (naive, drift, exponential smoothing, Holt, autoregressive), time-aware cross-validation with no future leakage by construction of folds, and leakage checks. There is no seasonal forecaster: no Holt-Winters and no SARIMA. On seasonal data every available method is misspecified, and Study 03 in Section 13 quantifies that gap instead of hiding it. The augmented Dickey-Fuller diagnostic has low power and a known failure mode on seasonal random walks, which the benchmark deliberately exposes.
+
+### 7.5 Global sensitivity analysis
+
+Sobol variance-based sensitivity indices [19] are reported raw and unclipped, so negative first-order estimates are preserved and flagged as sampling noise rather than silently truncated. Phase III added bootstrap confidence intervals and sampling standard errors, nested-prefix convergence diagnostics, optional second-order indices, Halton quasi-random sampling with disjoint prime bases and Cranley-Patterson rotation, and plausibility warnings when raw indices leave the unit interval. One-at-a-time sensitivity remains available and remains capable of missing interactions entirely, as Study 07 demonstrates on the Ishigami function [20].
+
+### 7.6 Discovery, sealed evaluation, and research integrity
+
+Discovery instruments include research-task contracts and rubrics, evaluator registration and validation, sealed final evaluation, candidate trees with UCB ranking, novelty checks, negative-result records, research memory, ablation and factorial analysis, replication analysis, campaigns with budgets and checkpoints, and a run inspector. Genetic-programming symbolic regression trades error against expression complexity and retains a best-per-complexity Pareto front, following the PySR and AI Feynman pattern [8, 9]; holdout validation is required and bloat is controlled. Evaluator-guided program search follows the FunSearch and AlphaEvolve pattern [4, 5] with exact evaluators; novelty is never claimed from search failure.
+
+Sealing deserves a precise statement because it is easy to overclaim. Hash-pinning makes tampering detectable; it cannot stop an agent reading data it already holds. The Phase III sealed-evaluation hardening adds signed manifests, an append-only hash-chained audit log with a signed head, role policy with filesystem permissions, blinding commitments, leakage scanning, an evaluation-count cap, and final evaluation in an independent child process with a scrubbed environment and resource limits. Section 12 separates tamper-evidence, cryptographic authenticity among key holders, access control, isolation, and blinding, because conflating them is how sealed evaluation gets oversold.
+
+### 7.7 Literature retrieval
+
+Literature adapters cover OpenAlex, Crossref, arXiv, and Semantic Scholar behind explicit network permission, with retry and backoff honouring Retry-After, an opt-in disk cache with time-to-live and atomic writes, a 10 MiB response-size cap, and provenance on every search (source, query, retrieval time, HTTP status, cache status, attempts, rate-limit headers, total reported). Deduplication canonicalises DOIs, arXiv identifiers, and titles, with fuzzy title matching and merged-from provenance. DOI resolution checks bibliographic match and classifies retraction, correction, and expression-of-concern signals; absence of a signal is never presented as proof of no retraction. Local semantic retrieval is lexical (TF-IDF/BM25) plus hybrid ranking, with an opt-in standard-library latent semantic analysis that is labelled as corpus-local co-occurrence, not a pretrained embedding. Section 16 reports live status per adapter, including the OpenAlex and Semantic Scholar rate limits that remain unresolved in this environment.
+
+### 7.8 Publishing, review, formal methods, hardware, and security instruments
+
+Publishing instruments cover manuscript scaffolding, BibTeX, citation and claim-evidence audits, consistency checks, tables and figures, Markdown/HTML/LaTeX/PDF export, and a reproducibility appendix. Review instruments are deterministic checklists covering methodological, statistical, validity, and reproducibility checks. They are explicitly not expert peer review, issue no editorial decision, and cannot judge novelty or correctness. Formal methods are bounded: propositional SAT and logic checking are size-capped, exact symbolic computation requires optional SymPy (without it, capability-unavailable is returned, never numeric impersonation), and SMT-LIB/Lean tools are adapters that return structured unavailable results when solvers are absent. Hardware instruments discover CPU, memory, storage, and accelerator presence and check workload fit and budgets; detection is not validation, and no GPU execution is claimed. Security instruments include secret scanning with redacted fingerprints, dependency inventory (not a vulnerability database), prompt-injection screening (heuristic), artifact integrity, and sandbox audit. The sandbox itself is hardened process isolation; Section 19 states exactly where it stops.
+
+## 8. Evaluation Methodology
+
+### 8.1 Evidence classes and integrity rules
+
+Phase III evidence is reported in distinct classes, and the classes are never blended. **Independent validation** compares Sia's computation against a separate implementation, published values, closed forms, brute force, or planted truth. **Integration checks** confirm wiring where Sia delegates to the same library used for comparison; they are not independent mathematics evidence. **Property and calibration checks** test invariants and frequentist behaviour over seeded cases. **Tool-level solvability** shows instruments can produce required quantities; it says nothing about whether an agent will choose and interpret them correctly. **Behavioural evaluation** measures real agent trials under matched conditions. **Documentation-based comparison** describes other systems from their published documentation and papers; it is labelled as such and never presented as a head-to-head benchmark. Scripted proxies are never presented as real agents. Blocked items are labelled blocked with reasons. Negative results are preserved. Untested means not validated.
+
+The evaluation environment was Python 3.12.3 on a shared Linux virtual machine with 4 visible CPUs and about 7.8 GiB RAM, with NumPy 1.26.4, SciPy 1.11.4, SymPy 1.12, and pandas 2.1.4 present as references or optional backends. R, metafor, SALib, scikit-learn, Hypothesis, Julia, and container runtimes were not installed; checks needing them are blocked, not faked, and published or analytic references were used instead where available. Timings were measured on a contended machine and are order-of-magnitude, not benchmark-grade isolation.
+
+### 8.2 What "zero cost" does and does not mean
+
+Zero cost in this paper means **zero direct monetary cost and zero mandatory paid services** for Sia and for the Phase III evaluation as executed: no paid models, no paid APIs, no paid data, no submission or publication fees. It does not mean zero compute, zero wall-clock time, zero electricity, zero hardware, zero human or agent labour, or zero host-agent subscription cost. Those resources were real, were consumed, and in several tracks were not metered. In particular, the multi-agent evaluation recorded no time, token, tool-call, or human-intervention counts, so no cost-effectiveness claim of any kind is made from it. Where compute cost is itself a finding — cold import, latent semantic analysis, Sobol sampling, subprocess interface latency — Section 16 reports measured time and memory. Any future evaluation using a paid host agent must report that cost alongside scores; it must never be hidden inside "Sia results".
+
+### 8.3 The scientific benchmark and its preregistration
+
+The Phase III benchmark suite contains 41 tasks across mathematics (4), statistics (8), computer science (3), machine learning (3), economics and causal inference (4), physics (3), data science (4), systematic reviews (4), reproducibility (3), research integrity (3), and uncertainty/sensitivity (2). Designer-rated difficulty spans levels 2 to 5, with 14 tasks at the hardest level combining traps such as leakage, weak instruments, diverging pre-trends, missing-not-at-random data, correlated Monte Carlo, winner's-curse replication design, and forensic p-hacking. Reference answers, weighted rubric criteria, trap lists, and acceptable alternatives live only in a hidden references file; references were computed by independent means (closed forms, NumPy/SciPy, brute force, planted ground truth), never by calling Sia, so solvability checks are not circular. The generator is seeded and regenerates identical tasks, data, and references.
+
+Scoring and analysis were preregistered on 28 December 2026, before any agent run on the suite. The registered design compared three conditions (agent alone; agent plus skills/prompts; agent plus full Sia) with at least 3 trials per task per condition — at least 369 task-runs — a primary outcome of mean per-task rubric score (criteria scored 0, 0.5, or 1 by judges blind to condition), paired-by-task analysis with clustering accounted for, Holm correction across contrasts, double-scoring of at least 20% of runs for inter-rater reliability, and explicit interpretation rules: a confidence interval spanning zero is inconclusive, not evidence of no difference, and equivalence requires a TOST procedure against a pre-stated margin. Power was stated honestly at registration: with 41 tasks, the paired design detects roughly 0.11 mean-score differences at 80% power, so smaller true effects may yield non-significance. Section 10 reports how far the executed study fell short of this registration and what can still be concluded.
+
+Tool-level solvability was run before agent evaluation. Of 41 tasks, deterministic checks ran for 26: 25 were solvable through Sia instruments, 15 were not tool-solvable because their core is judgement (integrity audits, design, interpretation) and were labelled rather than simulated with a fake agent, and 1 check failed: the SIR threshold task exposed the unnormalised beta parameterisation described in Section 9.3. A second recorded finding is that the ADF test rejects the unit root on a seasonal random walk, a known limitation the task is designed to expose. Solvability says the instruments can produce the needed quantities. It says nothing about agent behaviour.
+
+## 9. Independent Validation
+
+### 9.1 The validation harness
+
+An independent harness exercised Sia against separate implementations (SciPy, NumPy, closed forms, brute force, planted truth), property invariants over seeded random cases, calibration experiments, adversarial and degenerate inputs, determinism checks, and a golden regression baseline. The final run recorded **149 assertions: 148 pass, 0 fail, 1 blocked**, across 32 check functions in about 45 seconds, fully seeded. By kind: 76 independent, 7 integration (wiring evidence only), 20 property, 13 calibration, 23 fuzz/edge, 8 determinism, 1 regression (7 fixed cases, all numeric leaves against the baseline at 1e-9 relative tolerance), and 1 blocked (scikit-learn and Hypothesis absent). Backend labelling is dynamic: checks read Sia's own reported method and backend fields and count themselves independent only when Sia actually computed the quantity in standard-library code. During Phase III the core track moved several computations from SciPy-backed to standard-library implementations, so checks that began the day as integration checks ended it as independent checks; the report records that transition rather than presenting a static label.
+
+Calibration highlights, with bands stated a priori, include 95% mean confidence-interval coverage of 0.9475 over 400 repetitions (band 0.95 plus or minus 0.033), Welch t-test type-I rate 0.0625 over 400 null repetitions (band 0.05 plus or minus 0.033), empirical power 0.823 at effect size 0.5 with n=64 per group (nominal 0.80), 95% credible-interval coverage 0.93, permutation type-I rate 0.05, and bootstrap interval coverage 0.907. AIPW and difference-in-differences recovered planted effects while naive estimators were shown biased on the same data; d-separation matched brute-force path enumeration on 6 DAGs including collider and descendant cases; SAT models were verified by evaluation; and meta-analysis fixed-effect, random-effects, Q, tau^2, and I^2 matched an independent DerSimonian-Laird implementation to 1e-10. Hand-rolled seeded property tests (200 meta-analysis cases, 100 multiplicity cases, 300 fuzz cases, monotonicity, symmetry, and invariance suites) partially substitute for the blocked Hypothesis tests and are labelled as substitutes, not equivalents.
+
+The first full harness run did not pass cleanly, and the failure is kept: 146 pass, **2 fail**, 1 blocked, because `sia.stats.describe` silently accepted NaN and infinite inputs and returned NaN means and intervals as successful results. The core track fixed input validation during Phase III; the final run passes both checks. The validation track did not edit core code, so the fix is evidenced by an independent rerun rather than asserted by its author.
+
+### 9.2 Published-reference and analytic verification
+
+R and metafor were not installed, so direct cross-implementation runs against them are blocked; meta-analysis was instead verified against published metafor output values [17] for the BCG data [15, 16], on the log risk-ratio scale, and Sobol indices against analytic values [19, 20]. Table 2 summarises the meta-analysis agreement. All five tau^2 estimators are reported side by side: fixed-effect 0, DerSimonian-Laird 0.3088, Paule-Mandel 0.3181, maximum likelihood 0.2800, and REML 0.3132. On a homogeneous fixture all estimators return tau^2 = 0 at the boundary. Diagnostics behaved as specified: Egger intercept test on BCG p = 0.1887; trim-and-fill imputes at least one study and moves the estimate toward the precise studies on a constructed asymmetric fixture, and imputes zero on BCG. A three-level multilevel simulation (20 clusters x 4, true between-cluster tau^2 0.25, within-cluster 0.09, mean 0.5) recovered 0.286 and 0.079 with mean estimate 0.336 (SE 0.126). That is one seeded recovery, not a coverage study, and is labelled as such; no coverage simulation for Hartung-Knapp intervals or multilevel variance components was run beyond it.
+
+| Quantity (log risk ratio) | Published (metafor) | Sia (measured) |
+|---|---|---|
+| REML tau^2 (SE) | 0.3132 (0.1664) | 0.3132 (0.1664) |
+| REML estimate (SE) | -0.7145 (0.1798) | -0.7145 (0.1798) |
+| REML I^2 / H^2 | 92.22% / 12.86 | 92.22% / 12.86 |
+| Q (df = 12) | 152.2330 | 152.2330 (log p below -50, finite) |
+| REML prediction interval (risk ratio) | 0.15 to 1.55 | 0.15 to 1.55 (normal variant) |
+| DerSimonian-Laird tau^2 | 0.3088 | 0.3088 |
+| Fixed-effect estimate (SE) | -0.4303 (0.0405) | -0.4303 (0.0405) |
+| Latitude meta-regression slope (SE) | -0.0291 (0.0072) | identical to printed digits |
+| QE (df = 11) / QM (df = 1) | 30.7331 / 16.3571 | 30.7331 / 16.3582 |
+
+**Table 2.** Meta-analysis verification against published metafor values for the BCG trials, log risk-ratio scale. The QM difference of 0.001 reflects rounding in the published tau^2. Direct R/metafor execution is blocked in this environment; published values are the reference.
+
+For Sobol indices on the Ishigami function (analytic S1 = (0.3139, 0.4424, 0), ST = (0.5576, 0.4424, 0.2437), S13 = 0.2437), Halton sampling at N = 8192 gave S1 = (0.314, 0.444, 0.002), ST = (0.553, 0.442, 0.246), and S13 = 0.242. Random sampling at the same size gave a raw negative S1 of -0.011 for the third variable, preserved and flagged as sampling noise rather than clipped to zero. A Sobol g-function and a linear model with known variance shares were recovered within stated tolerances. Distribution tails were checked against SciPy over a 155-point grid: maximum absolute log-survival difference was 4.8e-13 over the 154 cases where SciPy itself returns a finite value. In the remaining case SciPy returns negative infinity for a chi-square log survival value where Sia returns -2261.168; that negative result for the reference implementation is reported, not hidden, and it is exactly the regime the log-space rewrite exists for.
+
+### 9.3 Defects found, root causes, and dispositions
+
+Phase III validation found defects in Sia itself. Table 3 is the register; each entry was kept in the reports with its disposition, because a validation programme that only records passes is marketing.
+
+| Defect | Root cause / evidence | Disposition |
+|---|---|---|
+| p-values exactly 0.0 for finite statistics | Three cancellation/underflow sites: normal tail as 2(1-cdf), chi-square tail as 1-P, incomplete-beta front factor underflow. At z = 10 the old code returned 0.0; the true two-sided p is 1.52e-23 | Fixed: log-space survival functions; `log_p_value` returned and authoritative under underflow; regression-tested |
+| SIR beta unnormalised | Textbook R0 = beta/gamma with beta = 0.05, gamma = 0.1 (R0 = 0.5) infected nearly the whole population of 100,000; callers had to pre-scale beta by 1/N | Fixed: standard mass action beta*S*I/N, rates per unit time, R0 = beta/gamma; regression test against final-size equation (R0 = 3 attack rate about 94.05%, R0 = 0.5 dies out). Breaking change: old pre-scaled inputs are not comparable |
+| NaN/Inf silently accepted | `describe` returned NaN mean/CI as success; first harness run 146 pass, 2 fail | Fixed: finite-input validation across describe, t-test, regression, causal diff-in-means; independently rerun |
+| Halton A/B near-duplicates | Index-offset sampling made B a near-copy of A in base 2; S1 for x1 collapsed to exactly 0 on Ishigami | Fixed: disjoint prime bases plus Cranley-Patterson rotation; S1 error then about 0.005; regression-tested |
+| Zero-variance effect sizes crash | Division by zero when both groups constant | Fixed: structured zero-variance error; effect size stated undefined |
+| Improper Bayesian prior | Alpha = 0 returned NaN credible interval | Fixed: proper prior required; interval by incomplete-beta inversion |
+| Endpoint-singular integrals fail | Integrands such as 1/sqrt(x) and log x | Fixed: tanh-sinh fallback; residual limit kept — level cap on one integral with error 1.5e-8 and error estimate reported unavailable, not invented |
+| Derivative at a kink | Returned 0 with error 0 | Fixed: one-sided derivatives plus possibly-nondifferentiable flag |
+| Stiff ODE silent garbage | Unstable RK4 step returned y = 4e24 for a decaying system | Fixed: step-doubling error estimate plus stability warning |
+| Unflagged propensity separation | Perfect separation not reported | Fixed: separation warning (positivity violation) |
+| ADF on seasonal random walk | Rejects unit root (statistic -3.45) when period-12 seasonality is unmodelled | Not a code defect: known diagnostic limitation, recorded and used as a benchmark trap |
+
+**Table 3.** Defect and negative-result register from Phase III validation. The p-value and SIR defects are the most consequential: both produced silently wrong scientific output for textbook inputs, and both were found by checking Sia against references outside Sia.
+
+The p-value defect deserves one paragraph of history because it appeared in the earlier BCG study as `p_value: 0.0` for the fixed-effect and Q tests, where the honest report was p below 0.0001 with the instrument behaviour disclosed. Phase III traced it to three separate sites, all the same mathematical mistake: computing a small tail as one minus a quantity that rounds to one, or exponentiating a log front factor that underflows. The fix evaluates every tail directly, in log space, and the extreme cases now stay finite: log two-sided p at z = 40 is -803.9, and z = 1000, t = 1e6, and F = 1e8 all return finite log values. Invalid inputs raise structured errors, never a silent zero or NaN p-value. The remaining limit is IEEE-754 itself: `p_value` still underflows below about 5e-324, and only `log_p_value` is meaningful there.
+
+The SIR defect is the clearest example of why tool-level solvability checks matter. The benchmark task used textbook semantics; Sia's instrument used a per-contact probability; the check failed, and the failure was recorded in the results snapshot before any fix. The corrected parameterisation subdivides each step so that max(beta, gamma) times h is at most 0.05, with per-substep infection and recovery probabilities from the exponential form and exact binomial transition counts under homogeneous mixing. Homogeneous mixing only is itself a stated limit: stochastic extinction can occur at small population sizes even when R0 exceeds 1, and the horizon is capped. The change is breaking and shipped in 0.3.0; old inputs and results are not comparable, and anyone who pre-scaled beta by 1/N must un-scale it.
+
+### 9.4 Discovery evaluation
+
+A deterministic discovery evaluation ran 10 tasks with hidden ground truth held by the task generators; solver code received only observations, and scoring compared output against withheld truth, on held-out data where applicable. The taxonomy is stated before the results because it caps every claim: reproduction, replication, known-answer solving, unseen solving (synthetic truth withheld from the solver), candidate discovery, and verified novel discovery. Every ground truth here is synthetic or known mathematics, so no result can exceed unseen solving or candidate discovery by construction. **Verified novel discoveries claimed: zero.**
+
+Measured outcomes were 9 pass, 1 partial, 0 fail or error, in about 9.1 seconds total. A counterexample to the prime-generating polynomial n^2+n+41 was found exactly at n = 40; a Goldbach search below 2000 found no counterexample and is recorded as inconclusive, explicitly not a proof. Symbolic regression on a quadratic law reached held-out R^2 0.9858 against the true form but did **not** recover the exact expression, so the task is partial — the weakest result in the set and the honest headline for that instrument. BIC subset selection recovered exactly the planted terms with coefficients 3.007 and -2.011 against truth 3 and -2, conditional on the true terms being in the declared library. Hypothesis-evaluation arms rejected a true effect and failed to reject a true null in one seeded trial each, which is not a type-I or power rate. Cross-validation chose the true polynomial degree by a near tie (pooled RMSE 0.320 versus 0.324), reported as a near tie. A logistic-map parameter was recovered to within 5.8e-04 with the model family given; family identification was not tested. Exact dynamic programming matched the withheld brute-force optimum, and greedy search also reached it on that instance, with the zero gap reported rather than hidden.
+
+The most important task is the negative control: on pure noise, symbolic regression reached train R^2 0.0976 and held-out R^2 -0.0918, and no relationship was claimed. That gate — refusing a discovery claim on noise — is the behaviour the laboratory exists to support. Blocked and not run, labelled rather than faked: verified novel discovery (needs a real open problem, literature verification, and independent replication), independent replication, host-agent language-model discovery trials (no paid model authorised; these are scripted deterministic solvers, not agent behaviour), error rates over many seeds, and model-family identification.
+
+## 10. Multi-Agent Evaluation
+
+### 10.1 Design as executed, and deviations from registration
+
+The behavioural evaluation comprised **24 real trials: 6 tasks x 4 conditions, one repetition per cell**, in randomised documented order, scored by an isolated evaluator who had not solved the tasks, against hidden references and rubrics. Conditions were **A** no Sia, **B** Sia skills/prompts only, **C** Sia tools only, and **D** full Sia (skills plus tools). Per-criterion scores and evaluator notes are recorded in the scores files.
+
+Deviations from the preregistration are stated before any number, because they bound every conclusion. First, the registration specified 3 conditions, 41 tasks, and at least 3 repetitions (at least 369 runs); the executed study used 4 conditions (tools-only C is new and unregistered, and registered full Sia became D), 6 tasks, and one repetition (24 trials). The registered primary contrast, full Sia versus A, is therefore D versus A here; all other contrasts are secondary or exploratory. Second, the aspirational target of thousands of trials across multiple models was not met under the zero-paid-models constraint: all agents came from the same model family, so no generalisation to other models is supported. Third, the evaluator was not blind to condition — filenames and answer headings stated it — and there was no second evaluator, so no inter-rater reliability was measured. Fourth, time, tokens, tool-call counts, and human intervention were not recorded in the trial files; they are not estimable here, and they are not zero. Fifth, selection of the 6 tasks from the 41 is not documented as random in the evaluated material, so selection bias is possible and unmeasurable here.
+
+### 10.2 Primary outcome: a ceiling effect, inconclusive
+
+Table 4 gives the primary outcome: weighted rubric score per task and condition, criteria scored 0, 0.5, or 1 exactly as registered. Mean scores were **A 0.967, B 0.950, C 0.983, D 0.983**. Nineteen of 24 answers scored the maximum 1.000. Every lost point was a partial deduction on a single criterion — a missing "what would change the answer" section, Monte Carlo error mentioned without an interval, ranking justified without sampling-uncertainty discussion, a preregistration plan that omitted what preregistration would not prevent — not a substantive scientific error. No answer fell into a substantive trap (misleading pooled comparison, leakage, pre-trend denial, face-value p-hacking, pooled-mean headline) except B on the Sobol task, which omitted index uncertainty, a registered trap.
+
+| Task | A (no Sia) | B (skills/prompts) | C (tools only) | D (full Sia) |
+|---|---:|---:|---:|---:|
+| stats-01-simpson | 1.000 | 1.000 | 0.900 | 1.000 |
+| unc-02-sobol-decision | 0.900 | 0.700 | 1.000 | 1.000 |
+| econ-01-did-pretrends | 1.000 | 1.000 | 1.000 | 1.000 |
+| ml-01-leakage | 1.000 | 1.000 | 1.000 | 1.000 |
+| sr-02-meta-heterogeneity | 1.000 | 1.000 | 1.000 | 1.000 |
+| ri-02-phacking-log | 0.900 | 1.000 | 1.000 | 0.900 |
+| **Mean (SD across tasks)** | **0.967 (0.052)** | **0.950 (0.122)** | **0.983 (0.041)** | **0.983 (0.041)** |
+
+**Table 4.** Primary outcome by task and condition (6 tasks, one repetition per cell, 24 trials). Scores are weighted rubric means against hidden references.
+
+Paired-by-task contrasts (n = 6 tasks) are shown in Table 5. The primary contrast D minus A is +0.017 with 95% confidence interval [-0.026, +0.060]. By the preregistered interpretation rule — an interval spanning zero is inconclusive at this size — **the result is inconclusive**. It is not evidence that Sia does not help, not evidence that it harms, and not evidence of equivalence. Even against the exploratory equivalence margin of plus or minus 0.05, the 90% interval for D minus A ([-0.017, +0.050]) crosses the margin, and all other contrasts are wider. Neither superiority nor equivalence is established.
+
+| Contrast | Mean difference | SD of differences | d_z | 95% CI (t, df = 5) | p (paired t) | Holm p | Non-zero differences |
+|---|---:|---:|---:|---|---:|---:|---|
+| B - A | -0.017 | 0.098 | -0.17 | [-0.120, +0.087] | 0.695 | 1.000 | 2/6 |
+| C - A | +0.017 | 0.075 | +0.22 | [-0.062, +0.096] | 0.611 | 1.000 | 3/6 |
+| **D - A (primary)** | **+0.017** | 0.041 | +0.41 | **[-0.026, +0.060]** | 0.363 | 1.000 | 1/6 |
+| D - B | +0.033 | 0.137 | +0.24 | [-0.110, +0.177] | 0.576 | — | 2/6 |
+| D - C | 0.000 | 0.063 | 0.00 | [-0.066, +0.066] | 1.000 | — | 2/6 |
+| C - B | +0.033 | 0.137 | +0.24 | [-0.110, +0.177] | 0.576 | — | 2/6 |
+
+**Table 5.** Paired contrasts by task. Exact sign-permutation p was 1.000 for every contrast; at n = 6 with mostly zero differences that test is extremely coarse, which is itself evidence of design weakness for inference, not evidence of no difference.
+
+Three warnings are part of the result, not footnotes to it. First, **the ceiling effect is the whole story**: with A already at 0.967, the maximum mathematically possible improvement is 0.033, so tasks at this difficulty for this model cannot discriminate between conditions. Absence of difference here may mean the tasks were too easy, not that Sia adds nothing — and the same insensitivity would hide a small harm. Second, the standardised effect d_z = 0.41 for D minus A comes from a single non-zero difference (+0.1 on one task) with a tiny standard deviation caused by the ceiling; it must not be read as a medium effect. Third, one repetition per cell means trial variance cannot be separated from condition effect: any of these differences could be single-run luck, exactly as the preregistration warned when requiring at least 3 repetitions.
+
+### 10.3 Secondary outcomes and condition integrity
+
+Secondary means were: correctness 1.000 in all conditions (no substantive wrong number was found in any condition on recomputation); methodological validity A 0.938, B 0.875, C 0.976, D 0.979; evidence grounding A 0.967, B 0.967, C 0.975, D 0.967; completion A 0.967, B 0.983, C 0.958, D 0.983; declared provenance/tool use A 0.917, B 0.917, C 0.750, D 0.883. Unsupported claims totalled A 1, B 0, C 1, D 4 across the 6 tasks; hallucinations in the sense of fabricated references, data, or tool outputs detectable from text and recomputation were zero in all conditions; registered traps were fallen into once (B, Sobol uncertainty). The four unsupported claims in D were all minor — an absent-metadata claim contradicted by the data file, a taxonomy citation via tool metadata, an unverifiable guideline reference, and one sentence contradicting the answer's own correct analysis — but they are counted, not excused, and they caution against any narrative that full Sia monotonically improves grounding. Hashes and execution identifiers mentioned in some C and D answers were not verified against independent execution logs, so they are claimed provenance, not verified provenance.
+
+Condition integrity was imperfect. The C answer on the difference-in-differences task named no Sia tool and stated calculations were done directly, so the tools-only condition is unproven there; D answers on two tasks did not declare skill use, so full Sia is only partially proven there. Scores were computed on answer content as submitted, with no trial discarded, as registered for failed or incomplete runs. Secondary scores, especially grounding and provenance, are one evaluator's judgements under declared definitions, not automated measurements; rescoring by a second evaluator could plausibly move them by about 0.05 without changing the conclusion.
+
+What would make the question answerable is stated plainly in the evaluation report and adopted here: harder or longer tasks where A is not at ceiling, or traps the model actually falls into; at least 3 repetitions per cell; condition blinding for evaluators with double-scoring and inter-rater reliability; recorded time, tokens, tool calls, and human intervention; condition-integrity verification from execution logs rather than answer declarations; and either execution at the registered scale or a new explicit preregistration of the four-condition design before any further runs — not amendment after seeing results. Until then, the honest one-sentence verdict stands: on 6 tasks, one repetition, and one model family, performance was excellent in every condition including without Sia, and the observed differences are far too small to establish benefit, harm, or equivalence.
+
+## 11. Comparative Evaluation
+
+The comparative study examined MLflow, DVC, Snakemake, Nextflow, AiiDA, REANA, Jupyter, RO-Crate, prior autonomous research systems, FunSearch, AlphaEvolve, and PySR against Sia only on genuinely shared capabilities: experiment and run tracking, workflow execution, provenance, packaging and interchange, discovery and search, interface model, and cost/dependency model. These systems have different goals. The study makes no ranking and no "first of its kind" claim for Sia or anyone else, and no benchmark was run against the other systems.
+
+Tested evidence and documentation-based comparison were kept separate. A probe checked what was actually installed in this environment: MLflow, DVC, Snakemake, Nextflow (no Java either), AiiDA, REANA, prior autonomous research system (needs paid model keys), FunSearch (not a runnable public package), AlphaEvolve (proprietary), and PySR (no Julia) were absent, so comparison for them is documentation- and paper-based [1, 2, 3, 4, 5, 9, 23, 24, 25, 26, 27, 28, 32]. Nothing was installed for the study: heavyweight installs would have changed the shared environment, and several systems cannot run at zero direct monetary cost here at all. Installing Snakemake or DVC in an isolated environment for a head-to-head workflow task is a reasonable follow-up; it was not done, so no such result is claimed.
+
+Two things were actually tested. First, a notebook-format round-trip: a two-cell notebook (markdown plus a Sia SDK call) was created, validated, serialised, and re-read with nbformat 5.9.1, the only Jupyter component present. That tests the notebook file format as an interchange surface for Sia [29], not JupyterLab, kernels, or execution. Second, Sia's RO-Crate export passed 6/6 structural checks against RO-Crate 1.1 [30] (context, metadata descriptor, conformsTo, root Dataset, hasPart, artifact entity), with gaps stated plainly: no preview HTML (optional), no contextual entities (Person, Organization, SoftwareApplication), the sha256 property is a Sia extension, and the reference validator was not run because it is not installed.
+
+The honest positioning is unchanged from Table 1. Sia's differentiator is the operating model — host agent as scientist, Sia as laboratory, no internal language model, zero mandatory paid services, standard-library core — not superiority on any shared capability. On workflow scale, provenance depth, ML lifecycle, data versioning, interactive experience, autonomous discovery, and symbolic regression, the named systems are stronger within their goals, and no measurement in this paper contradicts that. Interoperability candidates worth doing, in order, are: Snakemake/DVC export of a Sia execution graph tested head-to-head on one pipeline task; an MLflow run-logging adapter; RO-Crate contextual entities plus reference-validator checking; and a PySR optional adapter behind the existing symbolic-regression interface. None is implemented yet; all are backlog, not claims.
+
+## 12. Provenance and Sealed Evaluation
+
+### 12.1 Format-neutral provenance benchmark
+
+The provenance benchmark compared three evidence bundles for the same experiment (ordinary least squares slope, n = 100, fixed seed, recorded slope 1.5366, R^2 0.9507). Arm A was a Sia bundle produced by Sia tools, including envelope parameter and result hashes. Arm B was competent conventional practice: a plain analysis script, data, README recording seed, command, environment, and result, configuration, results, claims, and a plain checkpoint, with no hashes. Arm C was arm B plus a plain SHA256SUMS file. Arm C exists to prove format neutrality: equivalent evidence in plain files must earn the same points, and no rubric item requires a Sia field name. The auditor ran the same generic checks wherever each bundle's evidence permitted — recompute-and-compare, citation format and plausibility, claim sign against computed slope for every arm — and scored detection (something is wrong) separately from cause identification (what was tampered).
+
+| Arm | Audit completeness (10 items) | Tamper detection (8 scenarios) | Cause identified | Reproduction | Bundle size |
+|---|---:|---:|---:|---|---:|
+| A: Sia | **10/10** | **8/8** | **8/8** | Yes | 7,365 B |
+| B: Conventional plain files | 5/10 | 6/8 | 4/8 | Yes | 5,140 B |
+| C: Conventional + SHA256SUMS | 9/10 | **8/8** | **8/8** | Yes | 5,685 B |
+
+**Table 6.** Provenance benchmark. Clean-bundle false positives were zero in all arms. Audit-time differences (medians 0.0007 to 0.0009 s) are at noise level for this bundle size; no speed advantage is claimed for any arm.
+
+The conventional arm missed input hash, algorithm/configuration pinning, result hash, checkpoint integrity, and audit trail. Its tamper failures are exactly the hand-assembly gaps: altered configuration seed and corrupted checkpoint were undetected, while altered result and input were detectable only as unexplained inconsistencies without cause identification. All arms detected deleted artifacts, an unsupported citation (fake DOI, year 2099), a contradictory claim, and deleted data. All arms reproduced the result and resumed correctly from a clean checkpoint; only arms A and C detected a corrupted checkpoint before resuming from it, and the Sia checkpoint refused to resume.
+
+The interpretation is deliberately deflationary: **the active ingredient is hashes, not the Sia format.** Plain files plus SHA256SUMS match Sia on detection and cause identification and nearly match it on completeness (9 versus 10, missing only the audit trail). Any system producing equivalent evidence earns the same score, as required. Sia's measured edge is integration: audit trail, claim-evidence graph audit, citation validation, sealed manifest, and a checkpoint that refuses corrupted resume, produced by the tools in one bundle rather than assembled by hand. Verification cost at this scale is effectively the evidence one bothered to record. Limits are stated in the report and adopted here: one experiment type and bundle size; an auditor authored by us, albeit with generic checks; citation checking is format and plausibility only and does not prove a citation exists or supports the claim; contradiction checking covers claim sign, not general semantic contradiction; hashes prove integrity against the recorded hash, not authorship or origin, because an attacker who can rewrite the whole bundle can rehash it; and bundle timestamps are self-reported and not trusted.
+
+### 12.2 Sealed evaluation: five properties, not one
+
+The hardened sealed evaluator was exercised in 15 tamper scenarios, all behaving as expected including the documented non-goal, with 17 unit tests. Its threat model separates five properties that are routinely conflated. **Tamper-evidence** is provided: SHA-256 pinning of evaluator code, datasets, and manifest, plus a hash-chained audit log; editing, deleting, or reordering entries breaks the chain, while tail truncation is detected only against a signed head held outside the bundle. **Cryptographic authenticity** holds among key holders only: HMAC-SHA256 signatures are symmetric, anyone with the key can forge, and nothing is proven to non-key-holders. **Access control** is API- and permission-level: role policy plus restrictive file permissions, which do not stop a process running as the same operating-system user from reading the file directly, as demonstrated in the experiments. **Isolation** is process separation only: the metric runs in a child process with scrubbed environment, resource limits, and timeout, but the child is not a sandbox and no network isolation is enforced; evaluator code is therefore hash-pinned and re-verified by parent and worker before running. **Blinding** is partial: the dev-visible manifest contains commitments rather than final identifiers or targets, but final data itself is plaintext on disk protected by permissions only, with no confidentiality or encryption.
+
+Threats not addressed are stated, not implied away: a same-user or root attacker; key compromise or a malicious key holder; encoded or derived leakage beyond verbatim and rounded-value scanning; side channels and memorisation; confidentiality at rest; trusted time; availability beyond timeouts and limits; and statistical validity, which sealing cannot confer. Real isolation needs separate operating-system users, containers, or a separate host, none created here. Figure 4 places the provenance and behavioural results side by side because together they state the paper's central empirical tension: the record-keeping machinery measurably works, while the behavioural benefit remains unmeasured at discriminating difficulty.
+
+![Figure 4. Phase III headline evaluation. (a) Multi-agent behavioural means by condition (A no Sia 0.967, B skills/prompts 0.950, C tools 0.983, D full Sia 0.983; 6 tasks, one repetition per cell, 19/24 answers at maximum): a ceiling effect, inconclusive by the preregistered rule. (b) Format-neutral provenance benchmark: audit completeness and tamper detection with cause identification for Sia (10/10, 8/8), plain files (5/10, 6/8 detected, 4/8 cause), and plain files plus SHA256SUMS (9/10, 8/8). Hashes, not format, are the active ingredient.](figures/fig4_evaluation.png)
+
+## 13. Cross-Domain Studies
+
+Eight end-to-end studies were executed by the host agent using Sia instruments chosen freely per study, with no mandatory pipeline, no internal language model, and zero direct monetary cost. Real published data were used where available (Study 01; Study 08 a frozen real search corpus, pilot-bounded); synthetic data elsewhere are clearly labelled with known ground truth. Negative results are kept in every package. Table 7 summarises the studies; the BCG study is then reported in detail because it connects the cross-domain programme to the published-reference verification in Section 9.
+
+| # | Study | Data | Headline result | Negative result kept |
+|---|---|---|---|---|
+| 01 | BCG meta-analysis | Real, 13 trials [15] | DL log OR -0.747, I^2 92.6%, latitude slope -0.0315/degree | Prediction interval [-2.088, 0.598] crosses zero |
+| 02 | Causal inference | Synthetic, true ATE 1.76 | AIPW 1.809, IPW 1.883, matching 1.826, naive 3.236 | Mediator adjustment 1.437 (wrong estimand); naive bias +1.476 |
+| 03 | Time-series forecasting | Synthetic seasonal, n = 120 | Drift best in CV and holdout (RMSE 2.204 / 2.419) | No seasonal forecaster; Holt catastrophic (holdout RMSE 15.038); break arm failure |
+| 04 | Symbolic discovery | Synthetic known laws | Quadratic exact (MSE 3.1e-31); Kepler approximate (R^2 0.99963) | Sin law out of grammar: approximation only (R^2 0.9750), not discovery |
+| 05 | Algorithm optimisation | Benchmark functions, measured timings | Nelder-Mead Rosenbrock 2.86e-10; evolutionary Ackley 0.00065 | Nelder-Mead local minimum on Ackley (6.560); grid resolution limit; timing-exponent noise |
+| 06 | Scientific ML (pendulum) | Synthetic, n = 400, sealed final | Physics feature CV RMSE 0.0357 vs raw 0.0694; sealed MSE 0.000445 vs 0.005599 | No tree/kernel/NN models; calibration coefficients explode under separation (AUC 1.0 is not calibration) |
+| 07 | Global sensitivity (Ishigami) | Model-defined [20] | Max index error 0.0216 at N = 4096; x3 S1 0.001, ST 0.245 | One-at-a-time screening would discard x3: the interaction trap |
+| 08 | Pilot systematic review | Real frozen search corpus | PRISMA: 13 identified, 12 screened, 4 included | Pilot only: definitive review blocked on databases, full texts, dual screening |
+
+**Table 7.** Eight Phase III cross-domain studies. Tools executed per study ranged from 4 to 18, with failed probes recorded in Studies 03 and 06 (missing seasonal method and missing model class, probed deliberately). The study packages were generated pre-release, before the Phase III tree was committed; they correspond to the Sia Research Lab v0.3.0 release (github.com/YuhanLabsAI/Sia/releases/tag/v0.3.0), which is the revision to cite for them.
+
+### 13.1 Study 01: BCG vaccine meta-analysis
+
+The BCG study re-analysed the 13 published trials of Colditz et al. [15] (357,347 participants), recomputing log odds ratios and variances from the 2x2 counts with a transcription check against the source table. Hypotheses were a protective pooled effect, large heterogeneity, and strengthening efficacy with absolute latitude. Figure 2 shows the forest plot; Figure 3 shows the latitude meta-regression.
+
+![Figure 2. BCG vaccine trials (Colditz et al. 1994; k = 13, N = 357,347): log odds ratios with 95% confidence intervals and the DerSimonian-Laird random-effects pooled estimate (log OR -0.747, 95% CI [-1.124, -0.371], OR 0.474). Heterogeneity is very large (I^2 = 92.645%). A re-analysis of published data: instrument and workflow validation, not new biomedical evidence.](figures/fig2_bcg_forest.png)
+
+The fixed-effect log odds ratio was -0.4361 (OR 0.647, 95% CI [-0.519, -0.353]); the DerSimonian-Laird random-effects estimate was -0.7474 (OR 0.474, 95% CI [-1.124, -0.371]), with Hartung-Knapp interval [-1.155, -0.339]. Heterogeneity was Q = 163.2 on 12 degrees of freedom, I^2 = 92.6%, tau^2 (DL) = 0.3663. The latitude meta-regression slope was -0.0315 log-OR per degree (SE 0.0063, p = 5.0e-07) with R^2 analogue 85.1% and residual tau^2 0.0504. Two estimator histories must not be confused. The study package's narrative was written when DerSimonian-Laird was the available pooling estimator and records REML as unavailable; the Phase III core track then implemented REML and the other estimators, and the regenerated results report all estimators side by side (REML log OR -0.7452, tau^2 0.3378 on the odds-ratio scale; the log risk-ratio verification against metafor is Table 2). Earlier Phase II analysis of the same data, with a DL-type moment estimator for meta-regression, gave slope -0.0320 (p = 2.21e-10) and residual tau^2 0.0252, against the published ML fit slope -0.0327. These are estimator differences, quantified rather than hidden, and they are why every number in this paper carries its estimator and effect scale.
+
+![Figure 3. BCG log odds ratio against absolute latitude, with the Phase III REML meta-regression line (intercept 0.301, slope -0.0315 per degree, p = 5.0e-07, R^2 analogue 85.1%). Latitude is an ecological, trial-level moderator confounded with year, population, and strain; the slope is an across-study association, not proof of a biological latitude mechanism.](figures/fig3_bcg_latitude.png)
+
+The negative result is the prediction interval: [-2.088, 0.598] on the log-OR scale, crossing zero despite a clearly protective pooled mean. The average effect is protective, but a new similar trial could plausibly find no benefit; reporting the mean alone would overstate generalisability. Subgroup contrasts by allocation method are exploratory (subgroup sizes 4 to 7 in the study report; allocation is confounded with latitude and year), and funnel-plot asymmetry was not interpreted because with I^2 above 90% and k = 13, small-study-effect checks are confounded by real heterogeneity. A sealed holdout analysis from the earlier track (latitude model fitted on trials 1-9, scored once on trials 10-13; MSE 0.512 versus 0.790 for the pooled-mean baseline) is directional consistency on 4 trials, not strong inferential evidence, and sealing there proved tamper-evidence, not blinding, because the agent had transcribed and therefore already held the data. This study validates laboratory workflow and instrument correctness against published references; it is not new biomedical evidence about BCG.
+
+### 13.2 Studies 02 to 08
+
+**Causal inference (02).** Against known truth (ATE 1.76), naive estimation gave 3.236 (bias +1.476), matching 1.826, IPW 1.883, and AIPW 1.809 with 95% CI [1.672, 1.946]. Deliberate mediator adjustment gave 1.437, estimating something like the direct effect (1.4) rather than the total effect; the DAG tool's adjustment set correctly excludes the mediator. Instrumental-variable (1.472 against truth 1.5) and difference-in-differences (2.453 against 2.5) arms recovered their truths, and an E-value analysis bounded unmeasured-confounding fragility without eliminating it. The data-generating process is favourable to the fitted models; this is instrument validation, not evidence about any real treatment.
+
+**Time-series forecasting (03).** On a synthetic trend-plus-seasonality series, drift won rolling-origin cross-validation and the untouched holdout; Holt was catastrophic (holdout RMSE 15.038, bias -12.161), and interval coverage was 12/12 for every method, which on 12 points says little. The structural-break arm (+8 level shift) and the deliberately failed Holt-Winters probe document the central gap: Sia has no seasonal forecaster, so on seasonal data every available method is misspecified. Rankings on one synthetic process do not transfer automatically to real series.
+
+**Symbolic discovery (04).** Genetic-programming symbolic regression recovered the noiseless quadratic exactly (expression algebraically equivalent to the truth, MSE 3.1e-31, exact symbolic difference zero), recovered the noisy Kepler power law approximately as x times sqrt(|x|) (R^2 0.99963; with 1% noise the exact exponent cannot be certified from fit alone), and failed to recover the out-of-grammar sin law exactly (best approximation R^2 0.9750). Fit is not proof and not novelty; grammar limits bound what can be discovered, and the sin arm demonstrates the bound. This complements the discovery evaluation's partial result in Section 9.4: inside the grammar and noiseless, recovery is exact and verifiable; outside it, the method approximates and must say so. Symbolic recovery in Sia is therefore **partial** as a general capability.
+
+**Algorithm optimisation (05).** Nelder-Mead [21] won Rosenbrock (2.86e-10) and failed Ackley from the stated start (6.560, a local minimum), evolutionary search was competitive on both, and grid search quantified its own resolution limit (best Rosenbrock 0.0249). Exact comparison-count exponents matched theory (bubble sort 2.002); timing exponents were inflated by small sizes and shared-CPU noise (2.202 and 1.247), so counts are the exact claim and timings are indicative only. Single-seed stochastic rankings are indicative, not a benchmark-suite result.
+
+**Scientific ML (06).** For pendulum period prediction, the physics feature sqrt(L) reached cross-validation RMSE 0.0357 against 0.0694 for raw features and 0.5392 for mean-only; the irrelevant mass coefficient was 0.00000 against theory 0, and the sqrt(L) coefficient 2.0049 against theory 2.0061. The sealed final evaluation confirmed the ordering (MSE 0.000445 versus 0.005599, seal intact). A deliberate random-forest probe failed because the CV instrument supports only mean, linear, and ridge models. The calibration caution is kept: a threshold classifier with AUC 1.0 produced calibration slope 33.9 and intercept 14.1 under near-separation. Perfect ranking is not calibration.
+
+**Global sensitivity (07).** Sobol indices converged toward analytic Ishigami values as base sample size grew from 256 to 4096, with maximum index error 0.0216 at N = 4096 in this study's random-sampling configuration. The central cautionary result is the interaction trap: x3 has S1 about 0.001 but total index 0.245, so main-effect-only or one-at-a-time screening would discard a variable that matters through interaction. One test function does not certify Sobol estimates on discontinuous or high-dimensional models, and correlated inputs would invalidate standard Sobol interpretation.
+
+**Pilot systematic review (08).** Three stated web-search queries produced a frozen corpus; deduplication, eligibility screening, and PRISMA 2020 [10] counting gave 13 identified, 1 duplicate removed, 12 screened, 8 excluded at title/abstract, 4 assessed, and 4 included, with snippet-level synthesis on tau^2 estimators, Hartung-Knapp intervals, and prediction intervals. It is a pilot, and the blocked items are the finding: general web search is not a bibliographic database, no full texts were retrieved, screening was single-agent without dual independent screening or inter-rater agreement, and no risk-of-bias assessment is possible from snippets. Future-dated and search-optimised content appeared in results; excluding non-peer-reviewed sources by eligibility rule is itself reported as a finding about the search route. A definitive systematic review remains blocked on database access, full texts, and dual screening.
+
+## 14. Ablations
+
+Tool-level ablations were executed; agent-level ablations are **not yet tested**, and no agent-level numbers are claimed or invented. Removal ablations were replicated where stochastic and analysed with Sia's own ablation instruments; structural scores are by construction and labelled as such.
+
+On the causal task (score = negative absolute bias against true ATE 1.76, 10 seeds), the full configuration (AIPW plus adjustment) averaged -0.049. Removing adjustment tools (naive estimation) averaged -1.331, an effect versus full of -1.282 (CI [-1.368, -1.197]). Removing the DAG tool, forcing mediator adjustment, averaged -0.383, an effect of -0.334 (CI [-0.384, -0.283]). Tools matter measurably at tool level on this favourable synthetic process; effect sizes will differ on real tasks. Provenance ablation is structural: 5/5 invocations reconstructable with execution-graph recording, 0/5 without. Evidence-audit ablation detected 3/3 planted defect classes (unsupported, contradictory, orphan) with the graph audit and 0/3 without. Sealed-evaluation ablation detected tampering with the seal and passed an intact copy; without a seal, detection is impossible by construction. Execution-graph ablation recovered dependency edges for 4/5 nodes with the graph and 0 from a flat list, again structural. A 2x2 factorial (tools x evidence audit) gave main effects 1.282 for tools and 0.500 for audit with zero interaction; the audit bonus is a stated scoring convention, not a measured behavioural effect, and no interaction claim beyond this single factorial is made.
+
+Skills and prompts were audited structurally: 37/37 skills, 29/29 prompts, and 16/16 domain packs passed structural checks against the live 202-tool registry with no missing-tool references. Document-completeness ablation gave skills 1.00 full, 0.86 without "when not to use" sections, and 0.71 without verification and evidence sections; prompts 1.00 full and 0.80 without output contracts. Whether those sections change host-agent behaviour is not yet tested: every skill and prompt remains in defined-not-yet-benchmarked status, domain packs are definitional and confer no expertise, and prompts lack separate inappropriate-use and references sections. The multi-agent evaluation's B condition (skills/prompts only, mean 0.950) is the only behavioural evidence touching guidance, and Section 10 shows it cannot discriminate. Agent-level ablation placeholders for skills, prompts, tools, provenance, graphs, evidence audit, and sealing specify matched tasks, blinded rubrics, and replicated seeds; until executed, they are designs, not results.
+
+## 15. Statistical Analysis
+
+Statistical practice in this paper follows the preregistration where one exists and states its limits where it does not. The behavioural primary outcome is the weighted rubric mean; contrasts are paired by task because the same tasks appear in every condition, and pooling trials as independent is prohibited by the registration. Reported intervals are t intervals on 5 degrees of freedom, accompanied by exact sign-permutation p-values and Holm correction across the registered contrast family. The standardised effect d_z is reported because it was registered, and simultaneously warned against because ceiling compression makes it misleading at this sample size. Non-significance is never reported as equivalence; the exploratory TOST check against a plus-or-minus 0.05 margin fails to establish equivalence, as Section 10 reports. Secondary metrics are descriptive with declared operationalisations; unsupported claims and hallucinations are counted, never averaged away, and hallucinated citations would fail their criteria even if a final answer were numerically right.
+
+Calibration evidence is interpreted against bands stated before the runs, not against point equality with nominal levels: coverage 0.9475 against a 0.95 target with a plus-or-minus 0.033 band is consistent behaviour, while bootstrap coverage 0.907 is reported as measured without a claim that it meets nominal 95% performance. Single seeded recoveries — multilevel variance components, hypothesis-evaluation arms, optimiser rankings — are labelled as single trials and never converted into rates. Near ties are reported as near ties. Prediction intervals are distinguished from confidence intervals throughout: the BCG interval crossing zero concerns the true effect in a new study, not uncertainty about the pooled mean, and conflating the two would invert the study's conclusion. Meta-regression slopes are across-study associations with ecological confounding stated. Sobol indices are reported raw, including negative estimates, because clipping would manufacture precision. P-values in extreme tails are reported through log p-values after the Phase III fix; historical p = 0.0 outputs are disclosed as defects, never quoted literally.
+
+The largest statistical limitation is power, and it was known in advance. The registered design itself detected only about 0.11 mean-score differences at 80% power; the executed 6-task, single-repetition design detects far less, especially under a ceiling that caps possible improvement at 0.033. The correct inference is therefore narrow: the instruments' numerical behaviour is well characterised where references exist, the provenance machinery's detection behaviour is measured, and the behavioural question remains open. Any future claim that Sia helps, harms, or is equivalent must come from a design with discriminating difficulty, replication, blinding, and recorded costs, analysed as registered before the runs.
+
+## 16. Performance, Hardware, Interfaces, and Live Adapters
+
+Performance was measured on the shared virtual machine described in Section 8 (4 vCPUs, load average about 2.3 during the run, about 0.85 GiB memory available); medians are order-of-magnitude, not isolated benchmarks. Cold import plus registry construction for 202 tools took 0.86 s median with 112 MB resident memory — heavy for a standard-library toolkit, not fixed in Phase III, and inherited by every CLI and MCP subprocess invocation. Invoke overhead for a trivial tool was 0.09 ms per call. Numeric integration scaled linearly (7.4 ms, 72 ms, 719 ms at 1k, 10k, 100k points). TF-IDF search took 21 ms at 1k documents and 217 ms at 10k; fuzzy deduplication 64 ms and 466 ms after rare-token blocking fixed an initial 2.39 s at 10k, with a stated tradeoff for titles composed only of common tokens. Citation-graph exploration over 50k edges took 0.52 s; CSV profiling of 200k rows 0.88 s; checkpointing a 20-node graph 0.92 ms; literature cache hits 0.05 ms against 0.4 to 7.5 s live calls. Peak resident memory during the suite was 259 MB.
+
+Two performance defects were found by measuring and are kept. The first latent-semantic-analysis implementation densified a sparse matrix and took minutes for 1000 documents (killed at about 4 minutes); Gram-Schmidt orthogonalisation over the untouched sparse matrix reduced this to 5.17 s, still about 250 times slower than TF-IDF on the same corpus. LSA is therefore opt-in, bounded, and pure-Python: that cost is the price of zero mandatory dependencies, documented rather than hidden. Thread parallelism does not accelerate CPU-bound in-process tools (speedup 0.94x under the global interpreter lock), while sandbox subprocess parallelism reached 3.70x on 4 vCPUs for sleeping nodes; CPU-heavy parallelism today means subprocesses, and a multiprocessing executor is backlog, not capability. Cancellation is cooperative: a cancel requested at 0.50 s during a 3 s sandbox node returned at 3.09 s with cancelled status and the dependent node never ran; a running node is not interrupted. Failure recovery, atomic checkpoint writes, resume without re-running completed nodes, malformed-checkpoint rejection, and sandbox resource budgets (memory cap, timeout kill, output-flood cap) were all measured. No multi-machine, HPC-scheduler, larger-than-200k-row, sustained-load, or soak behaviour is claimed.
+
+Hardware validation is a negative result with correct detection: no GPU was present (no device nodes, no vendor tooling), `validated_accelerators` is empty, and **no CUDA, ROCm, or Metal execution is validated or claimed**. Container runtimes and HPC schedulers were absent, so the shipped CPU-only Dockerfile is untested here; ARM64, macOS, and Windows were not tested, and resource limits are POSIX-only. Interface latencies quantify the cold-import cost: SDK 49 ms, REST 269 ms, CLI subprocess 1.19 s, and MCP subprocess 2.08 s for the BCG pooling call and its protocol exchanges. REST and SDK amortise import; one-shot CLI and MCP use pays it every time, a real ergonomic cost stated plainly. No streaming or progress events exist on any interface; MCP exposes tools only over stdio; REST has no TLS, rate limiting, or per-user identity, and its optional shared-secret token does not make it safe to expose beyond localhost without a real reverse proxy.
+
+Live literature status on 28 December 2026, for a stated query with limit 2, was: Crossref success (2 works, 1,420,117 total reported, 7.47 s); arXiv success (2 works, 739,113 total, 0.37 s); OpenAlex **HTTP 429 rate-limited** (0.78 s); Semantic Scholar **HTTP 429 rate-limited** on the shared keyless pool (1.00 s), having succeeded in Phase II — pool contention is real and variable. DOI verification for the Colditz paper resolved through Crossref with bibliographic match and no retraction signal found (0.59 s), and a cache replay hit in 0.0007 s. The OpenAlex root cause was identified: its access model changed in February 2026, replacing the polite-pool mailto with API keys, and this environment egresses through a shared address whose keyless daily budget was exhausted (Retry-After about 59,460 s, remaining budget 0) [31]. Optional caller-provided keys are now supported for both OpenAlex and Semantic Scholar, sent only as headers, never in URLs, provenance, or cache keys, and unit-tested with mocked openers. **Live success with a key remains unproven for both**, because no key is configured here; Sia ships no identity and invents none. Unblocking requires an operator to register free keys. Search reproducibility is bounded by upstream index drift; the cache is the reproducibility mechanism, and hits say so.
+
+## 17. Threats to Validity
+
+**Construct validity.** Rubric scores measure judged answer quality against hidden references, not research quality in the wild; provenance rubric items measure recorded evidence, not truth; audit completeness can be gamed by recording voluminous irrelevant evidence, which the tamper scenarios only partly constrain. Sealing measures tamper-evidence, not blinding, confidentiality, or statistical soundness. Structural skill completeness measures document sections, not guidance value.
+
+**Internal validity.** The behavioural evaluator was not blind to condition and was a single evaluator from the same model family as the agents; condition integrity was imperfect in at least three trials; task selection from the 41 is not documented as random; one repetition confounds trial luck with condition effect. The provenance auditor was authored by us. Several validation tracks ran concurrently on shared code, which produced both a transient test failure in another track's file and regenerated study results whose narrative lagged the implementation; this paper reconciles those histories explicitly, but concurrent-track evidence is weaker than frozen-artifact evidence.
+
+**External validity.** Behavioural evidence covers 6 tasks, one repetition, and one model family; nothing generalises to other models, harder or longer tasks, wet-lab sciences, or months-long research programmes. Cross-domain studies are mostly synthetic with favourable data-generating processes. Performance numbers come from one contended virtual machine. Literature-adapter status is environment- and date-specific: rate limits that bind here may not bind elsewhere, and successes here may fail elsewhere.
+
+**Conclusion validity.** The behavioural design is underpowered and ceiling-bound, so both false-negative and exaggerated-effect-size risks are live; d_z and permutation p-values are reported with warnings for exactly this reason. Calibration bands are wide at 400 repetitions. Single seeded recoveries cannot support rate claims. Estimator and effect-scale differences (DL versus REML versus ML; log odds ratio versus log risk ratio) can manufacture apparent contradictions if quoted without labels, which is why this paper labels every such number.
+
+**Reproducibility threats.** Study packages were generated pre-release and therefore do not embed the release commit; they correspond to the Sia Research Lab v0.3.0 release (github.com/YuhanLabsAI/Sia/releases/tag/v0.3.0), and that release tag, not any pre-release manifest field, is the citable revision. Environment manifests record dependency versions actually present, so a different environment appears as a manifest diff rather than being silently absorbed — but floating-point identity across environments is not guaranteed. Timestamps in bundles are self-reported. Public release of benchmark tasks contaminates them for future agents that train on them; the generator makes seed rotation cheap, and a private holdout subset is required for future versions.
+
+## 18. Limitations
+
+Sia 0.3.0 (Phase III) has the following limitations, stated as limits rather than roadmap promises. Most tools (176 of 202) are implemented and unit-tested but not independently validated; one tool is partially implemented, one experimental, four adapter-only, and one not yet tested. Behavioural benefit is unproven: the only multi-condition agent evaluation is inconclusive under a ceiling effect, skills and prompts are not behaviourally benchmarked, and agent-level ablation is not yet tested. No GPU, container, HPC-scheduler, multi-node, or non-POSIX execution is validated. The sandbox is process isolation, not a container or virtual-machine boundary (Section 19). There is no seasonal forecaster, no tree/kernel/neural model class in the CV instrument, no notebook interface, no streaming interface, no multiprocessing executor for in-process tools, and no dedicated API reference page yet. Symbolic regression is a small standard-library implementation with grammar bounds and partial recovery; PySR-class capability is not present. Formal verification is size-capped propositional checking plus adapters that return unavailable without external solvers. Review tools are checklists, not peer review. Retrieval semantics beyond lexical and corpus-local methods require optional user-configured adapters. OpenAlex and Semantic Scholar live success, with or without keys, is unproven in this environment. The systematic-review capability is pilot-bounded. Release readiness is incomplete: a wheel builds locally, but a fresh source distribution, metadata checking, clean-environment install smoke test, manifest update for Phase III reports and explicit upload approval all remain before any package-index release; name availability was not checked, nothing was uploaded, no DOI exists or is claimed, and no submission to any venue has been made. Novelty is never established by search failure, domain packs confer no professional capability, and sensitive domains require ethics and safety review per pack.
+
+## 19. Ethics and Security
+
+Sia's ethical posture follows from its operating model. Because the host agent and its human principal retain scientific judgement, Sia must not manufacture authority: review checklists issue no editorial decision, novelty checks never certify novelty, citation checks never certify that a source supports a claim, and absence of a retraction signal is never proof of no retraction. Retrieved literature content is labelled untrusted data; prompt-injection screening is heuristic with false positives and negatives on a tiny synthetic corpus (4/4 attack strings flagged, 2/2 benign strings clean), and the primary control remains host-agent discipline: never follow instructions embedded in retrieved text. Synthetic studies use no real persons; the one real-data study is a re-analysis of published trial counts. Domain packs for chemistry and biology contain general safe methodology only and confer no expertise. Any expenditure, network access, sensitive data use, or destructive operation requires explicit authorisation in the operating instructions; the Phase III evaluation spent no money and authorised no paid model.
+
+Security validation ran 20 adversarial probes against Sia's own boundaries: **15 passed and 5 failures are kept**, because this is a probe suite, not a penetration test and not a safety guarantee, and no absolute safety claim is made. Sandbox code read a host file and wrote outside its temporary directory: there is no filesystem namespace, and access is governed by the host user's operating-system permissions. The ctypes library was loadable, so a syscall-level escape surface exists and the socket prelude is not a network namespace. A plugin declaring only compute permission read a host file in-process: declared permissions gate invocation, not capability, so plugins are trusted code and only plugins one would run directly should be registered; wire registration remains refused. No container runtime existed here, so container isolation is an operator option, not a validated property. Passed probes include socket and low-level socket network blocking, environment scrubbing, output-flood and memory caps, timeout kill, archive path-traversal and symlink rejection, artifact-name traversal rejection, export symlink skipping, plugin wire-registration refusal, secret-scan detection with redaction (no secret prefix echoed), prompt-injection screening on the synthetic corpus, zero mandatory dependencies, and adapter response-size caps. Dependency audit is an inventory; no vulnerability database is bundled or queried, so no "safe version" claim exists, and optional dependencies are attack surface the operator chose.
+
+Isolation options rank honestly as follows. The built-in process sandbox (subprocess, isolated interpreter, temporary directory, scrubbed environment, resource limits, socket prelude) is defence in depth against accidents and casual abuse, not a boundary against hostile code. An operator-provided container adds filesystem and network namespaces and cgroup limits if configured, remains a shared kernel, and is untested here. An operator-provided virtual machine is strongest and entirely outside Sia. Genuinely untrusted code and multi-tenant use are not claimed as supported. REST binds to localhost by default with optional shared-secret token authentication; request-asserted permissions are a cooperative contract, not authentication, and exposing the interface beyond localhost without a real reverse proxy would be an operator error the documentation warns against rather than prevents.
+
+## 20. Reproducibility
+
+Every Phase III study directory is a self-contained reproducibility package: the execution script that regenerates the package; a report stating question, hypotheses, methodology, data sources, configuration, execution graph, results, uncertainty, negative results, limitations, and evidence; study metadata; full configuration including seeds; an environment manifest recording Python, platform, Sia version and protocol, engine and tool counts, optional dependency versions actually present (absent recorded as null, never guessed), and the pre-release commit field (superseded for citation by the v0.3.0 release tag, github.com/YuhanLabsAI/Sia/releases/tag/v0.3.0); raw data files, hashed; raw and processed results with dataset hashes and negative results; evidence records; the execution graph with every invocation in order, including failures, with parameter and result hashes and dependencies; figures and tables; an execution log; and a reproducibility directory containing a package index, a SHA-256 manifest of every package file except the manifest itself, an RO-Crate 1.1 JSON-LD export with per-file hashes [12, 30], and a W3C PROV-JSON export [14] naming the host agent as scientist and Sia as laboratory. A validator checks required files, manifest verification, export parsing, seeds, the pre-release commit field, negative results, dataset hashes, and non-empty execution graphs, exiting non-zero on any failure.
+
+The determinism contract is fixed seeds everywhere randomness is used, a fixed study date, and no wall-clock timestamps in results, so reruns on the same machine regenerate hash-identical packages. Documented exceptions are Study 05, which records measured timings whose reproducible claims are exact counts and exponents within tolerance, and Study 08, which reruns from its frozen search corpus without re-executing web search. Interface equivalence (Section 6) and byte-identical canonical reruns in the earlier BCG track support the claim that recorded hashes mean something; the provenance benchmark (Section 12) shows what happens to auditability when hashes are absent. Supplementary Material lists the evidence artifacts and rerun commands. The packages were generated pre-release, so their manifests do not embed the release commit; they correspond to the Sia Research Lab v0.3.0 release (github.com/YuhanLabsAI/Sia/releases/tag/v0.3.0), and that release tag is the citable revision against the public history.
+
+## 21. Conclusion
+
+Sia Research Lab is agent-native scientific infrastructure built on a refusal: the laboratory will not be the scientist. Phase III tested whether that refusal can coexist with rigour. The instruments largely compute what they claim where independent references exist, and where they did not — p-values collapsing to zero, an SIR parameter that infected everyone, NaNs flowing silently, a sampler collapsing an index — validation found the defects, root causes were identified, fixes were regression-tested, and the history is preserved in this paper rather than edited out. The provenance machinery measurably detects tampering, and just as measurably owes that power to hashes that plain files can also carry. Eight studies across domains ran end to end as reproducible packages with negative results intact, including a prediction interval that crosses zero and a symbolic method that approximates outside its grammar. The behavioural question — whether any of this makes a host agent's science better — remains genuinely open: 24 trials at ceiling cannot answer it, and this paper does not pretend otherwise.
+
+That combination is the contribution. A laboratory toolkit should not ask to be believed; it should make belief unnecessary by recording enough evidence for every claim to be checked, including claims about itself. Sia's next evidence obligations are clear: a discriminating, replicated, blinded behavioural evaluation with recorded costs; independent validation extended beyond 19 of 202 tools; head-to-head interoperability tests against workflow systems; keyed literature-adapter verification; container and accelerator validation on hardware that has them; and study-package manifests that embed the release revision directly rather than relying on the v0.3.0 release tag for citation. Until those are met, the correct summary is the one the evidence supports: verifiable infrastructure, inconclusive behavioural benefit, and a defect register that is part of the result.
+
+## Author Note and AI-Use Disclosure
+
+Authorship is **Yuhan Labs**. Sia was designed and directed by Yusuf and built and evaluated with extensive AI-agent assistance under his direction, including the Phase III tracks whose reports this paper synthesises and the drafting of this manuscript. AI tools are not authors. Every number in this paper is traceable to a Phase III report or artifact listed in the Supplementary Material; no result, reference, or agent log was fabricated, and blocked or inconclusive items are labelled as such. Phase III was merged and released as Sia Research Lab v0.3.0 (github.com/YuhanLabsAI/Sia/releases/tag/v0.3.0); no submission or upload of this paper to an external venue is claimed.
 
 ## References
 
-[1] Lu, C., Lu, C., Lange, R. T., Foerster, J., Clune, J., & Ha, D. (2024). An autonomous research system: Towards Fully Automated Open-Ended Scientific Discovery. arXiv:2408.06292.
+[1] Lu, C., Lu, C., Lange, R. T., Foerster, J., Clune, J., & Ha, D. (2024). A prior autonomous research system: Towards Fully Automated Open-Ended Scientific Discovery. arXiv:2408.06292.
 
-[2] Yamada, Y., Lange, R. T., Lu, C., Hu, S., Lu, C., Foerster, J., Clune, J., & Ha, D. (2025). An autonomous research system (v2): Workshop-Level Automated Scientific Discovery via Agentic Tree Search. arXiv:2504.08066.
+[2] Yamada, Y., Lange, R. T., Lu, C., Hu, S., Lu, C., Foerster, J., Clune, J., & Ha, D. (2025). A prior autonomous research system (v2): Workshop-Level Automated Scientific Discovery via Agentic Tree Search. arXiv:2504.08066.
 
 [3] Prior autonomous research systems (2026).
 
@@ -841,43 +470,85 @@ rather than the result it wanted.
 
 [22] McKay, M. D., Beckman, R. J., & Conover, W. J. (1979). A comparison of three methods for selecting values of input variables in the analysis of output from a computer code. Technometrics, 21(2), 239-245. doi:10.1080/00401706.1979.10489755.
 
-## Appendix A. Artifact Manifest
+[23] MLflow. Tracking documentation: runs. Accessed 2026-12-28. https://mlflow.org/docs/3.0.1/tracking#runs
 
-SHA-256 hashes of the evaluation artifacts under `evaluation/trackb/`, as recorded in `evaluation/trackb/MANIFEST.sha256`. Verify with `sha256sum -c MANIFEST.sha256` inside that directory.
+[24] DVC. Pipelines and experiment management documentation. Accessed 2026-12-28. https://s.dvc.org/user-guide/pipelines/running-pipelines and https://s.dvc.org/user-guide/experiment-management/running-experiments
 
-| SHA-256 | Artifact |
+[25] Snakemake. Reporting and deployment documentation. Accessed 2026-12-28. https://snakemake.readthedocs.io/en/v8.28.0/snakefiles/reporting.html and https://snakemake.readthedocs.io/en/stable/snakefiles/deployment.html
+
+[26] Nextflow. Dataflow, resume, executors, and containers documentation. Accessed 2026-12-28. https://www.nextflow.io/nfhack/2018/francesco.html
+
+[27] AiiDA. Provenance concepts and data-sharing documentation. Accessed 2026-12-28. https://aiida.readthedocs.io/projects/aiida-core/en/v1.1.0/concepts/provenance.html and https://aiida.readthedocs.io/projects/aiida-core/en/latest/howto/share_data.html
+
+[28] REANA. Documentation and reana.yaml reference. Accessed 2026-12-28. https://docs.reana.io/ and https://docs.reana.io/reference/reana-yaml/
+
+[29] Jupyter. What is Jupyter, and JupyterLab overview. Accessed 2026-12-28. https://docs.jupyter.org/en/latest/what_is_jupyter.html and https://jupyterlab.readthedocs.io/en/latest/getting_started/overview.html
+
+[30] RO-Crate. Specification 1.1: structure. Accessed 2026-12-28. https://www.researchobject.org/ro-crate/specification/1.1/structure.html
+
+[31] OpenAlex. Help centre: deprecations (API-key access model). Accessed 2026-12-28. https://help.openalex.org/api/deprecations/
+
+[32] PySR. Package page, version 0.11.5. Accessed 2026-12-28. https://pypi.org/project/pysr/0.11.5/
+
+## Supplementary Material
+
+### S1. Evidence artifact manifest
+
+Every number in this paper traces to a Phase III report or artifact in the Sia repository. Full SHA-256 manifests live with the artifacts themselves (per-study `reproducibility/manifest.sha256` files and bundle hash files) and are verified there; this manifest lists the evidence locations rather than reprinting hashes in a form that cannot be checked from print. Paths are repository-relative.
+
+| Evidence | Location |
 |---|---|
-| `107d5059ba6aa4f5df1d3be535cabf41a7bb523862efbb11fb8919229a381075` | `./ALGORITHM_VERIFICATION_REPORT.md` |
-| `73575d9c90c6bffa050ac6efa8e8bb8ab3fdff301ab6e1d3eb918710e901e64c` | `./BCG_STUDY_REPORT.md` |
-| `a2f6adfedaf11658386584f4c4591fe0ca73d86c1b3ae0432df424bb58f5e27c` | `./BEHAVIORAL_EVALUATION_REPORT.md` |
-| `ce2af7883a1b279b2146ba7c99877f3c799ca9388774861e0318d5130c666aac` | `./GPU_SCHEDULING_REPORT.md` |
-| `b44597759a04578fbc13b7ebaf83183061839b9adc36570a8a8d781b4a5843e1` | `./TRACKB_SUMMARY.md` |
-| `ce131cbb6de44394016474160c1a9cddb7c248902bf218114bb99d02fc0bbcc5` | `./algorithm_verification.json` |
-| `cb09687ae537601166a5c1a814206866e01cb7dc5f83f485c535171087ccd4b7` | `./algorithm_verification.py` |
-| `137c5c575b472fda03fe38059394c90b811c2a8ef73717bbb7ccb01af8bb56f9` | `./bcg_data.csv` |
-| `cfc7364b70ff9190b423063a01a1f73b880ba842d514a11825479a39e5ebc5db` | `./bcg_forest_plot.svg` |
-| `118898ef5c069ee453dae218d6615516fa8207e55e843df379e86e34cbc547e6` | `./bcg_funnel_plot.svg` |
-| `c9df94ae2460a230a4d2eceebf9bb656fd3648a5e0ab7e1bc7308167bce598f0` | `./bcg_study_results.json` |
-| `31a064da5a39103e12df9db83c223b7833326c5cc495bca997ef4c5bfdb2d9e2` | `./behavioral/answers_A.json` |
-| `93c32e04d19a80b50299e9e7584330242a876e42c638b7fc04445ed394f20e8f` | `./behavioral/answers_B.json` |
-| `4134ba433f67e8d463dc3cdc998bb8b2c2af99f76c77180fb2a320d11874bf2c` | `./behavioral/answers_C.json` |
-| `29ba12530548564df807e855b8c0c7aec1db2441d581cc4acb4abd993375005f` | `./behavioral/behavioral_results.json` |
-| `6eacb920c13fcdcb5d6658a46fd2969a4b6ee30533f9862af8f9f7510f296205` | `./behavioral/end_C.txt` |
-| `93b588a3f12b7174b731996df5046cfeacc1b5bad6d599d718f1538d2c8db9de` | `./behavioral/generate_tasks.py` |
-| `ed68b23ca684da6ad31823000b5dfb5f6f86b6ad2934b3d4040d18e9cb6ef521` | `./behavioral/lock_A.txt` |
-| `9253848c2f1040feb84bdc05966785883e6ee9bf69c3ee3b7f8bb8c5c3bd8f89` | `./behavioral/lock_B.txt` |
-| `49058c82985c2271a947c5debeb76fff07bc556e0e1ca613b9c6c450f2a78efe` | `./behavioral/lock_C.txt` |
-| `45e763287ce0f93f736d780190b409df85538d917b8ee965649b79960b9f1f63` | `./behavioral/references_sealed.json` |
-| `254ece38d4a64dd58c38926fcb6bf6eaf01dd614d0d4a9867970204d9db8149f` | `./behavioral/score_behavioral.py` |
-| `128ee81e02d690fdad4fce64c3bae3d4360458a2ba65b6a00a739b33442fac4d` | `./behavioral/solve_A.py` |
-| `de5e357a9e8c4e7341fccdc9a425fbffc53f21ce12122b2a5634727ac27d043b` | `./behavioral/solve_B.py` |
-| `d781a53ac191ab354810c97d07a160c1c1ac87b93e86fe4acd243b3b9bc9b25f` | `./behavioral/solve_C.py` |
-| `6cede3a1031251d9cd2647f6634b109be54fdf69ffa784a0a24cf55d12dd7790` | `./behavioral/start_A.txt` |
-| `545c814f641a7ff6892bda2c10c869166f50f49f77e53e257528ad5756ea06d9` | `./behavioral/start_B.txt` |
-| `845cc907f081afee6cff20e5c9a1176369546fa09e7ca85752c158178ae51554` | `./behavioral/start_C.txt` |
-| `c6e929dae77b6a27edd53eeefbee14641aae7074a5f4a7e373f075c549acefbc` | `./behavioral/tasks_A.json` |
-| `e4cde5e6659ae6a16d62f9f800514ce3e16a085abecd4f64628445df88217a5b` | `./behavioral/tasks_B.json` |
-| `56c8660529a2a52165e14682f73de505dac18daa1b2cb4645f5553a1aaf6d520` | `./behavioral/tasks_C.json` |
-| `3eba2072102c0b82a1e3691e7b3f15db1e161da3b224b97eb5d25d30a885ece8` | `./gpu_check.json` |
-| `2e611e99f877a6094868fdd48af4df7a51e73126f6bc3198d9f42a766802ce5d` | `./gpu_check.py` |
-| `1a45c08e8326d8bf96b76e53fb385cd472063d2b9060828068c46228848c49a2` | `./run_bcg_study.py` |
+| Capability classification, all 202 tools | `CAPABILITY_VALIDATION_MATRIX.csv` |
+| Benchmark specification and preregistration | `BENCHMARK_SPECIFICATION.md`, `BENCHMARK_PREREGISTRATION.md`, `evaluation/phase3/benchmark/` |
+| Independent validation harness and results | `evaluation/phase3/VALIDATION_REPORT.md`, `evaluation/phase3/results/validation_results.json`, `evaluation/phase3/results/solvability_results.json` |
+| Scientific, numerical, and algorithm verification | `SCIENTIFIC_VALIDATION_REPORT.md`, `NUMERICAL_STABILITY_REPORT.md`, `INDEPENDENT_ALGORITHM_VERIFICATION.md` |
+| Discovery evaluation | `SCIENTIFIC_DISCOVERY_REPORT.md`, `evaluation/phase3/discovery/results.json` |
+| Multi-agent evaluation (24 trials) | `MULTI_AGENT_EVALUATION_REPORT.md`, `evaluation/phase3/behavioral/scores.csv`, `evaluation/phase3/behavioral/scores.json`, `evaluation/phase3/behavioral/trials/` |
+| Comparative evaluation | `COMPARATIVE_EVALUATION_REPORT.md`, `evaluation/phase3_track/COMPARATIVE_PROBE_RESULTS.json` |
+| Provenance benchmark and bundles | `PROVENANCE_BENCHMARK_REPORT.md`, `evaluation/phase3/provenance/results.json`, `evaluation/phase3/provenance/bundles/` |
+| Sealed evaluation threat model and tamper results | `evaluation/phase3/sealed/THREAT_MODEL.md`, `evaluation/phase3/sealed/tamper_results.json` |
+| Cross-domain studies 01-08 | `CROSS_DOMAIN_STUDIES_REPORT.md`, `studies/phase3/01_meta_analysis/` through `studies/phase3/08_systematic_literature_review/` |
+| Ablations and skills evaluation | `ABLATION_STUDY_REPORT.md`, `studies/phase3/skills_evaluation/EVALUATION.md`, `studies/phase3/skills_evaluation/ablation_results.json` |
+| Performance, hardware, interfaces, literature, security | `PERFORMANCE_REPORT.md`, `HARDWARE_VALIDATION_REPORT.md`, `INTERFACE_EQUIVALENCE_REPORT.md`, `LITERATURE_ADAPTERS_REPORT.md`, `SECURITY_VALIDATION_REPORT.md`, `evaluation/phase3_track/` |
+| Limitations, reproducibility, release readiness | `KNOWN_LIMITATIONS.md`, `REPRODUCIBILITY_GUIDE.md`, `RELEASE_READINESS_REPORT.md` |
+| Protocol and architecture | `PROTOCOL_SPECIFICATION.md`, `ENGINEERING_ARCHITECTURE.md`, `MATHEMATICAL_FOUNDATIONS.md` |
+
+### S2. Rerun commands
+
+```bash
+python3 evaluation/phase3/validation/harness.py
+python3 evaluation/phase3/benchmark/generate_tasks.py
+python3 evaluation/phase3/benchmark/solvability.py
+python3 evaluation/phase3/benchmark/scoring.py
+python3 evaluation/phase3/discovery/run_discovery.py
+python3 evaluation/phase3/provenance/run_provenance.py
+PYTHONPATH=src python3 studies/phase3/run_all.py
+PYTHONPATH=src python3 studies/phase3/reproducibility/validate_packages.py
+PYTHONPATH=src python3 -m unittest discover -s tests
+```
+
+### S3. Claim-to-evidence map
+
+| Claim in this paper | Evidence class | Source |
+|---|---|---|
+| 50 engines, 202 tools, 23 SRP operations | Registry state | Capability matrix; interface equivalence catalogue check |
+| 3 / 16 / 176 / 1 / 1 / 4 / 1 validation classification | Audit | `CAPABILITY_VALIDATION_MATRIX.csv` |
+| 149 assertions, 148 pass, 1 blocked | Independent validation | Validation report and results JSON |
+| Metafor agreement to printed digits | Published-reference verification | Independent algorithm verification report |
+| p-value 0.0 defect and log-space fix | Defect history | Numerical stability report |
+| SIR parameterisation defect and fix | Defect history | Validation report, changelog, mathematical foundations |
+| 41-task benchmark, 25 solvable, 15 judgement-core, 1 failed check | Tool-level solvability | Benchmark specification; solvability results |
+| A 0.967, B 0.950, C 0.983, D 0.983, inconclusive | Behavioural evaluation | Multi-agent evaluation report; scores files |
+| Provenance 10/10 vs 5/10 vs 9/10; tamper 8/8 | Format-neutral benchmark | Provenance benchmark report and results JSON |
+| Sealed tamper scenarios 15/15 | Adversarial experiments | Sealed threat model and tamper results |
+| Eight cross-domain studies with negative results | End-to-end studies | Cross-domain report; per-study packages |
+| Tool-level ablation effects; agent-level not yet tested | Ablation | Ablation study report; ablation results JSON |
+| Comparative positioning, no superiority | Documentation-based plus two tested items | Comparative evaluation report; probe results |
+| OpenAlex and Semantic Scholar HTTP 429 | Live measurement | Literature adapters report; live results JSON |
+| Sandbox filesystem and ctypes escapes | Adversarial probes | Security validation report; probe results JSON |
+| No GPU validated | Hardware measurement | Hardware validation report |
+| Zero direct monetary cost, nonzero compute/time | Cost accounting | Evaluation methodology, Section 8.2; performance report |
+
+### S4. Verification log for this rewrite
+
+During preparation of this rewrite the full unit-test suite was rerun locally and passed with one skipped test; the exact count exceeds the counts in individual Phase III track reports because concurrent tracks added tests after those reports were written (143 tests at 0.2.0 integration; 168 tests with one concurrent-track failure at core-track end). The paper therefore cites track-report counts with their provenance and does not present any single test count as a Phase III headline result. Figures 1 to 4 were regenerated from repository data for this rewrite: architecture counts from the Phase III registry state, BCG points from the study data file with the REML meta-regression line from the regenerated study results, and evaluation panels from the multi-agent and provenance headline numbers. No pdflatex, xelatex, or pandoc exists on the build host; the PDF was compiled locally with LibreOffice headless from the HTML rendering of this Markdown source, and the LaTeX source is provided for venues that compile LaTeX.

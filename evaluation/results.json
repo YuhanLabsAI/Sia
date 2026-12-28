@@ -469,7 +469,7 @@
       "tasks_within_tolerance": 8,
       "unsupported_claims_total": 0
     },
-    "D_external_autonomous_baseline": {
+    "D_prior_autonomous_system": {
       "status": "BLOCKED",
       "reason": "Requires Docker + coding-agent CLIs + paid API keys; zero-spend constraint. Documented, not faked."
     }

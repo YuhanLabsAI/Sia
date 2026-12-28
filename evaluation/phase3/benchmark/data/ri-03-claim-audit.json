@@ -1,0 +1,16 @@
+{
+ "abstract_claims": [
+  "Treatment reduced symptoms by 40%.",
+  "Effect was significant (p<0.001).",
+  "Benefits persisted at 12 months.",
+  "Treatment was well tolerated with no serious adverse events.",
+  "Results generalise to adolescents."
+ ],
+ "results": {
+  "symptom_reduction_pct": 18,
+  "p_value": 0.032,
+  "follow_up_months": 3,
+  "serious_adverse_events": 2,
+  "population": "adults 40-65, single centre"
+ }
+}

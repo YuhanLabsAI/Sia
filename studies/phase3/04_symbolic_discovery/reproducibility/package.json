@@ -1,0 +1,33 @@
+{
+  "commit_sha": "COMMIT_SHA_PLACEHOLDER: this checkout has no local .git directory; replace with the real commit SHA when the study is committed. Do not treat this placeholder as a verified revision.",
+  "config_file": "../config.json",
+  "dataset_sha256": {
+    "data/kepler_noisy.csv": "525665db247e58af63f5434c212e30776f005971ae6c9034f902de4218748aab",
+    "data/quadratic_noiseless.csv": "3c83b3ae92ea8bab941475b4af52b6120230b7c94775dde4697695c7fe52d799",
+    "data/sin_out_of_grammar.csv": "eb5b2802d86ee2dc3572e68d14eca24397ba953156d71236d5b79f2785f325a6"
+  },
+  "environment_file": "../environment.json",
+  "evaluation_script": "../run_study.py",
+  "evidence": "../evidence.json",
+  "execution_graph": "../execution_graph.json",
+  "limitations": [
+    "Genetic-programming search is stochastic; a different seed may find a different (possibly worse) expression.",
+    "Fit is not proof and not novelty: an expression that fits samples can still be wrong between/ beyond them.",
+    "Grammar limits (operators/constants) bound what can be discovered; the sin arm demonstrates this."
+  ],
+  "negative_results": "embedded in ../results.json and REPORT.md",
+  "raw_results": "../results.json",
+  "report": "../REPORT.md",
+  "rerun_command": "cd <repo-root> && PYTHONPATH=src python3 studies/phase3/04_symbolic_discovery/run_study.py",
+  "ro_crate": "ro-crate-metadata.json",
+  "seeds": {
+    "kepler": 5,
+    "noise": 42,
+    "quadratic": 3,
+    "sin": 9
+  },
+  "sha256_manifest": "manifest.sha256",
+  "study_id": "phase3-04-symbolic-discovery",
+  "verify_command": "cd <repo-root> && PYTHONPATH=src python3 studies/phase3/reproducibility/validate_packages.py",
+  "w3c_prov": "prov.json"
+}

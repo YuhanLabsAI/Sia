@@ -1,0 +1,168 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.1"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "datePublished": "2026-12-28",
+      "description": "Which estimators recover a known ATE under measured confounding, how large is naive bias, what does mediator adjustment do, and how fragile is the estimate to unmeasured confounding (E-value)?",
+      "hasPart": [
+        {
+          "@id": "REPORT.md"
+        },
+        {
+          "@id": "config.json"
+        },
+        {
+          "@id": "data/synthetic_main_arm.csv"
+        },
+        {
+          "@id": "environment.json"
+        },
+        {
+          "@id": "evidence.json"
+        },
+        {
+          "@id": "execution_graph.json"
+        },
+        {
+          "@id": "figures/estimators_vs_truth.svg"
+        },
+        {
+          "@id": "reproducibility/package.json"
+        },
+        {
+          "@id": "results.json"
+        },
+        {
+          "@id": "run.log"
+        },
+        {
+          "@id": "run_study.py"
+        },
+        {
+          "@id": "study_meta.json"
+        },
+        {
+          "@id": "tables/estimators.csv"
+        }
+      ],
+      "license": "Apache-2.0",
+      "name": "Causal inference under measured confounding: naive vs propensity vs AIPW vs IV vs DiD against known truth"
+    },
+    {
+      "@id": "REPORT.md",
+      "@type": "File",
+      "contentSize": "3917",
+      "encodingFormat": "text/markdown",
+      "name": "REPORT.md",
+      "sha256": "870778c275e2aa7b8ff1e7dcbc3406a60ea6b66b6cc018150993aeb4b09a7da7"
+    },
+    {
+      "@id": "config.json",
+      "@type": "File",
+      "contentSize": "467",
+      "encodingFormat": "application/json",
+      "name": "config.json",
+      "sha256": "e333561c985282e4f887d72ed5e355daf3cc16ca0461109f78003e07e84f104d"
+    },
+    {
+      "@id": "data/synthetic_main_arm.csv",
+      "@type": "File",
+      "contentSize": "47531",
+      "encodingFormat": "text/csv",
+      "name": "synthetic_main_arm.csv",
+      "sha256": "1c234455944d44758fae3d8083b9c289d1d45407e5c010f17bcbf2461f5cead1"
+    },
+    {
+      "@id": "environment.json",
+      "@type": "File",
+      "contentSize": "755",
+      "encodingFormat": "application/json",
+      "name": "environment.json",
+      "sha256": "e3d3003a5f09b74c70f2ba7cc499ff363f758659bbf692338de8cc386804406f"
+    },
+    {
+      "@id": "evidence.json",
+      "@type": "File",
+      "contentSize": "1018",
+      "encodingFormat": "application/json",
+      "name": "evidence.json",
+      "sha256": "c5e28fa137436ab6798b32fb3d1c974eaed3d200e3f64bbc25296a485a719e04"
+    },
+    {
+      "@id": "execution_graph.json",
+      "@type": "File",
+      "contentSize": "4146",
+      "encodingFormat": "application/json",
+      "name": "execution_graph.json",
+      "sha256": "e89e1915717c7b27cdc738f88b8f26bae897de6e9f7fb5851452646a672aefbb"
+    },
+    {
+      "@id": "figures/estimators_vs_truth.svg",
+      "@type": "File",
+      "contentSize": "2247",
+      "encodingFormat": "image/svg+xml",
+      "name": "estimators_vs_truth.svg",
+      "sha256": "8f23e3f5dcf1b0e4b0e527551dbe79883d2e92a4772584def707720e75b53f0a"
+    },
+    {
+      "@id": "reproducibility/package.json",
+      "@type": "File",
+      "contentSize": "1436",
+      "encodingFormat": "application/json",
+      "name": "package.json",
+      "sha256": "44c9d875ca1d2422747a38be35ce3232087ae682c7dee6078448e15d3b6486ff"
+    },
+    {
+      "@id": "results.json",
+      "@type": "File",
+      "contentSize": "12210",
+      "encodingFormat": "application/json",
+      "name": "results.json",
+      "sha256": "c7c38666254d2de2c64807d88f0fa6e173d910169babac8bff402fcf364c96a5"
+    },
+    {
+      "@id": "run.log",
+      "@type": "File",
+      "contentSize": "1024",
+      "encodingFormat": "text/plain",
+      "name": "run.log",
+      "sha256": "5779695e8d0199ac2d606214daeaee6f67a58bcbf720292847d204e982651121"
+    },
+    {
+      "@id": "run_study.py",
+      "@type": "File",
+      "contentSize": "12670",
+      "encodingFormat": "text/plain",
+      "name": "run_study.py",
+      "sha256": "c3f992d12d635df2e461c1c6a86d43a36dd26aba74f68e77d7f4196e70f30639"
+    },
+    {
+      "@id": "study_meta.json",
+      "@type": "File",
+      "contentSize": "1179",
+      "encodingFormat": "application/json",
+      "name": "study_meta.json",
+      "sha256": "01c2e1ddf6e1bb9e2bc37a59c6fd518c578e9b3fc9ead69bbaafc1857785ba9a"
+    },
+    {
+      "@id": "tables/estimators.csv",
+      "@type": "File",
+      "contentSize": "205",
+      "encodingFormat": "text/csv",
+      "name": "estimators.csv",
+      "sha256": "5fde1a1573946c5b3e51fecc85ab580fbd1598a3d4f5047302bf071242563e20"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+n01 sia.sensitivity.sobol ok — Sobol indices, base_samples=256
+N=256: x1 S1=0.306 ST=0.622; x2 S1=0.459 ST=0.470; x3 S1=-0.002 ST=0.264
+n02 sia.sensitivity.sobol ok — Sobol indices, base_samples=1024
+N=1024: x1 S1=0.392 ST=0.523; x2 S1=0.535 ST=0.441; x3 S1=0.057 ST=0.255
+n03 sia.sensitivity.sobol ok — Sobol indices, base_samples=4096
+N=4096: x1 S1=0.335 ST=0.564; x2 S1=0.434 ST=0.440; x3 S1=0.001 ST=0.245
+n04 sia.sensitivity.one_at_a_time ok — OAT local sensitivities at base (0.5,0.5,0.5)
+n05 sia.sensitivity.convergence ok — convergence of max ST error vs 1/N
+n06 sia.uncertainty.monte_carlo ok — Monte Carlo output distribution (context)
+n07 sia.evidence.graph_audit ok — structural audit of claim-evidence graph

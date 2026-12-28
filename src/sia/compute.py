@@ -12,6 +12,7 @@ import random
 import statistics
 
 from .errors import ValidationError, DependencyMissing, ExecutionError
+from . import numerics as _numlib
 
 try:
     import numpy as _np
@@ -36,6 +37,19 @@ def backends():
         "sympy": _sympy.__version__ if _sympy else None,
         "stdlib": True,
     }
+
+
+def _finite_list(values, name, min_len=1):
+    try:
+        out = [float(v) for v in values]
+    except (TypeError, ValueError):
+        raise ValidationError(f"{name} must be an array of numbers")
+    if len(out) < min_len:
+        raise ValidationError(f"{name} must have length >= {min_len}")
+    if any(not math.isfinite(v) for v in out):
+        raise ValidationError(f"{name} must contain only finite numbers "
+                              "(NaN/Inf rejected, not propagated)")
+    return out
 
 
 # ---------- safe expression evaluation (no eval of arbitrary code) ----------
@@ -105,7 +119,13 @@ def integrate(params, ctx):
         for i in range(1, coarse_n):
             sc += (4 if i % 2 else 2) * f(x=a + i * hc)
     except (ValueError, ZeroDivisionError, OverflowError) as e:
-        raise ExecutionError(f"integrand undefined on [{a},{b}]: {e}")
+        # Integrable endpoint singularities (e.g. 1/sqrt(x) on [0,1])
+        # defeat Simpson; tanh-sinh (double-exponential) quadrature
+        # never evaluates the endpoints.
+        try:
+            return _integrate_tanh_sinh(f, a, b)
+        except Exception:
+            raise ExecutionError(f"integrand undefined on [{a},{b}]: {e}")
     value = s * h / 3.0
     coarse = sc * hc / 3.0
     # Richardson error estimate for Simpson (order 4)
@@ -116,6 +136,47 @@ def integrate(params, ctx):
             "note": "Numerical approximation; error_estimate is a Richardson estimate, not a bound."}
 
 
+def _integrate_tanh_sinh(f, a, b, levels=11):
+    """Tanh-sinh quadrature; handles integrable endpoint singularities."""
+    if a == b:
+        return {"value": 0.0, "method": "tanh-sinh", "exact": False}
+    sign = 1.0
+    if b < a:
+        a, b, sign = b, a, -1.0
+    mid, half = 0.5 * (a + b), 0.5 * (b - a)
+    prev = None
+    for level in range(levels):
+        h = 0.5 ** level * 0.125
+        total, t = 0.0, -5.0
+        while t <= 5.0:
+            u = math.pi / 2 * math.sinh(t)
+            # stable 1+tanh(u) / sech^2(u) near the endpoints, where
+            # tanh(u) itself rounds to +-1 and x collapses onto a/b
+            if u >= 0:
+                e = math.exp(-2 * u)
+                frac = 1.0 / (1.0 + e)          # (1+tanh u)/2
+                sech2 = 4 * e / (1.0 + e) ** 2
+            else:
+                e = math.exp(2 * u)
+                frac = e / (1.0 + e)
+                sech2 = 4 * e / (1.0 + e) ** 2
+            x = a + (b - a) * frac
+            if a < x < b:
+                dxdt = half * (math.pi / 2 * math.cosh(t) * sech2)
+                total += f(x=x) * dxdt
+            t += h
+        value = sign * total * h
+        if prev is not None and abs(value - prev) < 1e-13 * max(1, abs(value)):
+            return {"value": value, "method": "tanh-sinh (double-"
+                    "exponential; endpoint singularity safe)",
+                    "error_estimate": abs(value - prev), "exact": False,
+                    "backend": "stdlib"}
+        prev = value
+    return {"value": prev, "method": "tanh-sinh (double-exponential)",
+            "error_estimate": None, "exact": False, "backend": "stdlib",
+            "note": "level cap reached; error estimate unavailable"}
+
+
 def derivative(params, ctx):
     f = compile_expr(params["expression"])
     x = float(params["x"]); h = float(params.get("h", 1e-6))
@@ -124,8 +185,16 @@ def derivative(params, ctx):
         d2 = (f(x=x + h / 2) - f(x=x - h / 2)) / h
     except (ValueError, ZeroDivisionError) as e:
         raise ExecutionError(f"function undefined near x={x}: {e}")
+    right = (f(x=x + h / 2) - f(x=x)) / (h / 2)
+    left = (f(x=x) - f(x=x - h / 2)) / (h / 2)
+    kink = abs(right - left) > 1e-4 * max(1.0, abs(right), abs(left))
     return {"value": d2, "method": "central difference",
-            "error_estimate": abs(d2 - d1), "exact": False}
+            "error_estimate": abs(d2 - d1), "exact": False,
+            "left_derivative": left, "right_derivative": right,
+            "possibly_nondifferentiable": kink,
+            "note": ("one-sided derivatives disagree: function may not be "
+                     "differentiable at x; central value is not a "
+                     "derivative there" if kink else None)}
 
 
 def root_find(params, ctx):
@@ -225,8 +294,24 @@ def ode_rk4(params, ctx):
                                  code="diverged")
         if (i + 1) % keep_every == 0 or i == steps - 1:
             traj.append({"x": x, "y": y})
+    # step-doubling: rerun at 2*steps, Richardson error estimate (order 4)
+    y2, xx, h2 = float(params["y0"]), float(params.get("x0", 0.0)), h / 2
+    for _ in range(2 * steps):
+        k1 = f(x=xx, y=y2); k2 = f(x=xx + h2 / 2, y=y2 + h2 * k1 / 2)
+        k3 = f(x=xx + h2 / 2, y=y2 + h2 * k2 / 2)
+        k4 = f(x=xx + h2, y=y2 + h2 * k3)
+        y2 += h2 * (k1 + 2 * k2 + 2 * k3 + k4) / 6; xx += h2
+        if not math.isfinite(y2):
+            break
+    err = abs(y2 - y) / 15.0 if math.isfinite(y2) else None
     return {"x_final": x, "y_final": y, "method": "classic RK4",
-            "steps": steps, "trajectory_sample": traj, "exact": False}
+            "steps": steps, "trajectory_sample": traj, "exact": False,
+            "error_estimate_step_doubling": err,
+            "stability_warning": (
+                "step-doubling error is large relative to |y|: step size "
+                "may be outside RK4 stability/accuracy range (stiff?)"
+                if err is not None and err > 0.01 * max(1.0, abs(y))
+                else None)}
 
 
 def interpolate(params, ctx):
@@ -365,6 +450,8 @@ def nelder_mead(params, ctx):
 def grid_search(params, ctx):
     variables, f = _objective(params)
     bounds = params["bounds"]; points = int(params.get("points_per_dim", 21))
+    if points < 2:
+        raise ValidationError("points_per_dim must be >= 2")
     if points ** len(variables) > 2_000_000:
         raise ValidationError("grid too large (>2M points); reduce points_per_dim")
     axes = []
@@ -433,16 +520,22 @@ def evolutionary_optimize(params, ctx):
 
 # ---------- statistics ----------
 def describe_stats(params, ctx):
-    data = [float(v) for v in params["data"]]
+    data = _finite_list(params["data"], "data", 2)
     if len(data) < 2:
         raise ValidationError("need at least 2 observations")
     n = len(data); mean = statistics.fmean(data)
     var = statistics.variance(data); sd = math.sqrt(var)
     se = sd / math.sqrt(n)
-    if _sstats is not None:
-        tcrit = float(_sstats.t.ppf(0.975, n - 1)); ci_method = "Student-t (scipy)"
-    else:
-        tcrit = 1.96; ci_method = "normal approx (scipy unavailable)"
+    lo, hi = 0.0, 1.0
+    while _numlib.t_sf(hi, n - 1) > 0.025:
+        hi *= 2
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        if _numlib.t_sf(mid, n - 1) > 0.025:
+            lo = mid
+        else:
+            hi = mid
+    tcrit = 0.5 * (lo + hi); ci_method = "Student-t (sia.numerics)"
     srt = sorted(data)
     def q(p):
         idx = p * (n - 1); lo = int(math.floor(idx)); hi = int(math.ceil(idx))
@@ -455,7 +548,7 @@ def describe_stats(params, ctx):
 
 
 def t_test(params, ctx):
-    a = [float(v) for v in params["a"]]; b = [float(v) for v in params["b"]]
+    a = _finite_list(params["a"], "a", 2); b = _finite_list(params["b"], "b", 2)
     if len(a) < 2 or len(b) < 2:
         raise ValidationError("each group needs >= 2 observations")
     ma, mb = statistics.fmean(a), statistics.fmean(b)
@@ -470,18 +563,20 @@ def t_test(params, ctx):
     out = {"mean_a": ma, "mean_b": mb, "difference": ma - mb,
            "t_statistic": t, "df_welch": df, "method": "Welch two-sample t-test",
            "cohens_d": (ma - mb) / math.sqrt((va + vb) / 2)}
-    if _sstats is not None:
-        out["p_value_two_sided"] = float(2 * _sstats.t.sf(abs(t), df))
-        out["p_value_source"] = f"scipy {_scipy.__version__} Student-t survival function"
-    else:
-        out["p_value_two_sided"] = None
-        out["p_value_source"] = "scipy unavailable; p-value not fabricated"
+    # Stdlib log-space survival function (sia.numerics): exact tail, no
+    # 1-cdf cancellation, log_p_value finite beyond double underflow.
+    out["log_p_value_two_sided"] = _numlib.log_two_sided_p_from_t(t, df)
+    out["p_value_two_sided"] = _numlib.p_from_log(
+        out["log_p_value_two_sided"])
+    out["p_value_underflow"] = out["p_value_two_sided"] == 0.0
+    out["p_value_source"] = ("sia.numerics Student-t log survival function "
+                             "(stdlib; validated vs scipy)")
     return out
 
 
 def regression(params, ctx):
-    xs = [float(v) for v in params["xs"]]; ys = [float(v) for v in params["ys"]]
-    if len(xs) != len(ys) or len(xs) < 3:
+    xs = _finite_list(params["xs"], "xs", 3); ys = _finite_list(params["ys"], "ys", 3)
+    if len(xs) != len(ys):
         raise ValidationError("xs/ys must match, length >= 3")
     n = len(xs); mx, my = statistics.fmean(xs), statistics.fmean(ys)
     sxx = sum((x - mx) ** 2 for x in xs)
@@ -494,7 +589,15 @@ def regression(params, ctx):
     ss_tot = sum((y - my) ** 2 for y in ys)
     r2 = 1 - ss_res / ss_tot if ss_tot else None
     se_slope = math.sqrt(ss_res / (n - 2) / sxx) if n > 2 else None
+    if se_slope and se_slope > 0:
+        t_slope = slope / se_slope
+        log_p = _numlib.log_two_sided_p_from_t(t_slope, n - 2)
+        p_slope = _numlib.p_from_log(log_p)
+    else:
+        t_slope = log_p = p_slope = None
     return {"slope": slope, "intercept": intercept, "r_squared": r2,
+            "slope_t": t_slope, "slope_p_value": p_slope,
+            "slope_log_p_value": log_p,
             "residual_std": math.sqrt(ss_res / (n - 2)),
             "slope_std_error": se_slope, "n": n,
             "note": "OLS; assumes linearity, homoscedasticity, independent errors."}
@@ -505,6 +608,9 @@ def bayesian_beta(params, ctx):
     a0 = float(params.get("prior_alpha", 1.0)); b0 = float(params.get("prior_beta", 1.0))
     if trials < 0 or successes < 0 or successes > trials:
         raise ValidationError("require 0 <= successes <= trials")
+    if a0 <= 0 or b0 <= 0 or not math.isfinite(a0) or not math.isfinite(b0):
+        raise ValidationError("prior_alpha/prior_beta must be finite and > 0 "
+                              "(improper priors are not silently accepted)")
     a, b = a0 + successes, b0 + trials - successes
     mean = a / (a + b)
     var = a * b / ((a + b) ** 2 * (a + b + 1))
@@ -512,13 +618,17 @@ def bayesian_beta(params, ctx):
            "posterior_mean": mean, "posterior_std": math.sqrt(var),
            "map": (a - 1) / (a + b - 2) if a > 1 and b > 1 else None,
            "prior": {"alpha": a0, "beta": b0}}
-    if _sstats is not None:
-        out["credible_interval_95"] = [float(_sstats.beta.ppf(0.025, a, b)),
-                                       float(_sstats.beta.ppf(0.975, a, b))]
-        out["ci_source"] = "scipy beta quantiles"
-    else:
-        out["credible_interval_95"] = None
-        out["ci_source"] = "scipy unavailable; interval not fabricated"
+    def beta_ppf(q):
+        lo, hi = 0.0, 1.0
+        for _ in range(200):
+            mid = 0.5 * (lo + hi)
+            if _numlib.betainc(a, b, mid) < q:
+                lo = mid
+            else:
+                hi = mid
+        return 0.5 * (lo + hi)
+    out["credible_interval_95"] = [beta_ppf(0.025), beta_ppf(0.975)]
+    out["ci_source"] = "sia.numerics incomplete-beta inversion (stdlib)"
     return out
 
 
@@ -535,14 +645,28 @@ def uncertainty_mc(params, ctx):
         env = {}
         for name, spec in inputs.items():
             if spec.get("dist", "normal") == "normal":
+                if float(spec["std"]) < 0:
+                    raise ValidationError(f"inputs.{name}.std must be >= 0")
                 env[name] = rng.gauss(spec["mean"], spec["std"])
             elif spec["dist"] == "uniform":
+                if float(spec["high"]) <= float(spec["low"]):
+                    raise ValidationError(f"inputs.{name} requires low < high")
                 env[name] = rng.uniform(spec["low"], spec["high"])
             else:
                 raise ValidationError(f"unknown dist {spec.get('dist')}")
         vals.append(f(**env))
+    if any(not math.isfinite(v) for v in vals):
+        raise ExecutionError("expression produced non-finite values over "
+                             "the input distributions", code="domain")
     vals.sort()
     return {"mean": statistics.fmean(vals), "std": statistics.pstdev(vals),
+            "mean_mc_se": statistics.pstdev(vals) / math.sqrt(n),
+            "heavy_tail_warning": (
+                "sample std is large relative to the IQR: mean/std may be "
+                "unstable (heavy tails); prefer median/percentiles"
+                if statistics.pstdev(vals) > 5 * max(
+                    vals[int(0.75 * n)] - vals[int(0.25 * n)], 1e-300)
+                else None),
             "median": vals[n // 2],
             "percentile_2_5": vals[int(0.025 * n)],
             "percentile_97_5": vals[int(0.975 * n) - 1],
@@ -550,8 +674,8 @@ def uncertainty_mc(params, ctx):
 
 
 def causal_diff_means(params, ctx):
-    treated = [float(v) for v in params["treated"]]
-    control = [float(v) for v in params["control"]]
+    treated = _finite_list(params["treated"], "treated", 2)
+    control = _finite_list(params["control"], "control", 2)
     if len(treated) < 2 or len(control) < 2:
         raise ValidationError("each group needs >= 2 observations")
     est = statistics.fmean(treated) - statistics.fmean(control)
@@ -687,36 +811,117 @@ def queue_simulation(params, ctx):
     return out
 
 
+def _binomial(rng, n, p):
+    """Exact Binomial(n, p) draw.
+
+    Uses random.Random.binomialvariate (Python >= 3.12) when available;
+    otherwise exact geometric skipping (the gap between successes is
+    Geometric(p)), so the distribution is exact on every supported
+    Python -- only the RNG stream, hence the seeded realisation, may
+    differ between the two paths.
+    """
+    if n <= 0 or p <= 0.0:
+        return 0
+    if p >= 1.0:
+        return n
+    binomialvariate = getattr(rng, "binomialvariate", None)
+    if binomialvariate is not None:
+        return binomialvariate(n, p)
+    if p > 0.5:
+        return n - _binomial(rng, n, 1.0 - p)
+    log_q = math.log1p(-p)
+    count = 0
+    pos = -1
+    while True:
+        # failures before the next success: floor(log(1-U) / log(1-p))
+        pos += int(math.log1p(-rng.random()) / log_q) + 1
+        if pos >= n:
+            return count
+        count += 1
+
+
 def sir_simulation(params, ctx):
-    """Agent-based SIR on a complete graph (stochastic, seeded)."""
+    """Stochastic SIR with standard frequency-dependent mass action.
+
+    Semantics (textbook Kermack-McKendrick parameterisation):
+
+        dS/dt = -beta * S * I / N
+        dI/dt =  beta * S * I / N - gamma * I
+        dR/dt =  gamma * I,            R0 = beta / gamma
+
+    ``beta`` and ``gamma`` are rates per unit time (one step = one time
+    unit; mean infectious period 1/gamma), NOT per-step probabilities:
+    they may exceed 1, and the caller must NOT pre-scale beta by 1/N
+    (the 1/N normalisation is inside the model).  Before 2026-12-28
+    beta was an unnormalised per-contact probability, so textbook
+    inputs (e.g. beta=0.05, gamma=0.1, R0=0.5) infected ~the whole
+    population; results from that version are not comparable.
+
+    Each step is subdivided so max(beta, gamma) * h <= 0.05, and within
+    a substep of length h a susceptible is infected with probability
+    1 - exp(-beta * (I/N) * h) and an infected recovers with
+    probability 1 - exp(-gamma * h), updated synchronously.  Under
+    homogeneous (complete-graph) mixing agents are exchangeable, so the
+    counts of new infections / recoveries are exactly
+    Binomial(S, p_infect) / Binomial(I, p_recover); drawing those
+    counts is the same distribution as per-agent Bernoulli trials.
+    """
     n = int(params.get("population", 500))
     beta = float(params["beta"]); gamma = float(params["gamma"])
     steps = int(params.get("steps", 200)); seed = int(params.get("seed", 42))
     init_i = int(params.get("initial_infected", 5))
-    if not (0 <= beta <= 1 and 0 <= gamma <= 1):
-        raise ValidationError("beta/gamma are per-step probabilities in [0,1]")
+    if not (math.isfinite(beta) and math.isfinite(gamma)) \
+            or beta < 0 or gamma < 0:
+        raise ValidationError(
+            "beta/gamma are rates per unit time (R0 = beta/gamma, "
+            "incidence beta*S*I/N); they must be finite and >= 0, "
+            "may exceed 1, and beta must not be pre-scaled by 1/N")
+    if n < 1:
+        raise ValidationError("population must be >= 1")
+    if not 0 <= init_i <= n:
+        raise ValidationError(
+            "initial_infected must be between 0 and population")
+    if steps < 0:
+        raise ValidationError("steps must be >= 0")
+    substeps = max(1, math.ceil(max(beta, gamma) / 0.05))
+    if steps * substeps > 5_000_000:
+        raise ValidationError(
+            "steps * substeps would exceed 5,000,000 substeps; "
+            "rescale the time unit (divide beta/gamma and steps by a "
+            "common factor) or shorten the horizon")
+    h = 1.0 / substeps
+    p_recover = 1.0 - math.exp(-gamma * h)
     rng = random.Random(seed)
-    state = [1] * init_i + [0] * (n - init_i)  # 0 S, 1 I, 2 R
+    s, i, r = n - init_i, init_i, 0
     series = []
-    for step in range(steps):
-        s = state.count(0); i = state.count(1); r = n - s - i
+    for step in range(steps + 1):
         series.append({"step": step, "S": s, "I": i, "R": r})
-        if i == 0:
+        if i == 0 or step == steps or (s == 0 and gamma == 0):
             break
-        p_infect = 1 - (1 - beta) ** i  # complete-graph exposure
-        new = []
-        for st in state:
-            if st == 0 and rng.random() < p_infect:
-                new.append(1)
-            elif st == 1 and rng.random() < gamma:
-                new.append(2)
-            else:
-                new.append(st)
-        state = new
+        for _ in range(substeps):
+            if i == 0 or (s == 0 and gamma == 0):
+                break
+            p_infect = 1.0 - math.exp(-beta * (i / n) * h)
+            new = _binomial(rng, s, p_infect)
+            recovered = _binomial(rng, i, p_recover)
+            s -= new
+            i += new - recovered
+            r += recovered
     return {"series": series, "final": series[-1], "population": n,
-            "seed": seed,
-            "model": "stochastic agent-based SIR, complete graph",
-            "note": "Complete-graph mixing is a strong assumption; network structure changes dynamics."}
+            "seed": seed, "beta": beta, "gamma": gamma,
+            "R0": beta / gamma if gamma > 0 else None,
+            "ever_infected_fraction": (n - s) / n,
+            "substeps_per_step": substeps,
+            "model": "stochastic SIR, standard mass action "
+                     "dS/dt=-beta*S*I/N, dI/dt=beta*S*I/N-gamma*I, "
+                     "dR/dt=gamma*I (homogeneous/complete-graph mixing); "
+                     "beta/gamma are rates per unit time, one step = "
+                     "one time unit, R0=beta/gamma",
+            "note": "Complete-graph mixing is a strong assumption; "
+                    "network structure changes dynamics. Do not "
+                    "pre-scale beta by 1/N. ever_infected_fraction is "
+                    "the attack rate only once I reaches 0; if the "
+                    "horizon ends with I > 0 it is attack-so-far."}
 
 
 def monte_carlo_pi(params, ctx):

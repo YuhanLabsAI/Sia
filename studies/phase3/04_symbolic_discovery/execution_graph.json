@@ -1,0 +1,72 @@
+{
+  "failed_count": 0,
+  "nodes": [
+    {
+      "depends_on": [],
+      "id": "n01",
+      "params_sha256": "dc2dbc8c5ae438bf188bd49ff83baa4c38fc2ea2141bb2bfa3bb2e8549963627",
+      "purpose": "symbolic regression: quadratic_noiseless (truth 2*x**2 + 3*x + 1)",
+      "result_sha256": "de8bfcdc835601805850ec66a4481c1bae29a111f507695fd8504fb8715b03aa",
+      "status": "ok",
+      "tool": "sia.algorithm_discovery.symbolic_regression"
+    },
+    {
+      "depends_on": [
+        "n01"
+      ],
+      "id": "n02",
+      "params_sha256": "58d352eb751a1dfdb6b99b563ce91a957ac6f73abe8873bb81120c59a6bbfa44",
+      "purpose": "symbolic regression: kepler_noisy (truth x**1.5)",
+      "result_sha256": "9cfa3a575b23707405c4e999d4c059528a1ea5dc51d964884ad92247bbd4fe93",
+      "status": "ok",
+      "tool": "sia.algorithm_discovery.symbolic_regression"
+    },
+    {
+      "depends_on": [
+        "n02"
+      ],
+      "id": "n03",
+      "params_sha256": "11189db6888fbf4941b2d784a329764d23eba02c5933a5ffede8638fe1802d23",
+      "purpose": "symbolic regression: sin_out_of_grammar (truth sin(x) + x/2)",
+      "result_sha256": "df1224cd65d4c37c165382d23248860f2b0f87d429fad0b2ae62a7320e0441fb",
+      "status": "ok",
+      "tool": "sia.algorithm_discovery.symbolic_regression"
+    },
+    {
+      "depends_on": [
+        "n03"
+      ],
+      "id": "n04",
+      "params_sha256": "c5a0cff6de986e52b8531911039bc2a10f6253fa07e9854a07022f7414d5c3d7",
+      "purpose": "exact check: discovered minus truth simplifies to 0?",
+      "result_sha256": "764ad950cbf16026bfd7c70a430577de6a7038dfb68a6bdc882f0490e65db944",
+      "status": "ok",
+      "tool": "sia.symbolic.compute"
+    },
+    {
+      "depends_on": [
+        "n04"
+      ],
+      "id": "n05",
+      "params_sha256": "23035d7cf2e31f4d2de49262d9b574349334416e6b08f0744482d6366718baeb",
+      "purpose": "exact derivative of the truth (sanity of symbolic engine)",
+      "result_sha256": "910b4bdd9abed3a45ab2115f56bc6e1b83da0b1d6c920fc4ba46f0ff2cecd5b2",
+      "status": "ok",
+      "tool": "sia.symbolic.compute"
+    },
+    {
+      "depends_on": [
+        "n05"
+      ],
+      "id": "n06",
+      "params_sha256": "716604640215a61b1844c5efe4f27676d3466a08abf25024d1497e1822eb8dc4",
+      "purpose": "structural audit of claim-evidence graph",
+      "result_sha256": "6e88af5c08b93b2429088e739f640ad1f0d4e48e37d03f0043d765fde9746061",
+      "status": "ok",
+      "tool": "sia.evidence.graph_audit"
+    }
+  ],
+  "note": "Tools were chosen freely by the host agent (the scientist); Sia supplied the instruments. This graph records what was actually executed, in order, including failures. It is not a mandatory pipeline.",
+  "study_id": "phase3-04-symbolic-discovery",
+  "tool_count": 6
+}

@@ -12,7 +12,7 @@
 
 [![CI](https://github.com/YuhanLabsAI/Sia/actions/workflows/ci.yml/badge.svg)](https://github.com/YuhanLabsAI/Sia/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-black.svg)](LICENSE)
-[![Version: 0.2.0](https://img.shields.io/badge/version-0.2.0-black.svg)](CHANGELOG.md)
+[![Version: 0.3.0](https://img.shields.io/badge/version-0.3.0-black.svg)](CHANGELOG.md)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-black.svg)](pyproject.toml)
 
 [Documentation](docs/index.md) · [Getting started](docs/getting-started.md) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
@@ -42,10 +42,12 @@ with NumPy/SciPy/SymPy as optional accelerators when already available.
 
 ## Status (honest)
 
-- Release **0.2.0** (Phase II), 2026-12-28. Not published to PyPI;
-  install from this repository (below). The SRP wire protocol version
-  remains **1.0** — Phase II added tools, not protocol operations, and
-  0.1.0 workspaces/graphs remain compatible.
+- Release **0.3.0** (Phase III), 2026-12-28:
+  https://github.com/YuhanLabsAI/Sia/releases/tag/v0.3.0. Not published
+  to PyPI; install from this repository (below). The SRP wire protocol
+  version remains **1.0** — Phase II added tools, not protocol
+  operations, Phase III validated and hardened them, and 0.1.0/0.2.0
+  workspaces/graphs remain compatible.
 - Repository: https://github.com/YuhanLabsAI/Sia — public, under the
   Yuhan Labs organization.
 - **License: Apache-2.0** (Yusuf Hany / Yuhan Labs), decided 2026-12-28.
@@ -98,12 +100,12 @@ as agent-controlled instruments (no autonomous pipeline, no internal LLM):
   audit, prompt-injection screen, artifact integrity, sandbox audit —
   plus a hardened sandbox (see `SECURITY_VALIDATION_REPORT.md`).
 
-Sia's discovery instruments — research-task contracts, evaluators,
-sealed evaluation, ablations, campaigns and run inspection — are native
-parts of the laboratory, implemented in Sia's own codebase and controlled
-by the host agent; there is no autonomous pipeline and no external system
-to install or call. See `the design documentation` and
-`the design documentation`.
+Research-task contracts, rubric evaluators, sealed final evaluation,
+ablations, campaigns, ledgers and run inspection are native Sia
+instruments, operated by the host agent under its control; Sia has no
+autonomous pipeline and no internal model. These instruments implement
+concepts also described in prior published work (see `NOTICE` for
+attribution); no third-party code is copied or bundled.
 
 ## Install (local)
 
@@ -122,12 +124,12 @@ Not on PyPI — do not `pip install sia-research` expecting this project.
 An optional CPU-only `Dockerfile` is provided for hosts that prefer a
 container; Docker is never required.
 
-### Upgrading from 0.1.0
+### Upgrading from 0.1.0 or 0.2.0
 
 ```bash
 git pull
 python3 -m pip install -e . --upgrade
-sia capabilities   # version 0.2.0, protocol_version still 1.0
+sia capabilities   # version 0.3.0, protocol_version still 1.0
 ```
 
 Backward compatible: SRP stays at 23 operations / protocol_version 1.0,
@@ -219,5 +221,5 @@ If you use Sia in research, please cite it using the metadata in
 [`CITATION.cff`](CITATION.cff) (GitHub renders a "Cite this repository"
 button from that file):
 
-> Yuhan Labs (2026). *Sia Research Lab* (Version 0.2.0) [Computer
+> Yuhan Labs (2026). *Sia Research Lab* (Version 0.3.0) [Computer
 > software]. https://github.com/YuhanLabsAI/Sia

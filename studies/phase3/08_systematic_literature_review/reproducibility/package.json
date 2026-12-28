@@ -1,0 +1,27 @@
+{
+  "commit_sha": "COMMIT_SHA_PLACEHOLDER: this checkout has no local .git directory; replace with the real commit SHA when the study is committed. Do not treat this placeholder as a verified revision.",
+  "config_file": "../config.json",
+  "dataset_sha256": {
+    "data/search_corpus.json": "a22d97d6da44c15998ea0adc960ce16a89012c907f634aab544f47e1f48f1ca6"
+  },
+  "environment_file": "../environment.json",
+  "evaluation_script": "../run_study.py",
+  "evidence": "../evidence.json",
+  "execution_graph": "../execution_graph.json",
+  "limitations": [
+    "BLOCKED (definitive SLR): general web search is not a bibliographic database (no PubMed/Scopus/Web of Science coverage, no controlled vocabulary, ranking opaque).",
+    "BLOCKED (full-text stage): no full texts retrieved; screening/synthesis rest on titles + search snippets only.",
+    "Single agent screener; no dual independent screening or inter-rater agreement; no risk-of-bias assessment possible from snippets.",
+    "Future-dated/SEO content appeared in results; eligibility rules excluded non-peer-reviewed sources, which is itself reported as a finding about the search route."
+  ],
+  "negative_results": "embedded in ../results.json and REPORT.md",
+  "raw_results": "../results.json",
+  "report": "../REPORT.md",
+  "rerun_command": "cd <repo-root> && PYTHONPATH=src python3 studies/phase3/08_systematic_literature_review/run_study.py",
+  "ro_crate": "ro-crate-metadata.json",
+  "seeds": {},
+  "sha256_manifest": "manifest.sha256",
+  "study_id": "phase3-08-systematic-literature-review",
+  "verify_command": "cd <repo-root> && PYTHONPATH=src python3 studies/phase3/reproducibility/validate_packages.py",
+  "w3c_prov": "prov.json"
+}

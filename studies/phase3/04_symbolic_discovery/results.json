@@ -1,0 +1,104 @@
+{
+  "arms": {
+    "kepler_noisy": {
+      "discovery": {
+        "expression": "(x * sqrtabs(x))",
+        "fitness_mse_plus_parsimony": 0.006646302952586064,
+        "generations": 40,
+        "method": "genetic programming symbolic regression",
+        "mse": 0.002646302952586063,
+        "note": "Candidate relationship only; novelty/causality are not established by fit.",
+        "population": 300,
+        "r_squared": 0.9996276001791451,
+        "seed": 5
+      },
+      "truth": "x**1.5"
+    },
+    "quadratic_noiseless": {
+      "discovery": {
+        "expression": "((x + (x * ((x + 2.0) + x))) + 1.0)",
+        "fitness_mse_plus_parsimony": 0.011,
+        "generations": 40,
+        "method": "genetic programming symbolic regression",
+        "mse": 3.1205701967203134e-31,
+        "note": "Candidate relationship only; novelty/causality are not established by fit.",
+        "population": 300,
+        "r_squared": 1.0,
+        "seed": 3
+      },
+      "exact_difference": {
+        "backend": "sympy 1.12",
+        "exact": true,
+        "operation": "simplify",
+        "result": "0"
+      },
+      "truth": "2*x**2 + 3*x + 1",
+      "truth_derivative": {
+        "backend": "sympy 1.12",
+        "exact": true,
+        "operation": "diff",
+        "result": "4*x + 3"
+      }
+    },
+    "sin_out_of_grammar": {
+      "discovery": {
+        "expression": "(((x / (sqrtabs(x) - sin(3.0))) / sqrtabs((x / x))) / cos(0.5))",
+        "fitness_mse_plus_parsimony": 0.07296667217879174,
+        "generations": 40,
+        "method": "genetic programming symbolic regression",
+        "mse": 0.05796667217879175,
+        "note": "Candidate relationship only; novelty/causality are not established by fit.",
+        "population": 300,
+        "r_squared": 0.9750244702277575,
+        "seed": 9
+      },
+      "truth": "sin(x) + x/2"
+    }
+  },
+  "dataset_sha256": {
+    "data/kepler_noisy.csv": "525665db247e58af63f5434c212e30776f005971ae6c9034f902de4218748aab",
+    "data/quadratic_noiseless.csv": "3c83b3ae92ea8bab941475b4af52b6120230b7c94775dde4697695c7fe52d799",
+    "data/sin_out_of_grammar.csv": "eb5b2802d86ee2dc3572e68d14eca24397ba953156d71236d5b79f2785f325a6"
+  },
+  "evidence_graph_audit": {
+    "claim_count": 2,
+    "claims_with_contradictory_evidence": [],
+    "evidence_count": 2,
+    "healthy": true,
+    "note": "Structural audit of the supplied graph; it does not judge whether evidence is actually sound. Complements sia.evidence.claim_report / sia.contradiction.scan.",
+    "only_contradicted_claims": [],
+    "orphan_evidence": [],
+    "retracted_claims_still_supported": [],
+    "support_cycles": [],
+    "unsupported_claims": []
+  },
+  "headline": {
+    "kepler_noisy": {
+      "expression": "(x * sqrtabs(x))",
+      "mse": 0.002646302952586063,
+      "r_squared": 0.9996276001791451
+    },
+    "quadratic_noiseless": {
+      "expression": "((x + (x * ((x + 2.0) + x))) + 1.0)",
+      "mse": 3.1205701967203134e-31,
+      "r_squared": 1.0
+    },
+    "sin_out_of_grammar": {
+      "expression": "(((x / (sqrtabs(x) - sin(3.0))) / sqrtabs((x / x))) / cos(0.5))",
+      "mse": 0.05796667217879175,
+      "r_squared": 0.9750244702277575
+    }
+  },
+  "negative_results": [
+    {
+      "description": "sin(x)+x/2 arm: best expression (((x / (sqrtabs(x) - sin(3.0))) / sqrtabs((x / x))) / cos(0.5)) R2=0.9750 mse=0.058.",
+      "interpretation": "The search grammar cannot represent the truth exactly; approximation is not discovery. Kept as the negative arm that bounds the method's reach.",
+      "kind": "out_of_grammar_law_not_recovered"
+    },
+    {
+      "description": "Kepler arm expression (x * sqrtabs(x)) R2=0.999628; with 1% noise the exact exponent 1.5 cannot be certified from fit alone.",
+      "interpretation": "Approximate recovery is reported as approximate; claiming the exact law would need theory or exact verification.",
+      "kind": "noisy_law_approximate_only"
+    }
+  ]
+}

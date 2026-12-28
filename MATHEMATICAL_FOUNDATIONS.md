@@ -28,6 +28,21 @@ of silently integrating badly. Discrete-event simulation with seeded RNG;
 warm-up and run-length choices are recorded. Monte Carlo error scales as
 O(1/sqrt(N)); standard errors are always reported.
 
+`sia.simulation.sir` uses the standard Kermack–McKendrick
+parameterisation with frequency-dependent mass action:
+dS/dt = −β·S·I/N, dI/dt = β·S·I/N − γ·I, dR/dt = γ·I, so R0 = β/γ.
+β and γ are rates per unit time (one step = one time unit, mean
+infectious period 1/γ), not per-step probabilities; they may exceed 1
+and β must not be pre-scaled by 1/N. Each step is subdivided so
+max(β,γ)·h ≤ 0.05, with per-substep infection probability
+1 − exp(−β·(I/N)·h) and recovery probability 1 − exp(−γ·h); under
+homogeneous mixing the transition counts are exactly
+Binomial(S, p_infect) / Binomial(I, p_recover). Validated against the
+final-size equation z = 1 − exp(−R0·z): R0 = 3 gives attack rate
+z ≈ 0.9405, and R0 = 0.5 dies out (regression test in
+`tests/test_sia.py`). Before 2026-12-28 β was an unnormalised
+per-contact probability — old inputs/results are not comparable.
+
 ## Statistics and Bayesian inference
 Welch's t-test (unequal variances; p-values only when a correct t
 distribution is available, otherwise labelled approximation or omitted),

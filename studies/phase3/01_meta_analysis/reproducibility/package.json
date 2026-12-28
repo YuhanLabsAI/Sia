@@ -1,0 +1,26 @@
+{
+  "commit_sha": "COMMIT_SHA_PLACEHOLDER: this checkout has no local .git directory; replace with the real commit SHA when the study is committed. Do not treat this placeholder as a verified revision.",
+  "config_file": "../config.json",
+  "dataset_sha256": {
+    "data/bcg_trials.csv": "bfe624a6a7811ce5e2f0a67fe746d283b5398374de201ec431ce65c138cc091a"
+  },
+  "environment_file": "../environment.json",
+  "evaluation_script": "../run_study.py",
+  "evidence": "../evidence.json",
+  "execution_graph": "../execution_graph.json",
+  "limitations": [
+    "DerSimonian-Laird tau^2 only; REML pooling is not implemented in Sia (documented gap), so tau^2 may be biased with k=13.",
+    "Latitude is an ecological (trial-level) moderator; association is not proof of a biological latitude mechanism.",
+    "Allocation method subgroups are small (k=4-7); subgroup contrasts are exploratory."
+  ],
+  "negative_results": "embedded in ../results.json and REPORT.md",
+  "raw_results": "../results.json",
+  "report": "../REPORT.md",
+  "rerun_command": "cd <repo-root> && PYTHONPATH=src python3 studies/phase3/01_meta_analysis/run_study.py",
+  "ro_crate": "ro-crate-metadata.json",
+  "seeds": {},
+  "sha256_manifest": "manifest.sha256",
+  "study_id": "phase3-01-meta-analysis",
+  "verify_command": "cd <repo-root> && PYTHONPATH=src python3 studies/phase3/reproducibility/validate_packages.py",
+  "w3c_prov": "prov.json"
+}

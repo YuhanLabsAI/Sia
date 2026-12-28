@@ -24,6 +24,8 @@ def main(argv=None):
     p.add_argument("--engine")
     p = sub.add_parser("invoke"); p.add_argument("tool_id")
     p.add_argument("--params", default="{}")
+    p.add_argument("--params-file",
+                   help="read params JSON from a file (large payloads)")
     p.add_argument("--network", action="store_true",
                    help="explicitly allow network adapters")
     p = sub.add_parser("workspace")
@@ -37,11 +39,22 @@ def main(argv=None):
     sub.add_parser("mcp")
     p = sub.add_parser("srp"); p.add_argument("operation")
     p.add_argument("--params", default="{}")
+    p.add_argument("--params-file",
+                   help="read params JSON from a file (large payloads)")
+    p.add_argument("--protocol-version", default=None,
+                   help="SRP protocol version to negotiate (e.g. 1.0)")
     sub.add_parser("skills")
     sub.add_parser("prompts")
 
     args = parser.parse_args(argv)
     lab = SiaLab()
+
+    def load_params():
+        raw = args.params
+        if getattr(args, "params_file", None):
+            with open(args.params_file) as fh:
+                raw = fh.read()
+        return json.loads(raw)
 
     if args.command == "capabilities":
         _print(lab.capabilities())
@@ -53,12 +66,16 @@ def main(argv=None):
                else {"tools": lab.registry.list_tools(args.engine)})
     elif args.command == "invoke":
         try:
-            envelope = lab.invoke(args.tool_id, json.loads(args.params),
+            envelope = lab.invoke(args.tool_id, load_params(),
                                   network_allowed=args.network)
         except Exception as e:
             from .errors import SiaError
             _print(e.to_dict() if isinstance(e, SiaError)
-                   else {"error": {"message": str(e)}})
+                   else {"error": {"code": "parse_error"
+                                   if isinstance(e, (OSError,
+                                                     json.JSONDecodeError))
+                                   else "internal_error",
+                                   "message": str(e)}})
             return 1
         _print(envelope)
     elif args.command == "workspace":
@@ -85,7 +102,13 @@ def main(argv=None):
         from .mcp import serve_stdio
         serve_stdio(lab)
     elif args.command == "srp":
-        resp = dispatch(lab, args.operation, json.loads(args.params))
+        try:
+            resp = dispatch(lab, args.operation, load_params(),
+                            protocol_version=args.protocol_version)
+        except (OSError, json.JSONDecodeError) as e:
+            _print({"ok": False, "error": {"code": "parse_error",
+                                           "message": str(e)}})
+            return 2
         _print(resp)
         return 0 if resp["ok"] else 1
     elif args.command == "skills":

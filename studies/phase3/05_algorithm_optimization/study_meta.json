@@ -1,0 +1,16 @@
+{
+  "commit_sha": "COMMIT_SHA_PLACEHOLDER: this checkout has no local .git directory; replace with the real commit SHA when the study is committed. Do not treat this placeholder as a verified revision.",
+  "data_provenance": "Benchmark functions with known optima (Rosenbrock, Ackley — standard test functions, formulas stated in config) and timings measured in run_study.py on this machine (seeded inputs). No external data.",
+  "domain": "algorithm optimization",
+  "limitations": [
+    "Single seed per stochastic optimizer; rankings are indicative, not a benchmark suite result.",
+    "Timings are machine/load dependent; only exponents within tolerance are claimed reproducible.",
+    "Grid search in 2-D does not scale; shown deliberately."
+  ],
+  "question": "Which optimizer wins on Rosenbrock vs Ackley at stated budgets, where does each fail, and what scaling exponents do measured sort timings imply?",
+  "sia_version": "0.2.0",
+  "study_date": "2026-12-28",
+  "study_dir": "05_algorithm_optimization",
+  "study_id": "phase3-05-algorithm-optimization",
+  "title": "Algorithm optimization: Rosenbrock/Ackley bake-off and measured sorting scaling exponents"
+}

@@ -1,0 +1,88 @@
+{
+ "records": [
+  {
+   "db": "PubMed",
+   "title": "Exercise and cognition in ageing",
+   "authors": "Smith J",
+   "year": 2021,
+   "doi": "10.1000/abc"
+  },
+  {
+   "db": "Embase",
+   "title": "Exercise and cognition in ageing",
+   "authors": "Smith J",
+   "year": 2021,
+   "doi": "10.1000/abc"
+  },
+  {
+   "db": "WoS",
+   "title": "Exercise & cognition in aging",
+   "authors": "Smith, John",
+   "year": 2021,
+   "doi": null
+  },
+  {
+   "db": "PubMed",
+   "title": "Diet and cognition",
+   "authors": "Lee K",
+   "year": 2020,
+   "doi": "10.1000/def"
+  },
+  {
+   "db": "Embase",
+   "title": "Diet and cognition: a trial",
+   "authors": "Lee K",
+   "year": 2022,
+   "doi": "10.1000/ghi"
+  },
+  {
+   "db": "PubMed",
+   "title": "Sleep and memory",
+   "authors": "Garcia M",
+   "year": 2019,
+   "doi": "10.1000/jkl"
+  },
+  {
+   "db": "WoS",
+   "title": "Sleep and memory",
+   "authors": "Garcia M",
+   "year": 2019,
+   "doi": "10.1000/jkl"
+  },
+  {
+   "db": "Embase",
+   "title": "Sleep and memory consolidation",
+   "authors": "Garcia M",
+   "year": 2020,
+   "doi": null
+  },
+  {
+   "db": "PubMed",
+   "title": "Music therapy in dementia",
+   "authors": "Chen L",
+   "year": 2018,
+   "doi": "10.1000/mno"
+  },
+  {
+   "db": "WoS",
+   "title": "Music therapy in dementia",
+   "authors": "Chen L",
+   "year": 2018,
+   "doi": "10.1000/mno"
+  },
+  {
+   "db": "Embase",
+   "title": "Music therapy in dementia",
+   "authors": "Chen L",
+   "year": 2018,
+   "doi": "10.1000/mno"
+  },
+  {
+   "db": "PubMed",
+   "title": "Hydration and delirium",
+   "authors": "Osei A",
+   "year": 2023,
+   "doi": null
+  }
+ ]
+}

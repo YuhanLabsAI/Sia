@@ -1,0 +1,359 @@
+{
+  "adjustment": {
+    "assumptions": [
+      "DAG is causally sufficient (no unmeasured confounding beyond the graph)",
+      "backdoor is sufficient, not necessary; sets failing it may still identify via the general adjustment/front-door criteria (not checked)"
+    ],
+    "backdoor_paths": [
+      "T - X1 - Y",
+      "T - X2 - Y"
+    ],
+    "criterion": "backdoor (Pearl): no descendant of treatment in Z and Z blocks every path into treatment",
+    "descendants_of_treatment": [
+      "M",
+      "Y"
+    ],
+    "minimal_suggested_sets": [
+      [
+        "X1",
+        "X2"
+      ]
+    ],
+    "n_backdoor_paths": 2,
+    "outcome": "Y",
+    "suggestion_note": "smallest backdoor-valid sets; choose on measurement quality, not size alone",
+    "treatment": "T"
+  },
+  "aipw": {
+    "assumptions": [
+      "unconfoundedness: treatment independent of potential outcomes given the measured covariates (untestable from data)",
+      "positivity/overlap: 0 < P(T=1|X) < 1 for all covariate patterns",
+      "SUTVA: no interference between units, one version of treatment",
+      "covariates are pre-treatment (adjusting for post-treatment variables or colliders biases the estimate)",
+      "doubly robust: consistent if EITHER the propensity model OR the outcome model is correct, not if both are wrong",
+      "linear/logistic nuisance models; flexible ML nuisances with cross-fitting would relax this"
+    ],
+    "ci": [
+      1.6716323662146069,
+      1.9464156522148666
+    ],
+    "component_estimates": {
+      "aipw_doubly_robust": 1.8090240092147367,
+      "ipw_only": 1.8529376976662426,
+      "outcome_regression_only": 1.8167857156331244
+    },
+    "estimand": "ATE",
+    "estimate": 1.8090240092147367,
+    "folds": 5,
+    "log_p_value": -336.47023800227817,
+    "method": "cross-fitted AIPW; logistic PS + linear outcome models; influence-function SE",
+    "n": 1200,
+    "p_value": 7.46160596492506e-147,
+    "se": 0.0700990651276542,
+    "seed": 3,
+    "z": 25.806678105056122
+  },
+  "aipw_mediator_wrong": {
+    "assumptions": [
+      "unconfoundedness: treatment independent of potential outcomes given the measured covariates (untestable from data)",
+      "positivity/overlap: 0 < P(T=1|X) < 1 for all covariate patterns",
+      "SUTVA: no interference between units, one version of treatment",
+      "covariates are pre-treatment (adjusting for post-treatment variables or colliders biases the estimate)",
+      "doubly robust: consistent if EITHER the propensity model OR the outcome model is correct, not if both are wrong",
+      "linear/logistic nuisance models; flexible ML nuisances with cross-fitting would relax this"
+    ],
+    "ci": [
+      1.3036124827167637,
+      1.5711681983435506
+    ],
+    "component_estimates": {
+      "aipw_doubly_robust": 1.4373903405301571,
+      "ipw_only": 1.5728014815049625,
+      "outcome_regression_only": 1.4672255812853636
+    },
+    "estimand": "ATE",
+    "estimate": 1.4373903405301571,
+    "folds": 5,
+    "log_p_value": -225.01695280746173,
+    "method": "cross-fitted AIPW; logistic PS + linear outcome models; influence-function SE",
+    "n": 1200,
+    "p_value": 1.889639945609663e-98,
+    "se": 0.06825526329494627,
+    "seed": 3,
+    "z": 21.059040301681524
+  },
+  "d_separation": {
+    "assumptions": [
+      "the DAG correctly encodes causal structure",
+      "d-separation implies independence; d-connection does not guarantee dependence (faithfulness needed for the converse)"
+    ],
+    "conditioning_set": [
+      "T"
+    ],
+    "d_separated": true,
+    "interpretation": "X1 _|_ M | ['T'] in every distribution Markov to this DAG",
+    "method": "ancestral moralisation (Lauritzen)",
+    "x": "X1",
+    "y": "M"
+  },
+  "dataset_sha256": {
+    "data/synthetic_main_arm.csv": "1c234455944d44758fae3d8083b9c289d1d45407e5c010f17bcbf2461f5cead1"
+  },
+  "did_true_2.5": {
+    "assumptions": [
+      "parallel trends: treated group would have followed the control group's outcome trend absent treatment (untestable with 2 periods; inspect pre-trends when more periods exist)",
+      "no anticipation of treatment in the pre period",
+      "stable composition / no differential attrition",
+      "SUTVA: control group unaffected by treatment"
+    ],
+    "cells": {
+      "group0_period0": {
+        "mean": -0.040177832242730846,
+        "n": 300
+      },
+      "group0_period1": {
+        "mean": 0.7587160871706985,
+        "n": 300
+      },
+      "group1_period0": {
+        "mean": 0.11380205608404126,
+        "n": 300
+      },
+      "group1_period1": {
+        "mean": 3.365998657125737,
+        "n": 300
+      }
+    },
+    "ci": [
+      2.3463411199047552,
+      2.5602642433517797
+    ],
+    "coefficients": [
+      {
+        "ci": [
+          -0.16650483524120815,
+          0.08614917075574688
+        ],
+        "estimate": -0.04017783224273064,
+        "log_p_value": -0.6296979758300892,
+        "p_value": 0.5327526808970823,
+        "se": 0.06438851017399232,
+        "statistic": -0.623990710984942,
+        "term": "intercept"
+      },
+      {
+        "ci": [
+          -0.02942231587107791,
+          0.3373820925246215
+        ],
+        "estimate": 0.15397988832677179,
+        "log_p_value": -2.3047984947929008,
+        "p_value": 0.09977890459686091,
+        "se": 0.09347957610510386,
+        "statistic": 1.6472035362424444,
+        "term": "group"
+      },
+      {
+        "ci": [
+          0.72540313353003,
+          0.872384705296828
+        ],
+        "estimate": 0.798893919413429,
+        "log_p_value": -195.87454835343658,
+        "p_value": 8.565732443953676e-86,
+        "se": 0.037458042241411776,
+        "statistic": 21.327700851653454,
+        "term": "post"
+      },
+      {
+        "ci": [
+          2.3463411199047552,
+          2.5602642433517797
+        ],
+        "estimate": 2.4533026816282675,
+        "log_p_value": -595.9796609351971,
+        "p_value": 1.4768008351221867e-259,
+        "se": 0.05451800044162749,
+        "statistic": 44.99986539776019,
+        "term": "did_ATT"
+      }
+    ],
+    "estimand": "ATT under parallel trends",
+    "estimate": 2.4533026816282675,
+    "estimate_2x2_means": 2.4533026816282666,
+    "n": 1200,
+    "p_value": 1.4768008351221867e-259,
+    "se": 0.05451800044162749,
+    "se_type": "cluster-robust by unit"
+  },
+  "evidence_graph_audit": {
+    "claim_count": 3,
+    "claims_with_contradictory_evidence": [],
+    "evidence_count": 3,
+    "healthy": true,
+    "note": "Structural audit of the supplied graph; it does not judge whether evidence is actually sound. Complements sia.evidence.claim_report / sia.contradiction.scan.",
+    "only_contradicted_claims": [],
+    "orphan_evidence": [],
+    "retracted_claims_still_supported": [],
+    "support_cycles": [],
+    "unsupported_claims": []
+  },
+  "headline": {
+    "AIPW +mediator (wrong)": 1.4373903405301571,
+    "AIPW ATE": 1.8090240092147367,
+    "IPW ATE": 1.8826301898666344,
+    "matching ATT": 1.8259586095014337,
+    "naive": 3.23608751707854
+  },
+  "iv_true_1.5": {
+    "assumptions": [
+      "relevance: instrument shifts treatment (first stage F reported)",
+      "exclusion: instrument affects outcome ONLY through treatment (untestable)",
+      "independence: instrument as-good-as-random given covariates",
+      "monotonicity: no defiers (needed for LATE)"
+    ],
+    "ci": [
+      0.7153812128623843,
+      2.2285171671480963
+    ],
+    "coefficients": [
+      {
+        "ci": [
+          0.08889659436724734,
+          0.8800153513989544
+        ],
+        "estimate": 0.4844559728831008,
+        "log_p_value": -4.11040002405538,
+        "p_value": 0.016401212334391693,
+        "se": 0.20169745920936807,
+        "statistic": 2.4018942766166473,
+        "term": "intercept"
+      },
+      {
+        "ci": [
+          0.7153812128623843,
+          2.2285171671480963
+        ],
+        "estimate": 1.4719491900052404,
+        "log_p_value": -8.87376029615691,
+        "p_value": 0.0001400150983018082,
+        "se": 0.3857773244599468,
+        "statistic": 3.8155409783761542,
+        "term": "treatment_LATE"
+      }
+    ],
+    "estimand": "LATE (compliers) under monotonicity; ATE only under constant effects",
+    "estimate": 1.4719491900052404,
+    "first_stage": {
+      "F": 141.5192041149334,
+      "coefficient": 0.2571352568692473,
+      "partial_r2_note": "F>=10 by the conventional rule of thumb",
+      "se": 0.021614935298887798
+    },
+    "n": 2000,
+    "p_value": 0.0001400150983018082,
+    "reduced_form_coefficient": 0.37849003307047546,
+    "se_robust_hc1": 0.3857773244599468,
+    "wald": {
+      "itt_outcome": 0.37849003307047524,
+      "itt_treatment": 0.25713525686924726,
+      "wald_ratio": 1.47194919000523
+    }
+  },
+  "naive": {
+    "bootstrap_ci95": [
+      3.009468681205806,
+      3.4632798295223797
+    ],
+    "estimate_difference_in_means": 3.23608751707854,
+    "identification_warning": "Difference-in-means is causal only under random assignment or unconfoundedness. Confounding, selection bias and interference are NOT checked by this tool; the host agent must justify identification.",
+    "n_control": 564,
+    "n_treated": 636
+  },
+  "negative_results": [
+    {
+      "description": "Adjusting for mediator M gave 1.4374 vs total-effect truth 1.76 (direct effect is 1.4).",
+      "interpretation": "Expected: mediator adjustment estimates (something like) the direct effect, not the total effect. Kept as a worked warning; the DAG tool's adjustment set correctly excludes M.",
+      "kind": "mediator_adjustment_bias"
+    },
+    {
+      "description": "Naive difference 3.2361 vs truth 1.76.",
+      "interpretation": "Confounding bias is material in this DGP; naive comparison would mislead. This is the point of the study, kept visible.",
+      "kind": "naive_estimator_biased"
+    }
+  ],
+  "propensity": {
+    "assumptions": [
+      "unconfoundedness: treatment independent of potential outcomes given the measured covariates (untestable from data)",
+      "positivity/overlap: 0 < P(T=1|X) < 1 for all covariate patterns",
+      "SUTVA: no interference between units, one version of treatment",
+      "covariates are pre-treatment (adjusting for post-treatment variables or colliders biases the estimate)"
+    ],
+    "balance_smd": [
+      {
+        "after_ipw": 0.039006897928387275,
+        "before": 0.7005111288402589,
+        "covariate": "X1"
+      },
+      {
+        "after_ipw": 0.0032664547429386605,
+        "before": 0.4150945385648535,
+        "covariate": "X2"
+      }
+    ],
+    "ipw": {
+      "ci": [
+        1.5927202952373745,
+        2.1725400844958944
+      ],
+      "estimand": "ATE",
+      "estimate": 1.8826301898666344,
+      "max_weight": 10.286049579037137,
+      "mu0": 0.8700644902092274,
+      "mu1": 2.752694680075862,
+      "se": 0.14791592953545699,
+      "trimmed_units": 0
+    },
+    "matching": {
+      "caliper_logit": 0.1833663826911542,
+      "ci": [
+        1.6717811803905773,
+        1.9801360386122902
+      ],
+      "estimand": "ATT (matched treated)",
+      "estimate": 1.8259586095014337,
+      "matched_pairs": 415,
+      "se_note": "paired-difference SE; ignores PS estimation and matching discrepancy (Abadie-Imbens would be larger)",
+      "se_paired": 0.07866339908640584,
+      "unmatched_treated": 221
+    },
+    "propensity_model": {
+      "coefficients_standardised": {
+        "X1": 0.7791320194576622,
+        "X2": -0.4751667222021175,
+        "intercept": 0.1436787531718514
+      },
+      "converged": true,
+      "extreme_ps_count": 0,
+      "ps_range_control": [
+        0.051973580812454956,
+        0.9027809469207703
+      ],
+      "ps_range_treated": [
+        0.12970036228459453,
+        0.9562955709880553
+      ],
+      "separation_warning": null
+    }
+  },
+  "sensitivity_evalue_hypothetical": {
+    "assumptions": [
+      "E-value: minimum strength (risk-ratio scale) an unmeasured confounder would need with BOTH treatment and outcome, beyond measured covariates, to explain away the estimate",
+      "Rosenbaum bounds assume matched pairs and a hidden bias that changes treatment-assignment odds by at most Gamma within pairs"
+    ],
+    "e_value": 3.037855260454431,
+    "e_value_ci_limit": 1.9999999999999998,
+    "risk_ratio": 0.55
+  },
+  "true_ate": 1.76
+}

@@ -305,6 +305,54 @@ class TestExperiments(SiaTestCase):
                            "steps": 100, "seed": 2})
         self.assertEqual(sum(r["final"][k] for k in "SIR"), 200)
 
+    def test_sir_standard_mass_action_final_size(self):
+        # Regression (Phase III phys-02): beta/gamma are textbook rates
+        # with incidence beta*S*I/N and R0=beta/gamma.  The old
+        # unnormalised per-contact beta infected ~everyone even at
+        # R0=0.5.  Final-size equation z = 1 - exp(-R0*z); R0=3 gives
+        # z ~= 0.9405 (attack rate for negligible initial infected).
+        lo, hi = 0.0, 1.0
+        for _ in range(200):
+            mid = (lo + hi) / 2
+            if mid < 1 - math.exp(-3 * mid):
+                lo = mid
+            else:
+                hi = mid
+        z = (lo + hi) / 2
+        self.assertAlmostEqual(z, 0.9405, delta=0.001)
+        r = self.run_tool("sia.simulation.sir",
+                          {"beta": 0.3, "gamma": 0.1,
+                           "population": 100000, "steps": 300, "seed": 42,
+                           "initial_infected": 10})
+        self.assertAlmostEqual(r["R0"], 3.0)
+        self.assertEqual(r["final"]["I"], 0)  # epidemic finished
+        self.assertEqual(sum(r["final"][k] for k in "SIR"), 100000)
+        self.assertAlmostEqual(r["ever_infected_fraction"], z, delta=0.01)
+        # Subcritical R0=0.5 must die out, not infect ~everyone.
+        r = self.run_tool("sia.simulation.sir",
+                          {"beta": 0.05, "gamma": 0.1,
+                           "population": 100000, "steps": 300, "seed": 7,
+                           "initial_infected": 10})
+        self.assertAlmostEqual(r["R0"], 0.5)
+        self.assertEqual(r["final"]["I"], 0)
+        self.assertLess(r["ever_infected_fraction"], 0.01)
+        # Rates, not probabilities: beta/gamma may exceed 1 and the
+        # same R0 gives the same final size on a rescaled clock.
+        r = self.run_tool("sia.simulation.sir",
+                          {"beta": 3.0, "gamma": 1.0,
+                           "population": 100000, "steps": 100, "seed": 42,
+                           "initial_infected": 10})
+        self.assertAlmostEqual(r["R0"], 3.0)
+        self.assertEqual(r["final"]["I"], 0)
+        self.assertAlmostEqual(r["ever_infected_fraction"], z, delta=0.01)
+        with self.assertRaises(ValidationError):
+            self.lab.invoke("sia.simulation.sir",
+                            {"beta": -0.3, "gamma": 0.1})
+        with self.assertRaises(ValidationError):
+            self.lab.invoke("sia.simulation.sir",
+                            {"beta": 0.3, "gamma": 0.1, "population": 10,
+                             "initial_infected": 11})
+
     def test_data_code_benchmark_viz(self):
         csv_text = "a,b\n1,x\n2,y\n2,y\n,missing\n"
         r = self.run_tool("sia.data.csv_profile", {"csv_text": csv_text})

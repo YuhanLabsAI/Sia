@@ -1,0 +1,261 @@
+{
+  "generated_at_iso": "2026-12-28T13:34:25Z",
+  "measurements": {
+    "cold_import_and_registry_s": {
+      "median": 0.8631899279998834,
+      "runs": [
+        0.8528086859998893,
+        0.9077648009999848,
+        0.8631899279998834
+      ]
+    },
+    "rss_mb_after_import": 112.04296875,
+    "invoke_overhead_ms_per_call": 0.08844917500027805,
+    "integrate_n1000_s": {
+      "median": 0.007375493000154165,
+      "runs": [
+        0.007885879000014029,
+        0.007375493000154165,
+        0.007254001000092103
+      ],
+      "value": 0.9327619506158276
+    },
+    "integrate_n10000_s": {
+      "median": 0.07249317900004826,
+      "runs": [
+        0.07254450599998563,
+        0.07249317900004826,
+        0.0710948720000033
+      ],
+      "value": 0.93276195057872
+    },
+    "integrate_n100000_s": {
+      "median": 0.7189760889998524,
+      "runs": [
+        0.7049962690000484,
+        0.7280369300001439,
+        0.7189760889998524
+      ],
+      "value": 0.9327619505787065
+    },
+    "tfidf_1000_docs_s": {
+      "median": 0.020882604000007632,
+      "runs": [
+        0.020882604000007632,
+        0.018447650999860343
+      ]
+    },
+    "hybrid_lsa_1000_docs_s": {
+      "median": 5.170840621000025,
+      "runs": [
+        5.170840621000025
+      ],
+      "method": "hybrid TF-IDF lexical + local LSA cosine"
+    },
+    "dedup_1000_records_s": {
+      "median": 0.06433743499997036,
+      "runs": [
+        0.021671456999911243,
+        0.06433743499997036
+      ],
+      "kept": 900
+    },
+    "tfidf_10000_docs_s": {
+      "median": 0.21666153099999974,
+      "runs": [
+        0.21666153099999974,
+        0.21214616700012812
+      ]
+    },
+    "dedup_10000_records_s": {
+      "median": 0.46608775799995783,
+      "runs": [
+        0.4051772630000414,
+        0.46608775799995783
+      ],
+      "kept": 9000
+    },
+    "citation_graph_50k_edges_s": {
+      "median": 0.5202696809999452,
+      "runs": [
+        0.5005140570001458,
+        0.5202696809999452
+      ],
+      "nodes": 50000
+    },
+    "graph_cpu_inprocess_4_nodes": {
+      "serial_s": 0.8845381799999359,
+      "parallel_threads_s": 0.9453176800000165,
+      "speedup": 0.9357046828955113,
+      "note": "In-process tools share the GIL; expect ~1x for CPU work."
+    },
+    "graph_sandbox_4_nodes": {
+      "serial_s": 2.3192744440000297,
+      "parallel_threads_s": 0.6272876570001245,
+      "speedup": 3.6973060415240555,
+      "note": "Sandbox nodes are subprocesses; threads only wait."
+    },
+    "checkpoint_20_nodes_s": {
+      "median": 0.0009156040000561916,
+      "runs": [
+        0.0012983169999642996,
+        0.0009156040000561916,
+        0.0008668909999869356
+      ],
+      "bytes": 23718
+    },
+    "resume_load_s": {
+      "median": 0.00023609400000168534,
+      "runs": [
+        0.0003504759999941598,
+        0.00023609400000168534,
+        0.0002059179998923355
+      ]
+    },
+    "failure_recovery": {
+      "failure": "ValidationError: disallowed expression element: Call(func=Name(id='undefined_name', ctx=Load()), args=[Name(id='x', ctx=Load())]",
+      "results_kept_after_failure": [
+        "_error",
+        "a"
+      ],
+      "status_after_fix_and_resume": "completed",
+      "completed": [
+        "a",
+        "b"
+      ],
+      "note": "Completed nodes are not re-run on resume (pending excludes results); the failed node is retried."
+    },
+    "cancellation": {
+      "cancel_requested_after_s": 0.5012158900001396,
+      "execute_returned_after_s": 3.0900083789999826,
+      "final_status": "cancelled",
+      "completed": [
+        "slow"
+      ],
+      "note": "Running node is NOT interrupted; cancellation takes effect between batches. 'after' never ran."
+    },
+    "sandbox_memory_cap_256mb_alloc_600mb": {
+      "ok": false,
+      "error": "MemoryError: ",
+      "wall_s": 0.07515453099995284,
+      "stdout_returned_chars": 0
+    },
+    "sandbox_timeout_2s_busy_loop": {
+      "ok": false,
+      "error": "timeout after 2.0s",
+      "wall_s": 2.01280180699996,
+      "stdout_returned_chars": 0
+    },
+    "sandbox_output_flood_200mb": {
+      "ok": false,
+      "error": "process exited rc=120 without a result",
+      "wall_s": 0.9361278249998577,
+      "stdout_returned_chars": 4000
+    },
+    "literature_cache_hit_s": {
+      "median": 5.225900008554163e-05,
+      "runs": [
+        0.00020467700005610823,
+        7.613399998263048e-05,
+        5.225900008554163e-05,
+        4.979499999535619e-05,
+        4.169199996795214e-05
+      ],
+      "cache_hit": true
+    },
+    "csv_profile_200k_rows_s": {
+      "median": 0.8801002140000946,
+      "runs": [
+        0.8801002140000946
+      ],
+      "result_keys": [
+        "columns",
+        "row_count"
+      ]
+    },
+    "rss_mb_peak": 259.40234375
+  },
+  "hardware": {
+    "base": {
+      "cpu_architecture": "x86_64",
+      "cpu_count": 4,
+      "memory_total_bytes": 8386318336,
+      "gpu_detected": false,
+      "gpu_note": "No GPU detected on this machine; CPU execution only. CUDA/ROCm/Metal compatibility is NOT claimed.",
+      "os": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+      "python": "3.12.3",
+      "optional_backends": {
+        "numpy": "1.26.4",
+        "scipy": "1.11.4",
+        "sympy": "1.12",
+        "stdlib": true
+      },
+      "disk_free_bytes": 137081225216
+    },
+    "cpu_topology": {
+      "model": "AMD EPYC 9D25 126-Core Processor",
+      "logical_cpus": 4,
+      "physical_packages_detected": 1,
+      "physical_cores_detected": 4,
+      "affinity_cpus": 4,
+      "load_average": [
+        2.3125,
+        2.29736328125,
+        1.263671875
+      ]
+    },
+    "memory": {
+      "total_bytes": 8386318336,
+      "available_bytes": 854249472,
+      "swap_total_bytes": 1073737728
+    },
+    "storage": {
+      "path": "/home/hatch/workspace/sia-lab",
+      "total_bytes": 161042399232,
+      "free_bytes": 137081225216
+    },
+    "gpu": {
+      "detected": [],
+      "any_detected": false,
+      "validated_accelerators": [],
+      "note": "Detection is NOT validation: CUDA/ROCm/Metal support is not claimed until a backend actually runs a kernel on the device."
+    },
+    "container_runtimes": {
+      "docker": {
+        "present": false,
+        "path": null
+      },
+      "podman": {
+        "present": false,
+        "path": null
+      },
+      "kubectl": {
+        "present": false,
+        "path": null
+      }
+    },
+    "running_in_container_detected": false,
+    "slurm": {
+      "present": false,
+      "commands": {
+        "sbatch": false,
+        "squeue": false,
+        "sinfo": false
+      }
+    },
+    "platform": {
+      "system": "Linux",
+      "release": "7.0.0-58-generic",
+      "machine": "x86_64",
+      "python": "3.12.3"
+    }
+  },
+  "conditions": {
+    "load_average_at_start": [
+      1.9384765625,
+      2.2080078125,
+      1.2626953125
+    ],
+    "note": "Shared VM; other agents may contend for CPU/memory. Medians of repeated runs; treat as order-of-magnitude, not benchmark-grade isolation."
+  }
+}

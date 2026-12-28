@@ -59,7 +59,7 @@
   {
    "id": "task-contract",
    "capability": "Task contract: task.md + sealed evaluator + baseline + typed rubrics",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "Partial: experiment-design tools, integrity check; no contract schema",
    "decision": "new-instrument",
    "priority": "high",
@@ -68,7 +68,7 @@
   {
    "id": "task-drafting-qualification",
    "capability": "Evaluator/scaffold qualification and bounded repair gates",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "None; no evaluator qualification checks",
    "decision": "new-instrument",
    "priority": "high",
@@ -77,7 +77,7 @@
   {
    "id": "idea-ledger",
    "capability": "Idea cycles with idea bundles + target rubrics + attempt history",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "Hypothesis registry + innovation scoring; no idea/rubric ledger",
    "decision": "new-instrument",
    "priority": "high",
@@ -86,7 +86,7 @@
   {
    "id": "candidate-iteration",
    "capability": "Candidate program iteration/editing loop",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "Host agent edits; Sia has code analysis + sandbox, no candidate registry",
    "decision": "new-instrument",
    "priority": "medium",
@@ -95,7 +95,7 @@
   {
    "id": "evaluator-harness",
    "capability": "Harness-evaluated attempts against sealed evaluator",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "Sandbox execution + benchmark; no sealed-evaluator harness",
    "decision": "new-instrument",
    "priority": "high",
@@ -104,7 +104,7 @@
   {
    "id": "evaluation-evidence-schema",
    "capability": "evaluation_evidence.json schema v1, verified vs unverified fields",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "Artifact hashing + manifests; no episode evidence schema",
    "decision": "new-instrument",
    "priority": "high",
@@ -113,7 +113,7 @@
   {
    "id": "rubric-verification",
    "capability": "Rubric verification per stage (implementation/metric rubrics)",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "Peer-review checklist scoring only",
    "decision": "new-instrument",
    "priority": "high",
@@ -122,7 +122,7 @@
   {
    "id": "baselines-ablations",
    "capability": "Baselines/ablations generation, selection, replications, aggregation",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "sia.sensitivity.ablation deltas from supplied scores only",
    "decision": "new-instrument",
    "priority": "high",
@@ -131,7 +131,7 @@
   {
    "id": "cross-task-generalization",
    "capability": "Cross-task variant evaluation (extra tasks)",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "None",
    "decision": "new-instrument",
    "priority": "medium",
@@ -140,7 +140,7 @@
   {
    "id": "final-sealed-evaluation",
    "capability": "Sealed final evaluation + qualification policy",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "None; holdout listed not-yet-implemented",
    "decision": "new-instrument",
    "priority": "high",
@@ -149,7 +149,7 @@
   {
    "id": "no-winner-selection",
    "capability": "No-winner / negative-results selection with provenance manifest",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "None explicit",
    "decision": "new-instrument",
    "priority": "medium",
@@ -158,7 +158,7 @@
   {
    "id": "posthoc-analysis",
    "capability": "Post-hoc analysis candidate generation/selection/execution",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "Statistics/sensitivity tools; no analysis-candidate registry",
    "decision": "new-instrument",
    "priority": "medium",
@@ -167,7 +167,7 @@
   {
    "id": "claims-grounding",
    "capability": "Claims-grounding file + evidence audit for manuscripts",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "Claim/evidence graph + structure check; no grounding-file audit",
    "decision": "new-instrument",
    "priority": "high",
@@ -176,7 +176,7 @@
   {
    "id": "paper-compile-gates",
    "capability": "LaTeX compile + validation gates, venue templates",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "Writing structure check only; no compile gate",
    "decision": "adapter",
    "priority": "medium",
@@ -185,7 +185,7 @@
   {
    "id": "reference-retrieval",
    "capability": "Reference retrieval (Semantic Scholar/OpenAlex/Scholarly) to BibTeX + provenance",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "OpenAlex/Crossref/arXiv search (permission-gated, not live-tested); no BibTeX, no Semantic Scholar",
    "decision": "adapter",
    "priority": "high",
@@ -194,7 +194,7 @@
   {
    "id": "parallel-workers",
    "capability": "Parallel investigation workers with shared/isolated memory",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "Threaded graph execution; no worker pool or memory sync",
    "decision": "independent",
    "priority": "low",
@@ -203,7 +203,7 @@
   {
    "id": "checkpoint-resume-publication",
    "capability": "Checkpoints, phase resume, atomic fail-closed publication",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "Graph checkpoint/resume + workspace hash export; no publication journal",
    "decision": "independent",
    "priority": "medium",
@@ -212,7 +212,7 @@
   {
    "id": "cost-ledger",
    "capability": "Usage/cost ledger with reported-vs-estimated provenance",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "None",
    "decision": "new-instrument",
    "priority": "medium",
@@ -221,7 +221,7 @@
   {
    "id": "gpu-lease-quarantine",
    "capability": "GPU discovery, exact allocation, lease/quarantine/recovery",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "Hardware discovery + budget; no GPU validation (blocked)",
    "decision": "independent",
    "priority": "low",
@@ -230,7 +230,7 @@
   {
    "id": "docker-per-phase",
    "capability": "Docker container per phase as default runtime",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "Subprocess sandbox (process isolation only)",
    "decision": "adapter",
    "priority": "low",
@@ -239,7 +239,7 @@
   {
    "id": "doctor-preflight",
    "capability": "Doctor/preflight checks before spending compute",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "sia.validation.run self-check + hardware discovery",
    "decision": "new-instrument",
    "priority": "medium",
@@ -248,7 +248,7 @@
   {
    "id": "run-inspector-ui",
    "capability": "Run Inspector web UI (FastAPI + Vite/React)",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "REST API + CLI; no UI",
    "decision": "independent",
    "priority": "low",
@@ -257,7 +257,7 @@
   {
    "id": "research-memory-log",
    "capability": "Append-only memory.md / idea memory across steps and workers",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "Workspace objectives/decisions/limitations; no append-only research log instrument",
    "decision": "new-instrument",
    "priority": "medium",
@@ -266,7 +266,7 @@
   {
    "id": "failure-diagnostics",
    "capability": "Failure diagnostics, degraded non-gating phase reporting",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "Structured errors; no failure taxonomy record",
    "decision": "new-instrument",
    "priority": "medium",
@@ -275,7 +275,7 @@
   {
    "id": "immutable-task-snapshot",
    "capability": "Immutable run-local task snapshot; examples never modified",
-   "source": "sia-discovery-instruments",
+   "source": "upstream-prior-autonomous-system",
    "sia_state": "Workspace artifacts with hashes; no snapshot instrument",
    "decision": "new-instrument",
    "priority": "medium",
@@ -408,5 +408,5 @@
    "acceptance_criteria": "Seeded allocation reproducibility test; balance diagnostics"
   }
  ],
- "version_note": "Historical Phase II audit artifact (2026-12-28). 'version' 0.1.0 refers to the audited upstream/baseline state (Sia 0.1.0 baseline / Sia's discovery instruments agentic-scientist 0.1.0), not the current Sia package version (0.2.0). Capability statements describe the baseline at audit time; current state is in README.md, KNOWN_LIMITATIONS.md and schemas/tool-registry.json."
+ "version_note": "Historical Phase II audit artifact (2026-12-28). 'version' 0.1.0 refers to the audited upstream/baseline state (Sia 0.1.0 baseline / a prior autonomous research system prior-autonomous-system 0.1.0), not the current Sia package version (0.2.0). Capability statements describe the baseline at audit time; current state is in README.md, KNOWN_LIMITATIONS.md and schemas/tool-registry.json."
 }

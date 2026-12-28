@@ -1,0 +1,96 @@
+{
+  "queries": {
+    "q1_dl_vs_reml": "DerSimonian Laird vs REML tau squared estimator meta-analysis comparison study",
+    "q2_hartung_knapp": "Hartung Knapp adjustment random effects meta-analysis confidence interval coverage simulation",
+    "q3_prediction_interval": "prediction interval random effects meta-analysis heterogeneity interpretation Higgins"
+  },
+  "records": [
+    {
+      "title": "REML vs DerSimonian-Laird Tau2: Pick the Right Estimator",
+      "url": "https://researchgold.org/blog/reml-vs-dersimonian-laird-tau-squared-estimator",
+      "query": "q1_dl_vs_reml",
+      "type": "blog_guide"
+    },
+    {
+      "title": "Fixed-effect or random-effects meta-analysis?",
+      "url": "https://catobio.com/guides/fixed-effect-or-random-effects-meta-analysis",
+      "query": "q1_dl_vs_reml",
+      "type": "blog_guide"
+    },
+    {
+      "title": "Table 5. Sensitivity, subgroup, robustness summary (Brain Sciences)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13604133/table/brainsci-16-00972-t005/",
+      "query": "q1_dl_vs_reml",
+      "type": "article_fragment_table"
+    },
+    {
+      "title": "Machine learning models for adverse drug reaction prediction. A systematic review and three-level multilevel meta-analysis",
+      "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2026.1906920/pdf",
+      "query": "q1_dl_vs_reml",
+      "type": "clinical_application",
+      "year": 2026,
+      "doi": "10.3389/fphar.2026.1906920"
+    },
+    {
+      "title": "Heterogeneity: Q, I-squared, and tau-squared",
+      "url": "https://econometrics.com/learn/meta-analysis-power/04-heterogeneity",
+      "query": "q1_dl_vs_reml",
+      "type": "blog_guide"
+    },
+    {
+      "title": "Random effects meta-analysis: Coverage performance of 95% confidence and prediction intervals following REML estimation",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5157768/",
+      "query": "q2_hartung_knapp",
+      "type": "peer_reviewed_methodological",
+      "year": 2017,
+      "doi": "10.1002/sim.7140"
+    },
+    {
+      "title": "Hartung-Knapp Adjustment in Random-Effects Meta-Analysis",
+      "url": "https://metricgate.com/docs/hartung-knapp-adjustment/",
+      "query": "q2_hartung_knapp",
+      "type": "blog_guide"
+    },
+    {
+      "title": "Hartung-Knapp-Sidik-Jonkman approach and its modification for random-effects meta-analysis with few studies",
+      "url": "https://pdfs.assets.alphaxiv.org/1508.01227v3.pdf",
+      "query": "q2_hartung_knapp",
+      "type": "peer_reviewed_methodological"
+    },
+    {
+      "title": "How to quantify between-study heterogeneity in single-arm evidence synthesis? It depends!",
+      "url": "https://link.springer.com/article/10.1186/s13643-025-02831-1",
+      "query": "q2_hartung_knapp",
+      "type": "peer_reviewed_methodological",
+      "doi": "10.1186/s13643-025-02831-1"
+    },
+    {
+      "title": "Interpreting I2 Heterogeneity: Q, tau2, Prediction Intervals",
+      "url": "https://srlengine.com/en/guides/i2-heterogeneity-interpretation",
+      "query": "q3_prediction_interval",
+      "type": "blog_guide"
+    },
+    {
+      "title": "The Confidence Interval Answers the Wrong Question: Why Every Meta-Analysis Needs a Prediction Interval",
+      "url": "https://www.mh-analytics.eu/blog/2026-05-28-prediction-interval-meta-analysis",
+      "query": "q3_prediction_interval",
+      "type": "blog_guide"
+    },
+    {
+      "title": "Assessing the properties of the prediction interval in random-effects meta-analysis",
+      "url": "https://core-varnish-new.prod.aop.cambridge.org/core/journals/research-synthesis-methods/article/assessing-the-properties-of-the-prediction-interval-in-randomeffects-metaanalysis/2AB38E25F6E8A97FBD6CD13971AAC70E",
+      "query": "q3_prediction_interval",
+      "type": "peer_reviewed_methodological",
+      "year": 2026,
+      "doi": "10.1017/rsm.2025.10055"
+    },
+    {
+      "title": "Assessing the properties of the prediction interval in random-effects meta-analysis",
+      "url": "https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/2AB38E25F6E8A97FBD6CD13971AAC70E/S1759287925100550a.pdf/assessing_the_properties_of_the_prediction_interval_in_randomeffects_metaanalysis.pdf",
+      "query": "q3_prediction_interval",
+      "type": "peer_reviewed_methodological",
+      "year": 2026,
+      "doi": "10.1017/rsm.2025.10055"
+    }
+  ]
+}

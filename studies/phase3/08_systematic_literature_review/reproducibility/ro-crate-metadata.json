@@ -1,0 +1,168 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.1"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "datePublished": "2026-12-28",
+      "description": "What do methodological studies conclude about DL vs REML tau2, Hartung-Knapp intervals, and prediction intervals in random-effects meta-analysis?",
+      "hasPart": [
+        {
+          "@id": "REPORT.md"
+        },
+        {
+          "@id": "config.json"
+        },
+        {
+          "@id": "data/search_corpus.json"
+        },
+        {
+          "@id": "environment.json"
+        },
+        {
+          "@id": "evidence.json"
+        },
+        {
+          "@id": "execution_graph.json"
+        },
+        {
+          "@id": "figures/prisma_flow.svg"
+        },
+        {
+          "@id": "reproducibility/package.json"
+        },
+        {
+          "@id": "results.json"
+        },
+        {
+          "@id": "run.log"
+        },
+        {
+          "@id": "run_study.py"
+        },
+        {
+          "@id": "study_meta.json"
+        },
+        {
+          "@id": "tables/prisma_counts.csv"
+        }
+      ],
+      "license": "Apache-2.0",
+      "name": "Pilot systematic literature review: tau2 estimators, Hartung-Knapp and prediction intervals"
+    },
+    {
+      "@id": "REPORT.md",
+      "@type": "File",
+      "contentSize": "5807",
+      "encodingFormat": "text/markdown",
+      "name": "REPORT.md",
+      "sha256": "358b44a1e2dc21e9a3a666e836dbd46382e648adef2e3498316812a013d95fa6"
+    },
+    {
+      "@id": "config.json",
+      "@type": "File",
+      "contentSize": "825",
+      "encodingFormat": "application/json",
+      "name": "config.json",
+      "sha256": "39715612d9a412db5ad414e2cc8aab3e111164f01ab565b38d85266b1da639c1"
+    },
+    {
+      "@id": "data/search_corpus.json",
+      "@type": "File",
+      "contentSize": "4421",
+      "encodingFormat": "application/json",
+      "name": "search_corpus.json",
+      "sha256": "a22d97d6da44c15998ea0adc960ce16a89012c907f634aab544f47e1f48f1ca6"
+    },
+    {
+      "@id": "environment.json",
+      "@type": "File",
+      "contentSize": "755",
+      "encodingFormat": "application/json",
+      "name": "environment.json",
+      "sha256": "e3d3003a5f09b74c70f2ba7cc499ff363f758659bbf692338de8cc386804406f"
+    },
+    {
+      "@id": "evidence.json",
+      "@type": "File",
+      "contentSize": "2795",
+      "encodingFormat": "application/json",
+      "name": "evidence.json",
+      "sha256": "f854912f958bfc62c6b917abe6faf13e924806cda7b1116563abdc0b9ef86085"
+    },
+    {
+      "@id": "execution_graph.json",
+      "@type": "File",
+      "contentSize": "1921",
+      "encodingFormat": "application/json",
+      "name": "execution_graph.json",
+      "sha256": "e47a8a31780a9e4d414521602a9123f15e37bc196d013a268759f37701c5e3e2"
+    },
+    {
+      "@id": "figures/prisma_flow.svg",
+      "@type": "File",
+      "contentSize": "2006",
+      "encodingFormat": "image/svg+xml",
+      "name": "prisma_flow.svg",
+      "sha256": "1c25f9e18d06a27b1e835b3a43367a2d35a799b59dd8b19a12bda745da4533d0"
+    },
+    {
+      "@id": "reproducibility/package.json",
+      "@type": "File",
+      "contentSize": "1699",
+      "encodingFormat": "application/json",
+      "name": "package.json",
+      "sha256": "082207e793d2929a1d73e24dd11744e557e7d3aaa3b51ec1a45496b11c37a403"
+    },
+    {
+      "@id": "results.json",
+      "@type": "File",
+      "contentSize": "9501",
+      "encodingFormat": "application/json",
+      "name": "results.json",
+      "sha256": "91d3b95463bbfb46b0b554f94198aec5996aa41375dd4b67982a03f732cde4da"
+    },
+    {
+      "@id": "run.log",
+      "@type": "File",
+      "contentSize": "434",
+      "encodingFormat": "text/plain",
+      "name": "run.log",
+      "sha256": "3fed43b9b37256495864ebcdc55ef66983ae1e6df74204379bb51288c6a36372"
+    },
+    {
+      "@id": "run_study.py",
+      "@type": "File",
+      "contentSize": "16413",
+      "encodingFormat": "text/plain",
+      "name": "run_study.py",
+      "sha256": "9e7a812a7107d2c95c6460040b38981c468e082511f3b8cdd923583c63115153"
+    },
+    {
+      "@id": "study_meta.json",
+      "@type": "File",
+      "contentSize": "1481",
+      "encodingFormat": "application/json",
+      "name": "study_meta.json",
+      "sha256": "c1c25e8ae29d1d86cc14a28bdd3de1ddf414940abc455c930ac29b9f915f9e8c"
+    },
+    {
+      "@id": "tables/prisma_counts.csv",
+      "@type": "File",
+      "contentSize": "117",
+      "encodingFormat": "text/csv",
+      "name": "prisma_counts.csv",
+      "sha256": "e71fb5f53484d47fbb4962b5b8e195512efc31d228091c23e0dcd95de08060b9"
+    }
+  ]
+}

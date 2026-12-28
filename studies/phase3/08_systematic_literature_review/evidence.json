@@ -1,0 +1,65 @@
+{
+  "records": [
+    {
+      "claim_id": "c1-synthesis",
+      "description": "Hartung-Knapp performs well for CI coverage across scenarios, outperforming alternatives when heterogeneity is large / study sizes similar; coverage slightly low when I2<30% and sizes vary.",
+      "id": "ev01",
+      "limitations": [
+        "snippet-level extraction; full text BLOCKED"
+      ],
+      "locator": "abstract snippet in search result",
+      "recorded": "2026-12-28",
+      "source_id": "10.1002/sim.7140",
+      "stance": "supports"
+    },
+    {
+      "claim_id": "c2-synthesis",
+      "description": "Conventional prediction intervals are only valid when heterogeneity is large (I2>30%) and study sizes similar; otherwise coverage is far too low — caution advised.",
+      "id": "ev02",
+      "limitations": [
+        "snippet-level extraction; full text BLOCKED"
+      ],
+      "locator": "abstract snippet in search result",
+      "recorded": "2026-12-28",
+      "source_id": "10.1002/sim.7140",
+      "stance": "supports"
+    },
+    {
+      "claim_id": "c3-synthesis",
+      "description": "HKSJ works well with comparable precisions but exceeds nominal error when SEs vary considerably; modified Knapp-Hartung is more conservative and recommended with few studies of varying precision.",
+      "id": "ev03",
+      "limitations": [
+        "snippet-level extraction; full text BLOCKED"
+      ],
+      "locator": "abstract snippet in search result",
+      "recorded": "2026-12-28",
+      "source_id": "Hartung-Knapp-Sidik-Jonkman approach and its modification (Rover, Knapp & Friede)",
+      "stance": "supports"
+    },
+    {
+      "claim_id": "c4-synthesis",
+      "description": "Higgins-Thompson-Spiegelhalter prediction interval cannot keep nominal mean coverage with few studies; parametric bootstrap can; single-PI interpretation as covering 95% of true effects is not valid.",
+      "id": "ev04",
+      "limitations": [
+        "snippet-level extraction; full text BLOCKED"
+      ],
+      "locator": "abstract/highlights snippet in search result",
+      "recorded": "2026-12-28",
+      "source_id": "10.1017/rsm.2025.10055",
+      "stance": "supports"
+    },
+    {
+      "claim_id": "c5-synthesis",
+      "description": "Heterogeneity-variance estimator choice in single-arm synthesis depends on setting (simulation comparison of seven estimators).",
+      "id": "ev05",
+      "limitations": [
+        "snippet-level extraction; full text BLOCKED"
+      ],
+      "locator": "abstract snippet in search result; direction of recommendation NOT extracted (snippet truncated) — labelled incomplete, not guessed",
+      "recorded": "2026-12-28",
+      "source_id": "10.1186/s13643-025-02831-1",
+      "stance": "supports"
+    }
+  ],
+  "study_id": "phase3-08-systematic-literature-review"
+}

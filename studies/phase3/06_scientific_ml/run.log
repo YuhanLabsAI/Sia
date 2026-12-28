@@ -1,0 +1,18 @@
+n01 sia.sealed.seal ok — seal final evaluator+dataset before scoring
+n02 sia.stats.cross_validation ok — CV baseline: mean only
+CV mean_only: RMSE=0.5392 R2=-0.0060
+n03 sia.stats.cross_validation ok — 5-fold CV (ridge): raw_L_mass
+CV raw_L_mass: RMSE=0.0694 R2=0.9833
+n04 sia.stats.cross_validation ok — 5-fold CV (ridge): raw_L_only
+CV raw_L_only: RMSE=0.0693 R2=0.9834
+n05 sia.stats.cross_validation ok — 5-fold CV (ridge): physics_sqrtL
+CV physics_sqrtL: RMSE=0.0357 R2=0.9956
+n06 sia.stats.cross_validation ok — 5-fold CV (ridge): physics_sqrtL_mass
+CV physics_sqrtL_mass: RMSE=0.0357 R2=0.9956
+n07 sia.stats.cross_validation FAILED (ValidationError: model must be mean|linear|ridge) — recorded as negative result
+physics+mass coef: intercept=0.0008 sqrtL=2.0049 (theory 2.0061) mass=0.00000 (theory 0)
+n08 sia.sealed.verify ok — verify seal intact before final evaluation
+n09 sia.sealed.final_evaluate ok — sealed final: physics vs raw baseline
+n10 sia.stats.calibration ok — calibration of threshold classifier on final
+n11 sia.ablation.analyze ok — ablation: mass vs physics feature contribution (CV RMSE)
+n12 sia.evidence.graph_audit ok — structural audit of claim-evidence graph
