@@ -148,7 +148,7 @@ def list_items(b, kind):
     return items
 
 
-SKIP_PREFIXES = ("**Yuhan Labs**", "*Building AI", "28 December", "Repository:")
+SKIP_PREFIXES = ("**Yusuf Hany**", "*Yuhan Labs*", "*Building AI", "28 December", "Repository:")
 
 
 def to_tex(md):
@@ -159,7 +159,7 @@ def to_tex(md):
         r"\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}",
         r"\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}",
         r"\title{" + inline_tex(TITLE) + "}",
-        r"\author{Yuhan Labs}",
+        r"\author{Yusuf Hany \\ \small Yuhan Labs}",
         r"\date{28 December 2026 \\ Sia version 0.3.0"
         r" \textperiodcentered{} Sia Research Protocol (SRP) 1.0}",
         r"\begin{document}", r"\maketitle",
@@ -280,8 +280,10 @@ def to_html(md):
         head = b[0]
         if head.startswith("# "):
             out.append(f"<h1>{inline_html(head[2:].strip())}</h1>"); continue
-        if head.startswith("**Yuhan Labs**"):
-            out.append("<p class='author'>Yuhan Labs</p>"); continue
+        if head.startswith("**Yusuf Hany**"):
+            out.append("<p class='author'>Yusuf Hany</p><p class='meta'>Yuhan Labs</p>"); continue
+        if head.startswith("*Yuhan Labs*"):
+            continue
         if head.startswith("*Building AI"):
             out.append(f"<p class='tagline'>{inline_html(head.strip('*'))}</p>"); continue
         if head.startswith("28 December") or head.startswith("Repository:"):

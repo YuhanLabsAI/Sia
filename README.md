@@ -221,5 +221,5 @@ If you use Sia in research, please cite it using the metadata in
 [`CITATION.cff`](CITATION.cff) (GitHub renders a "Cite this repository"
 button from that file):
 
-> Yuhan Labs (2026). *Sia Research Lab* (Version 0.3.0) [Computer
+> Hany, Y. (2026). *Sia Research Lab* (Version 0.3.0) [Computer
 > software]. https://github.com/YuhanLabsAI/Sia

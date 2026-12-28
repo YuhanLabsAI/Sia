@@ -9,7 +9,7 @@ description = "Sia Research Lab: an agent-operated scientific laboratory toolkit
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}
-authors = [{name = "Yusuf Hany / Yuhan Labs"}]
+authors = [{name = "Yusuf Hany"}]
 keywords = ["research", "scientific-computing", "ai-agents", "srp", "mcp", "provenance", "reproducibility"]
 classifiers = [
     "Development Status :: 3 - Alpha",

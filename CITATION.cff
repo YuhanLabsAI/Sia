@@ -11,7 +11,9 @@ abstract: >-
   zero paid services.
 type: software
 authors:
-  - name: "Yuhan Labs"
+  - family-names: "Hany"
+    given-names: "Yusuf"
+    affiliation: "Yuhan Labs"
 version: "0.3.0"
 date-released: "2026-12-28"
 license: Apache-2.0
