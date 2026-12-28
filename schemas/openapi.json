@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Sia Research Lab API",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Agent-operated scientific laboratory. Repository: https://github.com/YuhanLabsAI/Sia. SRP wire protocol_version 1.0; POST /srp reaches every operation, convenience routes mirror a subset. Local-first: binds 127.0.0.1 by default; set $SIA_REST_TOKEN before any non-loopback bind (enforced).",
     "x-sia-counts": {
       "engines": 50,

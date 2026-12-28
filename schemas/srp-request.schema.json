@@ -55,5 +55,5 @@
       "description": "Echoed in the response; server-generated if absent"
     }
   },
-  "description": "SRP 1.0 request: 29 operations (package 1.0.0)."
+  "description": "SRP 1.0 request: 29 operations (package 1.0.1)."
 }

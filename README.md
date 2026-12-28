@@ -12,7 +12,7 @@
 
 [![CI](https://github.com/YuhanLabsAI/Sia/actions/workflows/ci.yml/badge.svg)](https://github.com/YuhanLabsAI/Sia/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-black.svg)](LICENSE)
-[![Version: 1.0.0](https://img.shields.io/badge/version-1.0.0-black.svg)](CHANGELOG.md)
+[![Version: 1.0.1](https://img.shields.io/badge/version-1.0.1-black.svg)](CHANGELOG.md)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-black.svg)](pyproject.toml)
 
 [Documentation](docs/index.md) · [Getting started](docs/getting-started.md) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
@@ -152,7 +152,7 @@ container; Docker is never required.
 ```bash
 git pull
 python3 -m pip install -e . --upgrade
-sia capabilities   # version 1.0.0, protocol_version 1.0
+sia capabilities   # version 1.0.1, protocol_version 1.0
 sia conformance    # SRP 1.0 conformance suite
 ```
 
@@ -252,5 +252,5 @@ If you use Sia in research, please cite it using the metadata in
 [`CITATION.cff`](CITATION.cff) (GitHub renders a "Cite this repository"
 button from that file):
 
-> Hany, Y. (2026). *Sia Research Lab* (Version 1.0.0) [Computer
+> Hany, Y. (2026). *Sia Research Lab* (Version 1.0.1) [Computer
 > software]. https://github.com/YuhanLabsAI/Sia

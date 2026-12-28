@@ -129,7 +129,7 @@ class TestEquivalence(unittest.TestCase):
             set(req["properties"]["operation"]["enum"]), set(OPERATIONS))
         with open(os.path.join(ROOT, "schemas", "openapi.json")) as fh:
             api = json.load(fh)
-        self.assertEqual(api["info"]["version"], "1.0.0")
+        self.assertEqual(api["info"]["version"], "1.0.1")
         self.assertEqual(
             set(api["components"]["schemas"]["InvokeRequest"]
                 ["properties"]["tool_id"]["enum"]),
@@ -139,7 +139,7 @@ class TestEquivalence(unittest.TestCase):
             snap = json.load(fh)
         self.assertEqual(snap["counts"]["srp_operations"],
                          len(OPERATIONS))
-        self.assertEqual(snap["version"], "1.0.0")
+        self.assertEqual(snap["version"], "1.0.1")
 
 
 class TestWorkspaceLongHorizon(unittest.TestCase):

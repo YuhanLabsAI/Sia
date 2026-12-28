@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1 — 2026-12-28
+
+- Fixed IV perfect-first-stage detection on Python 3.10/3.11: a
+  perfect first stage leaves floating-point residue (~1e-16) in the
+  residuals on those versions, so the first-stage F statistic was
+  reported as a huge finite value instead of infinity (null). The
+  check now uses a relative tolerance on the residuals. This patch
+  does not change any result in the 1.0.0 research paper, which
+  remains the 1.0.0 research record.
+
 ## 1.0.0 — 2026-12-28 (SRP 1.0 final)
 
 - SRP 1.0 contract frozen and self-describing: 29 operations (six

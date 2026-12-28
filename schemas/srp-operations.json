@@ -1,7 +1,7 @@
 {
   "protocol": "Sia Research Protocol (SRP)",
   "protocol_version": "1.0",
-  "package_version": "1.0.0",
+  "package_version": "1.0.1",
   "versioning": "Same-major protocol versions are accepted; a different major is rejected with version_mismatch, never silently reinterpreted. Minor additions (new operations/tools/optional params) are backwards compatible within a major version.",
   "request": {
     "operation": "string (enum below)",

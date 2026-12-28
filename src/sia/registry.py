@@ -131,7 +131,7 @@ class EngineSpec:
     name: str
     category: str
     purpose: str
-    version: str = "1.0.0"
+    version: str = "1.0.1"
 
     def to_dict(self):
         return asdict(self)
@@ -145,7 +145,7 @@ class ToolSpec:
     input_schema: dict
     output_schema: dict
     handler: object = field(repr=False, compare=False)
-    version: str = "1.0.0"
+    version: str = "1.0.1"
     permissions: list = field(default_factory=lambda: ["compute"])
     resources: dict = field(default_factory=lambda: {
         "cpu": "low", "memory_mb": 128, "gpu": False, "network": False,

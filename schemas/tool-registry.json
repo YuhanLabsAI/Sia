@@ -1,6 +1,6 @@
 {
   "title": "Sia tool registry snapshot",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "protocol_version": "1.0",
   "generated_from": "scripts/regenerate_schemas.py from the live registry",
   "counts": {
@@ -15,7 +15,7 @@
       "name": "Research Discovery Engine",
       "category": "discovery",
       "purpose": "Search legitimate scholarly sources via replaceable adapters (OpenAlex, Crossref, arXiv, Semantic Scholar, PubMed, Europe PMC, Unpaywall).",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.discovery.candidate_register",
         "sia.discovery.candidate_tree",
@@ -42,7 +42,7 @@
       "name": "Literature Review Engine",
       "category": "discovery",
       "purpose": "Deduplicate, screen (PRISMA) and chronologically organize literature.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.literature.chronology",
         "sia.literature.dedup",
@@ -54,7 +54,7 @@
       "name": "Citation Intelligence Engine",
       "category": "discovery",
       "purpose": "Traverse citation graphs and compute citation metrics.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.citation.metrics",
         "sia.citation.traverse",
@@ -69,7 +69,7 @@
       "name": "Semantic Search Engine",
       "category": "discovery",
       "purpose": "Rank local documents by relevance (TF-IDF lexical baseline; no mandatory embedding model).",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.retrieval.hybrid_rank",
         "sia.search.tfidf"
@@ -80,7 +80,7 @@
       "name": "Research Gap Engine",
       "category": "discovery",
       "purpose": "Detect candidate research gaps from keyword co-occurrence absence.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.gap.cooccurrence"
       ]
@@ -90,7 +90,7 @@
       "name": "Knowledge Graph Engine",
       "category": "knowledge",
       "purpose": "Structured scientific knowledge graph with path queries.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.knowledge.add_edge",
         "sia.knowledge.add_node",
@@ -102,7 +102,7 @@
       "name": "Evidence Engine",
       "category": "knowledge",
       "purpose": "Claim-evidence linking with stance, provenance and limitations.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.evidence.add",
         "sia.evidence.citation_validate",
@@ -118,7 +118,7 @@
       "name": "Fact Verification Engine",
       "category": "knowledge",
       "purpose": "Register classified claims and verify identifiers (DOI).",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.fact.add_claim",
         "sia.fact.verify_doi"
@@ -129,7 +129,7 @@
       "name": "Contradiction Engine",
       "category": "knowledge",
       "purpose": "Surface conflicting evidence and polarity-contradiction candidates.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.contradiction.scan"
       ]
@@ -139,7 +139,7 @@
       "name": "Knowledge Synthesis Engine",
       "category": "knowledge",
       "purpose": "Extractive, source-attributed synthesis of documents.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.synthesis.extractive"
       ]
@@ -149,7 +149,7 @@
       "name": "Hypothesis Engine",
       "category": "reasoning",
       "purpose": "Hypothesis registry with predictions and falsification criteria.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.hypothesis.register"
       ]
@@ -159,7 +159,7 @@
       "name": "Causal Inference Engine",
       "category": "reasoning",
       "purpose": "Effect estimation with explicit identification warnings.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.causal.adjustment_set",
         "sia.causal.aipw",
@@ -176,7 +176,7 @@
       "name": "Logic Engine",
       "category": "reasoning",
       "purpose": "Propositional logic: truth tables and bounded SAT.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.logic.sat",
         "sia.logic.truth_table"
@@ -187,7 +187,7 @@
       "name": "First Principles Engine",
       "category": "reasoning",
       "purpose": "Structured decomposition into known/assumed/unknown.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.first_principles.decompose"
       ]
@@ -197,7 +197,7 @@
       "name": "Uncertainty Engine",
       "category": "reasoning",
       "purpose": "Monte Carlo uncertainty propagation.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.uncertainty.monte_carlo"
       ]
@@ -207,7 +207,7 @@
       "name": "Symbolic Mathematics Engine",
       "category": "mathematics",
       "purpose": "Exact symbolic computation (SymPy when available) and dimensional analysis.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.formal.sympy_exact_ext",
         "sia.symbolic.compute",
@@ -219,7 +219,7 @@
       "name": "Numerical Computing Engine",
       "category": "mathematics",
       "purpose": "Numerical integration, differentiation, root finding, linear algebra, interpolation with error reporting.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.numeric.derivative",
         "sia.numeric.integrate",
@@ -233,7 +233,7 @@
       "name": "Optimization Engine",
       "category": "mathematics",
       "purpose": "Local, grid and evolutionary optimization.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.optimize.evolutionary",
         "sia.optimize.grid_search",
@@ -245,7 +245,7 @@
       "name": "Statistics Engine",
       "category": "mathematics",
       "purpose": "Descriptive statistics, hypothesis tests, regression, Bayesian inference.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.posthoc.error_analysis",
         "sia.posthoc.outliers",
@@ -272,7 +272,7 @@
       "name": "Formal Verification Engine",
       "category": "mathematics",
       "purpose": "Bounded propositional proof/argument verification with counterexamples.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.formal.evidence_classify",
         "sia.formal.lean_check",
@@ -290,7 +290,7 @@
       "name": "Experiment Design Engine",
       "category": "experiments",
       "purpose": "Factorial and Latin-hypercube experimental designs.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.experiment.blocking",
         "sia.experiment.confounding",
@@ -307,7 +307,7 @@
       "name": "Experiment Execution Engine",
       "category": "experiments",
       "purpose": "Parameter sweeps, Monte Carlo experiments, sandboxed code execution.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.experiment.monte_carlo_pi",
         "sia.experiment.sandbox_execute",
@@ -319,7 +319,7 @@
       "name": "Simulation Engine",
       "category": "experiments",
       "purpose": "ODE, discrete-event queue and agent-based SIR simulation.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.simulation.ode_rk4",
         "sia.simulation.queue",
@@ -331,7 +331,7 @@
       "name": "Sensitivity Analysis Engine",
       "category": "experiments",
       "purpose": "One-at-a-time sensitivity and ablation deltas.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.sensitivity.ablation",
         "sia.sensitivity.convergence",
@@ -344,7 +344,7 @@
       "name": "Reproducibility Engine",
       "category": "experiments",
       "purpose": "Experiment manifests, environment capture, artifact hashing.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.publishing.reproducibility_appendix",
         "sia.reproducibility.environment",
@@ -356,7 +356,7 @@
       "name": "Data Processing Engine",
       "category": "engineering",
       "purpose": "CSV profiling and cleaning.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.data.csv_clean",
         "sia.data.csv_profile"
@@ -367,7 +367,7 @@
       "name": "Scientific Code Engine",
       "category": "engineering",
       "purpose": "AST code analysis and safe expression evaluation.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.code.analyze",
         "sia.code.evaluate"
@@ -378,7 +378,7 @@
       "name": "Algorithm Analysis Engine",
       "category": "engineering",
       "purpose": "Empirical complexity fitting from measured runtimes.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.algorithm.complexity_fit"
       ]
@@ -388,7 +388,7 @@
       "name": "Benchmark Engine",
       "category": "engineering",
       "purpose": "Measured timing/memory benchmarking under stated conditions.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.benchmark.run",
         "sia.hardware.profile_sandbox"
@@ -399,7 +399,7 @@
       "name": "Scientific Visualization Engine",
       "category": "engineering",
       "purpose": "Dependency-free SVG scientific charts.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.publishing.figure_embed",
         "sia.publishing.table_render",
@@ -411,7 +411,7 @@
       "name": "Innovation Engine",
       "category": "innovation",
       "purpose": "Transparent multi-criteria innovation scoring (agent-supplied judgments).",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.innovation.score"
       ]
@@ -421,7 +421,7 @@
       "name": "Cross-Domain Discovery Engine",
       "category": "innovation",
       "purpose": "Cross-domain concept mapping by structural keyword similarity.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.cross_domain.map"
       ]
@@ -431,7 +431,7 @@
       "name": "Algorithm Discovery Engine",
       "category": "innovation",
       "purpose": "Genetic-programming symbolic regression for candidate relationships.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.algorithm_discovery.symbolic_regression"
       ]
@@ -441,7 +441,7 @@
       "name": "Technology Discovery Engine",
       "category": "innovation",
       "purpose": "Weighted technology comparison from agent-supplied criteria.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.technology.compare"
       ]
@@ -451,7 +451,7 @@
       "name": "Design Space Exploration Engine",
       "category": "innovation",
       "purpose": "Pareto-front analysis of design candidates.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.design_space.pareto"
       ]
@@ -461,7 +461,7 @@
       "name": "Peer Review Engine",
       "category": "validation",
       "purpose": "Structured peer-review checklist scoring.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.peer_review.checklist",
         "sia.review.experimental_validity",
@@ -480,7 +480,7 @@
       "name": "Research Integrity Engine",
       "category": "validation",
       "purpose": "Citation/claim integrity issue detection.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.integrity.check",
         "sia.provenance.export",
@@ -497,7 +497,7 @@
       "name": "Scientific Writing Engine",
       "category": "validation",
       "purpose": "Manuscript structure completeness checking.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.publishing.export_html",
         "sia.publishing.export_latex",
@@ -512,7 +512,7 @@
       "name": "Research Documentation Engine",
       "category": "validation",
       "purpose": "Generate tool documentation from the live registry.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.documentation.generate"
       ]
@@ -522,7 +522,7 @@
       "name": "Artifact Management Engine",
       "category": "validation",
       "purpose": "Artifact hashing, storage and integrity verification in workspaces.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.artifact.add",
         "sia.artifact.hash",
@@ -534,7 +534,7 @@
       "name": "Hardware Intelligence Engine",
       "category": "infrastructure",
       "purpose": "Hardware discovery and resource-budget assessment; no untested accelerator claims.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.hardware.budget_enforce",
         "sia.hardware.discover",
@@ -550,7 +550,7 @@
       "name": "Meta-Analysis Engine",
       "category": "mathematics",
       "purpose": "Fixed/random-effects pooling, heterogeneity, forest/funnel plots, subgroup and meta-regression, influence analysis.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.meta.forest_plot",
         "sia.meta.funnel_plot",
@@ -565,7 +565,7 @@
       "name": "Time Series Engine",
       "category": "mathematics",
       "purpose": "Decomposition, autocorrelation, stationarity tests, forecasting with prediction intervals, change points, expanding-window validation and leakage checks.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.timeseries.autocorrelation",
         "sia.timeseries.change_points",
@@ -581,7 +581,7 @@
       "name": "Research Task Engine",
       "category": "discovery",
       "purpose": "Research-task contracts (objective, hypotheses, protocol, rubric, baselines, budgets, ethics) with schema validation and hashing.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.task.register",
         "sia.task.rubric_score",
@@ -593,7 +593,7 @@
       "name": "Evaluator Engine",
       "category": "validation",
       "purpose": "Immutable evaluator definitions, determinism replay, adversarial cases, baseline execution records and paired-bootstrap comparison.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.evaluator.baseline_compare",
         "sia.evaluator.evaluate",
@@ -606,7 +606,7 @@
       "name": "Sealed Evaluation Engine",
       "category": "validation",
       "purpose": "Seal evaluator+dataset by hash, dev/final holdout isolation with access logs, tamper detection and sealed final evaluation.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.sealed.access_record",
         "sia.sealed.final_evaluate",
@@ -621,7 +621,7 @@
       "name": "Ablation & Replication Engine",
       "category": "experiments",
       "purpose": "Ablation plans (removal/substitution/parameter/feature/factorial), effect/interaction analysis, multi-seed replication, generalization gap.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.ablation.analyze",
         "sia.ablation.factorial_analyze",
@@ -635,7 +635,7 @@
       "name": "Campaign Engine",
       "category": "experiments",
       "purpose": "Campaign manifests over the orchestrator DAG, experiment registry, budget tracking/enforcement, checkpoint/resume and failure recovery.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.campaign.budget",
         "sia.campaign.checkpoint",
@@ -650,7 +650,7 @@
       "name": "Inspector Engine",
       "category": "infrastructure",
       "purpose": "Machine-readable run inspection and static local HTML reports.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.inspector.html_report",
         "sia.inspector.inspect"
@@ -661,7 +661,7 @@
       "name": "Security Hardening Engine",
       "category": "infrastructure",
       "purpose": "Sandbox audit, prompt-injection screening, secret scanning, dependency inventory, artifact integrity. Heuristics are labelled; no safety proof is claimed.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tools": [
         "sia.security.artifact_integrity",
         "sia.security.dependency_audit",
@@ -705,7 +705,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute",
         "network"
@@ -767,7 +767,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute",
         "network"
@@ -823,7 +823,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute",
         "network"
@@ -870,7 +870,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -920,7 +920,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -961,7 +961,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1012,7 +1012,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1053,7 +1053,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1101,7 +1101,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1147,7 +1147,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1201,7 +1201,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1250,7 +1250,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1298,7 +1298,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1360,7 +1360,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1401,7 +1401,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1453,7 +1453,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1517,7 +1517,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1556,7 +1556,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1602,7 +1602,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1661,7 +1661,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1712,7 +1712,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1755,7 +1755,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1801,7 +1801,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1848,7 +1848,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1899,7 +1899,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1953,7 +1953,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -1999,7 +1999,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -2051,7 +2051,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -2099,7 +2099,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -2158,7 +2158,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -2203,7 +2203,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -2252,7 +2252,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -2312,7 +2312,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -2364,7 +2364,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -2422,7 +2422,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -2463,7 +2463,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -2508,7 +2508,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -2553,7 +2553,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -2604,7 +2604,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -2649,7 +2649,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -2692,7 +2692,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -2739,7 +2739,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -2788,7 +2788,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -2830,7 +2830,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -2894,7 +2894,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute",
         "sandbox"
@@ -2954,7 +2954,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3005,7 +3005,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3070,7 +3070,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3127,7 +3127,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3172,7 +3172,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3228,7 +3228,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3263,7 +3263,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3304,7 +3304,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3348,7 +3348,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3389,7 +3389,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3433,7 +3433,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3478,7 +3478,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3527,7 +3527,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3575,7 +3575,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3616,7 +3616,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3666,7 +3666,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3720,7 +3720,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3767,7 +3767,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3808,7 +3808,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3849,7 +3849,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3891,7 +3891,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3935,7 +3935,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -3970,7 +3970,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -4011,7 +4011,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -4056,7 +4056,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute",
         "filesystem:workspace"
@@ -4092,7 +4092,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute",
         "filesystem:workspace"
@@ -4128,7 +4128,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -4170,7 +4170,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -4233,7 +4233,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -4299,7 +4299,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -4367,7 +4367,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -4416,7 +4416,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -4476,7 +4476,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -4529,7 +4529,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -4577,7 +4577,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -4642,7 +4642,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -4695,7 +4695,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -4757,7 +4757,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -4825,7 +4825,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -4890,7 +4890,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -4958,7 +4958,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -5035,7 +5035,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -5097,7 +5097,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -5152,7 +5152,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -5210,7 +5210,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -5273,7 +5273,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -5334,7 +5334,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -5392,7 +5392,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -5446,7 +5446,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -5500,7 +5500,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -5548,7 +5548,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -5592,7 +5592,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -5642,7 +5642,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -5706,7 +5706,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -5756,7 +5756,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -5818,7 +5818,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -5880,7 +5880,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -5942,7 +5942,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -5990,7 +5990,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -6046,7 +6046,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -6100,7 +6100,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -6157,7 +6157,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -6205,7 +6205,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -6280,7 +6280,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -6323,7 +6323,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -6364,7 +6364,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -6410,7 +6410,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -6460,7 +6460,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -6501,7 +6501,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -6550,7 +6550,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -6601,7 +6601,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -6668,7 +6668,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -6722,7 +6722,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -6777,7 +6777,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -6836,7 +6836,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -6887,7 +6887,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -6963,7 +6963,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -7023,7 +7023,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -7070,7 +7070,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -7118,7 +7118,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -7163,7 +7163,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -7212,7 +7212,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -7262,7 +7262,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -7304,7 +7304,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -7354,7 +7354,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -7404,7 +7404,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -7468,7 +7468,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -7514,7 +7514,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -7555,7 +7555,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -7603,7 +7603,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -7653,7 +7653,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -7697,7 +7697,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -7738,7 +7738,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -7782,7 +7782,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -7844,7 +7844,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -7896,7 +7896,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -7949,7 +7949,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -8007,7 +8007,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -8060,7 +8060,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -8115,7 +8115,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -8161,7 +8161,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -8231,7 +8231,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -8284,7 +8284,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -8325,7 +8325,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -8381,7 +8381,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -8437,7 +8437,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -8503,7 +8503,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -8573,7 +8573,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -8626,7 +8626,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -8697,7 +8697,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -8766,7 +8766,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -8837,7 +8837,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -8909,7 +8909,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -8953,7 +8953,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -8994,7 +8994,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -9039,7 +9039,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -9098,7 +9098,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -9158,7 +9158,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -9211,7 +9211,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -9280,7 +9280,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -9355,7 +9355,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -9433,7 +9433,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -9510,7 +9510,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -9587,7 +9587,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -9664,7 +9664,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -9741,7 +9741,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -9821,7 +9821,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -9902,7 +9902,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -9979,7 +9979,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -10029,7 +10029,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -10070,7 +10070,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -10123,7 +10123,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute",
         "network"
@@ -10187,7 +10187,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -10236,7 +10236,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -10277,7 +10277,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -10335,7 +10335,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -10383,7 +10383,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -10418,7 +10418,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -10483,7 +10483,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -10537,7 +10537,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -10580,7 +10580,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -10636,7 +10636,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -10682,7 +10682,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute",
         "sandbox"
@@ -10742,7 +10742,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -10786,7 +10786,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -10827,7 +10827,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -10862,7 +10862,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -10915,7 +10915,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -10986,7 +10986,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -11041,7 +11041,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -11088,7 +11088,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -11138,7 +11138,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute",
         "sandbox"
@@ -11176,7 +11176,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -11219,7 +11219,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -11262,7 +11262,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -11303,7 +11303,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -11346,7 +11346,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -11402,7 +11402,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute",
         "network"
@@ -11466,7 +11466,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute",
         "network"
@@ -11523,7 +11523,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute",
         "network"
@@ -11590,7 +11590,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute",
         "network"
@@ -11650,7 +11650,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute",
         "network"
@@ -11701,7 +11701,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -11774,7 +11774,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
@@ -11823,7 +11823,7 @@
       "output_schema": {
         "type": "object"
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "permissions": [
         "compute"
       ],
