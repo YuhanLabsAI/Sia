@@ -6,7 +6,7 @@ cd Sia
 python3 -m pip install -e .          # stdlib-only core
 python3 -m pip install -e ".[all]"   # optional numpy/scipy/sympy
 sia --help
-sia capabilities   # 0.2.0: 50 engines, 202 tools, protocol_version 1.0
+sia capabilities   # 1.0.0: 50 engines, 210 tools, 29 SRP operations, protocol_version 1.0
 sia engines
 sia hardware
 ```
