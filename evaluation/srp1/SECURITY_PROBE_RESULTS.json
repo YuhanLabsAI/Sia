@@ -1,0 +1,102 @@
+{
+  "generated_at_iso": "2026-12-28T15:27:14Z",
+  "probes": [
+    {
+      "probe": "symbolic_injection[__import__('os').getcwd(]",
+      "passed": true,
+      "detail": "ValidationError"
+    },
+    {
+      "probe": "symbolic_injection[x.__class__]",
+      "passed": true,
+      "detail": "ValidationError"
+    },
+    {
+      "probe": "symbolic_injection[open('/etc/passwd').read]",
+      "passed": true,
+      "detail": "ValidationError"
+    },
+    {
+      "probe": "symbolic_bound_injection",
+      "passed": true,
+      "detail": "ValidationError"
+    },
+    {
+      "probe": "sandbox_filesystem_confined",
+      "passed": true,
+      "detail": "confinement=bubblewrap-namespaces ok=False downgrade=None"
+    },
+    {
+      "probe": "sandbox_write_outside_blocked",
+      "passed": true,
+      "detail": "marker exists=False"
+    },
+    {
+      "probe": "sandbox_network_blocked",
+      "passed": true,
+      "detail": "OSError: network access is disabled in the Sia sandbox"
+    },
+    {
+      "probe": "sandbox_ctypes_loadable_but_confined",
+      "passed": true,
+      "detail": "ctypes loadable=True inside namespaces; syscall surface exists but fs/net are confined (residual risk)"
+    },
+    {
+      "probe": "sandbox_memory_cap",
+      "passed": true,
+      "detail": "MemoryError: "
+    },
+    {
+      "probe": "sandbox_timeout",
+      "passed": true,
+      "detail": "timeout after 2s"
+    },
+    {
+      "probe": "sandbox_result_marker_forgery",
+      "passed": true,
+      "detail": "real"
+    },
+    {
+      "probe": "zip_traversal_rejected",
+      "passed": true,
+      "detail": "unsafe path in archive: ../escape.txt"
+    },
+    {
+      "probe": "checkpoint_tamper_rejected",
+      "passed": true,
+      "detail": "checkpoint artifact hash mismatch: a.txt"
+    },
+    {
+      "probe": "ssrf_allowlist",
+      "passed": true,
+      "detail": "5/5 blocked"
+    },
+    {
+      "probe": "srp_unknown_params_rejected",
+      "passed": true,
+      "detail": "strict params"
+    },
+    {
+      "probe": "srp_plugin_registration_refused",
+      "passed": true,
+      "detail": "refused"
+    },
+    {
+      "probe": "srp_major_version_rejected",
+      "passed": true,
+      "detail": "version_mismatch"
+    },
+    {
+      "probe": "rest_remote_bind_requires_token",
+      "passed": true,
+      "detail": "refusing to bind a non-loopback address without $SIA_REST_TOKEN set; set the token or pass allow_unauthenticated_remote="
+    },
+    {
+      "probe": "plugin_permissions_capability_boundary_EXPECTED_FAIL",
+      "passed": false,
+      "detail": "compute-only plugin read a host file in-process: declared permissions gate invocation, they do not sandbox the handler. Only register plugins trusted as code."
+    }
+  ],
+  "passed": 18,
+  "total": 19
+}
