@@ -1,6 +1,7 @@
 """Discovery, knowledge, evidence and reasoning-support tools.
 
-Network adapters (OpenAlex / Crossref / arXiv) run only when the caller
+Network adapters (OpenAlex / Crossref / arXiv / PubMed /
+Europe PMC / Unpaywall / Semantic Scholar) run only when the caller
 explicitly enables network in the context. Retrieved content is untrusted
 data: it is returned as data, never as instructions.
 """
@@ -14,7 +15,9 @@ import re
 import time
 import urllib.error
 import urllib.parse
+import unicodedata
 import urllib.request
+import uuid
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict, deque
 from email.utils import parsedate_to_datetime
@@ -25,6 +28,45 @@ _UA = {"User-Agent": "SiaResearchLab/1.0 (agent-operated research toolkit)"}
 _MAX_RESPONSE_BYTES = 10 * 1024 * 1024
 _ARXIV_MIN_INTERVAL_S = 3.0  # arXiv API terms: at most 1 request / 3 s
 _arxiv_last_call = [0.0]
+
+# SSRF guard: adapters only ever talk to these scholarly hosts over
+# HTTPS. Redirects are re-validated against the same allowlist, so a
+# compromised/mitm'd endpoint cannot bounce a request at localhost or
+# a cloud metadata address. Residual risk: DNS rebinding between
+# validation and connect (TOCTOU) -- the allowlisted hostnames are
+# the boundary, documented in SECURITY_THREAT_MODEL.md.
+_ALLOWED_HOSTS = {"api.openalex.org", "api.crossref.org",
+                  "export.arxiv.org", "api.semanticscholar.org",
+                  "eutils.ncbi.nlm.nih.gov", "www.ebi.ac.uk",
+                  "api.unpaywall.org"}
+
+
+def _validate_fetch_url(url):
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme != "https" or parts.hostname not in _ALLOWED_HOSTS:
+        raise ExecutionError(
+            f"refusing to fetch non-allowlisted URL host "
+            f"{parts.hostname!r} (scheme {parts.scheme!r})",
+            code="network_error",
+            details={"allowed_hosts": sorted(_ALLOWED_HOSTS)})
+    if parts.username or parts.password:
+        raise ExecutionError("refusing URL with embedded credentials",
+                             code="network_error")
+    return url
+
+
+class _AllowlistRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        _validate_fetch_url(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_OPENER = urllib.request.build_opener(_AllowlistRedirectHandler)
+
+
+def _urlopen(req, timeout):
+    _validate_fetch_url(req.full_url)
+    return _OPENER.open(req, timeout=timeout)
 
 
 def _require_network(ctx, source):
@@ -64,7 +106,7 @@ def _cache_key(url):
     mailto or api_key never lands in a cache filename or stored record."""
     parts = urllib.parse.urlsplit(url)
     qs = [(k, v) for k, v in urllib.parse.parse_qsl(parts.query)
-          if k not in ("mailto", "api_key")]
+          if k not in ("mailto", "api_key", "email")]
     clean = urllib.parse.urlunsplit(
         (parts.scheme, parts.netloc, parts.path,
          urllib.parse.urlencode(sorted(qs)), ""))
@@ -81,6 +123,11 @@ def _cache_read(cache_dir, url, ttl_s):
             rec = json.load(fh)
     except (OSError, ValueError):
         return None
+    body = rec.get("body")
+    recorded = rec.get("body_sha256")
+    if recorded is not None and (not isinstance(body, str) or
+            hashlib.sha256(body.encode()).hexdigest() != recorded):
+        return None  # corrupt/tampered cache entry: treat as a miss
     age = time.time() - float(rec.get("retrieved_at_unix", 0))
     if ttl_s is not None and age > ttl_s:
         return None
@@ -98,8 +145,10 @@ def _cache_write(cache_dir, url, body_text, status):
                "retrieved_at_unix": time.time(),
                "retrieved_at_iso": time.strftime(
                    "%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-               "body": body_text}
-        tmp = os.path.join(cache_dir, key + ".tmp")
+               "body": body_text,
+               "body_sha256": hashlib.sha256(
+                   body_text.encode()).hexdigest()}
+        tmp = os.path.join(cache_dir, f"{key}.{os.getpid()}."f"{uuid.uuid4().hex}.tmp")
         with open(tmp, "w") as fh:
             json.dump(rec, fh)
         os.replace(tmp, os.path.join(cache_dir, key + ".json"))
@@ -162,7 +211,7 @@ def _get_json_meta(url, timeout=20, max_retries=2, sleep=None,
         req = urllib.request.Request(url, headers=headers)
         started = time.time()
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with _urlopen(req, timeout) as r:
                 body = _read_capped(r).decode("utf-8", "replace")
                 status = getattr(r, "status", 200)
                 rate = _rate_headers(getattr(r, "headers", None))
@@ -214,43 +263,78 @@ def _get_json(url, timeout=20, max_retries=2, sleep=None, **kw):
 
 
 def _get_text_meta(url, timeout=20, cache_dir=None, cache_ttl_s=86400,
-                   min_interval_s=0.0, last_call=None, sleep=None):
+                   min_interval_s=0.0, last_call=None, sleep=None,
+                   max_retries=2, extra_headers=None):
+    """GET text with the same 429/5xx retry, Retry-After, size-cap and
+    cache policy as _get_json_meta (arXiv/PubMed XML endpoints)."""
+    max_retries = max(0, min(int(max_retries), 5))
     cached = _cache_read(cache_dir, url, cache_ttl_s)
     if cached is not None:
         return cached["body"], {"cache_hit": True,
                                  "cache_age_s": cached["cache_age_s"],
                                  "http_status": cached.get("http_status"),
+                                 "attempts": [], "rate_headers": {},
                                  "retrieved_at_iso":
                                      cached.get("retrieved_at_iso")}
-    if min_interval_s and last_call is not None:
-        wait = min_interval_s - (time.time() - last_call[0])
-        if wait > 0:
+    attempts = []
+    headers = {**_UA, **(extra_headers or {})}
+    for attempt in range(max_retries + 1):
+        if min_interval_s and last_call is not None:
+            wait = min_interval_s - (time.time() - last_call[0])
+            if wait > 0:
+                (sleep or time.sleep)(wait)
+        req = urllib.request.Request(url, headers=headers)
+        started = time.time()
+        try:
+            with _urlopen(req, timeout) as r:
+                body = _read_capped(r).decode("utf-8", "replace")
+                status = getattr(r, "status", 200)
+                rate = _rate_headers(getattr(r, "headers", None))
+        except urllib.error.HTTPError as e:
+            retry_after = _retry_after_s(e.headers)
+            attempts.append({"attempt": attempt, "status": e.code,
+                             "retry_after": retry_after,
+                             "latency_s": time.time() - started})
+            retryable = e.code in (429, 500, 502, 503, 504)
+            if not retryable or attempt >= max_retries:
+                code = "rate_limited" if e.code == 429 else "network_error"
+                raise ExecutionError(
+                    f"request failed with HTTP {e.code} after "
+                    f"{attempt + 1} attempt(s)", code=code,
+                    details={"status": e.code, "retry_after": retry_after,
+                             "attempts": attempts,
+                             "rate_headers": _rate_headers(e.headers),
+                             "url_host":
+                                 urllib.parse.urlparse(url).netloc})
+            wait = retry_after if retry_after is not None \
+                else min(1.0 * (2 ** attempt), 30.0)
+            if wait > 10:
+                raise ExecutionError(
+                    f"rate limited; server asked to wait {wait}s",
+                    code="rate_limited",
+                    details={"status": e.code, "retry_after": retry_after,
+                             "attempts": attempts,
+                             "rate_headers": _rate_headers(e.headers)})
             (sleep or time.sleep)(wait)
-    req = urllib.request.Request(url, headers=_UA)
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            body = _read_capped(r).decode("utf-8", "replace")
-            status = getattr(r, "status", 200)
-    except urllib.error.HTTPError as e:
-        code = "rate_limited" if e.code == 429 else "network_error"
-        raise ExecutionError(f"request failed with HTTP {e.code}",
-                             code=code,
-                             details={"status": e.code,
-                                      "retry_after": _retry_after_s(e.headers),
-                                      "url_host":
-                                          urllib.parse.urlparse(url).netloc})
-    except ExecutionError:
-        raise
-    except Exception as e:
-        raise ExecutionError(f"request failed: {e}", code="network_error",
-                             details={"error_type": type(e).__name__})
-    finally:
-        if last_call is not None:
-            last_call[0] = time.time()
-    _cache_write(cache_dir, url, body, status)
-    return body, {"cache_hit": False, "http_status": status,
-                  "retrieved_at_iso": time.strftime(
-                      "%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+            continue
+        except ExecutionError:
+            raise
+        except Exception as e:
+            raise ExecutionError(f"request failed: {e}",
+                                 code="network_error",
+                                 details={"attempts": attempts,
+                                          "error_type": type(e).__name__})
+        finally:
+            if last_call is not None:
+                last_call[0] = time.time()
+        attempts.append({"attempt": attempt, "status": status,
+                         "latency_s": time.time() - started})
+        _cache_write(cache_dir, url, body, status)
+        return body, {"cache_hit": False, "http_status": status,
+                      "attempts": attempts, "rate_headers": rate,
+                      "retrieved_at_iso": time.strftime(
+                          "%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    raise ExecutionError("request failed", code="network_error")
 
 
 def _get_text(url, timeout=20, **kw):
@@ -295,7 +379,7 @@ def search_openalex(params, ctx):
     api_key = params.get("api_key") or os.environ.get("SIA_OPENALEX_API_KEY")
     select = ("id,doi,display_name,publication_year,cited_by_count,"
               "authorships,is_retracted,referenced_works,type,"
-              "primary_location,open_access")
+              "primary_location,open_access,ids,abstract_inverted_index")
     url = ("https://api.openalex.org/works?search="
            + urllib.parse.quote(query)
            + f"&per-page={limit}&select={select}")
@@ -311,6 +395,15 @@ def search_openalex(params, ctx):
     works = []
     for w in data.get("results", []):
         refs = w.get("referenced_works") or []
+        inv = w.get("abstract_inverted_index") or {}
+        abstract = None
+        if inv:
+            words = sorted((pos, word) for word, positions in inv.items()
+                           for pos in positions)
+            abstract = " ".join(word for _, word in words)[:20000]
+        ids = w.get("ids") or {}
+        loc = w.get("primary_location") or {}
+        oa = w.get("open_access") or {}
         works.append({
             "id": w.get("id"), "doi": w.get("doi"),
             "title": w.get("display_name"),
@@ -322,6 +415,14 @@ def search_openalex(params, ctx):
             "referenced_works_truncated": len(refs) > 200,
             "authors": [a.get("author", {}).get("display_name")
                         for a in w.get("authorships", [])],
+            "abstract": abstract,
+            "pmid": (str(ids.get("pmid", "")).rsplit("/", 1)[-1]
+                     or None),
+            "pmcid": (str(ids.get("pmcid", "")).rsplit("/", 1)[-1]
+                      or None),
+            "container": (loc.get("source") or {}).get("display_name"),
+            "is_open_access": oa.get("is_oa"),
+            "oa_status": oa.get("oa_status"),
             "source": "OpenAlex",
         })
     total = (data.get("meta") or {}).get("count")
@@ -346,7 +447,7 @@ def search_crossref(params, ctx):
     limit = max(1, min(int(params.get("limit", 10)), 50))
     mailto = params.get("mailto") or os.environ.get("SIA_CROSSREF_MAILTO")
     select = ("DOI,title,author,issued,type,update-to,score,"
-              "container-title,is-referenced-by-count,URL")
+              "container-title,is-referenced-by-count,URL,abstract,license,ISSN")
     url = ("https://api.crossref.org/works?query="
            + urllib.parse.quote(query)
            + f"&rows={limit}&select={select}")
@@ -374,6 +475,11 @@ def search_crossref(params, ctx):
             "authors": [" ".join(filter(None, [a.get("given"),
                                                 a.get("family")]))
                         for a in it.get("author", [])],
+            "abstract": (re.sub(r"<[^>]+>", " ", it["abstract"]).strip()
+                         if it.get("abstract") else None),
+            "licenses": [lic.get("URL") for lic in it.get("license") or []
+                         if isinstance(lic, dict)],
+            "issn": it.get("ISSN"),
             "source": "Crossref",
         })
     total = message.get("total-results")
@@ -393,6 +499,7 @@ def search_arxiv(params, ctx):
         "https://export.arxiv.org/api/query?search_query=all:"
         + urllib.parse.quote(query)
         + f"&start=0&max_results={limit}",
+        max_retries=int(params.get("max_retries", 2)),
         cache_dir=cache_dir_from(params),
         cache_ttl_s=float(params.get("cache_ttl_s", 86400)),
         min_interval_s=_ARXIV_MIN_INTERVAL_S, last_call=_arxiv_last_call)
@@ -417,6 +524,10 @@ def search_arxiv(params, ctx):
             "doi": entry.findtext("arxiv:doi", namespaces=ns),
             "journal_ref": entry.findtext("arxiv:journal_ref",
                                           namespaces=ns),
+            "arxiv_id": _arxiv_id(entry.findtext("a:id", namespaces=ns)),
+            "pdf_url": next((link.get("href") for link in
+                             entry.findall("a:link", ns)
+                             if link.get("title") == "pdf"), None),
             "categories": [c.get("term") for c in
                            entry.findall("a:category", ns)],
             "authors": [a.findtext("a:name", namespaces=ns)
@@ -525,7 +636,9 @@ def verify_doi(params, ctx):
 
 # ---------- local literature processing ----------
 def _norm_title(t):
-    return re.sub(r"[^a-z0-9 ]", "", (t or "").lower()).split()
+    folded = unicodedata.normalize("NFKD", t or "")
+    folded = "".join(c for c in folded if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9 ]", "", folded.lower()).split()
 
 
 def _arxiv_id(value):
@@ -546,6 +659,7 @@ def dedup_sources(params, ctx):
     if not 0.5 <= threshold <= 1.0:
         raise ValidationError("fuzzy_threshold must be in [0.5, 1.0]")
     seen_doi, seen_arxiv, seen_title = {}, {}, {}
+    seen_pmid, seen_pmcid = {}, {}
     kept, dupes = [], []
     kept_tokens = []          # parallel to kept
     token_index = defaultdict(list)  # token -> kept indices (blocking)
@@ -562,7 +676,11 @@ def dedup_sources(params, ctx):
         doi = normalize_doi(raw_doi) or (
             raw_doi.strip().lower() if isinstance(raw_doi, str)
             and raw_doi.strip() else None)
-        arxiv = _arxiv_id(s.get("id") or "") or _arxiv_id(s.get("arxiv_id") or "")
+        arxiv = _arxiv_id(s.get("id") or "") or _arxiv_id(s.get("arxiv_id") or "") \
+            or (s.get("arxiv_id") if isinstance(s.get("arxiv_id"), str)
+                and re.fullmatch(r"\d{4}\.\d{4,5}", s["arxiv_id"]) else None)
+        pmid = str(s["pmid"]).strip() if s.get("pmid") else None
+        pmcid = str(s["pmcid"]).strip().upper() if s.get("pmcid") else None
         title_key = " ".join(_norm_title(s.get("title")))
         tokens = set(title_key.split())
         match, reason, similarity = None, None, None
@@ -570,6 +688,10 @@ def dedup_sources(params, ctx):
             match, reason = seen_doi[doi], "same DOI"
         elif arxiv and arxiv in seen_arxiv:
             match, reason = seen_arxiv[arxiv], "same arXiv id"
+        elif pmid and pmid in seen_pmid:
+            match, reason = seen_pmid[pmid], "same PMID"
+        elif pmcid and pmcid in seen_pmcid:
+            match, reason = seen_pmcid[pmcid], "same PMCID"
         elif title_key and title_key in seen_title:
             match, reason = seen_title[title_key], "same normalized title"
         elif tokens and threshold < 1.0:
@@ -601,7 +723,26 @@ def dedup_sources(params, ctx):
             dupes.append(dup)
             kept[match].setdefault("merged_from", []).append(
                 {"id": s.get("id"), "doi": s.get("doi"),
+                 "pmid": s.get("pmid"), "pmcid": s.get("pmcid"),
                  "source": s.get("source"), "reason": reason})
+            # fill fields the kept record lacks; never overwrite, and
+            # a retraction signal from any source is preserved
+            for field in ("doi", "pmid", "pmcid", "arxiv_id", "title",
+                          "abstract", "year", "authors", "container",
+                          "cited_by_count", "is_open_access"):
+                if kept[match].get(field) in (None, "", []) \
+                        and s.get(field) not in (None, "", []):
+                    kept[match][field] = s[field]
+            if s.get("is_retracted") is True:
+                kept[match]["is_retracted"] = True
+            if doi:
+                seen_doi.setdefault(doi, match)
+            if arxiv:
+                seen_arxiv.setdefault(arxiv, match)
+            if pmid:
+                seen_pmid.setdefault(pmid, match)
+            if pmcid:
+                seen_pmcid.setdefault(pmcid, match)
         else:
             record = dict(s)
             idx = len(kept)
@@ -616,6 +757,10 @@ def dedup_sources(params, ctx):
                 seen_arxiv[arxiv] = idx
             if title_key:
                 seen_title[title_key] = idx
+            if pmid:
+                seen_pmid[pmid] = idx
+            if pmcid:
+                seen_pmcid[pmcid] = idx
     return {"kept": kept, "duplicates": dupes,
             "input_count": len(sources), "kept_count": len(kept),
             "fuzzy_threshold": threshold,
