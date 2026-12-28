@@ -1,0 +1,221 @@
+{
+  "sample_size": {
+    "n_per_group": 64,
+    "n1": 64,
+    "n2": 64,
+    "total_n": 128,
+    "n1_with_attrition": 64,
+    "n2_with_attrition": 64,
+    "achieved_power": 0.801459557922254,
+    "target_power": 0.8,
+    "effect_size_d": 0.5,
+    "design": "two_sample",
+    "alpha": 0.05,
+    "alternative": "two_sided",
+    "allocation_ratio": 1.0,
+    "method": "smallest integer n reaching target power under the noncentral-t distribution (not the normal approximation)",
+    "assumptions": [
+      "normal outcome, equal variances, independence",
+      "attrition inflation assumes missingness unrelated to outcome (MCAR); it does not fix bias"
+    ]
+  },
+  "power_at_n": {
+    "power": 0.801459557922254,
+    "power_normal_approx": 0.8074304194325571,
+    "method": "noncentral-t (scipy)",
+    "effect_size_d": 0.5,
+    "design": "two_sample",
+    "n1": 64,
+    "n2": 64,
+    "alpha": 0.05,
+    "alternative": "two_sided",
+    "df": 126,
+    "noncentrality": 2.82842712474619,
+    "critical_value": 1.9789706019906284,
+    "assumptions": [
+      "normally distributed outcome (or large n)",
+      "equal variances (Student t); Welch df not used",
+      "independent observations"
+    ],
+    "backend": "scipy"
+  },
+  "t_test": {
+    "mean_a": 0.6472548425943021,
+    "mean_b": 0.19268522222924367,
+    "difference": 0.45456962036505844,
+    "t_statistic": 2.836979740063588,
+    "df_welch": 125.62941699357678,
+    "method": "Welch two-sample t-test",
+    "cohens_d": 0.501511903071953,
+    "p_value_two_sided": 0.005311152091365294,
+    "p_value_source": "scipy 1.11.4 Student-t survival function"
+  },
+  "effect_sizes": {
+    "alpha": 0.05,
+    "cohen_d": 0.501511903071953,
+    "cohen_d_ci": [
+      0.1495465051709975,
+      0.8534773009729086
+    ],
+    "hedges_g": 0.4985207784015438,
+    "hedges_g_ci": [
+      0.14865457770476892,
+      0.8483869790983187
+    ],
+    "correction_factor_J": 0.9940357852882704,
+    "pooled_sd": 0.9063984674753379,
+    "mean_difference": 0.45456962036505844,
+    "means": [
+      0.6472548425943021,
+      0.19268522222924367
+    ],
+    "sds": [
+      0.9306872630270019,
+      0.8814406288131895
+    ],
+    "ns": [
+      64,
+      64
+    ],
+    "df": 126,
+    "method": "Hedges-Olkin large-sample SE for d; J = 1-3/(4df-1)",
+    "assumptions": [
+      "approximately normal groups",
+      "equal variances for the pooled SD"
+    ]
+  },
+  "bootstrap_treated_mean": {
+    "estimate": 0.6472548425943021,
+    "statistic": "mean",
+    "n": 64,
+    "percentile_ci": [
+      0.42457106697122243,
+      0.8825410189683114
+    ],
+    "bca_ci": [
+      0.4317250657884585,
+      0.8892782399580058
+    ],
+    "bootstrap_se": 0.11628845691006587,
+    "replicates": 5000,
+    "seed": 42,
+    "alpha": 0.05,
+    "assumptions": [
+      "i.i.d. sample; bootstrap resamples the empirical distribution",
+      "BCa needs a smooth statistic; unstable for tiny n or heavy ties"
+    ]
+  },
+  "calibration": {
+    "n": 2000,
+    "brier_score": 0.19869743111858576,
+    "log_loss": 0.5802149843433361,
+    "ece": 0.029899621383617785,
+    "mce": 0.06095203865005727,
+    "reliability_bins": [
+      {
+        "bin": [
+          0.0,
+          0.1
+        ],
+        "count": 60,
+        "mean_predicted": 0.06711115248130825,
+        "observed_rate": 0.05
+      },
+      {
+        "bin": [
+          0.1,
+          0.2
+        ],
+        "count": 157,
+        "mean_predicted": 0.15278582584905784,
+        "observed_rate": 0.20382165605095542
+      },
+      {
+        "bin": [
+          0.2,
+          0.3
+        ],
+        "count": 245,
+        "mean_predicted": 0.2498003337423244,
+        "observed_rate": 0.2612244897959184
+      },
+      {
+        "bin": [
+          0.3,
+          0.4
+        ],
+        "count": 269,
+        "mean_predicted": 0.3515239773760499,
+        "observed_rate": 0.3382899628252788
+      },
+      {
+        "bin": [
+          0.4,
+          0.5
+        ],
+        "count": 279,
+        "mean_predicted": 0.45085358048742746,
+        "observed_rate": 0.48028673835125446
+      },
+      {
+        "bin": [
+          0.5,
+          0.6
+        ],
+        "count": 249,
+        "mean_predicted": 0.5535057926752439,
+        "observed_rate": 0.6144578313253012
+      },
+      {
+        "bin": [
+          0.6,
+          0.7
+        ],
+        "count": 266,
+        "mean_predicted": 0.6500959739937148,
+        "observed_rate": 0.6165413533834586
+      },
+      {
+        "bin": [
+          0.7,
+          0.8
+        ],
+        "count": 249,
+        "mean_predicted": 0.7496611248745609,
+        "observed_rate": 0.7751004016064257
+      },
+      {
+        "bin": [
+          0.8,
+          0.9
+        ],
+        "count": 176,
+        "mean_predicted": 0.8458770172931671,
+        "observed_rate": 0.8295454545454546
+      },
+      {
+        "bin": [
+          0.9,
+          1.0
+        ],
+        "count": 50,
+        "mean_predicted": 0.9424418514132133,
+        "observed_rate": 1.0
+      }
+    ],
+    "auc": 0.7609638674807326,
+    "calibration_intercept": 0.06826828956508436,
+    "calibration_slope": 0.9744738452180495,
+    "prevalence": 0.515,
+    "assumptions": [
+      "ECE depends on binning; bins reported",
+      "ideal calibration: intercept 0, slope 1",
+      "AUC measures ranking, not calibration"
+    ]
+  },
+  "ci_coverage_mc": {
+    "reps": 1000,
+    "coverage": 0.939,
+    "nominal": 0.95
+  }
+}

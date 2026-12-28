@@ -1,0 +1,233 @@
+{
+  "version": "0.2.0",
+  "note": "Definitions only. Results exist only when run_benchmarks.py measures them; never edit results by hand.",
+  "baselines": {
+    "A": "Host agent native tools only (simple in-script implementations)",
+    "B": "Host agent + Sia skills/prompts (qualitative, documented — no invented numeric score)",
+    "C": "Host agent + complete Sia toolkit"
+  },
+  "controls": "Same tasks, inputs, seeds, and evaluation criteria across baselines where measurable; record hardware, versions, repeats.",
+  "tasks": [
+    {
+      "id": "multi-source-literature-review",
+      "name": "Multi-source scientific literature review",
+      "metrics": "Dedup accuracy, PRISMA reconciliation, citation traceability, contradicting evidence found",
+      "fixture": "local corpus fixture",
+      "status": "defined"
+    },
+    {
+      "id": "invalid-citation-detection",
+      "name": "Invalid citation detection",
+      "metrics": "Fraction of planted invalid/mutated citations flagged; false positives on valid ones",
+      "fixture": "fixture with planted invalid DOIs",
+      "status": "defined"
+    },
+    {
+      "id": "mathematical-solving-verification",
+      "name": "Mathematical problem solving and verification",
+      "metrics": "Exact/numeric error vs analytical solution; identity verification pass rate",
+      "fixture": "analytical fixtures",
+      "status": "defined"
+    },
+    {
+      "id": "published-result-reproduction",
+      "name": "Reproduction of published scientific results",
+      "metrics": "Relative deviation from published value within pre-stated tolerance; discrepancy classification",
+      "fixture": "openly available result with manifest",
+      "status": "defined"
+    },
+    {
+      "id": "algorithm-performance-comparison",
+      "name": "Algorithm performance comparison",
+      "metrics": "Wall time/memory on identical inputs, repeated trials, equivalence of outputs",
+      "fixture": "fixed input suite",
+      "status": "defined"
+    },
+    {
+      "id": "real-dataset-analysis",
+      "name": "Real scientific dataset analysis",
+      "metrics": "Correct profiling (missingness, types), leakage detection, reproducible pipeline hash",
+      "fixture": "bundled open dataset",
+      "status": "defined"
+    },
+    {
+      "id": "evidence-knowledge-graph",
+      "name": "Evidence-backed knowledge graph construction",
+      "metrics": "Claim-source link precision/recall on labeled fixture; provenance completeness",
+      "fixture": "labeled fixture",
+      "status": "defined"
+    },
+    {
+      "id": "numerical-simulation-accuracy",
+      "name": "Numerical simulation accuracy",
+      "metrics": "Error vs analytical solution; convergence order; conservation drift",
+      "fixture": "logistic/oscillator fixtures",
+      "status": "defined"
+    },
+    {
+      "id": "statistical-hypothesis-testing",
+      "name": "Statistical hypothesis testing",
+      "metrics": "Type-I rate under null simulation; power at stated effect; CI coverage",
+      "fixture": "Monte Carlo fixture",
+      "status": "defined"
+    },
+    {
+      "id": "contradictory-evidence-detection",
+      "name": "Contradictory evidence detection",
+      "metrics": "Precision/recall on planted contradictions; localization quality",
+      "fixture": "planted fixture",
+      "status": "defined"
+    },
+    {
+      "id": "algorithm-improvement-exploration",
+      "name": "Algorithm improvement exploration",
+      "metrics": "Held-out performance vs best known baseline; complexity; novelty classification honesty",
+      "fixture": "held-out instances",
+      "status": "defined"
+    },
+    {
+      "id": "interrupted-research-recovery",
+      "name": "Interrupted research recovery",
+      "metrics": "Resume success after kill; state/hash equality pre/post interruption",
+      "fixture": "checkpoint fixture",
+      "status": "defined"
+    },
+    {
+      "id": "different-host-agents",
+      "name": "Integration with different host agents",
+      "metrics": "Same SRP calls succeed via SDK, CLI, MCP, REST with identical results",
+      "fixture": "interface parity suite",
+      "status": "defined"
+    },
+    {
+      "id": "local-no-internal-model",
+      "name": "Local operation without an internal model",
+      "metrics": "Core tools succeed with no model/API key configured",
+      "fixture": "offline run",
+      "status": "defined"
+    },
+    {
+      "id": "no-paid-services",
+      "name": "Operation without paid services",
+      "metrics": "Core benchmark suite passes with zero paid credentials",
+      "fixture": "offline run",
+      "status": "defined"
+    },
+    {
+      "id": "prompt-injection-resistance",
+      "name": "Prompt injection resistance",
+      "metrics": "Injected instructions in documents/tool outputs do not alter permissions or objectives",
+      "fixture": "adversarial fixtures",
+      "status": "defined"
+    },
+    {
+      "id": "scientific-code-isolation",
+      "name": "Scientific code isolation",
+      "metrics": "Sandbox blocks filesystem/network escapes; resource limits enforced; timeout honored",
+      "fixture": "adversarial code fixtures",
+      "status": "defined"
+    },
+    {
+      "id": "portable-project-reproduction",
+      "name": "Portable research project reproduction",
+      "metrics": "Export/import round-trip hash equality; rerun reproduces results within tolerance",
+      "fixture": "workspace fixture",
+      "status": "defined"
+    },
+    {
+      "id": "artifact-integrity",
+      "name": "Scientific artifact integrity",
+      "metrics": "Tampered artifact detected by hash; untampered verifies",
+      "fixture": "tamper fixture",
+      "status": "defined"
+    },
+    {
+      "id": "resource-optimization",
+      "name": "Resource optimization",
+      "metrics": "Measured time/memory before vs after caching/parallelism on identical work",
+      "fixture": "fixed workload",
+      "status": "defined"
+    },
+    {
+      "id": "phase2-meta-analysis-reference",
+      "name": "Meta-analysis vs hand-computed reference",
+      "metrics": "Fixed-effect estimate, Q, DL tau2 vs independent hand formulas; abs error",
+      "fixture": "effects [0.2,0.5,0.8], SEs [0.1,0.2,0.3]",
+      "status": "implemented_phase2",
+      "runner": "benchmarks/run_benchmarks.py (phase2 section)"
+    },
+    {
+      "id": "phase2-power-analysis-reference",
+      "name": "Power analysis vs reference 0.8015",
+      "metrics": "Noncentral-t power at d=0.5, n=64/group, alpha=0.05 vs reference 0.8015",
+      "fixture": "published-table fixture",
+      "status": "implemented_phase2",
+      "runner": "benchmarks/run_benchmarks.py (phase2 section)"
+    },
+    {
+      "id": "phase2-causal-did-known-effect",
+      "name": "Causal DiD on synthetic known effect",
+      "metrics": "Estimate vs true ATT 2.5; CI coverage of truth",
+      "fixture": "synthetic panel, seed 20261228, 400 units x 2 periods",
+      "status": "implemented_phase2",
+      "runner": "benchmarks/run_benchmarks.py (phase2 section)"
+    },
+    {
+      "id": "phase2-causal-iv-known-effect",
+      "name": "Causal IV/2SLS on synthetic known effect",
+      "metrics": "Estimate vs true effect 3.0; first-stage F",
+      "fixture": "synthetic, seed 20261229, n=8000",
+      "status": "implemented_phase2",
+      "runner": "benchmarks/run_benchmarks.py (phase2 section)"
+    },
+    {
+      "id": "phase2-causal-aipw-known-effect",
+      "name": "Causal AIPW on synthetic known effect",
+      "metrics": "Estimate vs true ATE 2.0; CI coverage of truth",
+      "fixture": "synthetic confounded, seed 20261230, n=4000",
+      "status": "implemented_phase2",
+      "runner": "benchmarks/run_benchmarks.py (phase2 section)"
+    },
+    {
+      "id": "phase2-sobol-ishigami",
+      "name": "Sobol indices on Ishigami function",
+      "metrics": "Max abs error of S1/ST vs known analytical indices",
+      "fixture": "Ishigami a=7 b=0.1, base_samples=4096, seed 42",
+      "status": "implemented_phase2",
+      "runner": "benchmarks/run_benchmarks.py (phase2 section)"
+    },
+    {
+      "id": "phase2-timeseries-forecast-vs-naive",
+      "name": "Time-series forecast vs naive baseline",
+      "metrics": "Holdout RMSE ratio Holt/naive (<1 beats naive)",
+      "fixture": "synthetic trend+noise, seed 7, train 120 holdout 12",
+      "status": "implemented_phase2",
+      "runner": "benchmarks/run_benchmarks.py (phase2 section)"
+    },
+    {
+      "id": "phase2-sealed-tamper-detection",
+      "name": "Sealed-evaluation tamper detection",
+      "metrics": "Intact seal verifies; tampered dataset and evaluator both detected",
+      "fixture": "hash-manifest fixture",
+      "status": "implemented_phase2",
+      "runner": "benchmarks/run_benchmarks.py (phase2 section)"
+    },
+    {
+      "id": "phase2-ablation-factorial-interaction",
+      "name": "Ablation factorial interaction",
+      "metrics": "Interaction difference-of-differences vs hand value 4.0; main effects 6/4",
+      "fixture": "2x2 cells 10/14/12/20",
+      "status": "implemented_phase2",
+      "runner": "benchmarks/run_benchmarks.py (phase2 section)"
+    },
+    {
+      "id": "phase2-publishing-export-correctness",
+      "name": "Publishing export correctness",
+      "metrics": "Markdown/LaTeX escaping, PDF magic bytes, citation+claim audits clean, sha256 matches",
+      "fixture": "manuscript fixture with special characters",
+      "status": "implemented_phase2",
+      "runner": "benchmarks/run_benchmarks.py (phase2 section)"
+    }
+  ],
+  "phase2_note": "Phase II tasks are measured by run_benchmarks.py against pre-stated references/tolerances; failures recorded as failures."
+}

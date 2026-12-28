@@ -1,0 +1,464 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Sia Research Lab API",
+    "version": "0.2.0",
+    "description": "Agent-operated scientific laboratory. Repository: https://github.com/YuhanLabsAI/Sia. SRP wire protocol_version 1.0 (unchanged in package 0.2.0); new Phase II capabilities are tools, not new SRP operations.",
+    "x-sia-counts": {
+      "engines": 50,
+      "tools": 202,
+      "srp_operations": 23
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765"
+    }
+  ],
+  "paths": {
+    "/capabilities": {
+      "get": {
+        "operationId": "capabilities",
+        "responses": {
+          "200": {
+            "description": "SRP envelope"
+          }
+        }
+      }
+    },
+    "/engines": {
+      "get": {
+        "operationId": "engines",
+        "responses": {
+          "200": {
+            "description": "SRP envelope"
+          }
+        }
+      }
+    },
+    "/tools": {
+      "get": {
+        "operationId": "tools",
+        "responses": {
+          "200": {
+            "description": "SRP envelope"
+          }
+        }
+      }
+    },
+    "/resources": {
+      "get": {
+        "operationId": "resources",
+        "responses": {
+          "200": {
+            "description": "SRP envelope"
+          }
+        }
+      }
+    },
+    "/skills": {
+      "get": {
+        "operationId": "skills",
+        "responses": {
+          "200": {
+            "description": "SRP envelope"
+          }
+        }
+      }
+    },
+    "/prompts": {
+      "get": {
+        "operationId": "prompts",
+        "responses": {
+          "200": {
+            "description": "SRP envelope"
+          }
+        }
+      }
+    },
+    "/engines/{engine_id}": {
+      "get": {
+        "operationId": "engineDescribe",
+        "parameters": [
+          {
+            "name": "engine_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "SRP envelope"
+          }
+        }
+      }
+    },
+    "/tools/{tool_id}": {
+      "get": {
+        "operationId": "toolDescribe",
+        "parameters": [
+          {
+            "name": "tool_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "SRP envelope"
+          }
+        }
+      }
+    },
+    "/invoke": {
+      "post": {
+        "operationId": "invoke",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvokeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SRP envelope"
+          },
+          "400": {
+            "description": "structured error"
+          }
+        }
+      }
+    },
+    "/srp": {
+      "post": {
+        "operationId": "srpDispatch",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SrpRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SRP envelope"
+          },
+          "400": {
+            "description": "structured error"
+          }
+        }
+      }
+    },
+    "/validate": {
+      "post": {
+        "operationId": "validate",
+        "responses": {
+          "200": {
+            "description": "validation report"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "InvokeRequest": {
+        "type": "object",
+        "required": [
+          "tool_id"
+        ],
+        "properties": {
+          "tool_id": {
+            "type": "string",
+            "enum": [
+              "sia.ablation.analyze",
+              "sia.ablation.factorial_analyze",
+              "sia.ablation.generalization_gap",
+              "sia.ablation.plan",
+              "sia.ablation.replication",
+              "sia.algorithm.complexity_fit",
+              "sia.algorithm_discovery.symbolic_regression",
+              "sia.artifact.add",
+              "sia.artifact.hash",
+              "sia.artifact.verify",
+              "sia.benchmark.run",
+              "sia.campaign.budget",
+              "sia.campaign.checkpoint",
+              "sia.campaign.experiment_record",
+              "sia.campaign.failure_recovery",
+              "sia.campaign.manifest",
+              "sia.campaign.progress",
+              "sia.causal.adjustment_set",
+              "sia.causal.aipw",
+              "sia.causal.dag_d_separation",
+              "sia.causal.difference_in_differences",
+              "sia.causal.difference_in_means",
+              "sia.causal.instrumental_variable",
+              "sia.causal.propensity",
+              "sia.causal.sensitivity_bounds",
+              "sia.citation.metrics",
+              "sia.citation.traverse",
+              "sia.code.analyze",
+              "sia.code.evaluate",
+              "sia.contradiction.scan",
+              "sia.cross_domain.map",
+              "sia.data.csv_clean",
+              "sia.data.csv_profile",
+              "sia.design_space.pareto",
+              "sia.discovery.candidate_register",
+              "sia.discovery.candidate_tree",
+              "sia.discovery.convergence",
+              "sia.discovery.negative_results",
+              "sia.discovery.novelty_check",
+              "sia.discovery.research_memory",
+              "sia.discovery.search_arxiv",
+              "sia.discovery.search_crossref",
+              "sia.discovery.search_history",
+              "sia.discovery.search_openalex",
+              "sia.discovery.search_semantic_scholar",
+              "sia.discovery.ucb_rank",
+              "sia.documentation.generate",
+              "sia.evaluator.baseline_compare",
+              "sia.evaluator.evaluate",
+              "sia.evaluator.register",
+              "sia.evaluator.validate",
+              "sia.evidence.add",
+              "sia.evidence.citation_validate",
+              "sia.evidence.claim_report",
+              "sia.evidence.claim_version",
+              "sia.evidence.graph_audit",
+              "sia.evidence.quality_score",
+              "sia.experiment.blocking",
+              "sia.experiment.confounding",
+              "sia.experiment.factorial",
+              "sia.experiment.latin_hypercube",
+              "sia.experiment.monte_carlo_pi",
+              "sia.experiment.preregistration",
+              "sia.experiment.randomization",
+              "sia.experiment.replication_power",
+              "sia.experiment.sandbox_execute",
+              "sia.experiment.sweep",
+              "sia.experiment.validity_checklist",
+              "sia.fact.add_claim",
+              "sia.fact.verify_doi",
+              "sia.first_principles.decompose",
+              "sia.formal.evidence_classify",
+              "sia.formal.lean_check",
+              "sia.formal.proof_artifact_register",
+              "sia.formal.proof_artifact_verify",
+              "sia.formal.proof_check",
+              "sia.formal.smtlib_generate",
+              "sia.formal.smtlib_solve",
+              "sia.formal.smtlib_validate",
+              "sia.formal.solver_availability",
+              "sia.formal.sympy_exact_ext",
+              "sia.gap.cooccurrence",
+              "sia.hardware.budget_enforce",
+              "sia.hardware.discover",
+              "sia.hardware.discover_extended",
+              "sia.hardware.fit_check",
+              "sia.hardware.parallel_plan",
+              "sia.hardware.profile_sandbox",
+              "sia.hardware.resource_budget",
+              "sia.hardware.workload_estimate",
+              "sia.hypothesis.register",
+              "sia.innovation.score",
+              "sia.inspector.html_report",
+              "sia.inspector.inspect",
+              "sia.integrity.check",
+              "sia.knowledge.add_edge",
+              "sia.knowledge.add_node",
+              "sia.knowledge.query",
+              "sia.literature.chronology",
+              "sia.literature.dedup",
+              "sia.literature.prisma",
+              "sia.logic.sat",
+              "sia.logic.truth_table",
+              "sia.meta.forest_plot",
+              "sia.meta.funnel_plot",
+              "sia.meta.leave_one_out",
+              "sia.meta.meta_regression",
+              "sia.meta.pool",
+              "sia.meta.subgroup",
+              "sia.numeric.derivative",
+              "sia.numeric.integrate",
+              "sia.numeric.interpolate",
+              "sia.numeric.linear_solve",
+              "sia.numeric.root_find",
+              "sia.optimize.evolutionary",
+              "sia.optimize.grid_search",
+              "sia.optimize.nelder_mead",
+              "sia.peer_review.checklist",
+              "sia.posthoc.error_analysis",
+              "sia.posthoc.outliers",
+              "sia.posthoc.residuals",
+              "sia.posthoc.robustness",
+              "sia.posthoc.subgroup",
+              "sia.publishing.bibliography_manage",
+              "sia.publishing.bibtex_generate",
+              "sia.publishing.bibtex_parse",
+              "sia.publishing.citation_audit",
+              "sia.publishing.claim_evidence_audit",
+              "sia.publishing.consistency_check",
+              "sia.publishing.export_html",
+              "sia.publishing.export_latex",
+              "sia.publishing.export_markdown",
+              "sia.publishing.export_pdf",
+              "sia.publishing.figure_embed",
+              "sia.publishing.manuscript_scaffold",
+              "sia.publishing.reproducibility_appendix",
+              "sia.publishing.table_render",
+              "sia.reproducibility.environment",
+              "sia.reproducibility.manifest",
+              "sia.retrieval.citation_graph_explore",
+              "sia.retrieval.hybrid_rank",
+              "sia.retrieval.provenance_record",
+              "sia.retrieval.rate_limit_policy",
+              "sia.retrieval.retraction_check",
+              "sia.review.experimental_validity",
+              "sia.review.limitation_assessment",
+              "sia.review.methodological",
+              "sia.review.report",
+              "sia.review.reporting_guideline",
+              "sia.review.reproducibility",
+              "sia.review.response_scaffold",
+              "sia.review.revision_diff",
+              "sia.review.statistical",
+              "sia.sealed.access_record",
+              "sia.sealed.final_evaluate",
+              "sia.sealed.seal",
+              "sia.sealed.split_register",
+              "sia.sealed.uncertainty",
+              "sia.sealed.verify",
+              "sia.search.tfidf",
+              "sia.security.artifact_integrity",
+              "sia.security.dependency_audit",
+              "sia.security.prompt_injection_screen",
+              "sia.security.sandbox_audit",
+              "sia.security.secret_scan",
+              "sia.sensitivity.ablation",
+              "sia.sensitivity.convergence",
+              "sia.sensitivity.one_at_a_time",
+              "sia.sensitivity.sobol",
+              "sia.simulation.ode_rk4",
+              "sia.simulation.queue",
+              "sia.simulation.sir",
+              "sia.stats.bayesian_beta",
+              "sia.stats.bootstrap_ci",
+              "sia.stats.calibration",
+              "sia.stats.cross_validation",
+              "sia.stats.describe",
+              "sia.stats.effect_sizes",
+              "sia.stats.multiple_comparison",
+              "sia.stats.permutation_test",
+              "sia.stats.posterior_predictive_check",
+              "sia.stats.power_analysis",
+              "sia.stats.regression",
+              "sia.stats.sample_size",
+              "sia.stats.t_test",
+              "sia.symbolic.compute",
+              "sia.symbolic.dimensional_check",
+              "sia.synthesis.extractive",
+              "sia.task.register",
+              "sia.task.rubric_score",
+              "sia.task.validate",
+              "sia.technology.compare",
+              "sia.timeseries.autocorrelation",
+              "sia.timeseries.change_points",
+              "sia.timeseries.cross_validation",
+              "sia.timeseries.decompose",
+              "sia.timeseries.forecast",
+              "sia.timeseries.leakage_check",
+              "sia.timeseries.stationarity",
+              "sia.uncertainty.monte_carlo",
+              "sia.visualization.svg_chart",
+              "sia.writing.structure_check"
+            ],
+            "description": "Any registered tool id (202 in 0.2.0), incl. Phase II tools."
+          },
+          "params": {
+            "type": "object"
+          },
+          "network_allowed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SrpRequest": {
+        "type": "object",
+        "required": [
+          "operation"
+        ],
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "sia.artifacts.export",
+              "sia.capabilities.list",
+              "sia.engines.describe",
+              "sia.engines.list",
+              "sia.evidence.query",
+              "sia.execution.cancel",
+              "sia.execution.resume",
+              "sia.execution.status",
+              "sia.graph.create",
+              "sia.graph.execute",
+              "sia.graph.update",
+              "sia.plugins.register",
+              "sia.prompts.get",
+              "sia.prompts.list",
+              "sia.resources.inspect",
+              "sia.skills.list",
+              "sia.skills.load",
+              "sia.tools.describe",
+              "sia.tools.invoke",
+              "sia.tools.list",
+              "sia.validation.run",
+              "sia.workspace.create",
+              "sia.workspace.open"
+            ]
+          },
+          "params": {
+            "type": "object"
+          },
+          "protocol_version": {
+            "type": "string"
+          }
+        }
+      },
+      "SrpEnvelope": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "operation": {
+            "type": "string"
+          },
+          "protocol_version": {
+            "type": "string"
+          },
+          "result": {
+            "type": "object"
+          },
+          "error": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

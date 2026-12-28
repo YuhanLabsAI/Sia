@@ -1,0 +1,42 @@
+{
+  "id": "earth-science",
+  "name": "Earth Science",
+  "version": "0.2.0",
+  "kind": "definitional_extensible_pack",
+  "disclaimer": "Definitional, extensible pack: methodologies, optional libraries, and tool mappings. It does not by itself confer professional or domain capability; capabilities exist only where implemented tools and validation support them.",
+  "optional_libraries": [
+    "xarray (optional)",
+    "SciPy",
+    "pandas / Polars"
+  ],
+  "methodologies": [
+    "time-series & spatial statistics",
+    "mass/energy balance models",
+    "remote-sensing data methodology",
+    "uncertainty quantification"
+  ],
+  "sia_tools": [
+    "sia.data.csv_profile",
+    "sia.uncertainty.monte_carlo",
+    "sia.timeseries.stationarity",
+    "sia.timeseries.decompose",
+    "sia.timeseries.change_points",
+    "sia.timeseries.forecast",
+    "sia.timeseries.cross_validation",
+    "sia.timeseries.leakage_check"
+  ],
+  "validation_tests": [
+    "spatial/temporal autocorrelation checks",
+    "held-out station/period validation",
+    "unit/datum consistency"
+  ],
+  "safety_ethics": "Climate/weather claims must state data sources, periods, and uncertainty; no deterministic long-range claims.",
+  "methods_and_mathematics": "Time-series and spatial statistics, mass/energy balance models, remote-sensing data methodology, uncertainty quantification with autocorrelation respected.",
+  "study_designs": "Held-out stations/periods for validation; spatial/temporal blocking instead of random splits; datum/unit consistency checks before merging sources.",
+  "statistics": "Autocorrelation-aware intervals (effective sample size); change-point and stationarity diagnostics before trend claims; forecast skill vs naive baselines.",
+  "assumptions": "Sensor/retrieval biases and reanalysis model dependence are stated; periods and baselines define every anomaly claim.",
+  "datasets_and_benchmarks": "Datasets: observational/reanalysis products with source, version, period, resolution and licence recorded; synthetic series with known trend/breaks for method validation.",
+  "reproducibility": "Record data source/version/hash, code and dependency versions, seeds, parameters and environment in a manifest; preserve negative results; export with provenance. Verify dataset licences and ethics status before use.",
+  "limitations": "No deterministic long-range claims; spatial interpolation uncertainty grows away from observations and must be mapped, not hidden.",
+  "expertise_claim": "none \u2014 definitional pack only; capability exists only where implemented tools and validation support it"
+}

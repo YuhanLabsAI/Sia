@@ -1,0 +1,63 @@
+{
+  "id": "reproduction",
+  "name": "Reproduction (optional template)",
+  "description": "Manifest -> sandboxed rerun -> hash -> validate. The validate node is an SRP protocol operation, not an invoke tool.",
+  "optional": true,
+  "agent_controlled": true,
+  "nodes": [
+    {
+      "id": "manifest",
+      "tool": "sia.reproducibility.manifest",
+      "params": {
+        "experiment_id": "{{experiment_id}}",
+        "objective": "{{objective}}",
+        "seed": "{{seed}}",
+        "parameters": "{{parameters}}"
+      }
+    },
+    {
+      "id": "rerun",
+      "tool": "sia.experiment.sandbox_execute",
+      "params": {
+        "code": "{{reproduction_code}}",
+        "timeout_s": 60
+      },
+      "depends_on": [
+        "manifest"
+      ]
+    },
+    {
+      "id": "hash",
+      "tool": "sia.artifact.hash",
+      "params": {
+        "content": "{{output_content}}"
+      },
+      "depends_on": [
+        "rerun"
+      ]
+    },
+    {
+      "id": "validate",
+      "kind": "srp_operation",
+      "operation": "sia.validation.run",
+      "params": {},
+      "depends_on": [
+        "hash"
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "manifest",
+      "rerun"
+    ],
+    [
+      "rerun",
+      "hash"
+    ],
+    [
+      "hash",
+      "validate"
+    ]
+  ]
+}

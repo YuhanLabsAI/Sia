@@ -1,0 +1,76 @@
+{
+ "version": "0.2.0",
+ "updated": "2026-12-28",
+ "mappings": [
+  {
+   "research": "FunSearch / AlphaEvolve evaluator-guided evolution",
+   "sia_instrument": "Algorithm Discovery + Innovation engines: candidate generation interfaces, exact evaluators, evolutionary search, negative-result preservation",
+   "status": "implemented-tested"
+  },
+  {
+   "research": "Autonomous end-to-end research automation",
+   "sia_instrument": "Deliberately NOT copied: host agent remains scientist. Phase II independently reimplemented Sia discovery instruments (task contracts, evaluators, sealed evaluation, ablations, campaigns, inspector) as agent-controlled tools; autonomous pipeline rejected. Attribution in NOTICE (Apache-2.0, prior published work).",
+   "status": "implemented-tested"
+  },
+  {
+   "research": "AlphaGeometry neuro-symbolic split",
+   "sia_instrument": "Logic/Formal Verification engines + host-agent proposal loop",
+   "status": "implemented-tested"
+  },
+  {
+   "research": "AI Feynman / PySR symbolic regression",
+   "sia_instrument": "Genetic-programming symbolic regression with Pareto complexity front",
+   "status": "implemented-tested"
+  },
+  {
+   "research": "PRISMA 2020",
+   "sia_instrument": "Literature Review engine screening counts and reporting checklist",
+   "status": "implemented-tested"
+  },
+  {
+   "research": "W3C PROV + RO-Crate + FAIR",
+   "sia_instrument": "Provenance graph, workspace export, artifact hashing",
+   "status": "implemented-tested"
+  },
+  {
+   "research": "MCP",
+   "sia_instrument": "MCP server interface (tools/resources/prompts) beside CLI/SDK/REST/SRP",
+   "status": "implemented-tested"
+  },
+  {
+   "research": "Sia discovery instruments / prior autonomous research systems (prior published work)",
+   "sia_instrument": "Independent reimplementation inspired by it: sia.task.*, sia.evaluator.*, sia.sealed.*, sia.ablation.*, sia.campaign.*, sia.inspector.*, discovery candidate trees/UCB. No copied code.",
+   "status": "implemented-tested"
+  },
+  {
+   "research": "Meta-analysis (DerSimonian-Laird, Hartung-Knapp, PRISMA)",
+   "sia_instrument": "sia.meta.* pooling/heterogeneity/forest/funnel/meta-regression; assumptions stated in output.",
+   "status": "implemented-tested"
+  },
+  {
+   "research": "Causal inference (DAGs, propensity, AIPW, IV, DiD)",
+   "sia_instrument": "sia.causal.* with identification assumptions returned per result.",
+   "status": "implemented-tested"
+  },
+  {
+   "research": "Sobol global sensitivity analysis",
+   "sia_instrument": "sia.sensitivity.sobol variance-based indices with sample-size/assumption reporting.",
+   "status": "implemented-tested"
+  },
+  {
+   "research": "OpenAlex polite pool + HTTP rate-limit practice (Retry-After)",
+   "sia_instrument": "sia.discovery.search_openalex mailto support + Retry-After/backoff; live success blocked by persistent 429 (LIVE_NETWORK_VALIDATION.json).",
+   "status": "implemented-blocked-live"
+  },
+  {
+   "research": "GPU/accelerator execution (CUDA/ROCm/Metal)",
+   "sia_instrument": "Hardware discovery/reporting only; no accelerator execution claim.",
+   "status": "blocked-no-gpu-host"
+  },
+  {
+   "research": "Behavioural evaluation of agent skills (Baseline B)",
+   "sia_instrument": "Skills/prompts defined and example-checked; host-agent behavioural benchmark not run.",
+   "status": "pending"
+  }
+ ]
+}

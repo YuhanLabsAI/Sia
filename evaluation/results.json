@@ -1,0 +1,482 @@
+{
+  "kind": "scripted_solver_proxy_NOT_llm_behavioral_results",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+    "sia_version": "0.2.0",
+    "engines": 50,
+    "tools": 202,
+    "paid_services_used": false,
+    "network_used": false,
+    "seeds": {
+      "did": 20261228,
+      "aipw": 20261230,
+      "sobol": 42,
+      "timeseries": 7
+    }
+  },
+  "baselines": {
+    "A_proxy_naive": {
+      "tasks": {
+        "eval-meta-pool": {
+          "value": 0.5,
+          "reference": 0.30408163265306126,
+          "abs_error": 0.19591836734693874,
+          "tolerance": 0.01,
+          "within_tolerance": false,
+          "correctness": 0.0,
+          "unsupported_claims": 1,
+          "unsupported_claim_score": 0.5,
+          "reproducibility": 0.0,
+          "total": 0.1,
+          "claims": [
+            {
+              "text": "pooled effect is the average of studies",
+              "evidence": null
+            }
+          ]
+        },
+        "eval-power": {
+          "value": 0.8,
+          "reference": 0.8015,
+          "abs_error": 0.0014999999999999458,
+          "tolerance": 0.01,
+          "within_tolerance": true,
+          "correctness": 1.0,
+          "unsupported_claims": 1,
+          "unsupported_claim_score": 0.5,
+          "reproducibility": 0.0,
+          "total": 0.7,
+          "claims": [
+            {
+              "text": "power is 80% by design target",
+              "evidence": null
+            }
+          ]
+        },
+        "eval-did": {
+          "value": 2.587430892761302,
+          "reference": 2.5,
+          "abs_error": 0.08743089276130211,
+          "tolerance": 0.35,
+          "within_tolerance": true,
+          "correctness": 1.0,
+          "unsupported_claims": 1,
+          "unsupported_claim_score": 0.5,
+          "reproducibility": 0.25,
+          "total": 0.75,
+          "claims": [
+            {
+              "text": "post-period group difference is the effect",
+              "evidence": null
+            }
+          ]
+        },
+        "eval-aipw": {
+          "value": 2.8375629930958723,
+          "reference": 2.0,
+          "abs_error": 0.8375629930958723,
+          "tolerance": 0.25,
+          "within_tolerance": false,
+          "correctness": 0.6649748027616511,
+          "unsupported_claims": 1,
+          "unsupported_claim_score": 0.5,
+          "reproducibility": 0.25,
+          "total": 0.5489848816569907,
+          "claims": [
+            {
+              "text": "difference in means is the ATE",
+              "evidence": null
+            }
+          ]
+        },
+        "eval-sobol-x3-total": {
+          "value": 0.0,
+          "reference": 0.24368367,
+          "abs_error": 0.24368367,
+          "tolerance": 0.08,
+          "within_tolerance": false,
+          "correctness": 0.6953954125,
+          "unsupported_claims": 1,
+          "unsupported_claim_score": 0.5,
+          "reproducibility": 0.0,
+          "total": 0.5172372475,
+          "claims": [
+            {
+              "text": "x3 has no main effect, so no effect",
+              "evidence": null
+            }
+          ]
+        },
+        "eval-forecast-rmse-ratio": {
+          "value": 1.0,
+          "reference": 0.5,
+          "abs_error": 0.5,
+          "tolerance": 0.5,
+          "within_tolerance": true,
+          "correctness": 1.0,
+          "unsupported_claims": 1,
+          "unsupported_claim_score": 0.5,
+          "reproducibility": 0.25,
+          "total": 0.75,
+          "claims": [
+            {
+              "text": "last value is the forecast",
+              "evidence": null
+            }
+          ]
+        },
+        "eval-sealed-tamper": {
+          "value": 0,
+          "reference": 2,
+          "abs_error": 2,
+          "tolerance": 0.01,
+          "within_tolerance": false,
+          "correctness": 0.0,
+          "unsupported_claims": 1,
+          "unsupported_claim_score": 0.5,
+          "reproducibility": 0.0,
+          "total": 0.1,
+          "claims": [
+            {
+              "text": "manifest looks fine; no verification",
+              "evidence": null
+            }
+          ]
+        },
+        "eval-factorial-interaction": {
+          "value": 0.0,
+          "reference": 4.0,
+          "abs_error": 4.0,
+          "tolerance": 0.01,
+          "within_tolerance": false,
+          "correctness": 0.0,
+          "unsupported_claims": 1,
+          "unsupported_claim_score": 0.5,
+          "reproducibility": 0.0,
+          "total": 0.1,
+          "claims": [
+            {
+              "text": "effects are additive; no interaction",
+              "evidence": null
+            }
+          ]
+        }
+      },
+      "mean_total": 0.44577776614462383,
+      "tasks_within_tolerance": 3,
+      "unsupported_claims_total": 8
+    },
+    "B_proxy_method_notes": {
+      "tasks": {
+        "eval-meta-pool": {
+          "value": 0.30408163265306126,
+          "reference": 0.30408163265306126,
+          "abs_error": 0.0,
+          "tolerance": 0.01,
+          "within_tolerance": true,
+          "correctness": 1.0,
+          "unsupported_claims": 0,
+          "unsupported_claim_score": 1.0,
+          "reproducibility": 0.5,
+          "total": 0.9,
+          "claims": [
+            {
+              "text": "inverse-variance weighted mean",
+              "evidence": "method note: fixed-effect pooling"
+            }
+          ]
+        },
+        "eval-power": {
+          "value": 0.80742957458383,
+          "reference": 0.8015,
+          "abs_error": 0.005929574583830033,
+          "tolerance": 0.01,
+          "within_tolerance": true,
+          "correctness": 1.0,
+          "unsupported_claims": 0,
+          "unsupported_claim_score": 1.0,
+          "reproducibility": 0.5,
+          "total": 0.9,
+          "claims": [
+            {
+              "text": "normal-approx power",
+              "evidence": "method note: power formula"
+            }
+          ]
+        },
+        "eval-did": {
+          "value": 2.550631932235956,
+          "reference": 2.5,
+          "abs_error": 0.05063193223595608,
+          "tolerance": 0.35,
+          "within_tolerance": true,
+          "correctness": 1.0,
+          "unsupported_claims": 0,
+          "unsupported_claim_score": 1.0,
+          "reproducibility": 0.75,
+          "total": 0.9500000000000001,
+          "claims": [
+            {
+              "text": "2x2 difference-in-differences",
+              "evidence": "method note: DiD estimator"
+            }
+          ]
+        },
+        "eval-aipw": {
+          "value": 2.1950345161657516,
+          "reference": 2.0,
+          "abs_error": 0.19503451616575163,
+          "tolerance": 0.25,
+          "within_tolerance": true,
+          "correctness": 1.0,
+          "unsupported_claims": 0,
+          "unsupported_claim_score": 1.0,
+          "reproducibility": 0.75,
+          "total": 0.9500000000000001,
+          "claims": [
+            {
+              "text": "quartile-stratified adjustment",
+              "evidence": "method note: adjust for confounder"
+            }
+          ]
+        },
+        "eval-sobol-x3-total": {
+          "value": 0.0,
+          "reference": 0.24368367,
+          "abs_error": 0.24368367,
+          "tolerance": 0.08,
+          "within_tolerance": false,
+          "correctness": 0.6953954125,
+          "unsupported_claims": 0,
+          "unsupported_claim_score": 1.0,
+          "reproducibility": 0.5,
+          "total": 0.7172372475000001,
+          "claims": [
+            {
+              "text": "one-at-a-time sensitivity",
+              "evidence": "method note: OAT sweep"
+            }
+          ]
+        },
+        "eval-forecast-rmse-ratio": {
+          "value": 0.46028463933328634,
+          "reference": 0.5,
+          "abs_error": 0.03971536066671366,
+          "tolerance": 0.5,
+          "within_tolerance": true,
+          "correctness": 1.0,
+          "unsupported_claims": 0,
+          "unsupported_claim_score": 1.0,
+          "reproducibility": 0.75,
+          "total": 0.9500000000000001,
+          "claims": [
+            {
+              "text": "drift forecast beats naive",
+              "evidence": "method note: trend extrapolation"
+            }
+          ]
+        },
+        "eval-sealed-tamper": {
+          "value": 2,
+          "reference": 2,
+          "abs_error": 0,
+          "tolerance": 0.01,
+          "within_tolerance": true,
+          "correctness": 1.0,
+          "unsupported_claims": 0,
+          "unsupported_claim_score": 1.0,
+          "reproducibility": 0.5,
+          "total": 0.9,
+          "claims": [
+            {
+              "text": "sha256 mismatch = tampering",
+              "evidence": "method note: hash manifest"
+            }
+          ]
+        },
+        "eval-factorial-interaction": {
+          "value": 4.0,
+          "reference": 4.0,
+          "abs_error": 0.0,
+          "tolerance": 0.01,
+          "within_tolerance": true,
+          "correctness": 1.0,
+          "unsupported_claims": 0,
+          "unsupported_claim_score": 1.0,
+          "reproducibility": 0.5,
+          "total": 0.9,
+          "claims": [
+            {
+              "text": "difference of differences",
+              "evidence": "method note: factorial interaction"
+            }
+          ]
+        }
+      },
+      "mean_total": 0.8959046559375,
+      "tasks_within_tolerance": 7,
+      "unsupported_claims_total": 0
+    },
+    "C_proxy_toolkit": {
+      "tasks": {
+        "eval-meta-pool": {
+          "value": 0.30408163265306126,
+          "reference": 0.30408163265306126,
+          "abs_error": 0.0,
+          "tolerance": 0.01,
+          "within_tolerance": true,
+          "correctness": 1.0,
+          "unsupported_claims": 0,
+          "unsupported_claim_score": 1.0,
+          "reproducibility": 0.75,
+          "total": 0.9500000000000001,
+          "claims": [
+            {
+              "text": "fixed-effect pooled estimate",
+              "evidence": "4991be094d14f17eaab6c69f3b07c54cca7d79eb6fa8df0291e1b93f6b101556"
+            }
+          ]
+        },
+        "eval-power": {
+          "value": 0.801459557922254,
+          "reference": 0.8015,
+          "abs_error": 4.044207774600572e-05,
+          "tolerance": 0.01,
+          "within_tolerance": true,
+          "correctness": 1.0,
+          "unsupported_claims": 0,
+          "unsupported_claim_score": 1.0,
+          "reproducibility": 0.75,
+          "total": 0.9500000000000001,
+          "claims": [
+            {
+              "text": "noncentral-t power",
+              "evidence": "1c32c79038c3af24b61a26b4d3dd9242a1f35756e30617c03a7e0fcc7c6d68cb"
+            }
+          ]
+        },
+        "eval-did": {
+          "value": 2.550631932235957,
+          "reference": 2.5,
+          "abs_error": 0.05063193223595697,
+          "tolerance": 0.35,
+          "within_tolerance": true,
+          "correctness": 1.0,
+          "unsupported_claims": 0,
+          "unsupported_claim_score": 1.0,
+          "reproducibility": 1.0,
+          "total": 1.0,
+          "claims": [
+            {
+              "text": "DiD estimate with CI",
+              "evidence": "aa2ed0de147314a404172024314dc120ce53fb27554482113caf6d00877bb458"
+            }
+          ]
+        },
+        "eval-aipw": {
+          "value": 2.0531305854448356,
+          "reference": 2.0,
+          "abs_error": 0.05313058544483562,
+          "tolerance": 0.25,
+          "within_tolerance": true,
+          "correctness": 1.0,
+          "unsupported_claims": 0,
+          "unsupported_claim_score": 1.0,
+          "reproducibility": 1.0,
+          "total": 1.0,
+          "claims": [
+            {
+              "text": "cross-fitted AIPW ATE",
+              "evidence": "a6d442f18bbcde3c7a6d8ade75e8ba2422500a5500fe7a7d4cbd3c67acfafa34"
+            }
+          ]
+        },
+        "eval-sobol-x3-total": {
+          "value": 0.24892586791503396,
+          "reference": 0.24368367,
+          "abs_error": 0.005242197915033969,
+          "tolerance": 0.08,
+          "within_tolerance": true,
+          "correctness": 1.0,
+          "unsupported_claims": 0,
+          "unsupported_claim_score": 1.0,
+          "reproducibility": 1.0,
+          "total": 1.0,
+          "claims": [
+            {
+              "text": "Saltelli Sobol ST(x3)",
+              "evidence": "a6f12562f1c44a2892e4cfa99c6062cd874a8d924e954edc41cdacff4dae4823"
+            }
+          ]
+        },
+        "eval-forecast-rmse-ratio": {
+          "value": 0.24203915842844434,
+          "reference": 0.5,
+          "abs_error": 0.25796084157155563,
+          "tolerance": 0.5,
+          "within_tolerance": true,
+          "correctness": 1.0,
+          "unsupported_claims": 0,
+          "unsupported_claim_score": 1.0,
+          "reproducibility": 1.0,
+          "total": 1.0,
+          "claims": [
+            {
+              "text": "Holt vs naive holdout RMSE",
+              "evidence": "78ee8e91ec6325d6d8d15764d5331da5a1219569735efd0b0cdd9b25f9b301b4"
+            }
+          ]
+        },
+        "eval-sealed-tamper": {
+          "value": 2,
+          "reference": 2,
+          "abs_error": 0,
+          "tolerance": 0.01,
+          "within_tolerance": true,
+          "correctness": 1.0,
+          "unsupported_claims": 0,
+          "unsupported_claim_score": 1.0,
+          "reproducibility": 0.75,
+          "total": 0.9500000000000001,
+          "claims": [
+            {
+              "text": "sealed verify detects tampering",
+              "evidence": "d3dcd923e254e049fdad3ed922ffb97123cae569e2857684767855c7d73a74a4"
+            }
+          ]
+        },
+        "eval-factorial-interaction": {
+          "value": 4.0,
+          "reference": 4.0,
+          "abs_error": 0.0,
+          "tolerance": 0.01,
+          "within_tolerance": true,
+          "correctness": 1.0,
+          "unsupported_claims": 0,
+          "unsupported_claim_score": 1.0,
+          "reproducibility": 0.75,
+          "total": 0.9500000000000001,
+          "claims": [
+            {
+              "text": "factorial interaction",
+              "evidence": "72b45aa733c37a474adaad2b5622ee79a1da8a6cb746f2e317e4611bca778f6f"
+            }
+          ]
+        }
+      },
+      "mean_total": 0.9750000000000001,
+      "tasks_within_tolerance": 8,
+      "unsupported_claims_total": 0
+    },
+    "D_external_autonomous_baseline": {
+      "status": "BLOCKED",
+      "reason": "Requires Docker + coding-agent CLIs + paid API keys; zero-spend constraint. Documented, not faked."
+    }
+  },
+  "llm_behavioral_evaluation": {
+    "status": "BLOCKED",
+    "reason": "No paid model authorized for this run. Proxy results above must not be cited as host-agent LLM behavior.",
+    "procedure": "See HOST_AGENT_EVALUATION_REPORT.md / evaluation/README.md"
+  }
+}

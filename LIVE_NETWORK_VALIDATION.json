@@ -1,0 +1,182 @@
+{
+  "generated_at_iso": "2026-12-28T10:00:15Z",
+  "environment_network": "available",
+  "note": "Free public APIs only; limit=3; sequential with 1.2s spacing. Invalid query = nonsense terms expected to return zero/few results or a structured error; outcomes recorded as observed.",
+  "results": [
+    {
+      "adapter": "openalex",
+      "tool": "sia.discovery.search_openalex",
+      "case": "real_query",
+      "query": "attention is all you need transformer",
+      "status": "error",
+      "error_code": "network_error",
+      "error_message": "request failed: HTTP Error 429: Too Many Requests",
+      "details": {},
+      "latency_s": 0.664
+    },
+    {
+      "adapter": "openalex",
+      "tool": "sia.discovery.search_openalex",
+      "case": "invalid_query",
+      "query": "zzzqqqxxxyyy nonexistentterm123456789 qqqzzz",
+      "status": "error",
+      "error_code": "network_error",
+      "error_message": "request failed: HTTP Error 429: Too Many Requests",
+      "details": {},
+      "latency_s": 1.063
+    },
+    {
+      "adapter": "crossref",
+      "tool": "sia.discovery.search_crossref",
+      "case": "real_query",
+      "query": "attention is all you need transformer",
+      "status": "success",
+      "count": 3,
+      "total_reported": null,
+      "first_title": "Attention is All You Need... Unless You Are a CISO: The Inherent Incompatibility Between Transformer Architectures and Zero-Trust Environments",
+      "provenance_source": null,
+      "latency_s": 3.155
+    },
+    {
+      "adapter": "crossref",
+      "tool": "sia.discovery.search_crossref",
+      "case": "invalid_query",
+      "query": "zzzqqqxxxyyy nonexistentterm123456789 qqqzzz",
+      "status": "success",
+      "count": 0,
+      "total_reported": null,
+      "first_title": null,
+      "provenance_source": null,
+      "latency_s": 4.041
+    },
+    {
+      "adapter": "arxiv",
+      "tool": "sia.discovery.search_arxiv",
+      "case": "real_query",
+      "query": "attention is all you need transformer",
+      "status": "success",
+      "count": 3,
+      "total_reported": null,
+      "first_title": "Dilated Neighborhood Attention Transformer",
+      "provenance_source": null,
+      "latency_s": 1.876
+    },
+    {
+      "adapter": "arxiv",
+      "tool": "sia.discovery.search_arxiv",
+      "case": "invalid_query",
+      "query": "zzzqqqxxxyyy nonexistentterm123456789 qqqzzz",
+      "status": "success",
+      "count": 0,
+      "total_reported": null,
+      "first_title": null,
+      "provenance_source": null,
+      "latency_s": 3.208
+    },
+    {
+      "adapter": "semantic_scholar",
+      "tool": "sia.discovery.search_semantic_scholar",
+      "case": "real_query",
+      "query": "attention is all you need transformer",
+      "status": "success",
+      "count": 3,
+      "total_reported": 8765,
+      "first_title": "Attention is All you Need",
+      "provenance_source": "Semantic Scholar",
+      "latency_s": 3.065
+    },
+    {
+      "adapter": "semantic_scholar",
+      "tool": "sia.discovery.search_semantic_scholar",
+      "case": "invalid_query",
+      "query": "zzzqqqxxxyyy nonexistentterm123456789 qqqzzz",
+      "status": "error",
+      "error_code": "rate_limited",
+      "error_message": "request failed with HTTP 429 after 3 attempt(s)",
+      "details": {
+        "status": 429,
+        "retry_after": null,
+        "attempts": [
+          {
+            "attempt": 0,
+            "status": 429,
+            "retry_after": null,
+            "latency_s": 0.7506897449493408
+          },
+          {
+            "attempt": 1,
+            "status": 429,
+            "retry_after": null,
+            "latency_s": 0.5041239261627197
+          },
+          {
+            "attempt": 2,
+            "status": 429,
+            "retry_after": null,
+            "latency_s": 0.4557201862335205
+          }
+        ],
+        "url_host": "api.semanticscholar.org"
+      },
+      "latency_s": 4.712
+    },
+    {
+      "adapter": "openalex",
+      "tool": "sia.discovery.search_openalex",
+      "case": "real_query_retry_after_45s",
+      "query": "attention is all you need transformer",
+      "status": "error",
+      "error_code": "network_error",
+      "error_message": "request failed: HTTP Error 429: Too Many Requests",
+      "details": {},
+      "latency_s": 0.467
+    },
+    {
+      "adapter": "openalex",
+      "tool": "sia.discovery.search_openalex",
+      "case": "invalid_query_retry_after_45s",
+      "query": "zzzqqqxxxyyy nonexistentterm123456789 qqqzzz",
+      "status": "error",
+      "error_code": "network_error",
+      "error_message": "request failed: HTTP Error 429: Too Many Requests",
+      "details": {},
+      "latency_s": 0.45
+    },
+    {
+      "adapter": "semantic_scholar",
+      "tool": "sia.discovery.search_semantic_scholar",
+      "case": "invalid_query_retry_after_45s",
+      "query": "zzzqqqxxxyyy nonexistentterm123456789 qqqzzz",
+      "status": "error",
+      "error_code": "rate_limited",
+      "error_message": "request failed with HTTP 429 after 3 attempt(s)",
+      "details": {
+        "status": 429,
+        "retry_after": null,
+        "attempts": [
+          {
+            "attempt": 0,
+            "status": 429,
+            "retry_after": null,
+            "latency_s": 0.6290900707244873
+          },
+          {
+            "attempt": 1,
+            "status": 429,
+            "retry_after": null,
+            "latency_s": 0.6710681915283203
+          },
+          {
+            "attempt": 2,
+            "status": 429,
+            "retry_after": null,
+            "latency_s": 0.638925313949585
+          }
+        ],
+        "url_host": "api.semanticscholar.org"
+      },
+      "latency_s": 4.94
+    }
+  ],
+  "retry_note": "Cases that returned HTTP 429 were retried once after 45s; original outcomes retained above."
+}

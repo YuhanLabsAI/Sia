@@ -1,0 +1,45 @@
+{
+  "id": "artificial-intelligence",
+  "name": "Artificial Intelligence",
+  "version": "0.2.0",
+  "kind": "definitional_extensible_pack",
+  "disclaimer": "Definitional, extensible pack: methodologies, optional libraries, and tool mappings. It does not by itself confer professional or domain capability; capabilities exist only where implemented tools and validation support them.",
+  "optional_libraries": [
+    "scikit-learn (optional)",
+    "PyTorch / JAX (optional)",
+    "MLflow (optional)"
+  ],
+  "methodologies": [
+    "supervised/unsupervised learning methodology",
+    "evaluation & leakage control",
+    "uncertainty & calibration",
+    "symbolic regression"
+  ],
+  "sia_tools": [
+    "sia.data.csv_profile",
+    "sia.algorithm_discovery.symbolic_regression",
+    "sia.benchmark.run",
+    "sia.stats.calibration",
+    "sia.stats.cross_validation",
+    "sia.evaluator.register",
+    "sia.evaluator.validate",
+    "sia.sealed.seal",
+    "sia.ablation.plan",
+    "sia.ablation.analyze",
+    "sia.timeseries.leakage_check"
+  ],
+  "validation_tests": [
+    "train/validation/test separation",
+    "leakage audit",
+    "calibration curves"
+  ],
+  "safety_ethics": "No deceptive or harmful deployment guidance; document dataset provenance and bias limits.",
+  "methods_and_mathematics": "Supervised/unsupervised learning methodology, evaluation and leakage control, uncertainty/calibration, symbolic regression. The evaluator and split discipline are part of the method, not afterthoughts.",
+  "study_designs": "Train/validation/test separation with sealed final evaluation where selection pressure exists; ablation for component claims; baselines include strong simple methods.",
+  "statistics": "Calibration (Brier/ECE) reported beside discrimination; cross-validation respects grouping/time; multiplicity from model selection acknowledged.",
+  "assumptions": "Data distribution at deployment resembles evaluation data only as argued; labels encode a construct whose validity is examined.",
+  "datasets_and_benchmarks": "Datasets/benchmarks: versioned, licensed datasets with documented provenance, known contamination/leakage risks, and split hashes; synthetic tasks with known ground truth for evaluator checks.",
+  "reproducibility": "Record data source/version/hash, code and dependency versions, seeds, parameters and environment in a manifest; preserve negative results; export with provenance. Verify dataset licences and ethics status before use.",
+  "limitations": "Benchmark gains do not establish general capability; dataset bias and contamination limit claims. No deceptive/harmful deployment guidance.",
+  "expertise_claim": "none \u2014 definitional pack only; capability exists only where implemented tools and validation support it"
+}

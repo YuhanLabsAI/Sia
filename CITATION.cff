@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use Sia Research Lab in your research, please cite it as below."
+title: "Sia Research Lab"
+abstract: >-
+  Sia is an agent-operated scientific laboratory toolkit: 50 logical
+  research engines, 202 executable tools, the versioned Sia Research
+  Protocol (SRP, 23 operations), 37 skills, 29 prompts, and 16 domain
+  packs, with persistent research workspaces and evidence/provenance
+  infrastructure. The host agent is the scientist; Sia provides the
+  instruments. The core is Python standard library only and requires
+  zero paid services.
+type: software
+authors:
+  - name: "Yuhan Labs"
+version: "0.2.0"
+date-released: "2026-12-28"
+license: Apache-2.0
+repository-code: "https://github.com/YuhanLabsAI/Sia"
+url: "https://github.com/YuhanLabsAI/Sia"
+keywords:
+  - scientific computing
+  - ai agents
+  - research protocol
+  - provenance
+  - reproducibility

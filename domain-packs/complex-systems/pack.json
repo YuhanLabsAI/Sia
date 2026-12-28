@@ -1,0 +1,42 @@
+{
+  "id": "complex-systems",
+  "name": "Complex Systems",
+  "version": "0.2.0",
+  "kind": "definitional_extensible_pack",
+  "disclaimer": "Definitional, extensible pack: methodologies, optional libraries, and tool mappings. It does not by itself confer professional or domain capability; capabilities exist only where implemented tools and validation support them.",
+  "optional_libraries": [
+    "NetworkX (optional)",
+    "Mesa (optional ABM)",
+    "SciPy"
+  ],
+  "methodologies": [
+    "agent-based modeling",
+    "network analysis",
+    "nonlinear dynamics & bifurcations",
+    "sensitivity / emergence analysis"
+  ],
+  "sia_tools": [
+    "sia.simulation.sir",
+    "sia.knowledge.query",
+    "sia.knowledge.add_node",
+    "sia.knowledge.add_edge",
+    "sia.sensitivity.one_at_a_time",
+    "sia.sensitivity.sobol",
+    "sia.simulation.ode_rk4",
+    "sia.ablation.plan"
+  ],
+  "validation_tests": [
+    "seed sensitivity",
+    "macro-pattern validation vs micro rules",
+    "regime/bifurcation checks"
+  ],
+  "safety_ethics": "Emergent simulation patterns are hypotheses about reality, not evidence, until validated against data.",
+  "methods_and_mathematics": "Agent-based modelling, network analysis, nonlinear dynamics and bifurcations, sensitivity/emergence analysis. Macro patterns must be validated, not just produced.",
+  "study_designs": "Seed sensitivity and ensemble runs; micro-rule ablation; regime/bifurcation scans over parameter space; comparison against empirical macro statistics.",
+  "statistics": "Sensitivity indices (Sobol) over stated bounds; convergence checks for discretised dynamics; network metrics with null-model comparison.",
+  "assumptions": "Agent rules and network structure are modelling choices; emergence in silico is a hypothesis about reality until validated against data.",
+  "datasets_and_benchmarks": "Datasets: empirical network/time-series data with provenance for validation; synthetic systems with known regimes for method checks.",
+  "reproducibility": "Record data source/version/hash, code and dependency versions, seeds, parameters and environment in a manifest; preserve negative results; export with provenance. Verify dataset licences and ethics status before use.",
+  "limitations": "Chaotic/sensitive systems limit point prediction; report distributions and regimes. Fitting a macro pattern does not identify micro mechanisms.",
+  "expertise_claim": "none \u2014 definitional pack only; capability exists only where implemented tools and validation support it"
+}

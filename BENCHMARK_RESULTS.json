@@ -1,0 +1,469 @@
+{
+  "generated_by": "benchmarks/run_benchmarks.py",
+  "note": "Measured values only. Baseline B is qualitative and carries no numeric score.",
+  "generated_at_utc": "2026-12-28T10:03:36.991369+00:00",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+    "cpu_count": 4,
+    "sia_version": "0.2.0",
+    "optional_backends": {
+      "numpy": "1.26.4",
+      "scipy": "1.11.4",
+      "sympy": "1.12",
+      "stdlib": true
+    },
+    "seeds": {
+      "did": 20261228,
+      "iv": 20261229,
+      "aipw": 20261230,
+      "sobol": 42,
+      "timeseries": 7
+    },
+    "dependency_versions": {
+      "numpy": "1.26.4",
+      "scipy": "1.11.4",
+      "sympy": "1.12",
+      "pandas": "2.1.4"
+    },
+    "engines": 50,
+    "tools": 202
+  },
+  "repeats": 5,
+  "baselines": {
+    "A_native": {
+      "mathematical-solving-verification": {
+        "status": "ok",
+        "repeats_completed": 5,
+        "time_s_median": 0.0001117470001190668,
+        "time_s_min": 0.00011055499999201857,
+        "time_s_max": 0.00012142200012021931,
+        "value": 0.33333333333333315,
+        "abs_error_vs_reference": 1.6653345369377348e-16
+      },
+      "numerical-simulation-accuracy": {
+        "status": "ok",
+        "repeats_completed": 5,
+        "time_s_median": 0.0019419109999034845,
+        "time_s_min": 0.0019195179997950618,
+        "time_s_max": 0.0021356520001063473,
+        "value": 99.96990242083817,
+        "abs_error_vs_reference": 4.831690603168681e-13
+      },
+      "multi-source-literature-review": {
+        "status": "ok",
+        "repeats_completed": 5,
+        "time_s_median": 1.3120002222422045e-06,
+        "time_s_min": 6.410000423784368e-07,
+        "time_s_max": 1.0396000106993597e-05,
+        "value": 3,
+        "abs_error_vs_reference": 0
+      },
+      "statistical-hypothesis-testing": {
+        "status": "ok",
+        "repeats_completed": 5,
+        "time_s_median": 9.512299993730267e-05,
+        "time_s_min": 8.504700008415966e-05,
+        "time_s_max": 0.0002525079999031732,
+        "value": {
+          "mean_diff": 0.96,
+          "cohens_d": 2.715290039756343
+        }
+      },
+      "evidence-knowledge-graph": {
+        "status": "ok",
+        "repeats_completed": 5,
+        "time_s_median": 2.9949997042422183e-06,
+        "time_s_min": 2.463999862811761e-06,
+        "time_s_max": 2.115200004482176e-05,
+        "value": 3,
+        "abs_error_vs_reference": 0
+      },
+      "algorithm-improvement-exploration": {
+        "status": "ok",
+        "repeats_completed": 5,
+        "time_s_median": 0.0005897139999433421,
+        "time_s_min": 0.000565647999792418,
+        "time_s_max": 0.0006049870003153046,
+        "value": {
+          "sse": 0.0,
+          "coeffs": [
+            1,
+            2,
+            1
+          ]
+        },
+        "abs_error_vs_reference": 0.0
+      },
+      "interrupted-research-recovery": {
+        "status": "ok",
+        "repeats_completed": 5,
+        "time_s_median": 0.00022327499982566223,
+        "time_s_min": 0.00016997500006254995,
+        "time_s_max": 0.0009906149998641922,
+        "value": {
+          "restored_equal": true,
+          "sha256": "4876fb57f215d6f89e29df6137737fc25f49f039a44925be5967cac6448d98ba"
+        },
+        "abs_error_vs_reference": 0
+      }
+    },
+    "B_skills_prompts": {
+      "status": "qualitative_only",
+      "description": "Host agent + Sia skills/prompts. Evaluate by documented expert review against benchmarks/tasks.json criteria; this script assigns no number."
+    },
+    "C_sia_toolkit": {
+      "mathematical-solving-verification": {
+        "status": "ok",
+        "repeats_completed": 5,
+        "time_s_median": 0.0029111850003573636,
+        "time_s_min": 0.0025116159999925003,
+        "time_s_max": 0.0031572029997732898,
+        "tool": "sia.numeric.integrate",
+        "value": 0.33333333333333315,
+        "reference": 0.3333333333333333,
+        "abs_error_vs_reference": 1.6653345369377348e-16
+      },
+      "numerical-simulation-accuracy": {
+        "status": "ok",
+        "repeats_completed": 5,
+        "time_s_median": 0.10772890499993082,
+        "time_s_min": 0.04927070499979891,
+        "time_s_max": 0.15268389899983958,
+        "tool": "sia.simulation.ode_rk4",
+        "value": 99.96990242083817,
+        "reference": 99.96990242083865,
+        "abs_error_vs_reference": 4.831690603168681e-13
+      },
+      "multi-source-literature-review": {
+        "status": "ok",
+        "repeats_completed": 5,
+        "time_s_median": 5.595299990091007e-05,
+        "time_s_min": 4.311500015319325e-05,
+        "time_s_max": 0.0002755129999059136,
+        "tool": "sia.literature.dedup",
+        "value": 3,
+        "reference": 3,
+        "abs_error_vs_reference": 0
+      },
+      "statistical-hypothesis-testing": {
+        "status": "ok",
+        "repeats_completed": 5,
+        "time_s_median": 0.0002683220000108122,
+        "time_s_min": 0.00022545799993167748,
+        "time_s_max": 0.0032629120000819967,
+        "tool": "sia.stats.t_test",
+        "value": -0.9599999999999995,
+        "reference": -0.96,
+        "abs_error_vs_reference": 4.440892098500626e-16
+      },
+      "evidence-knowledge-graph": {
+        "status": "ok",
+        "repeats_completed": 5,
+        "time_s_median": 0.0016987569997581886,
+        "time_s_min": 0.0010818719997587323,
+        "time_s_max": 0.038017261999812035,
+        "tool": "sia.knowledge.query",
+        "value": 3,
+        "reference": 3,
+        "abs_error_vs_reference": 0
+      },
+      "algorithm-improvement-exploration": {
+        "status": "ok",
+        "repeats_completed": 5,
+        "time_s_median": 0.9237336969999888,
+        "time_s_min": 0.7806637019998561,
+        "time_s_max": 1.3154447369997797,
+        "tool": "sia.algorithm_discovery.symbolic_regression",
+        "value": 0.0,
+        "reference": 0,
+        "abs_error_vs_reference": 0.0
+      },
+      "interrupted-research-recovery": {
+        "status": "ok",
+        "repeats_completed": 5,
+        "time_s_median": 0.003381811000053858,
+        "time_s_min": 0.0029226520000520395,
+        "time_s_max": 0.0482399389998136,
+        "tool": "execution-graph checkpoint/resume",
+        "value": 1.6653345369377348e-16,
+        "reference": 0,
+        "abs_error_vs_reference": 1.6653345369377348e-16
+      }
+    }
+  },
+  "phase2": {
+    "phase2-meta-analysis-reference": {
+      "status": "ok",
+      "repeats_completed": 5,
+      "time_s_median": 0.002484576000369998,
+      "time_s_min": 0.002420920000076876,
+      "time_s_max": 0.004494328999953723,
+      "tool": "sia.meta.pool",
+      "value": 0.30408163265306126,
+      "reference": 0.30408163265306126,
+      "tolerance": 1e-09,
+      "abs_error_vs_reference": 0.0,
+      "passed": true,
+      "detail": {
+        "hand_fixed_effect": 0.30408163265306126,
+        "hand_Q": 4.775510204081632,
+        "tool_Q": 4.775510204081632,
+        "hand_tau2_dl": 0.04857142857142858,
+        "tool_tau2_dl": 0.04857142857142858,
+        "tau2_abs_error": 0.0,
+        "random_effects_dl": 0.41689140668634805,
+        "I2_pct": 58.11965811965811
+      }
+    },
+    "phase2-power-analysis-reference": {
+      "status": "ok",
+      "repeats_completed": 5,
+      "time_s_median": 0.0047669280002082814,
+      "time_s_min": 0.004359876999842527,
+      "time_s_max": 0.0065708420002010826,
+      "tool": "sia.stats.power_analysis",
+      "value": 0.801459557922254,
+      "reference": 0.8015,
+      "tolerance": 0.0005,
+      "abs_error_vs_reference": 4.044207774600572e-05,
+      "passed": true,
+      "detail": {
+        "method": "noncentral-t (scipy)",
+        "power_normal_approx": 0.8074304194325571,
+        "df": 126
+      }
+    },
+    "phase2-causal-did-known-effect": {
+      "status": "ok",
+      "repeats_completed": 5,
+      "time_s_median": 0.013307603000157542,
+      "time_s_min": 0.013192791000165016,
+      "time_s_max": 0.03667661200006478,
+      "tool": "sia.causal.difference_in_differences",
+      "value": 2.550631932235957,
+      "reference": 2.5,
+      "tolerance": 0.35,
+      "abs_error_vs_reference": 0.05063193223595697,
+      "passed": true,
+      "detail": {
+        "synthetic": true,
+        "seed": 20261228,
+        "n_units": 400,
+        "se": 0.07055690342338898,
+        "ci": [
+          2.412132351482903,
+          2.689131512989011
+        ],
+        "ci_contains_truth": true,
+        "estimand": "ATT under parallel trends"
+      }
+    },
+    "phase2-causal-iv-known-effect": {
+      "status": "ok",
+      "repeats_completed": 5,
+      "time_s_median": 0.15951221800014537,
+      "time_s_min": 0.10376243799964868,
+      "time_s_max": 0.26450408900018374,
+      "tool": "sia.causal.instrumental_variable",
+      "value": 2.95171689388075,
+      "reference": 3.0,
+      "tolerance": 0.5,
+      "abs_error_vs_reference": 0.04828310611924991,
+      "passed": true,
+      "detail": {
+        "synthetic": true,
+        "seed": 20261229,
+        "n": 8000,
+        "se_robust_hc1": 0.12096801121884726,
+        "ci": [
+          2.7145880631855785,
+          3.1888457245759216
+        ],
+        "ci_contains_truth": true,
+        "first_stage_F": 2225.6106420371607,
+        "estimand": "LATE (compliers) under monotonicity; ATE only under constant effects"
+      }
+    },
+    "phase2-causal-aipw-known-effect": {
+      "status": "ok",
+      "repeats_completed": 5,
+      "time_s_median": 0.3352650659999199,
+      "time_s_min": 0.2809791810000206,
+      "time_s_max": 0.3383967009999651,
+      "tool": "sia.causal.aipw",
+      "value": 2.0531305854448356,
+      "reference": 2.0,
+      "tolerance": 0.25,
+      "abs_error_vs_reference": 0.05313058544483562,
+      "passed": true,
+      "detail": {
+        "synthetic": true,
+        "seed": 20261230,
+        "n": 4000,
+        "se": 0.035405377749712634,
+        "ci": [
+          1.983737320196363,
+          2.122523850693308
+        ],
+        "ci_contains_truth": true,
+        "components": {
+          "ipw_only": 2.067061537244636,
+          "outcome_regression_only": 2.0545094328967886,
+          "aipw_doubly_robust": 2.0531305854448356
+        }
+      }
+    },
+    "phase2-sobol-ishigami": {
+      "status": "ok",
+      "repeats_completed": 5,
+      "time_s_median": 1.7279330080000364,
+      "time_s_min": 1.6758456400002615,
+      "time_s_max": 2.026992157999757,
+      "tool": "sia.sensitivity.sobol",
+      "value": 0.0451033493158442,
+      "reference": 0.0,
+      "tolerance": 0.08,
+      "abs_error_vs_reference": 0.0451033493158442,
+      "passed": true,
+      "detail": {
+        "seed": 42,
+        "base_samples": 4096,
+        "model_evaluations": 20480,
+        "per_variable": {
+          "x1": {
+            "S1": 0.286762314966211,
+            "S1_ref": 0.31390519,
+            "S1_abs_error": 0.027142875033788982,
+            "ST": 0.5541510192869888,
+            "ST_ref": 0.55764855,
+            "ST_abs_error": 0.0034975307130111766
+          },
+          "x2": {
+            "S1": 0.43163178763228444,
+            "S1_ref": 0.44241114,
+            "S1_abs_error": 0.010779352367715545,
+            "ST": 0.4441735852974887,
+            "ST_ref": 0.44241114,
+            "ST_abs_error": 0.0017624452974887017
+          },
+          "x3": {
+            "S1": -0.0451033493158442,
+            "S1_ref": 0.0,
+            "S1_abs_error": 0.0451033493158442,
+            "ST": 0.24892586791503396,
+            "ST_ref": 0.24368367,
+            "ST_abs_error": 0.005242197915033969
+          }
+        },
+        "sum_S1": 0.6732907532826513
+      }
+    },
+    "phase2-timeseries-forecast-vs-naive": {
+      "status": "ok",
+      "repeats_completed": 5,
+      "time_s_median": 0.012436267000339285,
+      "time_s_min": 0.012298379999720055,
+      "time_s_max": 0.013603907999822695,
+      "tool": "sia.timeseries.forecast",
+      "value": 0.24203915842844434,
+      "reference": 1.0,
+      "tolerance": null,
+      "abs_error_vs_reference": 0.7579608415715556,
+      "passed": true,
+      "criterion": "holdout RMSE ratio Holt/naive < 1",
+      "detail": {
+        "synthetic": true,
+        "seed": 7,
+        "train_n": 120,
+        "holdout_n": 12,
+        "holdout_rmse": {
+          "holt": 0.8958476037435616,
+          "naive": 3.7012506966239807,
+          "drift": 1.7036288419776437
+        }
+      }
+    },
+    "phase2-sealed-tamper-detection": {
+      "status": "ok",
+      "repeats_completed": 5,
+      "time_s_median": 0.0003018429997609928,
+      "time_s_min": 0.0002793190001284529,
+      "time_s_max": 0.0004321479996178823,
+      "tool": "sia.sealed.seal+verify",
+      "value": 2,
+      "reference": 2,
+      "tolerance": 0,
+      "abs_error_vs_reference": 0,
+      "passed": true,
+      "detail": {
+        "intact_verifies": true,
+        "dataset_tamper_problems": [
+          "dataset hash mismatch (dataset changed after sealing)"
+        ],
+        "evaluator_tamper_problems": [
+          "evaluator hash mismatch (evaluator changed after sealing)"
+        ]
+      }
+    },
+    "phase2-ablation-factorial-interaction": {
+      "status": "ok",
+      "repeats_completed": 5,
+      "time_s_median": 9.176699995805393e-05,
+      "time_s_min": 7.274900008269469e-05,
+      "time_s_max": 0.0001654789998610795,
+      "tool": "sia.ablation.factorial_analyze",
+      "value": 4.0,
+      "reference": 4.0,
+      "tolerance": 1e-09,
+      "abs_error_vs_reference": 0.0,
+      "passed": true,
+      "detail": {
+        "main_effects": {
+          "A": 6.0,
+          "B": 4.0
+        },
+        "main_effects_hand": {
+          "A": 6.0,
+          "B": 4.0
+        },
+        "coded_regression_coefficient": 1.0
+      }
+    },
+    "phase2-publishing-export-correctness": {
+      "status": "ok",
+      "repeats_completed": 5,
+      "time_s_median": 0.0004523679999692831,
+      "time_s_min": 0.00040033000004768837,
+      "time_s_max": 0.0009671299999354233,
+      "tool": "sia.publishing.export_*+audits",
+      "value": 7,
+      "reference": 7,
+      "tolerance": 0,
+      "abs_error_vs_reference": 0,
+      "passed": true,
+      "detail": {
+        "checks": {
+          "markdown_has_title_and_doi": true,
+          "markdown_sha256_matches": true,
+          "latex_escapes_ampersand_and_underscore": true,
+          "latex_sha256_matches": true,
+          "pdf_magic_bytes": true,
+          "citation_audit_clean": true,
+          "claim_audit_clean": true
+        },
+        "pdf_bytes": 1000,
+        "markdown_bytes": 314,
+        "latex_bytes": 611
+      }
+    }
+  },
+  "summary": {
+    "phase2_tasks": 10,
+    "phase2_passed": 10,
+    "phase2_failed": [],
+    "baseline_A_tasks_ok": 7,
+    "baseline_C_tasks_ok": 7,
+    "note": "Counts are computed from the measured entries above; failures are recorded, never removed."
+  }
+}

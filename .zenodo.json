@@ -1,0 +1,25 @@
+{
+  "title": "Sia Research Lab",
+  "description": "Sia is an agent-operated scientific laboratory toolkit: 50 logical research engines, 202 executable tools, the versioned Sia Research Protocol (SRP, 23 operations), 37 skills, 29 prompts, and 16 domain packs, with persistent research workspaces and evidence/provenance infrastructure. The host agent is the scientist; Sia provides the instruments. The core is Python standard library only and requires zero paid services.",
+  "creators": [
+    { "name": "Yuhan Labs" }
+  ],
+  "version": "0.2.0",
+  "license": "Apache-2.0",
+  "upload_type": "software",
+  "access_right": "open",
+  "keywords": [
+    "scientific computing",
+    "ai agents",
+    "research protocol",
+    "provenance",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/YuhanLabsAI/Sia",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}

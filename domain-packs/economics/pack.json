@@ -1,0 +1,43 @@
+{
+  "id": "economics",
+  "name": "Economics",
+  "version": "0.2.0",
+  "kind": "definitional_extensible_pack",
+  "disclaimer": "Definitional, extensible pack: methodologies, optional libraries, and tool mappings. It does not by itself confer professional or domain capability; capabilities exist only where implemented tools and validation support them.",
+  "optional_libraries": [
+    "statsmodels (optional)",
+    "DoWhy / EconML (optional)",
+    "pandas / Polars"
+  ],
+  "methodologies": [
+    "causal identification (DiD, IV, RDD)",
+    "time-series econometrics",
+    "experimental/quasi-experimental design",
+    "sensitivity analysis"
+  ],
+  "sia_tools": [
+    "sia.causal.difference_in_means",
+    "sia.causal.difference_in_differences",
+    "sia.causal.instrumental_variable",
+    "sia.causal.propensity",
+    "sia.causal.aipw",
+    "sia.causal.adjustment_set",
+    "sia.causal.sensitivity_bounds",
+    "sia.timeseries.forecast",
+    "sia.timeseries.stationarity"
+  ],
+  "validation_tests": [
+    "parallel-trends/placebo checks",
+    "overlap diagnostics",
+    "unmeasured-confounding sensitivity"
+  ],
+  "safety_ethics": "Causal language only with defensible identification; policy advice must state uncertainty and distributional effects.",
+  "methods_and_mathematics": "Causal identification (difference-in-differences, instrumental variables, regression discontinuity logic), time-series econometrics, experimental/quasi-experimental design, sensitivity analysis.",
+  "study_designs": "Pre-trend/placebo checks for DiD, first-stage strength and exclusion-restriction argument for IV, overlap diagnostics for propensity methods, negative controls where possible.",
+  "statistics": "Cluster-robust thinking for grouped assignment; sensitivity bounds (E-value/Rosenbaum) beside headline estimates; forecast evaluation out-of-sample.",
+  "assumptions": "Identification assumptions are the claim: parallel trends, exclusion, no anticipation/spillover each need argument and probes.",
+  "datasets_and_benchmarks": "Datasets: administrative/survey data with provenance, coverage, definition changes and access conditions recorded; synthetic panels with known effects for estimator checks.",
+  "reproducibility": "Record data source/version/hash, code and dependency versions, seeds, parameters and environment in a manifest; preserve negative results; export with provenance. Verify dataset licences and ethics status before use.",
+  "limitations": "Causal language only with defensible identification; policy advice states uncertainty and distributional effects. Estimators cannot verify their own assumptions.",
+  "expertise_claim": "none \u2014 definitional pack only; capability exists only where implemented tools and validation support it"
+}

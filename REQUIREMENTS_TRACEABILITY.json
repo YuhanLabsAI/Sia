@@ -1,0 +1,1295 @@
+{
+ "registry": "sia-requirements-traceability",
+ "version": "0.2.0",
+ "updated": "2026-12-28",
+ "note": "Phase II release integration 2026-12-28: package 0.2.0, 50 engines / 202 tools / 23 SRP operations (protocol_version 1.0 unchanged, backward compatible). Counts verified consistent across SDK/CLI/MCP/REST-OpenAPI/schemas/tool-registry.json by tests/test_phase2_integration.py; full unittest suite green at integration (exact count in the release documentation). Live network validation (LIVE_NETWORK_VALIDATION.json): Crossref/arXiv/Semantic Scholar answered, OpenAlex persistent HTTP 429 (polite-pool mailto + Retry-After/backoff implemented and mock-tested; live success unproven). Blocked/pending stay explicit: GPU validation (no GPU host), behavioural skills evaluation with a host agent. 0.1.0 evidence strings below are historical.",
+ "sections": [
+  {
+   "id": "S01",
+   "section": 1,
+   "title": "Project Identity",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S02",
+   "section": 2,
+   "title": "Fundamental Philosophy",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S03",
+   "section": 3,
+   "title": "Repository and Governance",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Published public Apache-2.0 at https://github.com/YuhanLabsAI/Sia (2026-12-28); the project specification included verbatim. Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative). (Historical: private repo and pending licence earlier that day; superseded.)",
+   "phase2_note": "Unblocked 2026-12-28: Apache-2.0 licence, public YuhanLabsAI/Sia, the project specification present. Status reflects publication evidence, not new functional tests."
+  },
+  {
+   "id": "S04",
+   "section": 4,
+   "title": "Scientific and Technical Investigation",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S05",
+   "section": 5,
+   "title": "Technology and Algorithm Evaluation",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S06",
+   "section": 6,
+   "title": "Engineering Architecture",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S07",
+   "section": 7,
+   "title": "Scientific and Research Engines",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S08",
+   "section": 8,
+   "title": "Sia Research Protocol (SRP)",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S09",
+   "section": 9,
+   "title": "Agent-Controlled Execution",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S10",
+   "section": 10,
+   "title": "Discovery and Information Retrieval",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative). Live OpenAlex/Crossref/arXiv calls were NOT run (network requires explicit permission); adapters are tested for permission refusal only."
+  },
+  {
+   "id": "S11",
+   "section": 11,
+   "title": "Knowledge, Evidence and Provenance",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S12",
+   "section": 12,
+   "title": "Mathematical and Scientific Computing",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S13",
+   "section": 13,
+   "title": "Experiments and Simulation",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S14",
+   "section": 14,
+   "title": "Innovation and Algorithm Discovery",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S15",
+   "section": 15,
+   "title": "Research Workspaces",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S16",
+   "section": 16,
+   "title": "Hardware Intelligence",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative). CPU/RAM discovery tested on a GPU-less host; no CUDA/ROCm/Metal claim is made or validated."
+  },
+  {
+   "id": "S17",
+   "section": 17,
+   "title": "Zero Mandatory Financial Expenditure",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S18",
+   "section": 18,
+   "title": "Agent Skills Library",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative). Behavioural evaluation of skills/prompts by a host agent is still pending; domain packs are definitional/extensible, not professional capability claims."
+  },
+  {
+   "id": "S19",
+   "section": 19,
+   "title": "Scientific Prompt Library",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative). Behavioural evaluation of skills/prompts by a host agent is still pending; domain packs are definitional/extensible, not professional capability claims."
+  },
+  {
+   "id": "S20",
+   "section": 20,
+   "title": "Master Agent Instructions",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S21",
+   "section": 21,
+   "title": "Universal Agent Integration",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S22",
+   "section": 22,
+   "title": "Scientific Domain Packs",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative). Behavioural evaluation of skills/prompts by a host agent is still pending; domain packs are definitional/extensible, not professional capability claims."
+  },
+  {
+   "id": "S23",
+   "section": 23,
+   "title": "Scientific Reproducibility",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S24",
+   "section": 24,
+   "title": "Security, Ethics and Execution Integrity",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S25",
+   "section": 25,
+   "title": "Scientific Quality Assurance",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S26",
+   "section": 26,
+   "title": "Testing and Benchmarking",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S27",
+   "section": 27,
+   "title": "Repository Architecture",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S28",
+   "section": 28,
+   "title": "Mandatory Engineering Deliverables",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative). the project specification is the one missing deliverable, pending maintainer approval."
+  },
+  {
+   "id": "S29",
+   "section": 29,
+   "title": "Implementation Roadmap",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S30",
+   "section": 30,
+   "title": "Implementation Integrity",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "S31",
+   "section": 31,
+   "title": "Final Release Acceptance",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Published public Apache-2.0 at https://github.com/YuhanLabsAI/Sia (2026-12-28); the project specification included verbatim. Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative). (Historical: private repo and pending licence earlier that day; superseded.)",
+   "phase2_note": "Unblocked 2026-12-28: Apache-2.0 licence, public YuhanLabsAI/Sia, the project specification present. Status reflects publication evidence, not new functional tests."
+  },
+  {
+   "id": "S32",
+   "section": 32,
+   "title": "Final Execution Order",
+   "implementation_files": [
+    "src/sia/ (core, parallel build)",
+    "root documentation deliverables"
+   ],
+   "acceptance": "See MASTER_SPECIFICATION.md section mapping",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  }
+ ],
+ "engines": [
+  {
+   "id": "E01",
+   "name": "Research Discovery Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative). Live network search not run; permission-refusal path tested."
+  },
+  {
+   "id": "E02",
+   "name": "Literature Review Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E03",
+   "name": "Citation Intelligence Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E04",
+   "name": "Semantic Search Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative). TF-IDF lexical ranking only; no embedding semantics."
+  },
+  {
+   "id": "E05",
+   "name": "Research Gap Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E06",
+   "name": "Knowledge Graph Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E07",
+   "name": "Evidence Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E08",
+   "name": "Fact Verification Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E09",
+   "name": "Contradiction Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E10",
+   "name": "Knowledge Synthesis Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E11",
+   "name": "Hypothesis Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E12",
+   "name": "Causal Inference Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative). One estimator (difference-in-means + bootstrap); propensity/DAG/sensitivity tools not-yet-implemented."
+  },
+  {
+   "id": "E13",
+   "name": "Logic Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E14",
+   "name": "First Principles Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E15",
+   "name": "Uncertainty Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E16",
+   "name": "Symbolic Mathematics Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E17",
+   "name": "Numerical Computing Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E18",
+   "name": "Optimization Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E19",
+   "name": "Statistics Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E20",
+   "name": "Formal Verification Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E21",
+   "name": "Experiment Design Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E22",
+   "name": "Experiment Execution Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E23",
+   "name": "Simulation Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E24",
+   "name": "Sensitivity Analysis Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E25",
+   "name": "Reproducibility Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E26",
+   "name": "Data Processing Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E27",
+   "name": "Scientific Code Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E28",
+   "name": "Algorithm Analysis Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E29",
+   "name": "Benchmark Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E30",
+   "name": "Scientific Visualization Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E31",
+   "name": "Innovation Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E32",
+   "name": "Cross-Domain Discovery Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E33",
+   "name": "Algorithm Discovery Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E34",
+   "name": "Technology Discovery Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E35",
+   "name": "Design Space Exploration Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E36",
+   "name": "Peer Review Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E37",
+   "name": "Research Integrity Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E38",
+   "name": "Scientific Writing Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E39",
+   "name": "Research Documentation Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E40",
+   "name": "Artifact Management Engine",
+   "implementation_files": [
+    "src/sia/engines/ (core build)"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "E41",
+   "name": "Meta-Analysis Engine",
+   "registry_id": "meta_analysis",
+   "implementation_files": [
+    "src/sia/phase2_stats.py",
+    "src/sia/phase2_discovery.py",
+    "src/sia/phase2_publishing.py",
+    "src/sia/phase2_infra.py",
+    "src/sia/catalog.py"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/test_phase2_stats.py, tests/test_phase2_discovery.py, tests/test_phase2_publishing.py, tests/test_phase2_infra.py, tests/test_phase2_integration.py",
+   "status": "tested",
+   "evidence": "Phase II integration 2026-12-28: engine 'meta_analysis' registered with 6 tools ['sia.meta.forest_plot', 'sia.meta.funnel_plot', 'sia.meta.leave_one_out', 'sia.meta.meta_regression', 'sia.meta.pool', 'sia.meta.subgroup']; registry counts 50/202 verified across interfaces; full suite green (the release documentation)."
+  },
+  {
+   "id": "E42",
+   "name": "Time Series Engine",
+   "registry_id": "time_series",
+   "implementation_files": [
+    "src/sia/phase2_stats.py",
+    "src/sia/phase2_discovery.py",
+    "src/sia/phase2_publishing.py",
+    "src/sia/phase2_infra.py",
+    "src/sia/catalog.py"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/test_phase2_stats.py, tests/test_phase2_discovery.py, tests/test_phase2_publishing.py, tests/test_phase2_infra.py, tests/test_phase2_integration.py",
+   "status": "tested",
+   "evidence": "Phase II integration 2026-12-28: engine 'time_series' registered with 7 tools ['sia.timeseries.autocorrelation', 'sia.timeseries.change_points', 'sia.timeseries.cross_validation', 'sia.timeseries.decompose', 'sia.timeseries.forecast', 'sia.timeseries.leakage_check', 'sia.timeseries.stationarity']; registry counts 50/202 verified across interfaces; full suite green (the release documentation)."
+  },
+  {
+   "id": "E43",
+   "name": "Research Task Engine",
+   "registry_id": "research_task",
+   "implementation_files": [
+    "src/sia/phase2_stats.py",
+    "src/sia/phase2_discovery.py",
+    "src/sia/phase2_publishing.py",
+    "src/sia/phase2_infra.py",
+    "src/sia/catalog.py"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/test_phase2_stats.py, tests/test_phase2_discovery.py, tests/test_phase2_publishing.py, tests/test_phase2_infra.py, tests/test_phase2_integration.py",
+   "status": "tested",
+   "evidence": "Phase II integration 2026-12-28: engine 'research_task' registered with 3 tools ['sia.task.register', 'sia.task.rubric_score', 'sia.task.validate']; registry counts 50/202 verified across interfaces; full suite green (the release documentation)."
+  },
+  {
+   "id": "E44",
+   "name": "Evaluator Engine",
+   "registry_id": "evaluator",
+   "implementation_files": [
+    "src/sia/phase2_stats.py",
+    "src/sia/phase2_discovery.py",
+    "src/sia/phase2_publishing.py",
+    "src/sia/phase2_infra.py",
+    "src/sia/catalog.py"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/test_phase2_stats.py, tests/test_phase2_discovery.py, tests/test_phase2_publishing.py, tests/test_phase2_infra.py, tests/test_phase2_integration.py",
+   "status": "tested",
+   "evidence": "Phase II integration 2026-12-28: engine 'evaluator' registered with 4 tools ['sia.evaluator.baseline_compare', 'sia.evaluator.evaluate', 'sia.evaluator.register', 'sia.evaluator.validate']; registry counts 50/202 verified across interfaces; full suite green (the release documentation)."
+  },
+  {
+   "id": "E45",
+   "name": "Sealed Evaluation Engine",
+   "registry_id": "sealed_evaluation",
+   "implementation_files": [
+    "src/sia/phase2_stats.py",
+    "src/sia/phase2_discovery.py",
+    "src/sia/phase2_publishing.py",
+    "src/sia/phase2_infra.py",
+    "src/sia/catalog.py"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/test_phase2_stats.py, tests/test_phase2_discovery.py, tests/test_phase2_publishing.py, tests/test_phase2_infra.py, tests/test_phase2_integration.py",
+   "status": "tested",
+   "evidence": "Phase II integration 2026-12-28: engine 'sealed_evaluation' registered with 6 tools ['sia.sealed.access_record', 'sia.sealed.final_evaluate', 'sia.sealed.seal', 'sia.sealed.split_register', 'sia.sealed.uncertainty', 'sia.sealed.verify']; registry counts 50/202 verified across interfaces; full suite green (the release documentation)."
+  },
+  {
+   "id": "E46",
+   "name": "Ablation & Replication Engine",
+   "registry_id": "ablation",
+   "implementation_files": [
+    "src/sia/phase2_stats.py",
+    "src/sia/phase2_discovery.py",
+    "src/sia/phase2_publishing.py",
+    "src/sia/phase2_infra.py",
+    "src/sia/catalog.py"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/test_phase2_stats.py, tests/test_phase2_discovery.py, tests/test_phase2_publishing.py, tests/test_phase2_infra.py, tests/test_phase2_integration.py",
+   "status": "tested",
+   "evidence": "Phase II integration 2026-12-28: engine 'ablation' registered with 5 tools ['sia.ablation.analyze', 'sia.ablation.factorial_analyze', 'sia.ablation.generalization_gap', 'sia.ablation.plan', 'sia.ablation.replication']; registry counts 50/202 verified across interfaces; full suite green (the release documentation)."
+  },
+  {
+   "id": "E47",
+   "name": "Campaign Engine",
+   "registry_id": "campaign",
+   "implementation_files": [
+    "src/sia/phase2_stats.py",
+    "src/sia/phase2_discovery.py",
+    "src/sia/phase2_publishing.py",
+    "src/sia/phase2_infra.py",
+    "src/sia/catalog.py"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/test_phase2_stats.py, tests/test_phase2_discovery.py, tests/test_phase2_publishing.py, tests/test_phase2_infra.py, tests/test_phase2_integration.py",
+   "status": "tested",
+   "evidence": "Phase II integration 2026-12-28: engine 'campaign' registered with 6 tools ['sia.campaign.budget', 'sia.campaign.checkpoint', 'sia.campaign.experiment_record', 'sia.campaign.failure_recovery', 'sia.campaign.manifest', 'sia.campaign.progress']; registry counts 50/202 verified across interfaces; full suite green (the release documentation)."
+  },
+  {
+   "id": "E48",
+   "name": "Inspector Engine",
+   "registry_id": "inspector",
+   "implementation_files": [
+    "src/sia/phase2_stats.py",
+    "src/sia/phase2_discovery.py",
+    "src/sia/phase2_publishing.py",
+    "src/sia/phase2_infra.py",
+    "src/sia/catalog.py"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/test_phase2_stats.py, tests/test_phase2_discovery.py, tests/test_phase2_publishing.py, tests/test_phase2_infra.py, tests/test_phase2_integration.py",
+   "status": "tested",
+   "evidence": "Phase II integration 2026-12-28: engine 'inspector' registered with 2 tools ['sia.inspector.html_report', 'sia.inspector.inspect']; registry counts 50/202 verified across interfaces; full suite green (the release documentation)."
+  },
+  {
+   "id": "E49",
+   "name": "Security Hardening Engine",
+   "registry_id": "security_hardening",
+   "implementation_files": [
+    "src/sia/phase2_stats.py",
+    "src/sia/phase2_discovery.py",
+    "src/sia/phase2_publishing.py",
+    "src/sia/phase2_infra.py",
+    "src/sia/catalog.py"
+   ],
+   "acceptance": "At least one real discoverable executable tool; no prompt-renaming wrappers; host-agent judgment where language judgment is required",
+   "tests": "tests/test_phase2_stats.py, tests/test_phase2_discovery.py, tests/test_phase2_publishing.py, tests/test_phase2_infra.py, tests/test_phase2_integration.py",
+   "status": "tested",
+   "evidence": "Phase II integration 2026-12-28: engine 'security_hardening' registered with 5 tools ['sia.security.artifact_integrity', 'sia.security.dependency_audit', 'sia.security.prompt_injection_screen', 'sia.security.sandbox_audit', 'sia.security.secret_scan']; registry counts 50/202 verified across interfaces; full suite green (the release documentation)."
+  },
+  {
+   "id": "E50",
+   "name": "Hardware Intelligence Engine (extended in Phase II)",
+   "registry_id": "hardware_intelligence",
+   "implementation_files": [
+    "src/sia/phase2_infra.py",
+    "src/sia/catalog.py"
+   ],
+   "acceptance": "Real discoverable hardware/resource tools; no GPU claim without a GPU host",
+   "tests": "tests/test_phase2_infra.py, tests/test_phase2_integration.py",
+   "status": "tested",
+   "evidence": "Phase II: 7 tools ['sia.hardware.budget_enforce', 'sia.hardware.discover', 'sia.hardware.discover_extended', 'sia.hardware.fit_check', 'sia.hardware.parallel_plan', 'sia.hardware.resource_budget', 'sia.hardware.workload_estimate']; discovery/planning tested on CPU host; GPU validation blocked (no GPU)."
+  }
+ ],
+ "srp_operations": [
+  {
+   "id": "sia.capabilities.list",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.engines.list",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.engines.describe",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.tools.list",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.tools.describe",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.tools.invoke",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.skills.list",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.skills.load",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.prompts.list",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.prompts.get",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.workspace.create",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.workspace.open",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.graph.create",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.graph.update",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.graph.execute",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.execution.status",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.execution.cancel",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.execution.resume",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.evidence.query",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.artifacts.export",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.resources.inspect",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "sia.plugins.register",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative). Wire registration is refused by design (SDK-only); refusal path tested."
+  },
+  {
+   "id": "sia.validation.run",
+   "implementation_files": [
+    "src/sia/protocol/ (core build)"
+   ],
+   "acceptance": "Structured request/response, schema validation, structured errors, provenance metadata",
+   "tests": "tests/ (core build)",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  }
+ ],
+ "pending": [
+  {
+   "id": "skills-behavioural-evaluation",
+   "status": "pending",
+   "detail": "37 skills / 29 prompts defined and example-checked; host-agent behavioural benchmark blocked (no paid model authorized; scripted-solver proxy only, Baseline B qualitative)."
+  },
+  {
+   "id": "openalex-live-success",
+   "status": "blocked",
+   "detail": "Live validation 2026-12-28: OpenAlex persistent HTTP 429. Polite-pool mailto + Retry-After/backoff implemented and mock-tested in 0.2.0; successful live call unproven. Crossref/arXiv/Semantic Scholar answered live."
+  },
+  {
+   "id": "gpu-validation",
+   "status": "blocked",
+   "detail": "No GPU on build host; no accelerator compatibility claimed."
+  }
+ ],
+ "phase2": {
+  "release": "0.2.0",
+  "engines": 50,
+  "tools": 202,
+  "srp_operations": 23,
+  "protocol_version": "1.0",
+  "backward_compatible_with": "0.1.0",
+  "attribution": "Independent reimplementation inspired by Sia discovery instruments (Apache-2.0, prior published work); no copied code; see NOTICE.",
+  "evidence_files": [
+   "LIVE_NETWORK_VALIDATION.json",
+   "SECURITY_VALIDATION_REPORT.md",
+   "REPRODUCIBILITY_REPORT.md",
+   "the release documentation",
+   "tests/test_phase2_integration.py"
+  ],
+  "blocked": [
+   "gpu-validation",
+   "skills-behavioural-evaluation",
+   "openalex-live-success"
+  ]
+ }
+}

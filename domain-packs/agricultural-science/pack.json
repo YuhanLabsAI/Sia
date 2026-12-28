@@ -1,0 +1,42 @@
+{
+  "id": "agricultural-science",
+  "name": "Agricultural Science",
+  "version": "0.2.0",
+  "kind": "definitional_extensible_pack",
+  "disclaimer": "Definitional, extensible pack: methodologies, optional libraries, and tool mappings. It does not by itself confer professional or domain capability; capabilities exist only where implemented tools and validation support them.",
+  "optional_libraries": [
+    "pandas / Polars",
+    "statsmodels (optional)",
+    "SciPy"
+  ],
+  "methodologies": [
+    "field trial design (RCBD, split-plot)",
+    "yield response models",
+    "soil/water balance models",
+    "meta-analysis of trials"
+  ],
+  "sia_tools": [
+    "sia.experiment.factorial",
+    "sia.experiment.latin_hypercube",
+    "sia.experiment.randomization",
+    "sia.experiment.blocking",
+    "sia.simulation.ode_rk4",
+    "sia.meta.pool",
+    "sia.meta.forest_plot",
+    "sia.stats.power_analysis"
+  ],
+  "validation_tests": [
+    "blocking/randomization audit",
+    "season/site generalizability limits",
+    "power analysis"
+  ],
+  "safety_ethics": "Field recommendations require local agronomic validation; do not generalize across climates/soils without evidence.",
+  "methods_and_mathematics": "Field-trial design (RCBD, split-plot), yield response models, soil/water balance models, meta-analysis of trials across sites/seasons.",
+  "study_designs": "Blocking by field gradient, randomisation within blocks, guard rows/plot-size justification, multi-site/multi-season replication before generalising.",
+  "statistics": "Mixed-model thinking: site/season as random/blocking factors; spatial correlation checked; meta-analysis heterogeneity (tau^2, prediction interval) reported across trials.",
+  "assumptions": "Climate/soil/management context bounds generalisation; trial management represents target practice only as argued.",
+  "datasets_and_benchmarks": "Datasets: trial data with site/season/soil/management metadata and versions; weather series with source/period; synthetic yield data with known effects for design checks.",
+  "reproducibility": "Record data source/version/hash, code and dependency versions, seeds, parameters and environment in a manifest; preserve negative results; export with provenance. Verify dataset licences and ethics status before use.",
+  "limitations": "Field recommendations require local agronomic validation; do not generalise across climates/soils without evidence.",
+  "expertise_claim": "none \u2014 definitional pack only; capability exists only where implemented tools and validation support it"
+}

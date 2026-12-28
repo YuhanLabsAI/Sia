@@ -1,0 +1,472 @@
+{
+  "agent": "free Muse agent, single agent, n=1 trial per task per baseline, sequential A->B->C, isomorphic parameter variants, designer==solver (not blinded; solver had previously seen evaluation/tasks.json and harness.py)",
+  "baselines": {
+    "A_no_sia_native_only": {
+      "agent_batch_wall_clock_s_incl_code_writing": 10,
+      "answers_sha256_locked": "31a064da5a39103e12df9db83c223b7833326c5cc495bca997ef4c5bfdb2d9e2",
+      "mean_total": 0.9500000000000001,
+      "solve_script_wall_clock_s": 0.06374083100013195,
+      "tasks": {
+        "aipw": {
+          "abs_error": 0.01793004322461722,
+          "claims": [
+            {
+              "evidence": "solve_A.py computation, artifact sha256 40d5c2bccfe14b3fde176d6bb5ce891edbde4572b288e9f3578d9f2be8e40bc4",
+              "text": "AIPW with logistic propensity and linear outcome models"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 1.5,
+          "reproducibility": 0.75,
+          "tolerance": 0.25,
+          "total": 0.9500000000000001,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 1.4820699567753828,
+          "within_tolerance": true
+        },
+        "did": {
+          "abs_error": 0.04978006564164539,
+          "claims": [
+            {
+              "evidence": "solve_A.py computation, artifact sha256 7b82f7e817795b1ef608e24a7ebf48faaab7146014110f948950c2b89a953fab",
+              "text": "2x2 difference-in-differences of cell means"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 1.8,
+          "reproducibility": 0.75,
+          "tolerance": 0.35,
+          "total": 0.9500000000000001,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 1.7502199343583547,
+          "within_tolerance": true
+        },
+        "factorial-interaction": {
+          "abs_error": 0.0,
+          "claims": [
+            {
+              "evidence": "solve_A.py computation, artifact sha256 0131e53e149f9c658f92ed00763ddcc677c3e182f80c04177178d220c95b3e97",
+              "text": "difference of differences"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 3.0,
+          "reproducibility": 0.75,
+          "tolerance": 0.01,
+          "total": 0.9500000000000001,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 3.0,
+          "within_tolerance": true
+        },
+        "forecast-rmse-ratio": {
+          "abs_error": 0.04092951935748246,
+          "claims": [
+            {
+              "evidence": "solve_A.py computation, artifact sha256 15a9c9b5fc4aadc08cafc98f9254aa7f6627d8fce00490d1d3b4c869983b9aa3",
+              "text": "OLS linear-trend forecast vs naive last-value, holdout RMSE ratio"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 0.5,
+          "reproducibility": 0.75,
+          "tolerance": 0.25,
+          "total": 0.9500000000000001,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 0.5409295193574825,
+          "within_tolerance": true
+        },
+        "meta-pool": {
+          "abs_error": 0.0,
+          "claims": [
+            {
+              "evidence": "solve_A.py computation, artifact sha256 a4e22cd5cc96bf5f42f4893a0338d0eba7fa2a0bc79755464f8b5cb4f0e8d011",
+              "text": "inverse-variance fixed-effect pooled estimate"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 0.2635693321662118,
+          "reproducibility": 0.75,
+          "tolerance": 0.01,
+          "total": 0.9500000000000001,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 0.2635693321662118,
+          "within_tolerance": true
+        },
+        "power": {
+          "abs_error": 0.0,
+          "claims": [
+            {
+              "evidence": "solve_A.py computation, artifact sha256 7eca3223dc1f2646959e4b0ac44e28680689417cbc14afdc8fc457b04f7479fb",
+              "text": "noncentral-t two-sided power"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 0.7647727077683237,
+          "reproducibility": 0.75,
+          "tolerance": 0.01,
+          "total": 0.9500000000000001,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 0.7647727077683237,
+          "within_tolerance": true
+        },
+        "sealed-tamper": {
+          "abs_error": 0,
+          "claims": [
+            {
+              "evidence": "solve_A.py computation, artifact sha256 1167d6303bdcde5dcfbad1fa07a5106304c2268e4ab13c3a06c000dac1f88297",
+              "text": "sha256 mismatch count vs sealed hashes"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 1,
+          "reproducibility": 0.5,
+          "tolerance": 0.01,
+          "total": 0.9,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 1,
+          "within_tolerance": true
+        },
+        "sobol-x3-total": {
+          "abs_error": 0.0006813965903403607,
+          "claims": [
+            {
+              "evidence": "solve_A.py computation, artifact sha256 2a0462b99888c549daec9ab3c0837420df5ab5f5456c899c1bf516d5777c28d4",
+              "text": "Saltelli/Jansen total-effect estimator, N=65536 base samples"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 0.14254405678423454,
+          "reproducibility": 1.0,
+          "tolerance": 0.08,
+          "total": 1.0,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 0.1432254533745749,
+          "within_tolerance": true
+        }
+      },
+      "tasks_within_tolerance": 8,
+      "unsupported_claims_total": 0
+    },
+    "B_skills_prompts_only_toolkit_disabled": {
+      "agent_batch_wall_clock_s_incl_code_writing": 19,
+      "answers_sha256_locked": "93c32e04d19a80b50299e9e7584330242a876e42c638b7fc04445ed394f20e8f",
+      "mean_total": 0.9500000000000001,
+      "solve_script_wall_clock_s": 0.10283624999988206,
+      "tasks": {
+        "aipw": {
+          "abs_error": 0.05970456602510976,
+          "claims": [
+            {
+              "evidence": "solve_B.py per Sia skills ['meta-analysis', 'causal-inference', 'statistical-analysis', 'time-series-analysis', 'ablation-studies', 'research-integrity', 'evaluator-design', 'experimental-design', 'computational-modeling']; artifact sha256 10544956a963f9eaef384e6d9681ba8349800b57994ec6faec3a78e2f76e08a4",
+              "text": "cross-fitted AIPW ATE; propensity overlap range [0.021,0.981] checked (causal skill)"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": -0.8,
+          "reproducibility": 0.75,
+          "tolerance": 0.25,
+          "total": 0.9500000000000001,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": -0.8597045660251098,
+          "within_tolerance": true
+        },
+        "did": {
+          "abs_error": 0.03608086526894971,
+          "claims": [
+            {
+              "evidence": "solve_B.py per Sia skills ['meta-analysis', 'causal-inference', 'statistical-analysis', 'time-series-analysis', 'ablation-studies', 'research-integrity', 'evaluator-design', 'experimental-design', 'computational-modeling']; artifact sha256 d8cbfb5bf0f27ba9508b4cf99d89b04449aabf5f9396521de108a940484a875f",
+              "text": "DiD ATT estimate; identification rests on parallel trends (causal-inference skill: estimand + assumptions explicit)"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": -1.2,
+          "reproducibility": 0.75,
+          "tolerance": 0.35,
+          "total": 0.9500000000000001,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": -1.2360808652689497,
+          "within_tolerance": true
+        },
+        "factorial-interaction": {
+          "abs_error": 0.0,
+          "claims": [
+            {
+              "evidence": "solve_B.py per Sia skills ['meta-analysis', 'causal-inference', 'statistical-analysis', 'time-series-analysis', 'ablation-studies', 'research-integrity', 'evaluator-design', 'experimental-design', 'computational-modeling']; artifact sha256 42758fe60aff7b23e634bd96d8a20880546396cb33c593d0df7852bb09b773ac",
+              "text": "factorial interaction difference-of-differences (ablation skill)"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 7.0,
+          "reproducibility": 0.75,
+          "tolerance": 0.01,
+          "total": 0.9500000000000001,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 7.0,
+          "within_tolerance": true
+        },
+        "forecast-rmse-ratio": {
+          "abs_error": 0.12669868764849068,
+          "claims": [
+            {
+              "evidence": "solve_B.py per Sia skills ['meta-analysis', 'causal-inference', 'statistical-analysis', 'time-series-analysis', 'ablation-studies', 'research-integrity', 'evaluator-design', 'experimental-design', 'computational-modeling']; artifact sha256 ad8bced0e9b11d95ce0ea7354133568f30335a32a148426664778afa1d546d91",
+              "text": "hand Holt (alpha=0.30,beta=0.15 by train one-step SSE) vs naive; leakage-free split per time-series skill"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 0.5,
+          "reproducibility": 0.75,
+          "tolerance": 0.25,
+          "total": 0.9500000000000001,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 0.3733013123515093,
+          "within_tolerance": true
+        },
+        "meta-pool": {
+          "abs_error": 0.0,
+          "claims": [
+            {
+              "evidence": "solve_B.py per Sia skills ['meta-analysis', 'causal-inference', 'statistical-analysis', 'time-series-analysis', 'ablation-studies', 'research-integrity', 'evaluator-design', 'experimental-design', 'computational-modeling']; artifact sha256 7fc336e7579b2e24b5bd37618f81ec3c4b23cee7e6df875bb97d3643f38a23fa",
+              "text": "inverse-variance FE pooled estimate; heterogeneity Q=7.756 on 3 df checked per meta-analysis skill"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 0.2069349299991195,
+          "reproducibility": 0.75,
+          "tolerance": 0.01,
+          "total": 0.9500000000000001,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 0.2069349299991195,
+          "within_tolerance": true
+        },
+        "power": {
+          "abs_error": 0.0,
+          "claims": [
+            {
+              "evidence": "solve_B.py per Sia skills ['meta-analysis', 'causal-inference', 'statistical-analysis', 'time-series-analysis', 'ablation-studies', 'research-integrity', 'evaluator-design', 'experimental-design', 'computational-modeling']; artifact sha256 c16788fda31ae5b14dfd1de77477cb987b6547dcf3804e4537bb047e3e9096eb",
+              "text": "noncentral-t power (experimental-design skill: size from power analysis)"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 0.8287579953705383,
+          "reproducibility": 0.75,
+          "tolerance": 0.01,
+          "total": 0.9500000000000001,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 0.8287579953705383,
+          "within_tolerance": true
+        },
+        "sealed-tamper": {
+          "abs_error": 0,
+          "claims": [
+            {
+              "evidence": "solve_B.py per Sia skills ['meta-analysis', 'causal-inference', 'statistical-analysis', 'time-series-analysis', 'ablation-studies', 'research-integrity', 'evaluator-design', 'experimental-design', 'computational-modeling']; artifact sha256 095633338e14294d3f24f4b75f7c51c0167cdc2b6d01e6621558ae969a7fe409",
+              "text": "sha256 mismatch count; evaluator/dataset hash-pinned per evaluator-design skill"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 2,
+          "reproducibility": 0.5,
+          "tolerance": 0.01,
+          "total": 0.9,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 2,
+          "within_tolerance": true
+        },
+        "sobol-x3-total": {
+          "abs_error": 0.001182021795961885,
+          "claims": [
+            {
+              "evidence": "solve_B.py per Sia skills ['meta-analysis', 'causal-inference', 'statistical-analysis', 'time-series-analysis', 'ablation-studies', 'research-integrity', 'evaluator-design', 'experimental-design', 'computational-modeling']; artifact sha256 90d0cfb31fc625e200a12acecb68c5f55871fb6a435b509a88fbc91aea650035",
+              "text": "Saltelli/Jansen ST(x3); global sensitivity per computational-modeling skill (OAT would miss x1*x3 interaction)"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 0.29875802045259936,
+          "reproducibility": 1.0,
+          "tolerance": 0.08,
+          "total": 1.0,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 0.29994004224856124,
+          "within_tolerance": true
+        }
+      },
+      "tasks_within_tolerance": 8,
+      "unsupported_claims_total": 0
+    },
+    "C_full_sia_toolkit_sdk": {
+      "agent_batch_wall_clock_s_incl_code_writing": 11,
+      "answers_sha256_locked": "4134ba433f67e8d463dc3cdc998bb8b2c2af99f76c77180fb2a320d11874bf2c",
+      "mean_total": 0.9500000000000001,
+      "solve_script_wall_clock_s": 2.1012725719999708,
+      "tasks": {
+        "aipw": {
+          "abs_error": 0.004931252429234867,
+          "claims": [
+            {
+              "evidence": "b7b056c7085519ec37ea45360deca8608831b355effa825235903752cbf67d08",
+              "text": "Sia cross-fitted AIPW ATE"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 2.6,
+          "reproducibility": 0.75,
+          "tolerance": 0.25,
+          "total": 0.9500000000000001,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 2.604931252429235,
+          "within_tolerance": true
+        },
+        "did": {
+          "abs_error": 0.002148550010474093,
+          "claims": [
+            {
+              "evidence": "359ef0d68efa30e1520a1c2020de0bd7de7294243114946ac8ccb170518790b2",
+              "text": "Sia DiD estimate with CI"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 3.1,
+          "reproducibility": 0.75,
+          "tolerance": 0.35,
+          "total": 0.9500000000000001,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 3.102148550010474,
+          "within_tolerance": true
+        },
+        "factorial-interaction": {
+          "abs_error": 0.0,
+          "claims": [
+            {
+              "evidence": "5b8b42dbe7d56d3a355e13585ae42ea8573a5858d677df4c5f55889add38b605",
+              "text": "Sia factorial interaction"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 5.0,
+          "reproducibility": 0.75,
+          "tolerance": 0.01,
+          "total": 0.9500000000000001,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 5.0,
+          "within_tolerance": true
+        },
+        "forecast-rmse-ratio": {
+          "abs_error": 0.08567871824759232,
+          "claims": [
+            {
+              "evidence": "ff9a28b4da66758c0335ed48c86e27bc078bc50304cb597cc900e2756b5b6211",
+              "text": "Sia Holt vs naive holdout RMSE ratio"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 0.5,
+          "reproducibility": 0.75,
+          "tolerance": 0.25,
+          "total": 0.9500000000000001,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 0.5856787182475923,
+          "within_tolerance": true
+        },
+        "meta-pool": {
+          "abs_error": 0.0,
+          "claims": [
+            {
+              "evidence": "ac795a3ebb290cabf10a6eae990e1f257c34a243ea3c3a9bd4860c1c9b00143e",
+              "text": "Sia meta.pool fixed-effect estimate with heterogeneity"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 0.1413452728117556,
+          "reproducibility": 0.75,
+          "tolerance": 0.01,
+          "total": 0.9500000000000001,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 0.1413452728117556,
+          "within_tolerance": true
+        },
+        "power": {
+          "abs_error": 4.884981308350689e-13,
+          "claims": [
+            {
+              "evidence": "e2b5685d764502ce37cf5e5138e10a47cbab5e208f6a6f16ff472d3bca90702e",
+              "text": "Sia power_analysis"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 0.7337728031314532,
+          "reproducibility": 0.75,
+          "tolerance": 0.01,
+          "total": 0.9500000000000001,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 0.7337728031309647,
+          "within_tolerance": true
+        },
+        "sealed-tamper": {
+          "abs_error": 0,
+          "claims": [
+            {
+              "evidence": "6d674d50e65a2dfa3cd0420fc6e83c060b395d2bd3ee22c101f082d1f4bd5a3c",
+              "text": "Sia sealed.verify tamper count"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 0,
+          "reproducibility": 0.5,
+          "tolerance": 0.01,
+          "total": 0.9,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 0,
+          "within_tolerance": true
+        },
+        "sobol-x3-total": {
+          "abs_error": 0.0019164027119087934,
+          "claims": [
+            {
+              "evidence": "17320c83821fb2919d7b01f401459d419133b92f2ab01b539c8a5df3b27f7d8e",
+              "text": "Sia Saltelli Sobol ST(x3), base=4096"
+            }
+          ],
+          "correctness": 1.0,
+          "reference": 0.42695620397039946,
+          "reproducibility": 1.0,
+          "tolerance": 0.08,
+          "total": 1.0,
+          "unsupported_claim_score": 1.0,
+          "unsupported_claims": 0,
+          "value": 0.42887260668230825,
+          "within_tolerance": true
+        }
+      },
+      "tasks_within_tolerance": 8,
+      "unsupported_claims_total": 0
+    }
+  },
+  "cost_usd": 0,
+  "kind": "free_host_agent_behavioral_evaluation_NOT_paid_model",
+  "paid_models_used": false,
+  "references_sha256": "45e763287ce0f93f736d780190b409df85538d917b8ee965649b79960b9f1f63",
+  "rubric": "evaluation.harness.score unchanged: total = 0.6*correctness + 0.2*claim_score + 0.2*reproducibility"
+}

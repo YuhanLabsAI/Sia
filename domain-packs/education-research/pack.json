@@ -1,0 +1,41 @@
+{
+  "id": "education-research",
+  "name": "Education Research",
+  "version": "0.2.0",
+  "kind": "definitional_extensible_pack",
+  "disclaimer": "Definitional, extensible pack: methodologies, optional libraries, and tool mappings. It does not by itself confer professional or domain capability; capabilities exist only where implemented tools and validation support them.",
+  "optional_libraries": [
+    "pandas / Polars",
+    "statsmodels (optional)"
+  ],
+  "methodologies": [
+    "learning measurement (IRT basics)",
+    "randomized/cluster trial design",
+    "effect sizes & practical significance",
+    "meta-analysis of interventions"
+  ],
+  "sia_tools": [
+    "sia.experiment.factorial",
+    "sia.experiment.latin_hypercube",
+    "sia.experiment.randomization",
+    "sia.stats.t_test",
+    "sia.stats.effect_sizes",
+    "sia.meta.pool",
+    "sia.meta.leave_one_out",
+    "sia.stats.power_analysis"
+  ],
+  "validation_tests": [
+    "cluster-robust inference",
+    "attrition analysis",
+    "fidelity-of-implementation checks"
+  ],
+  "safety_ethics": "Student data privacy is mandatory; interventions on minors require institutional approval.",
+  "methods_and_mathematics": "Learning measurement (IRT basics), randomised/cluster trial design, effect sizes and practical significance, meta-analysis of interventions.",
+  "study_designs": "Cluster randomisation analysed at the right level; fidelity-of-implementation checks; attrition analysis by arm; pre-registered primary outcome.",
+  "statistics": "Cluster-robust inference, baseline covariate adjustment pre-specified, heterogeneity/prediction intervals in meta-analysis, cost-effectiveness stated separately from effect.",
+  "assumptions": "Test-score gains are a proxy construct; context (curriculum, teacher, dosage) bounds transportability.",
+  "datasets_and_benchmarks": "Datasets: assessment/intervention data with instrument version, population, consent/ethics status; synthetic clustered data with known ICC/effects for design checks.",
+  "reproducibility": "Record data source/version/hash, code and dependency versions, seeds, parameters and environment in a manifest; preserve negative results; export with provenance. Verify dataset licences and ethics status before use.",
+  "limitations": "Student-data privacy is mandatory; interventions on minors require institutional approval. Small effects need practical-significance argument, not just significance.",
+  "expertise_claim": "none \u2014 definitional pack only; capability exists only where implemented tools and validation support it"
+}

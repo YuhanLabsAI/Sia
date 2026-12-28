@@ -1,0 +1,554 @@
+{
+  "version": "0.2.0",
+  "count": 29,
+  "note": "Prompts are optional, adaptable and model-agnostic. evaluation_status is honest: no prompt has been benchmarked (with vs without) yet.",
+  "prompts": [
+    {
+      "id": "ablation-planning",
+      "name": "Ablation Planning",
+      "description": "Plan ablations that attribute performance to components: necessity, sufficiency, interactions, replication.",
+      "path": "prompts/ablation-planning.md",
+      "variables": [
+        "system",
+        "components",
+        "claim"
+      ],
+      "tools": [
+        "sia.ablation.plan",
+        "sia.ablation.analyze",
+        "sia.ablation.factorial_analyze",
+        "sia.ablation.replication"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked",
+      "added_in": "phase2_track_e"
+    },
+    {
+      "id": "algorithm-discovery",
+      "name": "Algorithm Discovery",
+      "description": "Search for better algorithms/expressions under an honest evaluator.",
+      "path": "prompts/algorithm-discovery.md",
+      "variables": [
+        "budget",
+        "evaluator",
+        "search_space",
+        "target"
+      ],
+      "tools": [
+        "sia.evaluator.register",
+        "sia.algorithm_discovery.symbolic_regression",
+        "sia.optimize.evolutionary",
+        "sia.design_space.pareto",
+        "sia.sealed.seal"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "algorithm-optimization",
+      "name": "Algorithm Optimization",
+      "description": "Optimize measured bottlenecks with equivalence proof.",
+      "path": "prompts/algorithm-optimization.md",
+      "variables": [
+        "code_or_algorithm",
+        "inputs"
+      ],
+      "tools": [
+        "sia.code.analyze",
+        "sia.benchmark.run",
+        "sia.algorithm.complexity_fit"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "assumption-analysis",
+      "name": "Assumption Analysis",
+      "description": "Surface and stress-test assumptions in a model or argument.",
+      "path": "prompts/assumption-analysis.md",
+      "variables": [
+        "model_or_argument"
+      ],
+      "tools": [
+        "sia.first_principles.decompose",
+        "sia.sensitivity.one_at_a_time",
+        "sia.sensitivity.sobol"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "computational-modeling",
+      "name": "Computational Modeling",
+      "description": "Specify a computational model with validation plan.",
+      "path": "prompts/computational-modeling.md",
+      "variables": [
+        "purpose",
+        "system"
+      ],
+      "tools": [
+        "sia.simulation.ode_rk4",
+        "sia.stats.cross_validation",
+        "sia.stats.calibration",
+        "sia.sensitivity.sobol"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "contradiction-analysis",
+      "name": "Contradiction Analysis",
+      "description": "Resolve or precisely localize contradictory evidence.",
+      "path": "prompts/contradiction-analysis.md",
+      "variables": [
+        "evidence_a",
+        "evidence_b"
+      ],
+      "tools": [
+        "sia.contradiction.scan",
+        "sia.evidence.graph_audit",
+        "sia.meta.subgroup"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "counterexample-discovery",
+      "name": "Counterexample Discovery",
+      "description": "Hunt counterexamples to a claim before believing it.",
+      "path": "prompts/counterexample-discovery.md",
+      "variables": [
+        "claim"
+      ],
+      "tools": [
+        "sia.logic.sat",
+        "sia.formal.proof_check",
+        "sia.code.evaluate"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "cross-disciplinary-innovation",
+      "name": "Cross-Disciplinary Innovation",
+      "description": "Transfer a mechanism from another field with validity mapping.",
+      "path": "prompts/cross-disciplinary-innovation.md",
+      "variables": [
+        "problem"
+      ],
+      "tools": [
+        "sia.cross_domain.map",
+        "sia.symbolic.dimensional_check",
+        "sia.technology.compare"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "evaluator-design",
+      "name": "Evaluator Design",
+      "description": "Design an evaluator that resists gaming: construct, metric, direction, adversarial cases, baselines, sealing.",
+      "path": "prompts/evaluator-design.md",
+      "variables": [
+        "construct",
+        "candidate_type",
+        "constraints"
+      ],
+      "tools": [
+        "sia.evaluator.register",
+        "sia.evaluator.validate",
+        "sia.evaluator.baseline_compare",
+        "sia.sealed.seal"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked",
+      "added_in": "phase2_track_e"
+    },
+    {
+      "id": "evidence-gathering",
+      "name": "Evidence Gathering",
+      "description": "Collect evidence for and against a specific claim.",
+      "path": "prompts/evidence-gathering.md",
+      "variables": [
+        "claim"
+      ],
+      "tools": [
+        "sia.evidence.claim_report",
+        "sia.evidence.citation_validate",
+        "sia.fact.verify_doi",
+        "sia.contradiction.scan"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "evidence-synthesis",
+      "name": "Evidence Synthesis",
+      "description": "Synthesize a body of evidence with heterogeneity made explicit.",
+      "path": "prompts/evidence-synthesis.md",
+      "variables": [
+        "evidence_set",
+        "question"
+      ],
+      "tools": [
+        "sia.meta.pool",
+        "sia.meta.subgroup",
+        "sia.meta.meta_regression",
+        "sia.evidence.quality_score"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "experiment-design",
+      "name": "Experiment Design",
+      "description": "Design an experiment that isolates the causal variable.",
+      "path": "prompts/experiment-design.md",
+      "variables": [
+        "constraints",
+        "question",
+        "units"
+      ],
+      "tools": [
+        "sia.experiment.factorial",
+        "sia.experiment.randomization",
+        "sia.experiment.blocking",
+        "sia.experiment.preregistration",
+        "sia.stats.sample_size"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "failure-recovery",
+      "name": "Failure Recovery",
+      "description": "Diagnose a failed experiment/computation and recover scientifically.",
+      "path": "prompts/failure-recovery.md",
+      "variables": [
+        "context",
+        "failure"
+      ],
+      "tools": [
+        "sia.campaign.failure_recovery",
+        "sia.discovery.negative_results",
+        "sia.security.sandbox_audit"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "hypothesis-criticism",
+      "name": "Hypothesis Criticism",
+      "description": "Adversarially criticize a hypothesis before testing it.",
+      "path": "prompts/hypothesis-criticism.md",
+      "variables": [
+        "hypothesis"
+      ],
+      "tools": [
+        "sia.contradiction.scan",
+        "sia.evidence.claim_report",
+        "sia.formal.proof_check"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "hypothesis-generation",
+      "name": "Hypothesis Generation",
+      "description": "Generate competing, falsifiable hypotheses.",
+      "path": "prompts/hypothesis-generation.md",
+      "variables": [
+        "facts",
+        "phenomenon"
+      ],
+      "tools": [
+        "sia.hypothesis.register",
+        "sia.discovery.candidate_register",
+        "sia.logic.sat"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "literature-investigation",
+      "name": "Literature Investigation",
+      "description": "Plan and execute a traceable literature search.",
+      "path": "prompts/literature-investigation.md",
+      "variables": [
+        "question"
+      ],
+      "tools": [
+        "sia.discovery.search_openalex",
+        "sia.discovery.search_crossref",
+        "sia.discovery.search_arxiv",
+        "sia.discovery.search_semantic_scholar",
+        "sia.literature.dedup",
+        "sia.retrieval.retraction_check"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "manuscript-audit",
+      "name": "Manuscript Audit",
+      "description": "Audit a manuscript before submission: citations resolve, claims link to evidence, numbers consistent, reproducibility complete.",
+      "path": "prompts/manuscript-audit.md",
+      "variables": [
+        "manuscript",
+        "venue_constraints"
+      ],
+      "tools": [
+        "sia.publishing.citation_audit",
+        "sia.publishing.claim_evidence_audit",
+        "sia.publishing.consistency_check",
+        "sia.publishing.reproducibility_appendix",
+        "sia.retrieval.retraction_check"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked",
+      "added_in": "phase2_track_e"
+    },
+    {
+      "id": "mathematical-derivation",
+      "name": "Mathematical Derivation",
+      "description": "Derive a result with domains, units, and independent verification.",
+      "path": "prompts/mathematical-derivation.md",
+      "variables": [
+        "starting_point",
+        "target"
+      ],
+      "tools": [
+        "sia.symbolic.compute",
+        "sia.symbolic.dimensional_check",
+        "sia.numeric.root_find",
+        "sia.formal.sympy_exact_ext"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "negative-results",
+      "name": "Negative Results",
+      "description": "Analyse and report null/negative results so they constrain future work instead of disappearing.",
+      "path": "prompts/negative-results.md",
+      "variables": [
+        "result",
+        "hypothesis",
+        "design"
+      ],
+      "tools": [
+        "sia.discovery.negative_results",
+        "sia.stats.power_analysis",
+        "sia.stats.effect_sizes",
+        "sia.evidence.claim_report"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked",
+      "added_in": "phase2_track_e"
+    },
+    {
+      "id": "peer-review",
+      "name": "Peer Review",
+      "description": "Review a manuscript as a constructive, specific referee.",
+      "path": "prompts/peer-review.md",
+      "variables": [
+        "manuscript"
+      ],
+      "tools": [
+        "sia.review.report",
+        "sia.review.statistical",
+        "sia.review.reproducibility",
+        "sia.peer_review.checklist"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "research-continuation",
+      "name": "Research Continuation",
+      "description": "Resume interrupted research from workspace state without context loss.",
+      "path": "prompts/research-continuation.md",
+      "variables": [
+        "workspace"
+      ],
+      "tools": [
+        "sia.inspector.inspect",
+        "sia.campaign.progress",
+        "sia.campaign.checkpoint"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "research-planning",
+      "name": "Research Planning",
+      "description": "Turn a vague interest into a scoped, falsifiable research plan.",
+      "path": "prompts/research-planning.md",
+      "variables": [
+        "constraints",
+        "objective",
+        "resources"
+      ],
+      "tools": [
+        "sia.task.validate",
+        "sia.task.register",
+        "sia.hardware.resource_budget"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "research-reproduction",
+      "name": "Research Reproduction",
+      "description": "Reproduce a published result from artifacts/specification.",
+      "path": "prompts/research-reproduction.md",
+      "variables": [
+        "artifacts_or_paper",
+        "result"
+      ],
+      "tools": [
+        "sia.reproducibility.manifest",
+        "sia.artifact.hash",
+        "sia.artifact.verify",
+        "sia.experiment.sandbox_execute"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "scientific-criticism",
+      "name": "Scientific Criticism",
+      "description": "Structured criticism of a paper, model, or claim.",
+      "path": "prompts/scientific-criticism.md",
+      "variables": [
+        "work"
+      ],
+      "tools": [
+        "sia.review.methodological",
+        "sia.review.statistical",
+        "sia.integrity.check"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "scientific-exploration",
+      "name": "Scientific Exploration",
+      "description": "Open-ended exploration of a phenomenon before committing to a hypothesis.",
+      "path": "prompts/scientific-exploration.md",
+      "variables": [
+        "materials",
+        "phenomenon"
+      ],
+      "tools": [
+        "sia.data.csv_profile",
+        "sia.stats.describe",
+        "sia.discovery.candidate_register"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "scientific-report-generation",
+      "name": "Scientific Report Generation",
+      "description": "Generate an auditable scientific report from workspace evidence.",
+      "path": "prompts/scientific-report-generation.md",
+      "variables": [
+        "question",
+        "workspace"
+      ],
+      "tools": [
+        "sia.publishing.manuscript_scaffold",
+        "sia.publishing.claim_evidence_audit",
+        "sia.publishing.citation_audit",
+        "sia.publishing.reproducibility_appendix"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "scientific-validation",
+      "name": "Scientific Validation",
+      "description": "Validate a result by independent methods.",
+      "path": "prompts/scientific-validation.md",
+      "variables": [
+        "result"
+      ],
+      "tools": [
+        "sia.sensitivity.convergence",
+        "sia.stats.posterior_predictive_check",
+        "sia.formal.proof_check"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    },
+    {
+      "id": "sealed-evaluation",
+      "name": "Sealed Evaluation",
+      "description": "Seal evaluator and final test split, control access, and evaluate once with uncertainty.",
+      "path": "prompts/sealed-evaluation.md",
+      "variables": [
+        "evaluator",
+        "dataset",
+        "split_policy"
+      ],
+      "tools": [
+        "sia.sealed.seal",
+        "sia.sealed.split_register",
+        "sia.sealed.verify",
+        "sia.sealed.final_evaluate",
+        "sia.sealed.access_record",
+        "sia.sealed.uncertainty"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked",
+      "added_in": "phase2_track_e"
+    },
+    {
+      "id": "technical-architecture-research",
+      "name": "Technical Architecture Research",
+      "description": "Evaluate technologies for an architecture decision with evidence.",
+      "path": "prompts/technical-architecture-research.md",
+      "variables": [
+        "constraints",
+        "decision"
+      ],
+      "tools": [
+        "sia.technology.compare",
+        "sia.hardware.fit_check",
+        "sia.security.dependency_audit"
+      ],
+      "adaptable": true,
+      "model_agnostic": true,
+      "evaluation_status": "defined_not_yet_benchmarked"
+    }
+  ]
+}

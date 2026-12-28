@@ -1,0 +1,190 @@
+{
+ "registry": "sia-implementation-backlog",
+ "version": "0.2.0",
+ "updated": "2026-12-28",
+ "status_legend": [
+  "not-started",
+  "under-investigation",
+  "designed",
+  "implemented",
+  "tested",
+  "validated",
+  "blocked",
+  "requires-improvement",
+  "pending"
+ ],
+ "items": [
+  {
+   "id": "phase-00",
+   "title": "Comprehensive scientific and technical research",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "phase-01",
+   "title": "Repository foundation and engineering architecture",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "phase-02",
+   "title": "Protocol, capability registry, tool infrastructure",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "phase-03",
+   "title": "Research discovery, knowledge, evidence, provenance",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "phase-04",
+   "title": "Mathematical and scientific computing",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "phase-05",
+   "title": "Experiments, simulation, reproducibility",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "phase-06",
+   "title": "Innovation and algorithm discovery instruments",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "phase-07",
+   "title": "Hardware intelligence and execution optimization",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "phase-08",
+   "title": "Skills, prompts, agent instructions",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "phase-09",
+   "title": "Agent integration and domain packs",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "phase-10",
+   "title": "Scientific validation, security, benchmarking",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "phase-11",
+   "title": "Optimization, documentation, packaging, release",
+   "status": "tested",
+   "evidence": "Integration verification 2026-12-28: 28 unittest tests passed (tests/test_sia.py), 7/7 examples ran successfully, 29/30 skill worked examples executed (1 network example not run without explicit permission), BENCHMARK_RESULTS.json measured (Baselines A and C, 7 tasks each, 5 repeats; B qualitative)."
+  },
+  {
+   "id": "licence-decision",
+   "title": "Sia licence choice (no licence claimed until Yusuf decides)",
+   "status": "done",
+   "blocked_on": "Yusuf decision",
+   "evidence": "Apache-2.0 LICENSE/NOTICE published 2026-12-28 (verified directly, Phase II Track A). Historical title preserved."
+  },
+  {
+   "id": "github-private-repo",
+   "title": "Publish verified build (historical: private yusufhanyy/sia; superseded by public YuhanLabsAI/Sia)",
+   "status": "done",
+   "evidence": "Historical: superseded \u2014 public https://github.com/YuhanLabsAI/Sia under Apache-2.0 since 2026-12-28; 0.2.0 not published to PyPI."
+  },
+  {
+   "id": "gpu-validation",
+   "title": "GPU backend validation (CUDA/ROCm/Metal)",
+   "status": "blocked",
+   "blocked_on": "No GPU on current host; no compatibility claim",
+   "evidence": "Blocked: no GPU on build host; no CUDA/ROCm/Metal claim (unchanged in 0.2.0)."
+  },
+  {
+   "id": "external-adapters",
+   "title": "OpenAlex/Crossref/Semantic Scholar/arXiv live adapters with rate-limit and rights handling",
+   "status": "tested",
+   "owner": "future adapter work; network needs explicit permission",
+   "evidence": "Live validation 2026-12-28 (LIVE_NETWORK_VALIDATION.json): Crossref/arXiv/Semantic Scholar answered; OpenAlex persistent 429 -> polite-pool mailto + Retry-After/backoff in 0.2.0, mock-tested; live OpenAlex success still blocked."
+  },
+  {
+   "id": "formal-prover-adapters",
+   "title": "Lean/Z3/cvc5 external prover adapters",
+   "status": "implemented",
+   "evidence": "Phase II: SMT-LIB generate/validate/solve + Lean check adapters (sia.formal.*); absent solvers return structured unavailable; not validated against installed Lean/Z3/cvc5 on this host."
+  },
+  {
+   "id": "sobol-sensitivity",
+   "title": "Sobol variance-based sensitivity indices",
+   "status": "tested",
+   "evidence": "Phase II: sia.sensitivity.sobol implemented and unit-tested (tests/test_phase2_stats.py)."
+  },
+  {
+   "id": "master-execution-prompt",
+   "title": "the project specification (directive verbatim)",
+   "status": "done",
+   "evidence": "the project specification present verbatim (32 sections), verified 2026-12-28."
+  },
+  {
+   "id": "skills-behavioural-evaluation",
+   "title": "Behavioural benchmark of 37 skills / 29 prompts with a host agent (Baseline B)",
+   "status": "pending",
+   "status_note": "blocked",
+   "evidence": "Blocked: true host-agent LLM benchmark requires a paid model, which is not authorized (zero-spend rule). Scripted-solver proxy only (evaluation/); proxy numbers are not behavioural evidence."
+  },
+  {
+   "id": "causal-tooling",
+   "title": "Causal DAG / propensity / sensitivity-bounds tools",
+   "status": "tested",
+   "evidence": "Phase II: DAG d-separation, adjustment sets, propensity, AIPW, IV, DiD, sensitivity bounds implemented and unit-tested; identification assumptions returned in output."
+  },
+  {
+   "id": "meta-analysis-tooling",
+   "title": "Meta-analysis pooling / heterogeneity / forest plot / power analysis",
+   "status": "tested",
+   "evidence": "Phase II: pooling/heterogeneity/forest+funnel/meta-regression/leave-one-out/subgroups + power/sample-size implemented and unit-tested."
+  },
+  {
+   "id": "timeseries-tooling",
+   "title": "Time-series analysis tools",
+   "status": "tested",
+   "evidence": "Phase II: decomposition/stationarity/autocorrelation/forecast/change-points/cross-validation implemented and unit-tested."
+  },
+  {
+   "id": "phase2-release-0.2.0",
+   "title": "Phase II release integration 0.2.0 (50 engines/202 tools, SRP 1.0 unchanged)",
+   "status": "tested",
+   "evidence": "tests/test_phase2_integration.py: counts consistent SDK/CLI/MCP/OpenAPI/schema; version consistent; SRP 23 ops; Phase II tool via SRP+CLI; OpenAlex mailto/retry mock-tested. Local sdist/wheel built, not published. the release documentation."
+  },
+  {
+   "id": "openalex-live-success",
+   "title": "Successful live OpenAlex call (polite pool)",
+   "status": "blocked",
+   "blocked_on": "Persistent HTTP 429 in live validation 2026-12-28; needs a caller-supplied mailto and a live re-check with explicit network permission."
+  },
+  {
+   "id": "pypi-publication",
+   "title": "Publish sia-research to PyPI",
+   "status": "pending",
+   "blocked_on": "Explicit decision required; 0.2.0 built locally only, zero spend, no external publication."
+  },
+  {
+   "id": "registry-component-versions",
+   "title": "Unify engine/tool spec versions with package version",
+   "status": "done",
+   "evidence": "Professional-cleanliness audit 2026-12-28: registry.py EngineSpec/ToolSpec defaults unified at 0.2.0; schemas/tool-registry.json regenerated values (252 engine/tool version fields) match the live registry."
+  },
+  {
+   "id": "openalex-schema-mailto",
+   "title": "Declare mailto in sia.discovery.search_openalex input schema (catalog.py)",
+   "status": "done",
+   "evidence": "Professional-cleanliness audit 2026-12-28: mailto declared in the catalog input schema with polite-pool and live-429 limitations stated on the tool."
+  }
+ ]
+}

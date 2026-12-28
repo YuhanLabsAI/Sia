@@ -1,0 +1,1057 @@
+{
+  "ablat": [
+    44,
+    55,
+    42,
+    52,
+    13,
+    44,
+    19,
+    13,
+    27,
+    42,
+    18,
+    33,
+    33
+  ],
+  "accuracy_vs_reference": {
+    "I2_sia_minus_published_pp": -0.004522255414443066,
+    "Q_sia_minus_published": 1.5180799749714424e-05,
+    "fe_estimate_sia_minus_published_EE": -3.907613641007668e-05,
+    "fe_se_sia_minus_published": -3.454300700396484e-05,
+    "metareg_slope_sia_minus_published_ML": 0.0007016401308430689,
+    "re_dl_estimate_sia_minus_published_ML": -0.005392349732137425,
+    "sia_minus_hand": {
+      "Q": 0.0,
+      "mu_fe": 0.0,
+      "mu_re_dl": 0.0,
+      "tau2_dl": 0.0
+    },
+    "tau2_dl_sia_minus_published_ML": 0.0638434067255993
+  },
+  "alloc": [
+    "random",
+    "random",
+    "random",
+    "random",
+    "alternate",
+    "alternate",
+    "random",
+    "random",
+    "random",
+    "systematic",
+    "systematic",
+    "systematic",
+    "systematic"
+  ],
+  "cost_usd": 0,
+  "data_source": {
+    "access_date": "2026-12-28",
+    "k_trials": 13,
+    "primary": "Colditz et al. (1994) JAMA 271:698-702",
+    "table_accessed": "metafor project replication of van Houwelingen et al. (2002), dat.colditz1994",
+    "total_participants": 357347,
+    "transcription_max_abs_err_vs_published_yi_vi_4dp": {
+      "vi": 4.822268287972553e-05,
+      "yi": 4.964636621090923e-05
+    },
+    "url": "https://www.metafor-project.org/doku.php/analyses:vanhouwelingen2002"
+  },
+  "effect_measure": "log odds ratio, yi=log((tpos/tneg)/(cpos/cneg)), vi=1/tpos+1/tneg+1/cpos+1/cneg",
+  "environment": {
+    "engines": 50,
+    "optional_backends": {
+      "numpy": "1.26.4",
+      "scipy": "1.11.4",
+      "stdlib": true,
+      "sympy": "1.12"
+    },
+    "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "sia_version": "0.2.0",
+    "tools": 202
+  },
+  "future_trial_sample_size": {
+    "conversion": "d = |logOR|*sqrt(3)/pi (logistic approximation)",
+    "d_approx_from_dl_log_or": 0.41205899862451706,
+    "sia_sample_size_result": {
+      "achieved_power": 0.8024372271205693,
+      "allocation_ratio": 1.0,
+      "alpha": 0.05,
+      "alternative": "two_sided",
+      "assumptions": [
+        "normal outcome, equal variances, independence",
+        "attrition inflation assumes missingness unrelated to outcome (MCAR); it does not fix bias"
+      ],
+      "design": "two_sample",
+      "effect_size_d": 0.41205899862451706,
+      "method": "smallest integer n reaching target power under the noncentral-t distribution (not the normal approximation)",
+      "n1": 94,
+      "n1_with_attrition": 94,
+      "n2": 94,
+      "n2_with_attrition": 94,
+      "n_per_group": 94,
+      "target_power": 0.8,
+      "total_n": 188
+    }
+  },
+  "hand_independent_pool": {
+    "I2_pct": 92.64547774458556,
+    "Q": 163.16491518079974,
+    "df": 12,
+    "mu_fe": -0.43613907613641006,
+    "mu_re_dl": -0.7473923497321374,
+    "se_fe": 0.04226545699299603,
+    "se_re_dl": 0.19226284897113896,
+    "tau2_dl": 0.3663434067255993
+  },
+  "host_agent": "free Muse agent (scientist); Sia 0.2.0 laboratory",
+  "interface_crosschecks": {
+    "cli": {
+      "fe_estimate_cli": -0.43613907613641006,
+      "identical_result_hash": true,
+      "result_sha256_cli": "4ae3c8022fc975da5cca3325e89479f0d796b080ebee1a2a8c135d7faceae260",
+      "result_sha256_sdk": "4ae3c8022fc975da5cca3325e89479f0d796b080ebee1a2a8c135d7faceae260",
+      "returncode": 0
+    },
+    "mcp": {
+      "identical_result_hash": true,
+      "result_sha256_mcp": "4ae3c8022fc975da5cca3325e89479f0d796b080ebee1a2a8c135d7faceae260",
+      "returncode": 0,
+      "server": {
+        "name": "sia-research-lab",
+        "version": "0.2.0"
+      },
+      "tools_listed": 202
+    }
+  },
+  "labels": [
+    "Aronson 1948",
+    "Ferguson & Simes 1949",
+    "Rosenthal et al 1960",
+    "Hart & Sutherland 1977",
+    "Frimodt-Moller et al 1973",
+    "Stein & Aronson 1953",
+    "Vandiviere et al 1973",
+    "TPT Madras 1980",
+    "Coetzee & Berjak 1968",
+    "Rosenthal et al 1961",
+    "Comstock et al 1974",
+    "Comstock & Webster 1969",
+    "Comstock et al 1976"
+  ],
+  "leave_one_out": {
+    "assumptions": [
+      "study effects independent, sampling variances treated as known",
+      "fixed-effect: one common true effect; random-effects: true effects normally distributed around the pooled mean",
+      "DerSimonian-Laird tau2 is a moment estimator, biased down with few studies; Hartung-Knapp interval reported alongside",
+      "pooling does not fix publication bias or within-study bias"
+    ],
+    "full": {
+      "alpha": 0.05,
+      "fixed_effect": {
+        "ci": [
+          -0.5189778496328088,
+          -0.3533003026400113
+        ],
+        "estimate": -0.43613907613641006,
+        "p_value": 0.0,
+        "se": 0.04226545699299603,
+        "weights_pct": [
+          0.5002083566421104,
+          0.8582848750440636,
+          0.4121631175626135,
+          8.793603128890384,
+          3.4385134582067796,
+          18.0345378128493,
+          0.7869130921702332,
+          44.58162691362311,
+          3.135238723545378,
+          2.368506983475671,
+          14.262273604962248,
+          0.33442444015657996,
+          2.493705492871519
+        ],
+        "z": -10.319043189540913
+      },
+      "heterogeneity": {
+        "H2": 13.597076265066645,
+        "I2_pct": 92.64547774458556,
+        "Q": 163.16491518079974,
+        "Q_p_value": 0.0,
+        "df": 12,
+        "tau": 0.6052630888511205,
+        "tau2_dl": 0.3663434067255993
+      },
+      "k": 13,
+      "prediction_interval": [
+        -2.145162473070119,
+        0.6503777736058441
+      ],
+      "random_effects_dl": {
+        "ci": [
+          -1.1242206092806335,
+          -0.37056409018364134
+        ],
+        "estimate": -0.7473923497321374,
+        "hartung_knapp": {
+          "ci": [
+            -1.1553444171793814,
+            -0.3394402822848934
+          ],
+          "p_value": 0.0017881651908682617,
+          "se": 0.18723593963303028
+        },
+        "p_value": 0.00010134595615562958,
+        "se": 0.19226284897113896,
+        "weights_pct": [
+          5.109415309697091,
+          6.434562268744556,
+          4.62203230527759,
+          9.560133330109407,
+          8.837061602584416,
+          9.82462021044098,
+          6.229849345868979,
+          9.981089858364523,
+          8.732154576157013,
+          8.367569174163068,
+          9.756683160139284,
+          4.10491660999206,
+          8.43991224846103
+        ],
+        "z": -3.8873466909061056
+      }
+    },
+    "leave_one_out": [
+      {
+        "I2_pct": 93.22885880925233,
+        "delta_vs_full": 0.01004389847078302,
+        "omitted": "Aronson 1948",
+        "random_effects_ci": [
+          -1.1258824121923316,
+          -0.34881449033037726
+        ],
+        "random_effects_estimate": -0.7373484512613544,
+        "tau2": 0.370207741353847
+      },
+      {
+        "I2_pct": 92.94113601286683,
+        "delta_vs_full": 0.06364902463493982,
+        "omitted": "Ferguson & Simes 1949",
+        "random_effects_ci": [
+          -1.0688223434386885,
+          -0.29866430675570677
+        ],
+        "random_effects_estimate": -0.6837433250971976,
+        "tau2": 0.35620839822154365
+      },
+      {
+        "I2_pct": 93.17081124091897,
+        "delta_vs_full": 0.030964180879424763,
+        "omitted": "Rosenthal et al 1960",
+        "random_effects_ci": [
+          -1.1022503783279556,
+          -0.3306059593774698
+        ],
+        "random_effects_estimate": -0.7164281688527127,
+        "tau2": 0.36627816601690544
+      },
+      {
+        "I2_pct": 89.7175764703532,
+        "delta_vs_full": 0.08824854642108437,
+        "omitted": "Hart & Sutherland 1977",
+        "random_effects_ci": [
+          -1.0111130281941567,
+          -0.30717457842794926
+        ],
+        "random_effects_estimate": -0.659143803311053,
+        "tau2": 0.27115446992670633
+      },
+      {
+        "I2_pct": 93.21934676602173,
+        "delta_vs_full": -0.05270367714852353,
+        "omitted": "Frimodt-Moller et al 1973",
+        "random_effects_ci": [
+          -1.204471694730214,
+          -0.3957203590311079
+        ],
+        "random_effects_estimate": -0.800096026880661,
+        "tau2": 0.38892827990877094
+      },
+      {
+        "I2_pct": 91.51269948072549,
+        "delta_vs_full": 0.020642365751720404,
+        "omitted": "Stein & Aronson 1953",
+        "random_effects_ci": [
+          -1.1350617091309305,
+          -0.3184382588299035
+        ],
+        "random_effects_estimate": -0.726749983980417,
+        "tau2": 0.3933731224124268
+      },
+      {
+        "I2_pct": 92.98453364882693,
+        "delta_vs_full": 0.05925072120195973,
+        "omitted": "Vandiviere et al 1973",
+        "random_effects_ci": [
+          -1.0736554641297014,
+          -0.3026277929306541
+        ],
+        "random_effects_estimate": -0.6881416285301777,
+        "tau2": 0.3581391411484511
+      },
+      {
+        "I2_pct": 84.87294993965023,
+        "delta_vs_full": -0.07846487346878184,
+        "omitted": "TPT Madras 1980",
+        "random_effects_ci": [
+          -1.168978587091599,
+          -0.4827358593102395
+        ],
+        "random_effects_estimate": -0.8258572232009193,
+        "tau2": 0.25145168921445227
+      },
+      {
+        "I2_pct": 93.25740529866918,
+        "delta_vs_full": -0.028004165076274345,
+        "omitted": "Coetzee & Berjak 1968",
+        "random_effects_ci": [
+          -1.179677525439748,
+          -0.37111550417707556
+        ],
+        "random_effects_estimate": -0.7753965148084118,
+        "tau2": 0.3892236580133689
+      },
+      {
+        "I2_pct": 92.6918366776597,
+        "delta_vs_full": 0.060891445754693074,
+        "omitted": "Rosenthal et al 1961",
+        "random_effects_ci": [
+          -1.073912967869806,
+          -0.2990888400850826
+        ],
+        "random_effects_estimate": -0.6865009039774443,
+        "tau2": 0.35220396748618893
+      },
+      {
+        "I2_pct": 93.22323652701867,
+        "delta_vs_full": -0.048891113975664036,
+        "omitted": "Comstock et al 1974",
+        "random_effects_ci": [
+          -1.235327502807505,
+          -0.3572394246080978
+        ],
+        "random_effects_estimate": -0.7962834637078015,
+        "tau2": 0.47053047419114996
+      },
+      {
+        "I2_pct": 93.19732600019128,
+        "delta_vs_full": -0.0512434017994019,
+        "omitted": "Comstock & Webster 1969",
+        "random_effects_ci": [
+          -1.183871754651581,
+          -0.4133997484114978
+        ],
+        "random_effects_estimate": -0.7986357515315393,
+        "tau2": 0.3673199086563798
+      },
+      {
+        "I2_pct": 93.1529830074096,
+        "delta_vs_full": -0.06818494138517561,
+        "omitted": "Comstock et al 1976",
+        "random_effects_ci": [
+          -1.2147137671159276,
+          -0.4164408151186985
+        ],
+        "random_effects_estimate": -0.815577291117313,
+        "tau2": 0.3786162022511134
+      }
+    ],
+    "most_influential": "Hart & Sutherland 1977"
+  },
+  "meta_regression_ablat": {
+    "I2_residual_pct": 56.16729657085138,
+    "Q_residual": 25.09541766635601,
+    "Q_residual_p_value": 0.008827920525548594,
+    "R2_analog_pct": 93.12689583330919,
+    "assumptions": [
+      "study effects independent, sampling variances treated as known",
+      "fixed-effect: one common true effect; random-effects: true effects normally distributed around the pooled mean",
+      "DerSimonian-Laird tau2 is a moment estimator, biased down with few studies; Hartung-Knapp interval reported alongside",
+      "pooling does not fix publication bias or within-study bias",
+      "moderator measured without error; ecological (across-study) association need not reflect within-study effects",
+      "rule of thumb: >=10 studies per moderator"
+    ],
+    "coefficients": [
+      {
+        "ci": [
+          -0.006428781337882272,
+          0.6585320567728641
+        ],
+        "estimate": 0.3260516377174909,
+        "p_value": 0.0545973938323292,
+        "se": 0.16963598396599958,
+        "statistic": 1.9220664748986394,
+        "term": "intercept"
+      },
+      {
+        "ci": [
+          -0.041881494171264,
+          -0.02211522556704986
+        ],
+        "estimate": -0.03199835986915693,
+        "p_value": 2.2138335609156456e-10,
+        "se": 0.005042508117528678,
+        "statistic": -6.345723025794405,
+        "term": "ablat_degrees"
+      }
+    ],
+    "df_residual": 11,
+    "k": 13,
+    "tau2_null": 0.3663434067255993,
+    "tau2_residual": 0.025179163952054245
+  },
+  "network_used_in_analysis": false,
+  "paid_services_used": false,
+  "plot_artifacts": {
+    "forest_keys": [
+      "assumptions",
+      "model",
+      "pooled",
+      "studies",
+      "svg"
+    ],
+    "funnel_keys": [
+      "assumptions",
+      "egger_test",
+      "k",
+      "pooled_fixed_effect",
+      "svg"
+    ]
+  },
+  "pool": {
+    "alpha": 0.05,
+    "assumptions": [
+      "study effects independent, sampling variances treated as known",
+      "fixed-effect: one common true effect; random-effects: true effects normally distributed around the pooled mean",
+      "DerSimonian-Laird tau2 is a moment estimator, biased down with few studies; Hartung-Knapp interval reported alongside",
+      "pooling does not fix publication bias or within-study bias"
+    ],
+    "fixed_effect": {
+      "ci": [
+        -0.5189778496328088,
+        -0.3533003026400113
+      ],
+      "estimate": -0.43613907613641006,
+      "p_value": 0.0,
+      "se": 0.04226545699299603,
+      "weights_pct": [
+        0.5002083566421104,
+        0.8582848750440636,
+        0.4121631175626135,
+        8.793603128890384,
+        3.4385134582067796,
+        18.0345378128493,
+        0.7869130921702332,
+        44.58162691362311,
+        3.135238723545378,
+        2.368506983475671,
+        14.262273604962248,
+        0.33442444015657996,
+        2.493705492871519
+      ],
+      "z": -10.319043189540913
+    },
+    "heterogeneity": {
+      "H2": 13.597076265066645,
+      "I2_pct": 92.64547774458556,
+      "Q": 163.16491518079974,
+      "Q_p_value": 0.0,
+      "df": 12,
+      "tau": 0.6052630888511205,
+      "tau2_dl": 0.3663434067255993
+    },
+    "k": 13,
+    "prediction_interval": [
+      -2.145162473070119,
+      0.6503777736058441
+    ],
+    "random_effects_dl": {
+      "ci": [
+        -1.1242206092806335,
+        -0.37056409018364134
+      ],
+      "estimate": -0.7473923497321374,
+      "hartung_knapp": {
+        "ci": [
+          -1.1553444171793814,
+          -0.3394402822848934
+        ],
+        "p_value": 0.0017881651908682617,
+        "se": 0.18723593963303028
+      },
+      "p_value": 0.00010134595615562958,
+      "se": 0.19226284897113896,
+      "weights_pct": [
+        5.109415309697091,
+        6.434562268744556,
+        4.62203230527759,
+        9.560133330109407,
+        8.837061602584416,
+        9.82462021044098,
+        6.229849345868979,
+        9.981089858364523,
+        8.732154576157013,
+        8.367569174163068,
+        9.756683160139284,
+        4.10491660999206,
+        8.43991224846103
+      ],
+      "z": -3.8873466909061056
+    },
+    "studies": [
+      {
+        "effect": -0.9386941408703922,
+        "label": "Aronson 1948",
+        "se": 0.5975993241743407
+      },
+      {
+        "effect": -1.6661907290265496,
+        "label": "Ferguson & Simes 1949",
+        "se": 0.45621529309875836
+      },
+      {
+        "effect": -1.3862943611198906,
+        "label": "Rosenthal et al 1960",
+        "se": 0.6583411563543026
+      },
+      {
+        "effect": -1.4564435493129846,
+        "label": "Hart & Sutherland 1977",
+        "se": 0.14252863913332423
+      },
+      {
+        "effect": -0.219141085675433,
+        "label": "Frimodt-Moller et al 1973",
+        "se": 0.227929325267988
+      },
+      {
+        "effect": -0.9581220407762677,
+        "label": "Stein & Aronson 1953",
+        "se": 0.09952520040340658
+      },
+      {
+        "effect": -1.6337758382288956,
+        "label": "Vandiviere et al 1973",
+        "se": 0.47645532342864383
+      },
+      {
+        "effect": 0.012020601452732425,
+        "label": "TPT Madras 1980",
+        "se": 0.06330056881378579
+      },
+      {
+        "effect": -0.47174603583869645,
+        "label": "Coetzee & Berjak 1968",
+        "se": 0.2386988143828173
+      },
+      {
+        "effect": -1.4012101392834806,
+        "label": "Rosenthal et al 1961",
+        "se": 0.274630162791563
+      },
+      {
+        "effect": -0.3408496463662109,
+        "label": "Comstock et al 1974",
+        "se": 0.11191574429103136
+      },
+      {
+        "effect": 0.4466346822744466,
+        "label": "Comstock & Webster 1969",
+        "se": 0.7308639904077345
+      },
+      {
+        "effect": -0.01734187392909359,
+        "label": "Comstock et al 1976",
+        "se": 0.2676473749089625
+      }
+    ]
+  },
+  "published_references": {
+    "equal_effects": {
+      "I2_pct": 92.65,
+      "Q": 163.1649,
+      "df": 12,
+      "estimate": -0.4361,
+      "or": 0.647,
+      "se": 0.0423
+    },
+    "meta_regression_ablat_ML": {
+      "QE": 25.0954,
+      "R2_pct": 98.67,
+      "df": 11,
+      "intercept": 0.371,
+      "note": "ML estimator; Sia uses DL-type moment estimator",
+      "slope_per_degree": -0.0327,
+      "slope_se": 0.0034,
+      "tau2_residual": 0.004
+    },
+    "random_effects_ML": {
+      "I2_pct": 91.23,
+      "estimate": -0.742,
+      "note": "ML estimator; Sia uses DL, difference expected",
+      "or": 0.476,
+      "se": 0.178,
+      "tau2": 0.3025
+    }
+  },
+  "sealed_holdout": {
+    "baseline_dev_pooled_re": [
+      -0.9007748233900351,
+      -0.9007748233900351,
+      -0.9007748233900351,
+      -0.9007748233900351
+    ],
+    "coefficient_names": [
+      "intercept",
+      "ablat_degrees"
+    ],
+    "dev_meta_regression_coefficients": [
+      {
+        "ci": [
+          0.055383664375702524,
+          0.6563918752330545
+        ],
+        "estimate": 0.35588776980437853,
+        "p_value": 0.0202765760605641,
+        "se": 0.1533212384508155,
+        "statistic": 2.3211902890971308,
+        "term": "intercept"
+      },
+      {
+        "ci": [
+          -0.041602224705954614,
+          -0.024274926534549802
+        ],
+        "estimate": -0.03293857562025221,
+        "p_value": 9.214851104388799e-14,
+        "se": 0.0044203103495983435,
+        "statistic": -7.451643213975962,
+        "term": "ablat_degrees"
+      }
+    ],
+    "dev_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "final_evaluate": {
+      "access_audit": {
+        "access_count": 0,
+        "dev_phase_final_accesses": [],
+        "final_accesses": 0,
+        "holdout_clean": true
+      },
+      "baseline_score": 0.7899794653516987,
+      "dataset_hash": "992c844eccdc2d81226cb51cdabc92c0f77ae3e89b1ae3b83e8d3757a4df648b",
+      "direction": "lower",
+      "evaluator_hash": "086cf58f30b2208c2038f75d84f6cf12ccc5dd6311febfb5ff7c5ba2622da22a",
+      "metric": "mse",
+      "note": "Final-phase evaluation under seal; repeated runs are summarized, not cherry-picked.",
+      "paired_bootstrap_vs_baseline": {
+        "alpha": 0.05,
+        "bootstrap_se": 0.056325641134461986,
+        "ci_excludes_zero": true,
+        "ci_high": -0.1587835488671695,
+        "ci_low": -0.38912219681233307,
+        "difference": -0.27826141986645603,
+        "method": "paired percentile bootstrap (resample items, recompute both metrics)",
+        "n_boot": 2000,
+        "seed": 20261228,
+        "valid_resamples": 2000
+      },
+      "phase": "final",
+      "repeated_evaluation": {
+        "ci_high": null,
+        "ci_low": null,
+        "mean": 0.5117180454852427,
+        "method": "normal approximation (needs n>=2)",
+        "n": 1
+      },
+      "score": 0.5117180454852427,
+      "scores": [
+        0.5117180454852427
+      ],
+      "seal_id": "bcg-trackb"
+    },
+    "final_trials": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "manifest": {
+      "dataset_hash": "992c844eccdc2d81226cb51cdabc92c0f77ae3e89b1ae3b83e8d3757a4df648b",
+      "dataset_id": "colditz1994-bcg-13-trials",
+      "evaluator": {
+        "content_hash": "086cf58f30b2208c2038f75d84f6cf12ccc5dd6311febfb5ff7c5ba2622da22a",
+        "description": "MSE of dev-fitted latitude meta-regression predictions vs observed log OR, trials 10-13",
+        "direction": "lower",
+        "id": "bcg-holdout-mse",
+        "metric": "mse",
+        "metric_params": {},
+        "version": "1"
+      },
+      "evaluator_hash": "086cf58f30b2208c2038f75d84f6cf12ccc5dd6311febfb5ff7c5ba2622da22a",
+      "manifest_hash": "520729625848fd7fd104a2bd1192095e5168b548b14f1bbe87eb1f7738d2e642",
+      "phase": "sealed",
+      "seal_id": "bcg-trackb",
+      "sealed_at": 1767000000,
+      "split": {
+        "dev_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "final_ids": [
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    },
+    "predictions_final": [
+      -1.0275324062462143,
+      -0.23700659136016122,
+      -0.7310852256639444,
+      -0.7310852256639444
+    ],
+    "targets_final": [
+      -1.4012101392834806,
+      -0.3408496463662109,
+      0.4466346822744466,
+      -0.01734187392909359
+    ],
+    "verify_intact": {
+      "dataset_hash": "992c844eccdc2d81226cb51cdabc92c0f77ae3e89b1ae3b83e8d3757a4df648b",
+      "evaluator_hash": "086cf58f30b2208c2038f75d84f6cf12ccc5dd6311febfb5ff7c5ba2622da22a",
+      "intact": true,
+      "seal_id": "bcg-trackb",
+      "tamper_problems": []
+    },
+    "verify_tampered_one_count": {
+      "dataset_hash": "992c844eccdc2d81226cb51cdabc92c0f77ae3e89b1ae3b83e8d3757a4df648b",
+      "evaluator_hash": "086cf58f30b2208c2038f75d84f6cf12ccc5dd6311febfb5ff7c5ba2622da22a",
+      "intact": false,
+      "seal_id": "bcg-trackb",
+      "tamper_problems": [
+        "dataset hash mismatch (dataset changed after sealing)"
+      ]
+    }
+  },
+  "study": "BCG vaccine efficacy meta-analysis (real published data)",
+  "subgroup_by_alloc": {
+    "Q_between": 26.092075440477572,
+    "Q_between_p_value": 2.1586280065655217e-06,
+    "Q_within": 137.07283974032217,
+    "assumptions": [
+      "study effects independent, sampling variances treated as known",
+      "fixed-effect: one common true effect; random-effects: true effects normally distributed around the pooled mean",
+      "DerSimonian-Laird tau2 is a moment estimator, biased down with few studies; Hartung-Knapp interval reported alongside",
+      "pooling does not fix publication bias or within-study bias",
+      "subgroup test is observational across studies; confounding between subgroup and other study features is not controlled",
+      "pre-specify subgroups; data-dredged splits invalidate the p-value"
+    ],
+    "df_between": 2,
+    "overall": {
+      "alpha": 0.05,
+      "fixed_effect": {
+        "ci": [
+          -0.5189778496328088,
+          -0.3533003026400113
+        ],
+        "estimate": -0.43613907613641006,
+        "p_value": 0.0,
+        "se": 0.04226545699299603,
+        "weights_pct": [
+          0.5002083566421104,
+          0.8582848750440636,
+          0.4121631175626135,
+          8.793603128890384,
+          3.4385134582067796,
+          18.0345378128493,
+          0.7869130921702332,
+          44.58162691362311,
+          3.135238723545378,
+          2.368506983475671,
+          14.262273604962248,
+          0.33442444015657996,
+          2.493705492871519
+        ],
+        "z": -10.319043189540913
+      },
+      "heterogeneity": {
+        "H2": 13.597076265066645,
+        "I2_pct": 92.64547774458556,
+        "Q": 163.16491518079974,
+        "Q_p_value": 0.0,
+        "df": 12,
+        "tau": 0.6052630888511205,
+        "tau2_dl": 0.3663434067255993
+      },
+      "k": 13,
+      "prediction_interval": [
+        -2.145162473070119,
+        0.6503777736058441
+      ],
+      "random_effects_dl": {
+        "ci": [
+          -1.1242206092806335,
+          -0.37056409018364134
+        ],
+        "estimate": -0.7473923497321374,
+        "hartung_knapp": {
+          "ci": [
+            -1.1553444171793814,
+            -0.3394402822848934
+          ],
+          "p_value": 0.0017881651908682617,
+          "se": 0.18723593963303028
+        },
+        "p_value": 0.00010134595615562958,
+        "se": 0.19226284897113896,
+        "weights_pct": [
+          5.109415309697091,
+          6.434562268744556,
+          4.62203230527759,
+          9.560133330109407,
+          8.837061602584416,
+          9.82462021044098,
+          6.229849345868979,
+          9.981089858364523,
+          8.732154576157013,
+          8.367569174163068,
+          9.756683160139284,
+          4.10491660999206,
+          8.43991224846103
+        ],
+        "z": -3.8873466909061056
+      }
+    },
+    "subgroups": {
+      "alternate": {
+        "alpha": 0.05,
+        "fixed_effect": {
+          "ci": [
+            -1.0185546230436222,
+            -0.6610210942976495
+          ],
+          "estimate": -0.8397878586706359,
+          "p_value": 0.0,
+          "se": 0.09120920883397643,
+          "weights_pct": [
+            16.013157211810018,
+            83.98684278818999
+          ],
+          "z": -9.207270509266886
+        },
+        "heterogeneity": {
+          "H2": 8.828305185568752,
+          "I2_pct": 88.67279756442203,
+          "Q": 8.828305185568752,
+          "Q_p_value": 0.0029659371201887774,
+          "df": 1,
+          "tau": 0.49205477803252934,
+          "tau2_dl": 0.2421179045846417
+        },
+        "k": 2,
+        "prediction_interval": null,
+        "random_effects_dl": {
+          "ci": [
+            -1.3391187969579919,
+            0.10495770647683278
+          ],
+          "estimate": -0.6170805452405795,
+          "hartung_knapp": {
+            "ci": [
+              -5.297965462533593,
+              4.063804372052434
+            ],
+            "p_value": 0.34263294574675424,
+            "se": 0.3683936324405745
+          },
+          "p_value": 0.09392293546009434,
+          "se": 0.3683936324405745,
+          "weights_pct": [
+            46.15024151592008,
+            53.849758484079906
+          ],
+          "z": -1.6750575767351807
+        }
+      },
+      "random": {
+        "alpha": 0.05,
+        "fixed_effect": {
+          "ci": [
+            -0.4041743797529337,
+            -0.18860484608026098
+          ],
+          "estimate": -0.2963896129165973,
+          "p_value": 7.062857809714274e-08,
+          "se": 0.054993238491384974,
+          "weights_pct": [
+            0.84683421325949,
+            1.4530444908790052,
+            0.6977768858936548,
+            14.887244262290618,
+            1.332214707057279,
+            75.47504245363471,
+            5.30784298698524
+          ],
+          "z": -5.389564627350116
+        },
+        "heterogeneity": {
+          "H2": 18.552099586001244,
+          "I2_pct": 94.60977451439209,
+          "Q": 111.31259751600747,
+          "Q_p_value": 0.0,
+          "df": 6,
+          "tau": 0.886942987892115,
+          "tau2_dl": 0.7866678637709925
+        },
+        "k": 7,
+        "prediction_interval": [
+          -3.498128220431052,
+          1.439163901266776
+        ],
+        "random_effects_dl": {
+          "ci": [
+            -1.7512045051716338,
+            -0.30775981399264196
+          ],
+          "estimate": -1.029482159582138,
+          "hartung_knapp": {
+            "ci": [
+              -1.6500221603906962,
+              -0.40894215877357987
+            ],
+            "p_value": 0.006654624694236767,
+            "se": 0.25360128952671246
+          },
+          "p_value": 0.005178105580308845,
+          "se": 0.3682324528829866,
+          "weights_pct": [
+            11.854868946239488,
+            13.630388446698861,
+            11.113618342627177,
+            16.802740687600515,
+            13.376555575131327,
+            17.149292595969243,
+            16.072535405733383
+          ],
+          "z": -2.795739896149992
+        }
+      },
+      "systematic": {
+        "alpha": 0.05,
+        "fixed_effect": {
+          "ci": [
+            -0.6027137020468761,
+            -0.22713202632852783
+          ],
+          "estimate": -0.41492286418770197,
+          "p_value": 1.4875083053311755e-05,
+          "se": 0.09581341256290644,
+          "weights_pct": [
+            12.171837579821656,
+            73.29430694091984,
+            1.7186185207422633,
+            12.815236958516243
+          ],
+          "z": -4.330530069736152
+        },
+        "heterogeneity": {
+          "H2": 5.643979012915317,
+          "I2_pct": 82.28200357032397,
+          "Q": 16.93193703874595,
+          "Q_p_value": 0.0007298904947029561,
+          "df": 3,
+          "tau": 0.5445805407355208,
+          "tau2_dl": 0.2965679653477922
+        },
+        "k": 4,
+        "prediction_interval": [
+          -3.159851376285337,
+          2.2700980504870447
+        ],
+        "random_effects_dl": {
+          "ci": [
+            -1.0695897222855826,
+            0.17983639648729027
+          ],
+          "estimate": -0.4448766628991461,
+          "hartung_knapp": {
+            "ci": [
+              -1.608344177942971,
+              0.7185908521446789
+            ],
+            "p_value": 0.31064979815789495,
+            "se": 0.3655890479949844
+          },
+          "p_value": 0.16279028165152631,
+          "se": 0.3187370096155304,
+          "weights_pct": [
+            27.31077865210484,
+            32.86818164886614,
+            12.229396367506865,
+            27.59164333152215
+          ],
+          "z": -1.3957483739832062
+        }
+      }
+    }
+  },
+  "vi": [
+    0.3571249522536287,
+    0.208132393657186,
+    0.43341307814992025,
+    0.020314412973197363,
+    0.05195177731712027,
+    0.00990526551533824,
+    0.2270096752234936,
+    0.004006962012148831,
+    0.05697712398776266,
+    0.0754217263149204,
+    0.012525133820215518,
+    0.5341621724747171,
+    0.07163511729565875
+  ],
+  "yi": [
+    -0.9386941408703922,
+    -1.6661907290265496,
+    -1.3862943611198906,
+    -1.4564435493129846,
+    -0.219141085675433,
+    -0.9581220407762677,
+    -1.6337758382288956,
+    0.012020601452732425,
+    -0.47174603583869645,
+    -1.4012101392834806,
+    -0.3408496463662109,
+    0.4466346822744466,
+    -0.01734187392909359
+  ]
+}

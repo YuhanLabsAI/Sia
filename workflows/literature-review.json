@@ -1,0 +1,104 @@
+{
+  "id": "literature-review",
+  "name": "Literature Review (optional template)",
+  "description": "Adaptable execution graph; the host agent may add/remove/reorder nodes. Not a mandatory pipeline. Network search tools require explicit network permission. Screening judgment is the host agent's; Sia records PRISMA counts.",
+  "optional": true,
+  "agent_controlled": true,
+  "nodes": [
+    {
+      "id": "search_openalex",
+      "tool": "sia.discovery.search_openalex",
+      "params": {
+        "query": "{{question}}",
+        "limit": 50
+      }
+    },
+    {
+      "id": "search_crossref",
+      "tool": "sia.discovery.search_crossref",
+      "params": {
+        "query": "{{question}}",
+        "limit": 50
+      }
+    },
+    {
+      "id": "search_arxiv",
+      "tool": "sia.discovery.search_arxiv",
+      "params": {
+        "query": "{{question}}",
+        "limit": 50
+      }
+    },
+    {
+      "id": "dedup",
+      "tool": "sia.literature.dedup",
+      "params": {
+        "sources": "{{records}}"
+      },
+      "depends_on": [
+        "search_openalex",
+        "search_crossref",
+        "search_arxiv"
+      ]
+    },
+    {
+      "id": "prisma",
+      "tool": "sia.literature.prisma",
+      "params": {
+        "identified": "{{identified}}",
+        "duplicates_removed": "{{duplicates_removed}}",
+        "excluded_title_abstract": "{{excluded_title_abstract}}",
+        "excluded_full_text": "{{excluded_full_text}}"
+      },
+      "depends_on": [
+        "dedup"
+      ]
+    },
+    {
+      "id": "gap",
+      "tool": "sia.gap.cooccurrence",
+      "params": {
+        "documents": "{{included_records}}"
+      },
+      "depends_on": [
+        "prisma"
+      ]
+    },
+    {
+      "id": "contradictions",
+      "tool": "sia.contradiction.scan",
+      "params": {
+        "claims": "{{claims}}"
+      },
+      "depends_on": [
+        "prisma"
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "search_openalex",
+      "dedup"
+    ],
+    [
+      "search_crossref",
+      "dedup"
+    ],
+    [
+      "search_arxiv",
+      "dedup"
+    ],
+    [
+      "dedup",
+      "prisma"
+    ],
+    [
+      "prisma",
+      "gap"
+    ],
+    [
+      "prisma",
+      "contradictions"
+    ]
+  ]
+}

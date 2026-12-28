@@ -1,0 +1,514 @@
+{
+  "checks": [
+    {
+      "abs_error": 0.0,
+      "check": "meta.pool FE estimate vs hand",
+      "detail": {
+        "seconds": 0.004142780999927709
+      },
+      "passed": true,
+      "reference": 0.11294159118727051,
+      "sia_value": 0.11294159118727051,
+      "tolerance": 1e-12
+    },
+    {
+      "abs_error": 0.0,
+      "check": "meta.pool Q vs hand",
+      "detail": {},
+      "passed": true,
+      "reference": 13.39833113287094,
+      "sia_value": 13.39833113287094,
+      "tolerance": 1e-12
+    },
+    {
+      "abs_error": 0.0,
+      "check": "meta.pool tau2_DL vs hand",
+      "detail": {},
+      "passed": true,
+      "reference": 0.023689711025404306,
+      "sia_value": 0.023689711025404306,
+      "tolerance": 1e-12
+    },
+    {
+      "abs_error": 0.0,
+      "check": "meta.pool RE_DL estimate vs hand",
+      "detail": {},
+      "passed": true,
+      "reference": 0.15387941692425314,
+      "sia_value": 0.15387941692425314,
+      "tolerance": 1e-12
+    },
+    {
+      "abs_error": 0.0,
+      "check": "meta.pool I2 vs hand",
+      "detail": {},
+      "passed": true,
+      "reference": 70.14553558699144,
+      "sia_value": 70.14553558699144,
+      "tolerance": 1e-09
+    },
+    {
+      "abs_error": 6.456279955102673e-12,
+      "check": "power d=0.5 n=64/group vs scipy nct (independent)",
+      "detail": {
+        "method_reported": "noncentral-t (scipy)",
+        "seconds": 0.00455893600019408
+      },
+      "passed": true,
+      "reference": 0.8014595579287103,
+      "sia_value": 0.801459557922254,
+      "tolerance": 1e-06
+    },
+    {
+      "abs_error": 8.176792576364278e-13,
+      "check": "power d=0.2 n=100/group vs scipy nct (independent)",
+      "detail": {
+        "method_reported": "noncentral-t (scipy)",
+        "seconds": 0.004949030000034327
+      },
+      "passed": true,
+      "reference": 0.29064587165991107,
+      "sia_value": 0.2906458716590934,
+      "tolerance": 1e-06
+    },
+    {
+      "abs_error": 6.474122349331424e-10,
+      "check": "power d=0.8 n=26/group vs scipy nct (independent)",
+      "detail": {
+        "method_reported": "noncentral-t (scipy)",
+        "seconds": 0.003637994999962757
+      },
+      "passed": true,
+      "reference": 0.8074866157939418,
+      "sia_value": 0.8074866151465295,
+      "tolerance": 1e-06
+    },
+    {
+      "abs_error": 9.257983268895487e-12,
+      "check": "power d=0.0 n=50/group vs scipy nct (independent)",
+      "detail": {
+        "method_reported": "noncentral-t (scipy)",
+        "seconds": 0.0042655560000639525
+      },
+      "passed": true,
+      "reference": 0.05000000000925896,
+      "sia_value": 0.050000000000000974,
+      "tolerance": 1e-06
+    },
+    {
+      "abs_error": 4.044207774600572e-05,
+      "check": "power d=0.5 n=64 vs published 0.8015 (Cohen/G*Power convention)",
+      "detail": {},
+      "passed": true,
+      "reference": 0.8015,
+      "sia_value": 0.801459557922254,
+      "tolerance": 0.0005
+    },
+    {
+      "abs_error": 0,
+      "check": "sample_size d=0.5 power=0.8 n/group vs known 64",
+      "detail": {
+        "achieved_power": 0.801459557922254
+      },
+      "passed": true,
+      "reference": 64,
+      "sia_value": 64,
+      "tolerance": 0
+    },
+    {
+      "abs_error": 0.04209664254707324,
+      "check": "sobol Ishigami S1(x1) base=4096 seed=12345",
+      "detail": {
+        "model_evaluations": 20480,
+        "seconds": 2.0514853130000574
+      },
+      "passed": true,
+      "reference": 0.31390519,
+      "sia_value": 0.27180854745292676,
+      "tolerance": 0.08
+    },
+    {
+      "abs_error": 0.015349274035356908,
+      "check": "sobol Ishigami ST(x1) base=4096 seed=12345",
+      "detail": {
+        "model_evaluations": 20480,
+        "seconds": 2.0514853130000574
+      },
+      "passed": true,
+      "reference": 0.55764855,
+      "sia_value": 0.5422992759646431,
+      "tolerance": 0.08
+    },
+    {
+      "abs_error": 0.0075994723804184705,
+      "check": "sobol Ishigami S1(x2) base=4096 seed=12345",
+      "detail": {
+        "model_evaluations": 20480,
+        "seconds": 2.0514853130000574
+      },
+      "passed": true,
+      "reference": 0.44241114,
+      "sia_value": 0.45001061238041845,
+      "tolerance": 0.08
+    },
+    {
+      "abs_error": 0.00880300343754814,
+      "check": "sobol Ishigami ST(x2) base=4096 seed=12345",
+      "detail": {
+        "model_evaluations": 20480,
+        "seconds": 2.0514853130000574
+      },
+      "passed": true,
+      "reference": 0.44241114,
+      "sia_value": 0.4512141434375481,
+      "tolerance": 0.08
+    },
+    {
+      "abs_error": 0.039282077892874766,
+      "check": "sobol Ishigami S1(x3) base=4096 seed=12345",
+      "detail": {
+        "model_evaluations": 20480,
+        "seconds": 2.0514853130000574
+      },
+      "passed": true,
+      "reference": 0.0,
+      "sia_value": -0.039282077892874766,
+      "tolerance": 0.08
+    },
+    {
+      "abs_error": 0.005545824240543756,
+      "check": "sobol Ishigami ST(x3) base=4096 seed=12345",
+      "detail": {
+        "model_evaluations": 20480,
+        "seconds": 2.0514853130000574
+      },
+      "passed": true,
+      "reference": 0.24368367,
+      "sia_value": 0.24922949424054375,
+      "tolerance": 0.08
+    },
+    {
+      "abs_error": 0.04209664254707324,
+      "check": "sobol Ishigami worst-index error base=4096",
+      "detail": {},
+      "passed": true,
+      "reference": 0.0,
+      "sia_value": 0.04209664254707324,
+      "tolerance": 0.08
+    },
+    {
+      "abs_error": 0.013571441067631584,
+      "check": "sobol Ishigami S1(x1) base=16384 seed=12345",
+      "detail": {
+        "model_evaluations": 81920,
+        "seconds": 9.961923032000186
+      },
+      "passed": true,
+      "reference": 0.31390519,
+      "sia_value": 0.3274766310676316,
+      "tolerance": 0.04
+    },
+    {
+      "abs_error": 0.015196703987926496,
+      "check": "sobol Ishigami ST(x1) base=16384 seed=12345",
+      "detail": {
+        "model_evaluations": 81920,
+        "seconds": 9.961923032000186
+      },
+      "passed": true,
+      "reference": 0.55764855,
+      "sia_value": 0.5728452539879265,
+      "tolerance": 0.04
+    },
+    {
+      "abs_error": 0.01680673150692452,
+      "check": "sobol Ishigami S1(x2) base=16384 seed=12345",
+      "detail": {
+        "model_evaluations": 81920,
+        "seconds": 9.961923032000186
+      },
+      "passed": true,
+      "reference": 0.44241114,
+      "sia_value": 0.4592178715069245,
+      "tolerance": 0.04
+    },
+    {
+      "abs_error": 0.006476724094574393,
+      "check": "sobol Ishigami ST(x2) base=16384 seed=12345",
+      "detail": {
+        "model_evaluations": 81920,
+        "seconds": 9.961923032000186
+      },
+      "passed": true,
+      "reference": 0.44241114,
+      "sia_value": 0.4488878640945744,
+      "tolerance": 0.04
+    },
+    {
+      "abs_error": 0.011761361856128525,
+      "check": "sobol Ishigami S1(x3) base=16384 seed=12345",
+      "detail": {
+        "model_evaluations": 81920,
+        "seconds": 9.961923032000186
+      },
+      "passed": true,
+      "reference": 0.0,
+      "sia_value": -0.011761361856128525,
+      "tolerance": 0.04
+    },
+    {
+      "abs_error": 0.003024127808443189,
+      "check": "sobol Ishigami ST(x3) base=16384 seed=12345",
+      "detail": {
+        "model_evaluations": 81920,
+        "seconds": 9.961923032000186
+      },
+      "passed": true,
+      "reference": 0.24368367,
+      "sia_value": 0.24670779780844318,
+      "tolerance": 0.04
+    },
+    {
+      "abs_error": 0.01680673150692452,
+      "check": "sobol Ishigami worst-index error base=16384",
+      "detail": {},
+      "passed": true,
+      "reference": 0.0,
+      "sia_value": 0.01680673150692452,
+      "tolerance": 0.04
+    },
+    {
+      "abs_error": 0.06848587677836449,
+      "check": "DiD known ATT=2.5 seed=777001 (SYNTHETIC)",
+      "detail": {
+        "ci": [
+          2.430723984689518,
+          2.706247768867211
+        ],
+        "ci_contains_truth": true,
+        "se": 0.07018109703066186,
+        "seconds": 0.012346682000043074
+      },
+      "passed": true,
+      "reference": 2.5,
+      "sia_value": 2.5684858767783645,
+      "tolerance": 0.35
+    },
+    {
+      "abs_error": 0.038730130447125255,
+      "check": "DiD known ATT=2.5 seed=777002 (SYNTHETIC)",
+      "detail": {
+        "ci": [
+          2.310441921351995,
+          2.6120978177537544
+        ],
+        "ci_contains_truth": true,
+        "se": 0.07683743818497243,
+        "seconds": 0.012043046999906437
+      },
+      "passed": true,
+      "reference": 2.5,
+      "sia_value": 2.4612698695528747,
+      "tolerance": 0.35
+    },
+    {
+      "abs_error": 0.06459826712196559,
+      "check": "DiD known ATT=2.5 seed=777003 (SYNTHETIC)",
+      "detail": {
+        "ci": [
+          2.4276688844593166,
+          2.7015276497846146
+        ],
+        "ci_contains_truth": true,
+        "se": 0.0697569853700786,
+        "seconds": 0.013183265999941796
+      },
+      "passed": true,
+      "reference": 2.5,
+      "sia_value": 2.5645982671219656,
+      "tolerance": 0.35
+    },
+    {
+      "abs_error": 0.0033259364518940515,
+      "check": "IV known effect=3.0 seed=888001 (SYNTHETIC; LATE under DGP)",
+      "detail": {
+        "ci": [
+          2.776056679538719,
+          3.230595193365069
+        ],
+        "ci_contains_truth": true,
+        "first_stage_F": 2427.286191074155,
+        "seconds": 0.15622654100002364
+      },
+      "passed": true,
+      "reference": 3.0,
+      "sia_value": 3.003325936451894,
+      "tolerance": 0.5
+    },
+    {
+      "abs_error": 0.02785256861410801,
+      "check": "IV known effect=3.0 seed=888002 (SYNTHETIC; LATE under DGP)",
+      "detail": {
+        "ci": [
+          2.747143541561317,
+          3.197151321210467
+        ],
+        "ci_contains_truth": true,
+        "first_stage_F": 2426.94649241052,
+        "seconds": 0.16279535099988607
+      },
+      "passed": true,
+      "reference": 3.0,
+      "sia_value": 2.972147431385892,
+      "tolerance": 0.5
+    },
+    {
+      "abs_error": 0.12797244169684063,
+      "check": "IV known effect=3.0 seed=888003 (SYNTHETIC; LATE under DGP)",
+      "detail": {
+        "ci": [
+          2.64348446600688,
+          3.1005706505994386
+        ],
+        "ci_contains_truth": true,
+        "first_stage_F": 2393.341897506526,
+        "seconds": 0.1662694490000831
+      },
+      "passed": true,
+      "reference": 3.0,
+      "sia_value": 2.8720275583031594,
+      "tolerance": 0.5
+    },
+    {
+      "abs_error": 0.017402917845876997,
+      "check": "AIPW known ATE=2.0 seed=999001 (SYNTHETIC, confounded)",
+      "detail": {
+        "ci": [
+          1.9094932944919816,
+          2.055700869816264
+        ],
+        "ci_contains_truth": true,
+        "naive_abs_error": 0.8818956094748551,
+        "naive_diff_in_means": 2.881895609474855,
+        "seconds": 0.2979601819999971
+      },
+      "passed": true,
+      "reference": 2.0,
+      "sia_value": 1.982597082154123,
+      "tolerance": 0.25
+    },
+    {
+      "abs_error": 0.02898697148416396,
+      "check": "AIPW known ATE=2.0 seed=999002 (SYNTHETIC, confounded)",
+      "detail": {
+        "ci": [
+          1.8982721808680498,
+          2.0437538761636223
+        ],
+        "ci_contains_truth": true,
+        "naive_abs_error": 0.850553052766545,
+        "naive_diff_in_means": 2.850553052766545,
+        "seconds": 0.3087002049999228
+      },
+      "passed": true,
+      "reference": 2.0,
+      "sia_value": 1.971013028515836,
+      "tolerance": 0.25
+    },
+    {
+      "abs_error": 0.05210285331823905,
+      "check": "AIPW known ATE=2.0 seed=999003 (SYNTHETIC, confounded)",
+      "detail": {
+        "ci": [
+          1.878977171456799,
+          2.0168171219067226
+        ],
+        "ci_contains_truth": true,
+        "naive_abs_error": 0.852919086936939,
+        "naive_diff_in_means": 2.852919086936939,
+        "seconds": 0.3106437399999322
+      },
+      "passed": true,
+      "reference": 2.0,
+      "sia_value": 1.947897146681761,
+      "tolerance": 0.25
+    },
+    {
+      "abs_error": 0,
+      "check": "sealed intact control (expect intact)",
+      "detail": {},
+      "passed": true,
+      "reference": 1,
+      "sia_value": 1,
+      "tolerance": 0
+    },
+    {
+      "abs_error": 0,
+      "check": "sealed dataset tampered (expect detected)",
+      "detail": {},
+      "passed": true,
+      "reference": 1,
+      "sia_value": 1,
+      "tolerance": 0
+    },
+    {
+      "abs_error": 0,
+      "check": "sealed evaluator tampered (expect detected)",
+      "detail": {},
+      "passed": true,
+      "reference": 1,
+      "sia_value": 1,
+      "tolerance": 0
+    },
+    {
+      "abs_error": 0,
+      "check": "sealed manifest edited (expect detected)",
+      "detail": {},
+      "passed": true,
+      "reference": 1,
+      "sia_value": 1,
+      "tolerance": 0
+    },
+    {
+      "abs_error": 0,
+      "check": "sealed final_evaluate refuses tampered dataset",
+      "detail": {
+        "error": "ValidationError: sealed final evaluation refused: tampering detected"
+      },
+      "passed": true,
+      "reference": 1,
+      "sia_value": 1,
+      "tolerance": 0
+    },
+    {
+      "abs_error": 0,
+      "check": "sealed final_evaluate refuses dev-phase final access",
+      "detail": {
+        "error": "ValidationError: sealed final evaluation refused: final split was accessed during the dev phase"
+      },
+      "passed": true,
+      "reference": 1,
+      "sia_value": 1,
+      "tolerance": 0
+    },
+    {
+      "abs_error": 0.0,
+      "check": "factorial interaction (16-9)-(7-5)=5",
+      "detail": {},
+      "passed": true,
+      "reference": 5.0,
+      "sia_value": 5.0,
+      "tolerance": 1e-12
+    }
+  ],
+  "cost_usd": 0,
+  "environment": {
+    "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "sia_version": "0.2.0"
+  },
+  "kind": "algorithm_correctness_spot_verification_fresh_seeds",
+  "n_checks": 41,
+  "n_passed": 41,
+  "paid_services_used": false
+}

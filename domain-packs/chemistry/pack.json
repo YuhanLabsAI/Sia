@@ -1,0 +1,41 @@
+{
+  "id": "chemistry",
+  "name": "Chemistry",
+  "version": "0.2.0",
+  "kind": "definitional_extensible_pack",
+  "disclaimer": "Definitional, extensible pack: methodologies, optional libraries, and tool mappings. It does not by itself confer professional or domain capability; capabilities exist only where implemented tools and validation support them.",
+  "optional_libraries": [
+    "RDKit (optional)",
+    "ASE (optional)",
+    "Open Babel (optional)"
+  ],
+  "methodologies": [
+    "stoichiometry & mass balance",
+    "kinetics rate laws",
+    "thermodynamic equilibrium",
+    "spectroscopy data analysis methodology"
+  ],
+  "sia_tools": [
+    "sia.symbolic.dimensional_check",
+    "sia.simulation.ode_rk4",
+    "sia.stats.regression",
+    "sia.data.csv_profile",
+    "sia.data.csv_clean",
+    "sia.experiment.factorial",
+    "sia.stats.calibration"
+  ],
+  "validation_tests": [
+    "mass/charge balance",
+    "unit consistency",
+    "calibration against standards"
+  ],
+  "safety_ethics": "General methodology and data analysis only. No synthesis routes for hazardous, explosive, or weaponizable substances; no instructions facilitating chemical weapons.",
+  "methods_and_mathematics": "General safe methodology only: stoichiometry and mass/charge balance, kinetics rate-law fitting to supplied data, thermodynamic equilibrium relations, spectroscopy/calibration data analysis. No synthesis routes or hazardous-substance instructions.",
+  "study_designs": "Calibration against standards with blanks/replicates; controls for instrument drift; experimental designs vary one factor or use factorial layouts with randomisation where safe and authorised.",
+  "statistics": "Calibration curves report residuals and limits of detection/quantification logic; replicate variance separated from model misfit; multiple-comparison control across analytes.",
+  "assumptions": "Units, standard states and activity-vs-concentration approximations are explicit; supplied data provenance is trusted only after profiling.",
+  "datasets_and_benchmarks": "Datasets: supplied/licensed analytical datasets with documented standards and versions; synthetic kinetics data with known rate constants for method checks. Verify licence and safety classification before use.",
+  "reproducibility": "Record data source/version/hash, code and dependency versions, seeds, parameters and environment in a manifest; preserve negative results; export with provenance. Verify dataset licences and ethics status before use.",
+  "limitations": "This pack confers no laboratory competence and gives no preparative guidance; institutional safety rules govern any physical work. Model fits do not identify mechanisms uniquely.",
+  "expertise_claim": "none \u2014 definitional pack only; capability exists only where implemented tools and validation support it"
+}

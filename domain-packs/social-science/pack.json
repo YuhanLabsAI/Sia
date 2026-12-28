@@ -1,0 +1,43 @@
+{
+  "id": "social-science",
+  "name": "Social Science",
+  "version": "0.2.0",
+  "kind": "definitional_extensible_pack",
+  "disclaimer": "Definitional, extensible pack: methodologies, optional libraries, and tool mappings. It does not by itself confer professional or domain capability; capabilities exist only where implemented tools and validation support them.",
+  "optional_libraries": [
+    "statsmodels (optional)",
+    "pandas / Polars",
+    "NetworkX (optional)"
+  ],
+  "methodologies": [
+    "survey design & weighting",
+    "measurement validity/reliability",
+    "causal inference with DAGs",
+    "qualitative coding methodology"
+  ],
+  "sia_tools": [
+    "sia.experiment.factorial",
+    "sia.experiment.latin_hypercube",
+    "sia.stats.t_test",
+    "sia.evidence.claim_report",
+    "sia.causal.adjustment_set",
+    "sia.causal.propensity",
+    "sia.causal.sensitivity_bounds",
+    "sia.stats.power_analysis",
+    "sia.experiment.preregistration"
+  ],
+  "validation_tests": [
+    "measurement invariance checks",
+    "nonresponse analysis",
+    "preregistration"
+  ],
+  "safety_ethics": "Human-subjects research requires ethics approval and privacy protection; no re-identification of participants.",
+  "methods_and_mathematics": "Survey design and weighting, measurement validity/reliability, causal inference with DAGs, qualitative coding methodology with inter-coder reliability.",
+  "study_designs": "Preregistration, randomisation where ethical/feasible, nonresponse and attrition analysis, measurement-invariance checks before group comparisons.",
+  "statistics": "Design-based variance (weights/clusters/strata) respected; multiplicity control; sensitivity to unmeasured confounding for observational claims.",
+  "assumptions": "Construct validity of measures and population coverage of samples bound every generalisation.",
+  "datasets_and_benchmarks": "Datasets: survey/administrative data with sampling frame, weights, codebook version and ethics/consent status; synthetic data with known effects for method checks.",
+  "reproducibility": "Record data source/version/hash, code and dependency versions, seeds, parameters and environment in a manifest; preserve negative results; export with provenance. Verify dataset licences and ethics status before use.",
+  "limitations": "Human-subjects research requires ethics approval and privacy protection; no re-identification. Qualitative coding is interpretive \u2014 reliability statistics do not make it objective.",
+  "expertise_claim": "none \u2014 definitional pack only; capability exists only where implemented tools and validation support it"
+}

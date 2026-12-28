@@ -1,0 +1,80 @@
+{
+  "id": "algorithm-discovery",
+  "name": "Algorithm Discovery (optional template)",
+  "description": "Baseline -> search -> Pareto -> held-out evaluation -> counterexample check. Preserve failed candidates; fit alone never establishes novelty.",
+  "optional": true,
+  "agent_controlled": true,
+  "nodes": [
+    {
+      "id": "baseline",
+      "tool": "sia.benchmark.run",
+      "params": {
+        "expression": "{{baseline_expression}}",
+        "sizes": "{{sizes}}",
+        "repeats": 5
+      }
+    },
+    {
+      "id": "search",
+      "tool": "sia.algorithm_discovery.symbolic_regression",
+      "params": {
+        "xs": "{{xs}}",
+        "ys": "{{ys}}",
+        "seed": "{{seed}}"
+      },
+      "depends_on": [
+        "baseline"
+      ]
+    },
+    {
+      "id": "pareto",
+      "tool": "sia.design_space.pareto",
+      "params": {
+        "points": "{{candidate_objectives}}"
+      },
+      "depends_on": [
+        "search"
+      ]
+    },
+    {
+      "id": "heldout",
+      "tool": "sia.benchmark.run",
+      "params": {
+        "expression": "{{candidate_expression}}",
+        "sizes": "{{sizes}}",
+        "repeats": 5
+      },
+      "depends_on": [
+        "pareto"
+      ]
+    },
+    {
+      "id": "counterexamples",
+      "tool": "sia.logic.sat",
+      "params": {
+        "expression": "{{candidate_constraint_expression}}"
+      },
+      "depends_on": [
+        "heldout"
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "baseline",
+      "search"
+    ],
+    [
+      "search",
+      "pareto"
+    ],
+    [
+      "pareto",
+      "heldout"
+    ],
+    [
+      "heldout",
+      "counterexamples"
+    ]
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "engineering",
+  "name": "Engineering",
+  "version": "0.2.0",
+  "kind": "definitional_extensible_pack",
+  "disclaimer": "Definitional, extensible pack: methodologies, optional libraries, and tool mappings. It does not by itself confer professional or domain capability; capabilities exist only where implemented tools and validation support them.",
+  "optional_libraries": [
+    "SciPy",
+    "OpenModelica (optional)",
+    "FiPy (optional)"
+  ],
+  "methodologies": [
+    "requirements & verification",
+    "trade studies / Pareto analysis",
+    "control & signal processing basics",
+    "reliability & margins"
+  ],
+  "sia_tools": [
+    "sia.technology.compare",
+    "sia.design_space.pareto",
+    "sia.simulation.ode_rk4",
+    "sia.hardware.fit_check",
+    "sia.hardware.workload_estimate",
+    "sia.experiment.factorial",
+    "sia.sensitivity.sobol",
+    "sia.artifact.add",
+    "sia.artifact.verify"
+  ],
+  "validation_tests": [
+    "requirement-to-verification traceability",
+    "margin analysis",
+    "prototype test vs simulation"
+  ],
+  "safety_ethics": "Safety-critical design requires qualified professional review; simulations do not certify real systems.",
+  "methods_and_mathematics": "Requirements and verification, trade studies/Pareto analysis, control and signal-processing basics, reliability and margins. Every requirement carries a verification method.",
+  "study_designs": "Prototype the riskiest element first; design-of-experiments for factor effects; verification by test/analysis/inspection/demonstration, labelled as such.",
+  "statistics": "Margin and tolerance analysis with uncertainty propagation; reliability claims state failure model and censoring handling.",
+  "assumptions": "Operating envelope and failure modes are enumerated; simulation validity is bounded to tested conditions.",
+  "datasets_and_benchmarks": "Benchmarks: reference designs/test cases with known responses; prototype measurements as ground truth for model validation, with instrument calibration recorded.",
+  "reproducibility": "Record data source/version/hash, code and dependency versions, seeds, parameters and environment in a manifest; preserve negative results; export with provenance. Verify dataset licences and ethics status before use.",
+  "limitations": "Simulations do not certify real systems; safety-critical design requires qualified professional review outside this pack.",
+  "expertise_claim": "none \u2014 definitional pack only; capability exists only where implemented tools and validation support it"
+}

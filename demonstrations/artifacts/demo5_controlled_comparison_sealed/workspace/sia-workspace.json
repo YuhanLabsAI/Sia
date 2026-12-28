@@ -1,0 +1,32 @@
+{
+  "id": "9bcdbb9efef24e729c774b1f04bb432f",
+  "name": "demo5_controlled_comparison_sealed",
+  "path": "/home/hatch/workspace/sia-lab/demonstrations/artifacts/demo5_controlled_comparison_sealed/workspace",
+  "created_at": 1798452411.0419474,
+  "objectives": [
+    "controlled comparison, sealed final eval"
+  ],
+  "questions": [],
+  "decisions": [],
+  "limitations": [],
+  "artifacts": {},
+  "provenance": [
+    {
+      "id": "ea0cb65827cf458098b06303db1294d1",
+      "activity": "workspace.create",
+      "agent": "host-agent",
+      "details": {
+        "name": "demo5_controlled_comparison_sealed"
+      },
+      "timestamp": 1798452411.041966
+    }
+  ],
+  "knowledge": {
+    "nodes": {},
+    "edges": [],
+    "claims": {},
+    "evidence": {},
+    "hypotheses": {}
+  },
+  "format": "sia-workspace/1.0"
+}

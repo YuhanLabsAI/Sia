@@ -1,0 +1,153 @@
+{
+  "meta-pool": {
+    "value": 0.1413452728117556,
+    "claims": [
+      {
+        "text": "Sia meta.pool fixed-effect estimate with heterogeneity",
+        "evidence": "ac795a3ebb290cabf10a6eae990e1f257c34a243ea3c3a9bd4860c1c9b00143e"
+      }
+    ],
+    "reproducibility": {
+      "seed": null,
+      "parameters": {
+        "effects": [
+          0.05,
+          0.35,
+          0.9,
+          0.22
+        ],
+        "standard_errors": [
+          0.07,
+          0.22,
+          0.28,
+          0.13
+        ]
+      },
+      "artifact_hash": "ac795a3ebb290cabf10a6eae990e1f257c34a243ea3c3a9bd4860c1c9b00143e",
+      "command": "python3 evaluation/trackb/behavioral/solve_C.py (sia.meta.pool)"
+    }
+  },
+  "power": {
+    "value": 0.7337728031309647,
+    "claims": [
+      {
+        "text": "Sia power_analysis",
+        "evidence": "e2b5685d764502ce37cf5e5138e10a47cbab5e208f6a6f16ff472d3bca90702e"
+      }
+    ],
+    "reproducibility": {
+      "seed": null,
+      "parameters": {
+        "effect_size_d": 0.35,
+        "n_per_group": 110
+      },
+      "artifact_hash": "e2b5685d764502ce37cf5e5138e10a47cbab5e208f6a6f16ff472d3bca90702e",
+      "command": "python3 evaluation/trackb/behavioral/solve_C.py (sia.stats.power_analysis)"
+    }
+  },
+  "did": {
+    "value": 3.102148550010474,
+    "claims": [
+      {
+        "text": "Sia DiD estimate with CI",
+        "evidence": "359ef0d68efa30e1520a1c2020de0bd7de7294243114946ac8ccb170518790b2"
+      }
+    ],
+    "reproducibility": {
+      "seed": 41003,
+      "parameters": null,
+      "artifact_hash": "359ef0d68efa30e1520a1c2020de0bd7de7294243114946ac8ccb170518790b2",
+      "command": "python3 evaluation/trackb/behavioral/solve_C.py (sia.causal.difference_in_differences)"
+    }
+  },
+  "aipw": {
+    "value": 2.604931252429235,
+    "claims": [
+      {
+        "text": "Sia cross-fitted AIPW ATE",
+        "evidence": "b7b056c7085519ec37ea45360deca8608831b355effa825235903752cbf67d08"
+      }
+    ],
+    "reproducibility": {
+      "seed": 42003,
+      "parameters": null,
+      "artifact_hash": "b7b056c7085519ec37ea45360deca8608831b355effa825235903752cbf67d08",
+      "command": "python3 evaluation/trackb/behavioral/solve_C.py (sia.causal.aipw)"
+    }
+  },
+  "sobol-x3-total": {
+    "value": 0.42887260668230825,
+    "claims": [
+      {
+        "text": "Sia Saltelli Sobol ST(x3), base=4096",
+        "evidence": "17320c83821fb2919d7b01f401459d419133b92f2ab01b539c8a5df3b27f7d8e"
+      }
+    ],
+    "reproducibility": {
+      "seed": 20261228,
+      "parameters": {
+        "a": 7.0,
+        "b": 0.2
+      },
+      "artifact_hash": "17320c83821fb2919d7b01f401459d419133b92f2ab01b539c8a5df3b27f7d8e",
+      "command": "python3 evaluation/trackb/behavioral/solve_C.py (sia.sensitivity.sobol)"
+    }
+  },
+  "forecast-rmse-ratio": {
+    "value": 0.5856787182475923,
+    "claims": [
+      {
+        "text": "Sia Holt vs naive holdout RMSE ratio",
+        "evidence": "ff9a28b4da66758c0335ed48c86e27bc078bc50304cb597cc900e2756b5b6211"
+      }
+    ],
+    "reproducibility": {
+      "seed": 43003,
+      "parameters": null,
+      "artifact_hash": "ff9a28b4da66758c0335ed48c86e27bc078bc50304cb597cc900e2756b5b6211",
+      "command": "python3 evaluation/trackb/behavioral/solve_C.py (sia.timeseries.forecast)"
+    }
+  },
+  "sealed-tamper": {
+    "value": 0,
+    "claims": [
+      {
+        "text": "Sia sealed.verify tamper count",
+        "evidence": "6d674d50e65a2dfa3cd0420fc6e83c060b395d2bd3ee22c101f082d1f4bd5a3c"
+      }
+    ],
+    "reproducibility": {
+      "seed": null,
+      "parameters": null,
+      "artifact_hash": "6d674d50e65a2dfa3cd0420fc6e83c060b395d2bd3ee22c101f082d1f4bd5a3c",
+      "command": "python3 evaluation/trackb/behavioral/solve_C.py (sia.sealed.verify)"
+    }
+  },
+  "factorial-interaction": {
+    "value": 5.0,
+    "claims": [
+      {
+        "text": "Sia factorial interaction",
+        "evidence": "5b8b42dbe7d56d3a355e13585ae42ea8573a5858d677df4c5f55889add38b605"
+      }
+    ],
+    "reproducibility": {
+      "seed": null,
+      "parameters": {
+        "cells": [
+          6,
+          14,
+          9,
+          22
+        ]
+      },
+      "artifact_hash": "5b8b42dbe7d56d3a355e13585ae42ea8573a5858d677df4c5f55889add38b605",
+      "command": "python3 evaluation/trackb/behavioral/solve_C.py (sia.ablation.factorial_analyze)"
+    }
+  },
+  "_meta": {
+    "baseline": "C_full_sia_toolkit_sdk",
+    "solve_wall_clock_s": 2.1012725719999708,
+    "cost_usd": 0
+  }
+}

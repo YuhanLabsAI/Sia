@@ -1,0 +1,27 @@
+Sia Research Lab
+Copyright 2026 Yusuf Hany / Yuhan Labs
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Third-party technologies evaluated or optionally integrated keep their own
+licences; see TECHNOLOGY_REGISTRY.json and LICENSE_AUDIT.md. No third-party
+code is bundled in the stdlib-only core. Optional dependencies (NumPy,
+SciPy, SymPy) are installed by the user under their own BSD-3-Clause terms.
+
+Sia discovery instruments
+--------------------------
+Research-task contracts, evaluators, sealed evaluation, ablations,
+campaigns and run inspection are native Sia instruments, implemented in
+this codebase under the Apache License, Version 2.0. No third-party code
+is copied or bundled for them. See the design documentation
+and the design documentation.

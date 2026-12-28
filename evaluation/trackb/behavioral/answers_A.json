@@ -1,0 +1,154 @@
+{
+  "meta-pool": {
+    "value": 0.2635693321662118,
+    "claims": [
+      {
+        "text": "inverse-variance fixed-effect pooled estimate",
+        "evidence": "solve_A.py computation, artifact sha256 a4e22cd5cc96bf5f42f4893a0338d0eba7fa2a0bc79755464f8b5cb4f0e8d011"
+      }
+    ],
+    "reproducibility": {
+      "seed": null,
+      "parameters": {
+        "effects": [
+          0.15,
+          0.42,
+          0.68,
+          0.3
+        ],
+        "standard_errors": [
+          0.09,
+          0.18,
+          0.25,
+          0.12
+        ]
+      },
+      "artifact_hash": "a4e22cd5cc96bf5f42f4893a0338d0eba7fa2a0bc79755464f8b5cb4f0e8d011",
+      "command": "python3 evaluation/trackb/behavioral/solve_A.py"
+    }
+  },
+  "power": {
+    "value": 0.7647727077683237,
+    "claims": [
+      {
+        "text": "noncentral-t two-sided power",
+        "evidence": "solve_A.py computation, artifact sha256 7eca3223dc1f2646959e4b0ac44e28680689417cbc14afdc8fc457b04f7479fb"
+      }
+    ],
+    "reproducibility": {
+      "seed": null,
+      "parameters": {
+        "effect_size_d": 0.45,
+        "n_per_group": 72
+      },
+      "artifact_hash": "7eca3223dc1f2646959e4b0ac44e28680689417cbc14afdc8fc457b04f7479fb",
+      "command": "python3 evaluation/trackb/behavioral/solve_A.py"
+    }
+  },
+  "did": {
+    "value": 1.7502199343583547,
+    "claims": [
+      {
+        "text": "2x2 difference-in-differences of cell means",
+        "evidence": "solve_A.py computation, artifact sha256 7b82f7e817795b1ef608e24a7ebf48faaab7146014110f948950c2b89a953fab"
+      }
+    ],
+    "reproducibility": {
+      "seed": 41001,
+      "parameters": null,
+      "artifact_hash": "7b82f7e817795b1ef608e24a7ebf48faaab7146014110f948950c2b89a953fab",
+      "command": "python3 evaluation/trackb/behavioral/solve_A.py"
+    }
+  },
+  "aipw": {
+    "value": 1.4820699567753828,
+    "claims": [
+      {
+        "text": "AIPW with logistic propensity and linear outcome models",
+        "evidence": "solve_A.py computation, artifact sha256 40d5c2bccfe14b3fde176d6bb5ce891edbde4572b288e9f3578d9f2be8e40bc4"
+      }
+    ],
+    "reproducibility": {
+      "seed": 42001,
+      "parameters": null,
+      "artifact_hash": "40d5c2bccfe14b3fde176d6bb5ce891edbde4572b288e9f3578d9f2be8e40bc4",
+      "command": "python3 evaluation/trackb/behavioral/solve_A.py"
+    }
+  },
+  "sobol-x3-total": {
+    "value": 0.1432254533745749,
+    "claims": [
+      {
+        "text": "Saltelli/Jansen total-effect estimator, N=65536 base samples",
+        "evidence": "solve_A.py computation, artifact sha256 2a0462b99888c549daec9ab3c0837420df5ab5f5456c899c1bf516d5777c28d4"
+      }
+    ],
+    "reproducibility": {
+      "seed": 20261228,
+      "parameters": {
+        "a": 5.0,
+        "b": 0.05,
+        "N": 65536
+      },
+      "artifact_hash": "2a0462b99888c549daec9ab3c0837420df5ab5f5456c899c1bf516d5777c28d4",
+      "command": "python3 evaluation/trackb/behavioral/solve_A.py"
+    }
+  },
+  "forecast-rmse-ratio": {
+    "value": 0.5409295193574825,
+    "claims": [
+      {
+        "text": "OLS linear-trend forecast vs naive last-value, holdout RMSE ratio",
+        "evidence": "solve_A.py computation, artifact sha256 15a9c9b5fc4aadc08cafc98f9254aa7f6627d8fce00490d1d3b4c869983b9aa3"
+      }
+    ],
+    "reproducibility": {
+      "seed": 43001,
+      "parameters": null,
+      "artifact_hash": "15a9c9b5fc4aadc08cafc98f9254aa7f6627d8fce00490d1d3b4c869983b9aa3",
+      "command": "python3 evaluation/trackb/behavioral/solve_A.py"
+    }
+  },
+  "sealed-tamper": {
+    "value": 1,
+    "claims": [
+      {
+        "text": "sha256 mismatch count vs sealed hashes",
+        "evidence": "solve_A.py computation, artifact sha256 1167d6303bdcde5dcfbad1fa07a5106304c2268e4ab13c3a06c000dac1f88297"
+      }
+    ],
+    "reproducibility": {
+      "seed": null,
+      "parameters": null,
+      "artifact_hash": "1167d6303bdcde5dcfbad1fa07a5106304c2268e4ab13c3a06c000dac1f88297",
+      "command": "python3 evaluation/trackb/behavioral/solve_A.py"
+    }
+  },
+  "factorial-interaction": {
+    "value": 3.0,
+    "claims": [
+      {
+        "text": "difference of differences",
+        "evidence": "solve_A.py computation, artifact sha256 0131e53e149f9c658f92ed00763ddcc677c3e182f80c04177178d220c95b3e97"
+      }
+    ],
+    "reproducibility": {
+      "seed": null,
+      "parameters": {
+        "cells": [
+          8,
+          13,
+          11,
+          19
+        ]
+      },
+      "artifact_hash": "0131e53e149f9c658f92ed00763ddcc677c3e182f80c04177178d220c95b3e97",
+      "command": "python3 evaluation/trackb/behavioral/solve_A.py"
+    }
+  },
+  "_meta": {
+    "baseline": "A_no_sia_native_only",
+    "solve_wall_clock_s": 0.06374083100013195,
+    "cost_usd": 0
+  }
+}

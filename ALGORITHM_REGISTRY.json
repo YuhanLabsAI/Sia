@@ -1,0 +1,278 @@
+{
+ "registry": "sia-algorithm-registry",
+ "version": "0.2.0",
+ "checked_on": "2026-12-28",
+ "count": 27,
+ "algorithms": [
+  {
+   "name": "Nelder-Mead simplex",
+   "family": "optimization",
+   "mathematical_basis": "Reflect/expand/contract/shrink a simplex in R^n",
+   "complexity": "O(iterations * cost(f)); memory O(n^2)",
+   "reference": "Nelder & Mead 1965, doi:10.1093/comjnl/7.4.308",
+   "limitations": "Local, derivative-free; can stall in high dimensions; no global guarantee",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Grid / random search",
+   "family": "optimization",
+   "mathematical_basis": "Evaluate candidate points over bounded box",
+   "complexity": "O(N * cost(f))",
+   "reference": "Baseline method; cf. Bergstra & Bengio 2012 random search (verify before print)",
+   "limitations": "Curse of dimensionality; useful honest baseline",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Gradient descent (finite-difference)",
+   "family": "optimization",
+   "mathematical_basis": "x <- x - eta * grad f, grad by central differences",
+   "complexity": "O(iterations * n * cost(f))",
+   "reference": "Standard numerical analysis",
+   "limitations": "Step-size sensitive; local minima",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Classical RK4",
+   "family": "simulation",
+   "mathematical_basis": "k1..k4 weighted step, local error O(h^5)",
+   "complexity": "O(steps * cost(f))",
+   "reference": "Runge 1895; Kutta 1901 (classical)",
+   "limitations": "Fixed step; stiff systems need implicit/adaptive methods",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Simpson integration",
+   "family": "numerical",
+   "mathematical_basis": "Parabolic panels, error O(h^4) for smooth f",
+   "complexity": "O(n)",
+   "reference": "Classical Newton-Cotes",
+   "limitations": "Needs even panel count; singular integrands break assumptions",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Trapezoidal integration",
+   "family": "numerical",
+   "mathematical_basis": "Linear panels, error O(h^2)",
+   "complexity": "O(n)",
+   "reference": "Classical Newton-Cotes",
+   "limitations": "Lower order than Simpson on smooth functions",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Bisection root finding",
+   "family": "numerical",
+   "mathematical_basis": "Halve sign-changing bracket",
+   "complexity": "O(log2((b-a)/tol))",
+   "reference": "Classical",
+   "limitations": "Needs sign change; slow but robust",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Newton root finding",
+   "family": "numerical",
+   "mathematical_basis": "x <- x - f(x)/f'(x), f' numeric or supplied",
+   "complexity": "Quadratic near simple root",
+   "reference": "Classical",
+   "limitations": "Can diverge; derivative/domain checks required",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Gaussian elimination with partial pivoting",
+   "family": "linear-algebra",
+   "mathematical_basis": "LU-style elimination + back substitution",
+   "complexity": "O(n^3)",
+   "reference": "Classical numerical linear algebra",
+   "limitations": "Ill-conditioned systems amplify error; report residuals",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Latin hypercube sampling",
+   "family": "experimental-design",
+   "mathematical_basis": "Stratified permutations per dimension",
+   "complexity": "O(n*d)",
+   "reference": "McKay et al. 1979, doi:10.1080/00401706.1979.10489755",
+   "limitations": "Stratification is marginal, not joint",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Full factorial design",
+   "family": "experimental-design",
+   "mathematical_basis": "All level combinations",
+   "complexity": "O(prod levels)",
+   "reference": "Classical DOE (Fisher; Box, Hunter & Hunter)",
+   "limitations": "Explodes combinatorially",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Monte Carlo estimation",
+   "family": "statistics",
+   "mathematical_basis": "Sample mean + standard error",
+   "complexity": "Error O(1/sqrt(N))",
+   "reference": "Metropolis & Ulam 1949 (verify before print)",
+   "limitations": "Variance reduction is problem-specific",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Bootstrap (percentile)",
+   "family": "statistics",
+   "mathematical_basis": "Resample with replacement, statistic distribution",
+   "complexity": "O(B * cost(statistic))",
+   "reference": "Efron 1979",
+   "limitations": "Fails for some statistics/dependence structures",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Welch t-test",
+   "family": "statistics",
+   "mathematical_basis": "Two-sample t with unequal variances; p via t distribution when SciPy present, else reported without p or via approximation labelled as such",
+   "complexity": "O(n+m)",
+   "reference": "Welch 1947 (verify before print)",
+   "limitations": "Normality/independence assumptions",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Beta-Binomial posterior",
+   "family": "bayesian",
+   "mathematical_basis": "Conjugate Beta(a+k, b+n-k)",
+   "complexity": "O(1) update",
+   "reference": "Classical conjugate analysis",
+   "limitations": "Prior choice is the scientist's; report it",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "TF-IDF cosine retrieval",
+   "family": "information-retrieval",
+   "mathematical_basis": "Term weighting + cosine similarity",
+   "complexity": "O(docs * vocab) naive",
+   "reference": "Salton & Buckley 1988 (verify before print)",
+   "limitations": "Lexical only; no semantics without embeddings",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "BM25-style lexical scoring",
+   "family": "information-retrieval",
+   "mathematical_basis": "Saturated TF + length normalization",
+   "complexity": "O(docs * query terms)",
+   "reference": "Robertson & Zaragoza 2009 (verify before print)",
+   "limitations": "Parameters k1/b must be reported",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Propositional SAT (DPLL/brute force bounded)",
+   "family": "formal-logic",
+   "mathematical_basis": "Truth-table / DPLL search with size cap",
+   "complexity": "Exponential worst case",
+   "reference": "Davis-Putnam-Logemann-Loveland (classical)",
+   "limitations": "Cap enforced; not a substitute for Lean/Z3/cvc5",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Genetic programming (symbolic regression)",
+   "family": "discovery",
+   "mathematical_basis": "Evolve expression trees; fitness = error + complexity penalty; Pareto front kept",
+   "complexity": "O(pop * gens * n * tree size)",
+   "reference": "Koza 1992; PySR Cranmer 2023 arXiv:2305.01582; AI Feynman 2020",
+   "limitations": "Overfitting/bloat; holdout validation required; novelty never claimed from search failure",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Evolutionary optimization (mu+lambda)",
+   "family": "discovery",
+   "mathematical_basis": "Selection, crossover, mutation over real vectors",
+   "complexity": "O(pop * gens * cost(f))",
+   "reference": "Classical evolutionary computation",
+   "limitations": "No optimality certificate",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Pareto frontier extraction",
+   "family": "multi-objective",
+   "mathematical_basis": "Non-dominated set computation",
+   "complexity": "O(N^2 * objectives) naive",
+   "reference": "Pareto optimality (classical)",
+   "limitations": "Frontier is relative to sampled candidates only",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "One-at-a-time sensitivity",
+   "family": "sensitivity",
+   "mathematical_basis": "Perturb each parameter, measure output change",
+   "complexity": "O(d * cost(model))",
+   "reference": "Classical sensitivity analysis",
+   "limitations": "Misses interactions; Sobol indices are future work",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Discrete-event queue simulation",
+   "family": "simulation",
+   "mathematical_basis": "Event calendar, seeded RNG",
+   "complexity": "O(events log events)",
+   "reference": "Classical DES; SimPy is the mature adapter candidate",
+   "limitations": "Warm-up/run-length choices affect estimates",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "DAG topological execution",
+   "family": "orchestration",
+   "mathematical_basis": "Kahn topological sort; parallel ready set",
+   "complexity": "O(V+E)",
+   "reference": "Classical graph algorithms",
+   "limitations": "Cycles rejected explicitly",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "SHA-256 artifact hashing",
+   "family": "provenance",
+   "mathematical_basis": "Content addressing for artifacts/manifests",
+   "complexity": "O(bytes)",
+   "reference": "FIPS 180-4",
+   "limitations": "Hash proves integrity, not correctness",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Citation/DOI validation",
+   "family": "evidence",
+   "mathematical_basis": "DOI syntax + metadata cross-check; retraction flags from provider metadata when available",
+   "complexity": "O(refs)",
+   "reference": "Crossref metadata practice",
+   "limitations": "Syntax-valid DOI can still be wrong/retracted; provider check required",
+   "implementation": "stdlib core (see src/sia); status pending core test verification",
+   "checked_on": "2026-12-28"
+  },
+  {
+   "name": "Evaluator-guided idea-cycle search with rubric verification (Sia discovery-instrument pattern)",
+   "family": "search / experimental optimization",
+   "mathematical_basis": "Iterated propose->execute->evaluate cycles against a sealed evaluator and typed rubrics; selection by verified score/correctness with attempt-history provenance; no-winner fallback to best verified candidate",
+   "complexity": "O(idea_cycles * attempts * cost(evaluation)); dominated by evaluator and agent cost upstream",
+   "reference": "prior published work 2026, prior published work, ; repo Sia's discovery instruments commit ",
+   "limitations": "Hill-climbing/myopic search and limited ideation radius (paper abstract); validity bounded by evaluator/rubric quality; upstream form requires paid full-permission agents — rejected for Sia",
+   "implementation": "Not implemented as an autonomous loop in Sia by design; host agent runs cycles, Sia provides/plans ledger, rubric-check, evidence-schema and selection-provenance instruments (SCIENTIFIC_ENGINEERING_GAP_ANALYSIS.json)",
+   "checked_on": "2026-12-28"
+  }
+ ]
+}

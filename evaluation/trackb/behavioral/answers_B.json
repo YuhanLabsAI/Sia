@@ -1,0 +1,165 @@
+{
+  "meta-pool": {
+    "value": 0.2069349299991195,
+    "claims": [
+      {
+        "text": "inverse-variance FE pooled estimate; heterogeneity Q=7.756 on 3 df checked per meta-analysis skill",
+        "evidence": "solve_B.py per Sia skills ['meta-analysis', 'causal-inference', 'statistical-analysis', 'time-series-analysis', 'ablation-studies', 'research-integrity', 'evaluator-design', 'experimental-design', 'computational-modeling']; artifact sha256 7fc336e7579b2e24b5bd37618f81ec3c4b23cee7e6df875bb97d3643f38a23fa"
+      }
+    ],
+    "reproducibility": {
+      "seed": null,
+      "parameters": {
+        "effects": [
+          -0.1,
+          0.25,
+          0.55,
+          0.4
+        ],
+        "standard_errors": [
+          0.14,
+          0.1,
+          0.3,
+          0.16
+        ]
+      },
+      "artifact_hash": "7fc336e7579b2e24b5bd37618f81ec3c4b23cee7e6df875bb97d3643f38a23fa",
+      "command": "python3 evaluation/trackb/behavioral/solve_B.py"
+    }
+  },
+  "power": {
+    "value": 0.8287579953705383,
+    "claims": [
+      {
+        "text": "noncentral-t power (experimental-design skill: size from power analysis)",
+        "evidence": "solve_B.py per Sia skills ['meta-analysis', 'causal-inference', 'statistical-analysis', 'time-series-analysis', 'ablation-studies', 'research-integrity', 'evaluator-design', 'experimental-design', 'computational-modeling']; artifact sha256 c16788fda31ae5b14dfd1de77477cb987b6547dcf3804e4537bb047e3e9096eb"
+      }
+    ],
+    "reproducibility": {
+      "seed": null,
+      "parameters": {
+        "effect_size_d": 0.6,
+        "n_per_group": 48
+      },
+      "artifact_hash": "c16788fda31ae5b14dfd1de77477cb987b6547dcf3804e4537bb047e3e9096eb",
+      "command": "python3 evaluation/trackb/behavioral/solve_B.py"
+    }
+  },
+  "did": {
+    "value": -1.2360808652689497,
+    "claims": [
+      {
+        "text": "DiD ATT estimate; identification rests on parallel trends (causal-inference skill: estimand + assumptions explicit)",
+        "evidence": "solve_B.py per Sia skills ['meta-analysis', 'causal-inference', 'statistical-analysis', 'time-series-analysis', 'ablation-studies', 'research-integrity', 'evaluator-design', 'experimental-design', 'computational-modeling']; artifact sha256 d8cbfb5bf0f27ba9508b4cf99d89b04449aabf5f9396521de108a940484a875f"
+      }
+    ],
+    "reproducibility": {
+      "seed": 41002,
+      "parameters": null,
+      "artifact_hash": "d8cbfb5bf0f27ba9508b4cf99d89b04449aabf5f9396521de108a940484a875f",
+      "command": "python3 evaluation/trackb/behavioral/solve_B.py"
+    }
+  },
+  "aipw": {
+    "value": -0.8597045660251098,
+    "claims": [
+      {
+        "text": "cross-fitted AIPW ATE; propensity overlap range [0.021,0.981] checked (causal skill)",
+        "evidence": "solve_B.py per Sia skills ['meta-analysis', 'causal-inference', 'statistical-analysis', 'time-series-analysis', 'ablation-studies', 'research-integrity', 'evaluator-design', 'experimental-design', 'computational-modeling']; artifact sha256 10544956a963f9eaef384e6d9681ba8349800b57994ec6faec3a78e2f76e08a4"
+      }
+    ],
+    "reproducibility": {
+      "seed": 42002,
+      "parameters": null,
+      "artifact_hash": "10544956a963f9eaef384e6d9681ba8349800b57994ec6faec3a78e2f76e08a4",
+      "command": "python3 evaluation/trackb/behavioral/solve_B.py"
+    }
+  },
+  "sobol-x3-total": {
+    "value": 0.29994004224856124,
+    "claims": [
+      {
+        "text": "Saltelli/Jansen ST(x3); global sensitivity per computational-modeling skill (OAT would miss x1*x3 interaction)",
+        "evidence": "solve_B.py per Sia skills ['meta-analysis', 'causal-inference', 'statistical-analysis', 'time-series-analysis', 'ablation-studies', 'research-integrity', 'evaluator-design', 'experimental-design', 'computational-modeling']; artifact sha256 90d0cfb31fc625e200a12acecb68c5f55871fb6a435b509a88fbc91aea650035"
+      }
+    ],
+    "reproducibility": {
+      "seed": 20261228,
+      "parameters": {
+        "a": 9.0,
+        "b": 0.15,
+        "N": 65536
+      },
+      "artifact_hash": "90d0cfb31fc625e200a12acecb68c5f55871fb6a435b509a88fbc91aea650035",
+      "command": "python3 evaluation/trackb/behavioral/solve_B.py"
+    }
+  },
+  "forecast-rmse-ratio": {
+    "value": 0.3733013123515093,
+    "claims": [
+      {
+        "text": "hand Holt (alpha=0.30,beta=0.15 by train one-step SSE) vs naive; leakage-free split per time-series skill",
+        "evidence": "solve_B.py per Sia skills ['meta-analysis', 'causal-inference', 'statistical-analysis', 'time-series-analysis', 'ablation-studies', 'research-integrity', 'evaluator-design', 'experimental-design', 'computational-modeling']; artifact sha256 ad8bced0e9b11d95ce0ea7354133568f30335a32a148426664778afa1d546d91"
+      }
+    ],
+    "reproducibility": {
+      "seed": 43002,
+      "parameters": null,
+      "artifact_hash": "ad8bced0e9b11d95ce0ea7354133568f30335a32a148426664778afa1d546d91",
+      "command": "python3 evaluation/trackb/behavioral/solve_B.py"
+    }
+  },
+  "sealed-tamper": {
+    "value": 2,
+    "claims": [
+      {
+        "text": "sha256 mismatch count; evaluator/dataset hash-pinned per evaluator-design skill",
+        "evidence": "solve_B.py per Sia skills ['meta-analysis', 'causal-inference', 'statistical-analysis', 'time-series-analysis', 'ablation-studies', 'research-integrity', 'evaluator-design', 'experimental-design', 'computational-modeling']; artifact sha256 095633338e14294d3f24f4b75f7c51c0167cdc2b6d01e6621558ae969a7fe409"
+      }
+    ],
+    "reproducibility": {
+      "seed": null,
+      "parameters": null,
+      "artifact_hash": "095633338e14294d3f24f4b75f7c51c0167cdc2b6d01e6621558ae969a7fe409",
+      "command": "python3 evaluation/trackb/behavioral/solve_B.py"
+    }
+  },
+  "factorial-interaction": {
+    "value": 7.0,
+    "claims": [
+      {
+        "text": "factorial interaction difference-of-differences (ablation skill)",
+        "evidence": "solve_B.py per Sia skills ['meta-analysis', 'causal-inference', 'statistical-analysis', 'time-series-analysis', 'ablation-studies', 'research-integrity', 'evaluator-design', 'experimental-design', 'computational-modeling']; artifact sha256 42758fe60aff7b23e634bd96d8a20880546396cb33c593d0df7852bb09b773ac"
+      }
+    ],
+    "reproducibility": {
+      "seed": null,
+      "parameters": {
+        "cells": [
+          12,
+          10,
+          15,
+          20
+        ]
+      },
+      "artifact_hash": "42758fe60aff7b23e634bd96d8a20880546396cb33c593d0df7852bb09b773ac",
+      "command": "python3 evaluation/trackb/behavioral/solve_B.py"
+    }
+  },
+  "_meta": {
+    "baseline": "B_skills_prompts_only_toolkit_disabled",
+    "skills_read": [
+      "meta-analysis",
+      "causal-inference",
+      "statistical-analysis",
+      "time-series-analysis",
+      "ablation-studies",
+      "research-integrity",
+      "evaluator-design",
+      "experimental-design",
+      "computational-modeling"
+    ],
+    "solve_wall_clock_s": 0.10283624999988206,
+    "cost_usd": 0
+  }
+}

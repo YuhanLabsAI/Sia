@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SRP request",
+  "type": "object",
+  "required": [
+    "operation"
+  ],
+  "properties": {
+    "operation": {
+      "enum": [
+        "sia.artifacts.export",
+        "sia.capabilities.list",
+        "sia.engines.describe",
+        "sia.engines.list",
+        "sia.evidence.query",
+        "sia.execution.cancel",
+        "sia.execution.resume",
+        "sia.execution.status",
+        "sia.graph.create",
+        "sia.graph.execute",
+        "sia.graph.update",
+        "sia.plugins.register",
+        "sia.prompts.get",
+        "sia.prompts.list",
+        "sia.resources.inspect",
+        "sia.skills.list",
+        "sia.skills.load",
+        "sia.tools.describe",
+        "sia.tools.invoke",
+        "sia.tools.list",
+        "sia.validation.run",
+        "sia.workspace.create",
+        "sia.workspace.open"
+      ]
+    },
+    "params": {
+      "type": "object"
+    },
+    "protocol_version": {
+      "type": "string",
+      "description": "SRP wire protocol version; 1.0 in package 0.2.0. Same-major versions are accepted, unknown majors rejected."
+    }
+  },
+  "description": "SRP request: 23 operations (unchanged in 0.2.0; Phase II added tools, not operations)."
+}

@@ -1,0 +1,412 @@
+{
+ "registry": "scientific-engineering-gap-analysis",
+ "version": "0.1.0",
+ "checked_on": "2026-12-28",
+ "upstream_commit": "",
+ "note": "Decisions extract instruments and reject the autonomous director. Priorities are recommendations for the project maintainers, not approved scope.",
+ "decision_legend": {
+  "equivalent": "Sia already has an equivalent instrument",
+  "weaker": "Sia has a weaker partial equivalent",
+  "new-instrument": "Build a Sia-native instrument inspired by the concept",
+  "adapter": "Optional explicit-permission adapter only",
+  "reuse": "Reuse upstream code/text under Apache-2.0 with attribution",
+  "independent": "Strengthen independently, upstream is reference only",
+  "reject": "Do not adopt; conflicts with Sia model or zero-cost rule"
+ },
+ "rejected_upstream": [
+  {
+   "id": "autonomous-pipeline",
+   "capability": "Autonomous end-to-end research pipeline / meta-controller",
+   "reason": "Agent-built execution graphs (SRP sia.graph.*); no mandatory pipeline"
+  },
+  {
+   "id": "agent-launching-yolo",
+   "capability": "Launching coding agents with full permissions (Headless --allow yolo), credential inheritance",
+   "reason": "None by design; host agent is the scientist"
+  },
+  {
+   "id": "internal-llm",
+   "capability": "Internal LLM for ideation/writing/review inside the system",
+   "reason": "No internal LLM (ADR-0004); host intelligence only"
+  },
+  {
+   "id": "external-ai-review",
+   "capability": "External OpenAI-backed manuscript review",
+   "reason": "Local structured peer-review checklist"
+  },
+  {
+   "id": "concept-figures",
+   "capability": "Concept figures via Autoillustrate/draw.io + image-model restyle",
+   "reason": "Dependency-free SVG charts"
+  },
+  {
+   "id": "billing-fallback",
+   "capability": "Subscription/paid billing fallback and credential routing",
+   "reason": "None; zero mandatory cost"
+  },
+  {
+   "id": "slurm-campaign",
+   "capability": "Slurm campaign launch scripts with consent gate",
+   "reason": "None; single-host"
+  },
+  {
+   "id": "hydra-config-presets",
+   "capability": "Hydra/OmegaConf composable config presets",
+   "reason": "SRP JSON params + schemas"
+  }
+ ],
+ "gaps": [
+  {
+   "id": "task-contract",
+   "capability": "Task contract: task.md + sealed evaluator + baseline + typed rubrics",
+   "source": "sia-discovery-instruments",
+   "sia_state": "Partial: experiment-design tools, integrity check; no contract schema",
+   "decision": "new-instrument",
+   "priority": "high",
+   "acceptance_criteria": "JSON schema + validator tool; valid/invalid fixtures tested; rubric types enforced; no LLM involved"
+  },
+  {
+   "id": "task-drafting-qualification",
+   "capability": "Evaluator/scaffold qualification and bounded repair gates",
+   "source": "sia-discovery-instruments",
+   "sia_state": "None; no evaluator qualification checks",
+   "decision": "new-instrument",
+   "priority": "high",
+   "acceptance_criteria": "Qualification instrument runs declared baseline pass/fail checks in sandbox and reports each gate; tested with passing and failing evaluators"
+  },
+  {
+   "id": "idea-ledger",
+   "capability": "Idea cycles with idea bundles + target rubrics + attempt history",
+   "source": "sia-discovery-instruments",
+   "sia_state": "Hypothesis registry + innovation scoring; no idea/rubric ledger",
+   "decision": "new-instrument",
+   "priority": "high",
+   "acceptance_criteria": "Ledger records idea, rubrics, attempt, score, verdict with hashes; queryable via SRP; round-trip test"
+  },
+  {
+   "id": "candidate-iteration",
+   "capability": "Candidate program iteration/editing loop",
+   "source": "sia-discovery-instruments",
+   "sia_state": "Host agent edits; Sia has code analysis + sandbox, no candidate registry",
+   "decision": "new-instrument",
+   "priority": "medium",
+   "acceptance_criteria": "Candidate registry with parent link, diff/hash, evaluator result; tested lineage query"
+  },
+  {
+   "id": "evaluator-harness",
+   "capability": "Harness-evaluated attempts against sealed evaluator",
+   "source": "sia-discovery-instruments",
+   "sia_state": "Sandbox execution + benchmark; no sealed-evaluator harness",
+   "decision": "new-instrument",
+   "priority": "high",
+   "acceptance_criteria": "Sealed-evaluator runner: candidate cannot write evaluator outputs; timeout/limits enforced; negative test proves isolation claim limits honestly"
+  },
+  {
+   "id": "evaluation-evidence-schema",
+   "capability": "evaluation_evidence.json schema v1, verified vs unverified fields",
+   "source": "sia-discovery-instruments",
+   "sia_state": "Artifact hashing + manifests; no episode evidence schema",
+   "decision": "new-instrument",
+   "priority": "high",
+   "acceptance_criteria": "Validator accepts schema-v1-shaped episodes, rejects duplicate keys/non-finite/oversize; verified vs unverified fields separated in output; tests cover each rejection"
+  },
+  {
+   "id": "rubric-verification",
+   "capability": "Rubric verification per stage (implementation/metric rubrics)",
+   "source": "sia-discovery-instruments",
+   "sia_state": "Peer-review checklist scoring only",
+   "decision": "new-instrument",
+   "priority": "high",
+   "acceptance_criteria": "Rubric checker evaluates metric rubrics from evidence and records implementation-rubric verdicts with evidence links; tested"
+  },
+  {
+   "id": "baselines-ablations",
+   "capability": "Baselines/ablations generation, selection, replications, aggregation",
+   "source": "sia-discovery-instruments",
+   "sia_state": "sia.sensitivity.ablation deltas from supplied scores only",
+   "decision": "new-instrument",
+   "priority": "high",
+   "acceptance_criteria": "Variant registry + replication aggregation (mean/CI/effect vs baseline); known-answer statistics test"
+  },
+  {
+   "id": "cross-task-generalization",
+   "capability": "Cross-task variant evaluation (extra tasks)",
+   "source": "sia-discovery-instruments",
+   "sia_state": "None",
+   "decision": "new-instrument",
+   "priority": "medium",
+   "acceptance_criteria": "Same variant recorded across tasks with per-task scores; aggregation test"
+  },
+  {
+   "id": "final-sealed-evaluation",
+   "capability": "Sealed final evaluation + qualification policy",
+   "source": "sia-discovery-instruments",
+   "sia_state": "None; holdout listed not-yet-implemented",
+   "decision": "new-instrument",
+   "priority": "high",
+   "acceptance_criteria": "Final-eval record binds frozen candidate hash, evaluator hash, qualification policy and outcome; non-qualification preserved; tested"
+  },
+  {
+   "id": "no-winner-selection",
+   "capability": "No-winner / negative-results selection with provenance manifest",
+   "source": "sia-discovery-instruments",
+   "sia_state": "None explicit",
+   "decision": "new-instrument",
+   "priority": "medium",
+   "acceptance_criteria": "Selection record binds receipt/history/baseline/frozen candidate; fail-closed on hash mismatch; tested"
+  },
+  {
+   "id": "posthoc-analysis",
+   "capability": "Post-hoc analysis candidate generation/selection/execution",
+   "source": "sia-discovery-instruments",
+   "sia_state": "Statistics/sensitivity tools; no analysis-candidate registry",
+   "decision": "new-instrument",
+   "priority": "medium",
+   "acceptance_criteria": "Analysis-candidate registry with selection criteria and executed-analysis provenance; tested"
+  },
+  {
+   "id": "claims-grounding",
+   "capability": "Claims-grounding file + evidence audit for manuscripts",
+   "source": "sia-discovery-instruments",
+   "sia_state": "Claim/evidence graph + structure check; no grounding-file audit",
+   "decision": "new-instrument",
+   "priority": "high",
+   "acceptance_criteria": "Grounding audit flags every manuscript claim lacking evidence/artifact link; fixture with grounded+ungrounded claims tested"
+  },
+  {
+   "id": "paper-compile-gates",
+   "capability": "LaTeX compile + validation gates, venue templates",
+   "source": "sia-discovery-instruments",
+   "sia_state": "Writing structure check only; no compile gate",
+   "decision": "adapter",
+   "priority": "medium",
+   "acceptance_criteria": "Optional adapter detects LaTeX toolchain, compiles in sandbox/workspace, reports log tail; absent toolchain = capability-unavailable, never fake success"
+  },
+  {
+   "id": "reference-retrieval",
+   "capability": "Reference retrieval (Semantic Scholar/OpenAlex/Scholarly) to BibTeX + provenance",
+   "source": "sia-discovery-instruments",
+   "sia_state": "OpenAlex/Crossref/arXiv search (permission-gated, not live-tested); no BibTeX, no Semantic Scholar",
+   "decision": "adapter",
+   "priority": "high",
+   "acceptance_criteria": "BibTeX emit/parse round-trip tests; Semantic Scholar adapter permission-gated with terms encoded, live test only with explicit permission"
+  },
+  {
+   "id": "parallel-workers",
+   "capability": "Parallel investigation workers with shared/isolated memory",
+   "source": "sia-discovery-instruments",
+   "sia_state": "Threaded graph execution; no worker pool or memory sync",
+   "decision": "independent",
+   "priority": "low",
+   "acceptance_criteria": "Only if measured need: multi-process graph execution with deterministic result merge; benchmark vs threaded"
+  },
+  {
+   "id": "checkpoint-resume-publication",
+   "capability": "Checkpoints, phase resume, atomic fail-closed publication",
+   "source": "sia-discovery-instruments",
+   "sia_state": "Graph checkpoint/resume + workspace hash export; no publication journal",
+   "decision": "independent",
+   "priority": "medium",
+   "acceptance_criteria": "Atomic publication (write-temp-verify-rename) for artifacts; interrupted-write test leaves no partial artifact adopted"
+  },
+  {
+   "id": "cost-ledger",
+   "capability": "Usage/cost ledger with reported-vs-estimated provenance",
+   "source": "sia-discovery-instruments",
+   "sia_state": "None",
+   "decision": "new-instrument",
+   "priority": "medium",
+   "acceptance_criteria": "Ledger records host-reported usage with reported/estimated/unknown labels; totals never mix provenances; tested"
+  },
+  {
+   "id": "gpu-lease-quarantine",
+   "capability": "GPU discovery, exact allocation, lease/quarantine/recovery",
+   "source": "sia-discovery-instruments",
+   "sia_state": "Hardware discovery + budget; no GPU validation (blocked)",
+   "decision": "independent",
+   "priority": "low",
+   "acceptance_criteria": "Blocked until GPU hardware available; then discovery/allocation validated on real device; no claim before that"
+  },
+  {
+   "id": "docker-per-phase",
+   "capability": "Docker container per phase as default runtime",
+   "source": "sia-discovery-instruments",
+   "sia_state": "Subprocess sandbox (process isolation only)",
+   "decision": "adapter",
+   "priority": "low",
+   "acceptance_criteria": "Optional adapter only: user-configured image, no credential forwarding by default, explicit permission; core works without Docker"
+  },
+  {
+   "id": "doctor-preflight",
+   "capability": "Doctor/preflight checks before spending compute",
+   "source": "sia-discovery-instruments",
+   "sia_state": "sia.validation.run self-check + hardware discovery",
+   "decision": "new-instrument",
+   "priority": "medium",
+   "acceptance_criteria": "Preflight report covers Python, optional deps, workspace, contract validity; no credential access; tested"
+  },
+  {
+   "id": "run-inspector-ui",
+   "capability": "Run Inspector web UI (FastAPI + Vite/React)",
+   "source": "sia-discovery-instruments",
+   "sia_state": "REST API + CLI; no UI",
+   "decision": "independent",
+   "priority": "low",
+   "acceptance_criteria": "Static HTML workspace/run report generated by an instrument; no Node dependency; snapshot test"
+  },
+  {
+   "id": "research-memory-log",
+   "capability": "Append-only memory.md / idea memory across steps and workers",
+   "source": "sia-discovery-instruments",
+   "sia_state": "Workspace objectives/decisions/limitations; no append-only research log instrument",
+   "decision": "new-instrument",
+   "priority": "medium",
+   "acceptance_criteria": "Append-only research log instrument with hash chain; tamper-evidence test"
+  },
+  {
+   "id": "failure-diagnostics",
+   "capability": "Failure diagnostics, degraded non-gating phase reporting",
+   "source": "sia-discovery-instruments",
+   "sia_state": "Structured errors; no failure taxonomy record",
+   "decision": "new-instrument",
+   "priority": "medium",
+   "acceptance_criteria": "Failure record schema (stage, gating/degraded, evidence preserved); recorded in workspace provenance; tested"
+  },
+  {
+   "id": "immutable-task-snapshot",
+   "capability": "Immutable run-local task snapshot; examples never modified",
+   "source": "sia-discovery-instruments",
+   "sia_state": "Workspace artifacts with hashes; no snapshot instrument",
+   "decision": "new-instrument",
+   "priority": "medium",
+   "acceptance_criteria": "Snapshot instrument copies+hashes task inputs; later source edits detected; tested"
+  },
+  {
+   "id": "sobol-sensitivity",
+   "capability": "Sobol variance-based sensitivity indices",
+   "source": "sia-original-gap",
+   "sia_state": "One-at-a-time + ablation only",
+   "decision": "independent",
+   "priority": "high",
+   "acceptance_criteria": "Known-answer test on Ishigami function within stated tolerance; seeded"
+  },
+  {
+   "id": "causal-tooling-depth",
+   "capability": "Causal DAG checks, propensity, IV, sensitivity bounds",
+   "source": "sia-original-gap",
+   "sia_state": "Difference-in-means only",
+   "decision": "independent",
+   "priority": "high",
+   "acceptance_criteria": "Each estimator ships identification assumptions + synthetic known-effect test"
+  },
+  {
+   "id": "meta-analysis-power",
+   "capability": "Meta-analysis pooling/heterogeneity/forest data, power/sample-size",
+   "source": "sia-original-gap",
+   "sia_state": "Not implemented (labelled in skills)",
+   "decision": "independent",
+   "priority": "high",
+   "acceptance_criteria": "Known-answer pooling test; heterogeneity statistics verified against reference values"
+  },
+  {
+   "id": "timeseries-tooling",
+   "capability": "Time-series analysis (decomposition, autocorrelation, forecasting baselines)",
+   "source": "sia-original-gap",
+   "sia_state": "Not implemented",
+   "decision": "independent",
+   "priority": "medium",
+   "acceptance_criteria": "Synthetic series known-answer tests; no forecast claim without holdout"
+  },
+  {
+   "id": "holdout-calibration",
+   "capability": "Holdout evaluation, model calibration, posterior predictive checks",
+   "source": "sia-original-gap",
+   "sia_state": "Not implemented (labelled)",
+   "decision": "independent",
+   "priority": "high",
+   "acceptance_criteria": "Calibration metrics on synthetic data with known miscalibration detected"
+  },
+  {
+   "id": "embedding-retrieval-adapter",
+   "capability": "Optional embedding/ANN retrieval adapter",
+   "source": "sia-original-gap",
+   "sia_state": "TF-IDF lexical core",
+   "decision": "adapter",
+   "priority": "medium",
+   "acceptance_criteria": "Permission-gated, user-configured model; lexical fallback unchanged; recall measured on fixture corpus"
+  },
+  {
+   "id": "prover-adapters",
+   "capability": "Lean/Z3/cvc5 adapters beyond propositional core",
+   "source": "sia-original-gap",
+   "sia_state": "Propositional bounded core",
+   "decision": "adapter",
+   "priority": "medium",
+   "acceptance_criteria": "Adapter detects binary, capability-unavailable when absent; known theorem/SAT instance test when present"
+  },
+  {
+   "id": "pde-simulation",
+   "capability": "PDE solvers beyond explicit schemes",
+   "source": "sia-original-gap",
+   "sia_state": "Explicit schemes only",
+   "decision": "adapter",
+   "priority": "low",
+   "acceptance_criteria": "External-solver adapter or validated implicit scheme with convergence study"
+  },
+  {
+   "id": "distributed-execution",
+   "capability": "Distributed scale-out (Dask/Ray/MPI)",
+   "source": "sia-original-gap",
+   "sia_state": "Single-host threaded graphs",
+   "decision": "adapter",
+   "priority": "low",
+   "acceptance_criteria": "Only with measured need; deterministic merge; failure-injection test"
+  },
+  {
+   "id": "live-network-validation",
+   "capability": "Live validation of OpenAlex/Crossref/arXiv adapters",
+   "source": "sia-original-gap",
+   "sia_state": "Permission-refusal path only tested",
+   "decision": "independent",
+   "priority": "high",
+   "acceptance_criteria": "Live run only with explicit network permission; terms/rate limits encoded; results recorded with dates"
+  },
+  {
+   "id": "gpu-validation",
+   "capability": "GPU backend validation",
+   "source": "sia-original-gap",
+   "sia_state": "No GPU on build host; blocked",
+   "decision": "independent",
+   "priority": "low",
+   "acceptance_criteria": "Real-device validation before any compatibility claim"
+  },
+  {
+   "id": "skills-behavioural-evaluation",
+   "capability": "Behavioural benchmark of 30 skills / 24 prompts (Baseline B)",
+   "source": "sia-original-gap",
+   "sia_state": "Worked examples only; unmeasured",
+   "decision": "independent",
+   "priority": "high",
+   "acceptance_criteria": "Controlled host-agent trial protocol with measured outcomes; no claim before measurement"
+  },
+  {
+   "id": "bayesian-depth",
+   "capability": "Bayesian inference beyond Beta-Binomial (MCMC, diagnostics)",
+   "source": "sia-original-gap",
+   "sia_state": "Beta-Binomial posterior only",
+   "decision": "independent",
+   "priority": "medium",
+   "acceptance_criteria": "Seeded MCMC with convergence diagnostics on known posterior"
+  },
+  {
+   "id": "randomization-blocking",
+   "capability": "Randomization/blocking design tools",
+   "source": "sia-original-gap",
+   "sia_state": "Factorial + Latin hypercube only",
+   "decision": "independent",
+   "priority": "medium",
+   "acceptance_criteria": "Seeded allocation reproducibility test; balance diagnostics"
+  }
+ ],
+ "version_note": "Historical Phase II audit artifact (2026-12-28). 'version' 0.1.0 refers to the audited upstream/baseline state (Sia 0.1.0 baseline / Sia's discovery instruments agentic-scientist 0.1.0), not the current Sia package version (0.2.0). Capability statements describe the baseline at audit time; current state is in README.md, KNOWN_LIMITATIONS.md and schemas/tool-registry.json."
+}

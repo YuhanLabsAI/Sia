@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sia-research"
+version = "0.2.0"
+description = "Sia Research Lab: an agent-operated scientific laboratory toolkit (SRP protocol, 50 engines, 202 real executable tools). The host agent is the scientist; Sia provides the instruments."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "Yusuf Hany / Yuhan Labs"}]
+keywords = ["research", "scientific-computing", "ai-agents", "srp", "mcp", "provenance", "reproducibility"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = []
+
+# Optional accelerators only. The core is Python standard library only and
+# requires zero paid services; every tool either has a stdlib path or
+# reports capability-unavailable honestly when an optional backend is absent.
+[project.optional-dependencies]
+numeric = ["numpy", "scipy"]
+symbolic = ["sympy"]
+all = ["numpy", "scipy", "sympy"]
+
+[project.urls]
+Homepage = "https://github.com/YuhanLabsAI/Sia"
+Repository = "https://github.com/YuhanLabsAI/Sia"
+Changelog = "https://github.com/YuhanLabsAI/Sia/blob/main/CHANGELOG.md"
+
+[project.scripts]
+sia = "sia.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

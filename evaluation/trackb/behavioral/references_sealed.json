@@ -1,0 +1,32 @@
+{
+  "A": {
+    "aipw": 1.5,
+    "did": 1.8,
+    "factorial-interaction": 3.0,
+    "forecast-rmse-ratio": 0.5,
+    "meta-pool": 0.2635693321662118,
+    "power": 0.7647727077683237,
+    "sealed-tamper": 1,
+    "sobol-x3-total": 0.14254405678423454
+  },
+  "B": {
+    "aipw": -0.8,
+    "did": -1.2,
+    "factorial-interaction": 7.0,
+    "forecast-rmse-ratio": 0.5,
+    "meta-pool": 0.2069349299991195,
+    "power": 0.8287579953705383,
+    "sealed-tamper": 2,
+    "sobol-x3-total": 0.29875802045259936
+  },
+  "C": {
+    "aipw": 2.6,
+    "did": 3.1,
+    "factorial-interaction": 5.0,
+    "forecast-rmse-ratio": 0.5,
+    "meta-pool": 0.1413452728117556,
+    "power": 0.7337728031314532,
+    "sealed-tamper": 0,
+    "sobol-x3-total": 0.42695620397039946
+  }
+}

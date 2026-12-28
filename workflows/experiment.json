@@ -1,0 +1,87 @@
+{
+  "id": "experiment",
+  "name": "Experiment (optional template)",
+  "description": "Design -> execute -> analyze -> validate. Host agent controls objectives, parameters, interpretation. Size the study with sia.stats.power_analysis (and sia.experiment.randomization / sia.experiment.blocking for assignment) and record the result in the manifest parameters.",
+  "optional": true,
+  "agent_controlled": true,
+  "not_yet_implemented": [],
+  "nodes": [
+    {
+      "id": "design",
+      "tool": "sia.experiment.factorial",
+      "params": {
+        "factors": "{{factors}}"
+      }
+    },
+    {
+      "id": "execute",
+      "tool": "sia.experiment.sweep",
+      "params": {
+        "expression": "{{model_expression}}",
+        "variables": "{{variables}}",
+        "grid": "{{grid}}"
+      },
+      "depends_on": [
+        "design"
+      ]
+    },
+    {
+      "id": "analyze",
+      "tool": "sia.stats.t_test",
+      "params": {
+        "a": "{{group_a}}",
+        "b": "{{group_b}}"
+      },
+      "depends_on": [
+        "execute"
+      ]
+    },
+    {
+      "id": "sensitivity",
+      "tool": "sia.sensitivity.one_at_a_time",
+      "params": {
+        "expression": "{{model_expression}}",
+        "variables": "{{variables}}",
+        "base": "{{base_point}}"
+      },
+      "depends_on": [
+        "execute"
+      ]
+    },
+    {
+      "id": "manifest",
+      "tool": "sia.reproducibility.manifest",
+      "params": {
+        "experiment_id": "{{experiment_id}}",
+        "objective": "{{objective}}",
+        "seed": "{{seed}}"
+      },
+      "depends_on": [
+        "analyze",
+        "sensitivity"
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "design",
+      "execute"
+    ],
+    [
+      "execute",
+      "analyze"
+    ],
+    [
+      "execute",
+      "sensitivity"
+    ],
+    [
+      "analyze",
+      "manifest"
+    ],
+    [
+      "sensitivity",
+      "manifest"
+    ]
+  ]
+}
