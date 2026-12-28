@@ -1,10 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "SRP request",
+  "title": "SRP 1.0 request",
   "type": "object",
   "required": [
     "operation"
   ],
+  "additionalProperties": false,
   "properties": {
     "operation": {
       "enum": [
@@ -14,6 +15,7 @@
         "sia.engines.list",
         "sia.evidence.query",
         "sia.execution.cancel",
+        "sia.execution.checkpoint",
         "sia.execution.resume",
         "sia.execution.status",
         "sia.graph.create",
@@ -22,6 +24,7 @@
         "sia.plugins.register",
         "sia.prompts.get",
         "sia.prompts.list",
+        "sia.protocol.describe",
         "sia.resources.inspect",
         "sia.skills.list",
         "sia.skills.load",
@@ -29,17 +32,28 @@
         "sia.tools.invoke",
         "sia.tools.list",
         "sia.validation.run",
+        "sia.workspace.branch",
+        "sia.workspace.checkpoint",
+        "sia.workspace.checkpoints",
         "sia.workspace.create",
-        "sia.workspace.open"
+        "sia.workspace.open",
+        "sia.workspace.restore"
       ]
     },
     "params": {
-      "type": "object"
+      "type": "object",
+      "description": "Per-operation schema: see srp-operations.json"
     },
     "protocol_version": {
       "type": "string",
-      "description": "SRP wire protocol version; 1.0 in package 0.2.0. Same-major versions are accepted, unknown majors rejected."
+      "pattern": "^[0-9]+(\\.[0-9]+)?$",
+      "description": "SRP wire version; same major accepted, different major rejected (version_mismatch)"
+    },
+    "request_id": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "Echoed in the response; server-generated if absent"
     }
   },
-  "description": "SRP request: 23 operations (unchanged in 0.2.0; Phase II added tools, not operations)."
+  "description": "SRP 1.0 request: 29 operations (package 1.0.0)."
 }

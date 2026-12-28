@@ -4,15 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sia-research"
-version = "0.3.0"
-description = "Sia Research Lab: an agent-operated scientific laboratory toolkit (SRP protocol, 50 engines, 202 real executable tools). The host agent is the scientist; Sia provides the instruments."
+version = "1.0.0"
+description = "Sia Research Lab: an agent-operated scientific laboratory toolkit (SRP protocol, 50 engines, 210 real executable tools). The host agent is the scientist; Sia provides the instruments."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}
-authors = [{name = "Yusuf Hany"}]
+authors = [{name = "Yusuf Hany"}]  # Yuhan Labs
 keywords = ["research", "scientific-computing", "ai-agents", "srp", "mcp", "provenance", "reproducibility"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3",
@@ -38,3 +38,12 @@ sia = "sia.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+# skills/prompts/schemas/domain-packs ship inside the wheel under
+# sia/data/ (copied at build time by setup.py) so pip-installed users
+# get the same discovery surface as a source checkout.
+[tool.setuptools.package-data]
+sia = ["data/skills/*/SKILL.md", "data/skills/*.md",
+       "data/prompts/*.md", "data/schemas/*.json",
+       "data/domain-packs/*/pack.json", "data/domain-packs/*/README.md",
+       "data/domain-packs/README.md"]
